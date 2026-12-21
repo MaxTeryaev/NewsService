@@ -398,15 +398,25 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def seed_for(url):
-    """Стабильный seed 0..1 для каждой карточки: соседние карточки движутся по-разному."""
-    return round((zlib.crc32(url.encode("utf-8")) % 10000) / 10000, 4)
+PALETTE = ["#1C38D3", "#2F4BE6", "#0E2A9C", "#3B3FD8", "#16329F"]
+
+
+def card_style(url):
+    """Стабильные параметры фона для карточки (из ссылки): seed, положение пятен, цвета, скорость."""
+    h = zlib.crc32(url.encode("utf-8"))
+    def r(shift, mod):
+        return (h >> shift) % mod
+    return (f"--seed:{round((h % 10000) / 10000, 4)};"
+            f"--x1:{12 + r(0, 56)}%;--y1:{40 + r(6, 40)}%;"
+            f"--x2:{35 + r(12, 50)}%;--y2:{55 + r(18, 35)}%;"
+            f"--c1:{PALETTE[r(24, len(PALETTE))]};--c2:{PALETTE[r(27, len(PALETTE))]};"
+            f"--dur:{9 + r(4, 7)}s")
 
 
 def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" style="--i:{i};--seed:{seed_for(a['url'])}">
+      <article class="card" data-category="{esc(a['category'])}" style="--i:{i};{card_style(a['url'])}">
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
@@ -471,7 +481,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     month_svg = svg_uri("month-button.svg", viewbox="90 76 492 106")
     month_svg_on = svg_uri("month-button.svg", viewbox="90 76 492 106", recolor=[("#FEB200", "#000000"), ("#FFD676", "#2A2A2A")])
     icon_src = svg_uri("icon.svg")
-    logo_block = (f'<div class="logo">{logo_img}<img src="{logo_svg}" alt="S.News"></div>' if logo_svg
+    logo_block = (f'<div class="logo"><img src="{logo_svg}" alt="S.News"></div>' if logo_svg
                   else f'<div class="logo">{logo_img}S.News</div>')
     month_btn = (f'<button class="month-btn" type="button">'
                  f'<img class="off" src="{month_svg}" alt="Главное за месяц">'
@@ -511,7 +521,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .month-btn.on .on {{ display: block; }}
   .month-btn.on .off {{ display: none; }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
-  .logo img {{ height: 56px; width: auto; display: block; }}
+  .logo img {{ height: 110px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
@@ -533,32 +543,48 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .widget small {{ font-size: 6px; font-weight: 500; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
-         margin-top: -24px; margin-right: -80px; scrollbar-width: none; cursor: default; }}
+         margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
   .row.grabbing {{ cursor: grabbing; user-select: none; }}
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
-          background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff; position: relative;
+          background: linear-gradient(180deg, #000 0%, #02030c 30%, #060c3a 70%, #08135e 100%); color: #fff; position: relative;
           overflow: hidden; isolation: isolate;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
           animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
-  /* Фон: медленно переливающиеся синие пятна. Каждая карточка — свой seed, поэтому движутся не синхронно. */
+  /* Фон: переливающиеся синие пятна в нижней части карточки. У каждой карточки свои позиции, цвета и скорость. */
+  .card > * {{ position: relative; z-index: 1; }}
   .card::before {{
-    content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+    content: ""; position: absolute; inset: -35%; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(circle at 22% 28%, rgba(28, 56, 211, .55), transparent 42%),
-      radial-gradient(circle at 78% 66%, rgba(161, 173, 242, .22), transparent 40%),
-      radial-gradient(circle at 60% 12%, rgba(28, 56, 211, .28), transparent 36%);
-    animation: drift calc(16s + var(--seed, .5) * 8s) ease-in-out infinite alternate;
-    animation-delay: calc(var(--seed, .5) * -12s);
+      radial-gradient(circle at var(--x1, 30%) var(--y1, 55%), color-mix(in srgb, var(--c1, #1C38D3) 85%, transparent), transparent 40%),
+      radial-gradient(circle at var(--x2, 70%) var(--y2, 75%), color-mix(in srgb, var(--c2, #2F4BE6) 70%, transparent), transparent 38%),
+      radial-gradient(circle at 60% 98%, rgba(161, 173, 242, .22), transparent 34%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
+    animation: drift var(--dur, 12s) ease-in-out infinite alternate;
+    animation-delay: calc(var(--seed, .5) * -14s);
     will-change: transform;
   }}
   @keyframes drift {{
-    0%   {{ transform: translate(-6%, -3%) rotate(0deg) scale(1); }}
-    50%  {{ transform: translate(4%, 5%) rotate(6deg) scale(1.12); }}
-    100% {{ transform: translate(-2%, 7%) rotate(-4deg) scale(1.04); }}
+    0%   {{ transform: translate(-8%, -4%) rotate(0deg) scale(1); }}
+    50%  {{ transform: translate(7%, 5%) rotate(9deg) scale(1.16); }}
+    100% {{ transform: translate(-4%, 9%) rotate(-6deg) scale(1.05); }}
   }}
+  /* Зерно поверх фона, под текстом */
+  .card::after {{
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .16;
+    mix-blend-mode: overlay; border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }}
+  .more {{ position: relative; transition: opacity .25s ease; }}
+  .more::after {{
+    content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1.5px; background: currentColor;
+    transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  }}
+  .more:hover {{ opacity: .72; }}
+  .more:hover::after {{ transform: scaleX(1); transform-origin: left; }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
   .time {{ font-size: 16px; font-weight: 600; }}
   .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
@@ -609,9 +635,12 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   // Ленты тянутся до правого края окна, чтобы было видно все карточки.
   function fitRows() {{
     const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
+    const contentLeft = document.querySelector('header').getBoundingClientRect().left;
+    const vw = document.documentElement.clientWidth;
     document.querySelectorAll('.row').forEach(row => {{
-      const left = row.getBoundingClientRect().left;
-      row.style.width = ((document.documentElement.clientWidth - left) / z) + 'px';
+      row.style.marginLeft = (-contentLeft / z) + 'px';
+      row.style.paddingLeft = (contentLeft / z) + 'px';
+      row.style.width = (vw / z) + 'px';
     }});
   }}
   fitScale();
