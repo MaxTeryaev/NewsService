@@ -506,11 +506,21 @@ def main():
     today, yesterday = now.date(), now.date() - datetime.timedelta(days=1)
 
     candidates = collect()
-    articles = demo_pick(candidates) if demo else validate(ask_gemini(candidates), candidates)
-    print(f"Отобрано: {len(articles)}")
+    fallback = demo
+    if demo:
+        articles = demo_pick(candidates)
+    else:
+        try:
+            articles = validate(ask_gemini(candidates), candidates)
+        except RuntimeError as e:
+            # Gemini недоступен: показываем сырые новости в новом дизайне, без отбора и перевода.
+            print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
+            articles, fallback = demo_pick(candidates), True
+    print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}")
 
     history = load_history()
-    if not demo:
+    if not fallback:
+        # В резервном режиме историю не пишем, чтобы сырые новости не попали во вкладку «Главное за месяц».
         history = save_history(history, today, articles)
     yesterday_articles = history.get(yesterday.isoformat(), [])
     month = month_top({**history, today.isoformat(): articles})
