@@ -432,6 +432,20 @@ def asset_uri(name, mime):
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
+def svg_uri(name, viewbox=None):
+    """SVG из assets/. viewbox — обрезка пустых полей вокруг кнопки/логотипа."""
+    import base64
+    path = ASSETS / name
+    if not path.exists():
+        print(f"  ! нет файла {path}, пропускаю", file=sys.stderr)
+        return ""
+    text = path.read_text(encoding="utf-8")
+    if viewbox:
+        text = re.sub(r'viewBox="[^"]*"', f'viewBox="{viewbox}"', text, count=1)
+        text = re.sub(r'\s(width|height)="[^"]*"', "", text, count=2)
+    return "data:image/svg+xml;base64," + base64.b64encode(text.encode("utf-8")).decode("ascii")
+
+
 def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
@@ -442,6 +456,14 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
+    logo_svg = svg_uri("logo.svg")
+    month_svg = svg_uri("month-button.svg", viewbox="90 76 492 106")
+    icon_src = svg_uri("icon.svg")
+    logo_block = (f'<div class="logo">{logo_img}<img src="{logo_svg}" alt="S.News"></div>' if logo_svg
+                  else f'<div class="logo">{logo_img}S.News</div>')
+    month_btn = (f'<button class="month-btn" type="button"><img src="{month_svg}" alt="Главное за месяц"></button>'
+                 if month_svg else
+                 '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
@@ -458,6 +480,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.News — главное за день</title>
+<link rel="icon" type="image/svg+xml" href="{icon_src}">
 <style>
   {font_face}
   :root {{ --chip-w: 1.5px; --chip-w-hover: 2.5px; --chip-w-active: 2px; --chip-w-active-hover: 3px; }}
@@ -467,12 +490,13 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .wrap {{ max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; zoom: var(--z, 1); }}
   header {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
   .left {{ display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }}
-  .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: -0.02em; }}
-  .month-btn {{ background: #ffb300; color: #fff; border: 0; border-radius: 999px; padding: 14px 28px;
-               font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; cursor: pointer;
-               box-shadow: 0 4px 14px rgba(255, 179, 0, .35); }}
-  .month-btn.on {{ background: #0b1a6b; box-shadow: none; }}
-  .logo {{ display: flex; align-items: center; gap: 20px; font-size: 56px; font-weight: 800; letter-spacing: -0.05em; }}
+  .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
+  .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
+  .month-btn img {{ height: 52px; width: auto; display: block; transition: filter .3s; }}
+  .month-btn.on img {{ filter: hue-rotate(190deg) saturate(1.8) brightness(.75); }}
+  .logo {{ display: flex; align-items: center; gap: 20px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
+  .logo img {{ height: 56px; width: auto; display: block; }}
+  .logo .logo-icon {{ height: 64px; }}
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
@@ -483,30 +507,30 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .chip i {{ color: #ffb300; font-style: normal; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
-  h2 {{ font-size: 48px; font-weight: 800; letter-spacing: -0.04em; margin: 0; }}
+  h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
   section {{ margin-bottom: 104px; }}
   .widgets {{ display: flex; gap: 16px; }}
   .widget {{ display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
             padding: 14px 24px; }}
-  .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }}
+  .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
-  .row {{ display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
-         margin-right: -80px; scrollbar-width: none; cursor: default; }}
+  .row {{ display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0 8px;
+         margin-top: -24px; margin-right: -80px; scrollbar-width: none; cursor: default; }}
   .row.grabbing {{ scroll-snap-type: none; cursor: grabbing; user-select: none; }}
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
           background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
-          animation-delay: calc(var(--i, 0) * 90ms); }}
+          animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
   .time {{ font-size: 16px; font-weight: 600; }}
   .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }}
-  .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 56px 24px 0 0; }}
+  .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 56px 24px 0 0; }}
   .points {{ margin: 48px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
   .points p {{ margin: 0 0 18px; }}
   .more {{ margin-top: auto; align-self: flex-end; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
@@ -529,38 +553,45 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   <header>
     <div class="left">
       <span class="updated">Обновлено: {esc(updated)}</span>
-      <button class="month-btn" type="button">Главное за месяц ⏪</button>
+      {month_btn}
     </div>
-    <div class="logo">
-      {logo_img}
-      S.News
-    </div>
+    {logo_block}
   </header>
   <nav class="chips">{chips}</nav>
   {body or '<p class="empty">Новостей пока нет.</p>'}
 </div>
 <script>
-  // Масштаб страницы: макет рассчитан на ширину ~2200 px, на меньших экранах уменьшаем пропорционально.
+  const chips = document.querySelectorAll('.chip');
+  const monthBtn = document.querySelector('.month-btn');
+
+  // Масштаб: макет рассчитан на ширину ~2200 px, меньшие окна уменьшаем пропорционально.
   function fitScale() {{
     document.documentElement.style.setProperty('--z', Math.min(1, window.innerWidth / 2200).toFixed(3));
+    fitRows();
+  }}
+  // Ленты тянутся до правого края окна, чтобы было видно все карточки.
+  function fitRows() {{
+    const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
+    document.querySelectorAll('.row').forEach(row => {{
+      const left = row.getBoundingClientRect().left;
+      row.style.width = ((document.documentElement.clientWidth - left) / z) + 'px';
+    }});
   }}
   fitScale();
   window.addEventListener('resize', fitScale);
 
-  // Протаскивание ленты правой кнопкой мыши: удерживаем ПКМ и двигаем влево или вправо.
+  // Протаскивание ленты правой кнопкой мыши (влево и вправо).
   document.querySelectorAll('.row').forEach(row => {{
     let drag = null;
     row.addEventListener('contextmenu', e => e.preventDefault());
     row.addEventListener('mousedown', e => {{
       if (e.button !== 2) return;
+      e.preventDefault();
       drag = {{ x: e.clientX, left: row.scrollLeft }};
       row.classList.add('grabbing');
-      e.preventDefault();
     }});
     window.addEventListener('mousemove', e => {{
-      if (!drag) return;
-      const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
-      row.scrollLeft = drag.left - (e.clientX - drag.x) / z;
+      if (drag) row.scrollLeft = drag.left - (e.clientX - drag.x) / (parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1);
     }});
     window.addEventListener('mouseup', () => {{
       if (!drag) return;
@@ -569,25 +600,40 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     }});
   }});
 
-  const chips = document.querySelectorAll('.chip');
+  // Появление карточек: задержка считается только по видимым карточкам, поэтому у каждой категории она короткая.
+  function playIn() {{
+    let k = 0;
+    document.querySelectorAll('.card').forEach(card => {{
+      if (card.hidden || card.offsetParent === null) return;
+      card.style.setProperty('--i', k++);
+      card.style.animation = 'none';
+      void card.offsetWidth;
+      card.style.animation = '';
+    }});
+  }}
+
   function applyFilter(cat) {{
-    document.querySelectorAll('.card').forEach(c => c.hidden = cat && c.dataset.category !== cat);
+    document.querySelectorAll('.card').forEach(c => c.hidden = !!cat && c.dataset.category !== cat);
     document.querySelectorAll('section').forEach(s => {{
       s.style.opacity = s.querySelector('.card:not([hidden])') ? '' : '.35';
     }});
+    playIn();
   }}
+
   chips.forEach(chip => chip.addEventListener('click', () => {{
     const wasActive = chip.classList.contains('active');
     chips.forEach(c => c.classList.remove('active'));
     if (!wasActive) chip.classList.add('active');
     applyFilter(wasActive ? null : chip.dataset.cat);
   }}));
-  const monthBtn = document.querySelector('.month-btn');
+
   monthBtn.addEventListener('click', () => {{
     const on = document.body.classList.toggle('month-mode');
     monthBtn.classList.toggle('on', on);
-    monthBtn.textContent = on ? 'Вернуться к сегодня ⏩' : 'Главное за месяц ⏪';
+    fitRows();
+    playIn();
   }});
+
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 </body>
