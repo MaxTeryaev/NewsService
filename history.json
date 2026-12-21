@@ -1,0 +1,126 @@
+{
+ "2026-12-21": [
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "ИИ-компании ставят барьеры для тестов на психические риски",
+   "summary": [
+    "Все 12 проверенных платформ чат-ботов создали препятствия для независимой безопасности.",
+    "Сервисы обслуживают более миллиарда пользователей ежедневно.",
+    "Потребительские приложения часто оказываются менее безопасными, чем их разработческие API."
+   ],
+   "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
+   "importance": 8
+  },
+  {
+   "category": "AI модели",
+   "source": "iXBT",
+   "title": "OpenAI представила экспериментальную модель GPT-Ada",
+   "summary": [
+    "Умеет проектировать процессорные ядра, ускорять разработку игр и помогать в физических расчетах.",
+    "Превосходит конкурентов в аппаратной оптимизации и решении сложных задач."
+   ],
+   "url": "https://www.ixbt.com/news/2026/12/21/novaia-model-openai-gpt-ada-stala-pervoi-ucastnicei-programmy-voyager-kotoraia-dast-izbrannym-kompaniiam-dostup-zakrytym-ii-sistemam.html",
+   "importance": 9
+  },
+  {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Prime Intellect выпустила INTELLECT-4 на 284 млрд параметров",
+   "summary": [
+    "Новая открытая агентная модель обучена как рекурсивная языковая модель.",
+    "Опережает шесть аналогов на бенчмарке APEX-Agents 1.1."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+   "importance": 8
+  },
+  {
+   "category": "Гаджеты",
+   "source": "MacRumors",
+   "title": "Apple выпустила экстренное обновление iOS 27.3.1 с исправлениями",
+   "summary": [
+    "Обновление приносит критические исправления безопасности и устраняет баги предыдущих версий.",
+    "Релиз состоялся спустя неделю после выхода iOS 27.3."
+   ],
+   "url": "https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/",
+   "importance": 7
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Tom's Hardware",
+   "title": "Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi",
+   "summary": [
+    "Число активных потоковых мультипроцессоров выросло с 56 до 112.",
+    "Модификация позволяет бюджетно превысить производительность стандартной карты A100."
+   ],
+   "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
+   "importance": 8
+  },
+  {
+   "category": "Гаджеты",
+   "source": "SamMobile",
+   "title": "Samsung выпустила глобальное обновление One UI 9 Watch",
+   "summary": [
+    "Стабильная версия Wear OS 7 стала доступна для Galaxy Watch 7 и Watch Ultra.",
+    "Обновление приносит новые функции и улучшенную стабильность работы."
+   ],
+   "url": "https://www.sammobile.com/news/galaxy-watch-7-watch-ultra-stable-one-ui-9-watch-update-goes-global/",
+   "importance": 6
+  },
+  {
+   "category": "Новосибирск",
+   "source": "АиФ Новосибирск",
+   "title": "Андрей Травников подведёт итоги 2026 года в прямом эфире",
+   "summary": [
+    "Губернатор Новосибирской области проведёт прямую линию и большую пресс-конференцию.",
+    "Мероприятие освещает ключевые достижения и планы развития региона."
+   ],
+   "url": "https://nsk.aif.ru/society/andrey-travnikov-podvedyot-itogi-2026-goda-v-pryamom-efire-22-dekabrya",
+   "importance": 6
+  },
+  {
+   "category": "Новосибирск",
+   "source": "АСТ-54",
+   "title": "Хоккейная «Сибирь» обыграла «Адмирал» со счетом 5:2 в матче КХЛ",
+   "summary": [
+    "Встреча регулярного чемпионата прошла на домашней «Сибирь-Арене».",
+    "Шайбы в ворота соперника забросили пять разных игроков новосибирской команды."
+   ],
+   "url": "https://t.me/teleact54/77994",
+   "importance": 5
+  },
+  {
+   "category": "Новосибирск",
+   "source": "АСТ-54",
+   "title": "Массовое ДТП парализовало движение на Октябрьском мосту",
+   "summary": [
+    "В аварию попало сразу несколько автомобилей, включая машины каршеринга.",
+    "Для проезда в сторону левого берега осталась всего одна полоса, работают медики."
+   ],
+   "url": "https://t.me/teleact54/78004",
+   "importance": 6
+  },
+  {
+   "category": "Россия - Украина",
+   "source": "Meduza",
+   "title": "Удары ВСУ полностью остановили движение поездов по Крымскому мосту",
+   "summary": [
+    "Украинские силы нанесли очередную успешную атаку по инфраструктуре моста.",
+    "В генштабе ВСУ заявили о непригодности железнодорожного полотна для перевозок."
+   ],
+   "url": "https://meduza.io/feature/2026/12/21/voyna",
+   "importance": 9
+  },
+  {
+   "category": "Россия - Украина",
+   "source": "Meduza",
+   "title": "Валерий Залужный ушел в отставку с поста посла Украины в Британии",
+   "summary": [
+    "Решение принято на фоне усиленного политического давления на фоне разногласий с офисом президента.",
+    "Советники политика подтвердили факт его отставки."
+   ],
+   "url": "https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim",
+   "importance": 8
+  }
+ ]
+}

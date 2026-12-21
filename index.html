@@ -1,115 +1,233 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Мониторинг главных новостей</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #1e293b; padding-bottom: 1rem; margin-bottom: 1.5rem; gap: 1rem; }
-    .badge { background: #1e293b; color: #38bdf8; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.85rem; }
-    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
-    button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.45rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
-    button.active { background: #0284c7; color: white; border-color: #0284c7; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.75rem; }
-    h2 { font-size: 1.15rem; margin: 0 0 0.75rem 0; line-height: 1.4; }
-    ul { padding-left: 1.2rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
-    li { margin-bottom: 0.4rem; }
-    a { color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.News — главное за день</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #000; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .left { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .updated { color: #c8c8c8; font-size: 18px; letter-spacing: -0.02em; }
+  .month-btn { background: #ffb300; color: #fff; border: 0; border-radius: 999px; padding: 14px 28px;
+               font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; cursor: pointer;
+               box-shadow: 0 4px 14px rgba(255, 179, 0, .35); }
+  .month-btn.on { background: #0b1a6b; box-shadow: none; }
+  .logo { display: flex; align-items: center; gap: 16px; font-size: 56px; font-weight: 800; letter-spacing: -0.05em; }
+  .logo svg { width: 24px; height: 24px; }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }
+  .chip { background: #fff; border: 1.5px solid #e2e2e2; border-radius: 999px; padding: 14px 28px;
+          font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }
+  .chip.active { border: 2px solid #0b1a6b; }
+  .chip i { color: #ffb300; font-style: normal; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+                  margin-bottom: 56px; }
+  h2 { font-size: 48px; font-weight: 800; letter-spacing: -0.04em; margin: 0; }
+  section { margin-bottom: 104px; }
+  .widgets { display: flex; gap: 16px; }
+  .widget { display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
+            padding: 14px 24px; }
+  .widget strong { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+  .widget sup { font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }
+  .widget small { font-size: 6px; font-weight: 500; }
+  .dot { width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }
+  .row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
+         margin-right: -80px; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
+          background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff;
+          display: flex; flex-direction: column; }
+  .card[hidden] { display: none; }
+  .src { align-self: flex-end; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
+         font-size: 16px; font-weight: 600; }
+  .card h3 { font-size: 24px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 56px 24px 0 0; }
+  .card ul { margin: 48px 40px 0 0; padding-left: 14px; font-size: 13px; line-height: 1.12; font-weight: 600; }
+  .card li { margin-bottom: 16px; }
+  .more { margin-top: auto; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
+          display: flex; gap: 24px; align-items: center; }
+  .more span { font-weight: 300; }
+  .empty { color: #999; font-size: 18px; }
+  body.month-mode section.day, body:not(.month-mode) section.month { display: none; }
+  @media (max-width: 720px) {
+    .wrap { padding: 32px 20px 64px; }
+    .logo { font-size: 40px; }
+    h2 { font-size: 34px; }
+    .row { margin-right: -20px; }
+    .card { flex-basis: 86vw; min-height: 560px; padding: 32px 28px 40px 36px; }
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
   <header>
-    <h1>⚡ Главные новости мира</h1>
-    <span class="badge">Обновлено: 21.12.2026 18:26 EET</span>
+    <div class="left">
+      <span class="updated">Обновлено: 21.12.2026 20:40 EET</span>
+      <button class="month-btn" type="button">Главное за месяц ⏪</button>
+    </div>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0b1a6b" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M8 10h8M8 14h8M14 7l-4 10"/></svg>
+      S.News
+    </div>
   </header>
-  <div class="filters"><button class="active" data-cat="Все">Все</button><button class="" data-cat="ИИ">ИИ</button><button class="" data-cat="Технологии">Технологии</button><button class="" data-cat="Экономика">Экономика</button><button class="" data-cat="Мировая политика">Мировая политика</button></div>
-  <div class="grid">
-    <article class="card" data-category="ИИ">
-      <div>
-        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
-        <h2>ИИ-агент Instinct теперь позволяет просматривать товары на Amazon, но для оформления покупки требуется Alexa</h2>
-        <ul><li>Amazon и Instinct объединили усилия в сфере агентской коммерции.</li><li>Сделка сохраняет интеграцию с голосовым помощником Alexa для завершения покупок.</li></ul>
-      </div>
-      <a href="https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="ИИ">
-      <div>
-        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
-        <h2>OpenAI считает, что метрика «перплексити» поможет ограничить скорость развития ИИ</h2>
-        <ul><li>Исследователи обсуждают новый способ точного измерения возможностей передовых ИИ-моделей.</li><li>Ученые указывают на потенциальные «слепые зоны» и сложности такого подхода.</li></ul>
-      </div>
-      <a href="https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="ИИ">
-      <div>
-        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
-        <h2>В Индии приложения для астрологии обогнали приложения для знакомств на фоне роста популярности ИИ</h2>
-        <ul><li>С января по ноябрь загрузки астрологических приложений выросли более чем на 100% год к году.</li><li>Загрузки приложений для знакомств за тот же период снизились на 15%.</li></ul>
-      </div>
-      <a href="https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Технологии">
-      <div>
-        <div class="meta"><span>#Технологии</span><span>TechCrunch</span></div>
-        <h2>Штаты США взыскали с AT&amp;T $59 млн после утечек данных миллионов клиентов</h2>
-        <ul><li>Генеральные прокуроры 43 штатов добились выплаты компенсаций потребителям.</li><li>Расследование последовало за серией масштабных утечек данных у телекоммуникационного гиганта в 2024 году.</li></ul>
-      </div>
-      <a href="https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Экономика">
-      <div>
-        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
-        <h2>Япония подняла процентные ставки до максимума за 31 год на фоне роста инфляции</h2>
-        <ul><li>Общая инфляция в стране поднялась с 2,3% до 2,5%.</li><li>Решение принято Банком Японии в ответ на ускорение ценового давления.</li></ul>
-      </div>
-      <a href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Экономика">
-      <div>
-        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
-        <h2>Европейский центральный банк повысил ставки вслед за ФРС США</h2>
-        <ul><li>ЕЦБ прогнозирует, что инфляция в еврозоне вернется к целевому уровню в 2% только к 2029 году.</li><li>Ключевые ставки ЕЦБ и Банка Англии были скорректированы в рамках декабрьских решений.</li></ul>
-      </div>
-      <a href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Экономика">
-      <div>
-        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
-        <h2>Масштабные торговые сделки Нарендры Моди могут превратить Индию в экспортную сверхдержаву на $2 триллиона</h2>
-        <ul><li>Индия активно переориентирует свою экономику в сторону экспорта.</li><li>Новая стратегия направлена на диверсификацию от модели роста, основанной только на внутреннем потреблении.</li></ul>
-      </div>
-      <a href="https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Мировая политика">
-      <div>
-        <div class="meta"><span>#Мировая политика</span><span>BBC World</span></div>
-        <h2>Китай пообещал принять меры против законов США, ограничивающих экспорт чипов для ИИ</h2>
-        <ul><li>Заявление прозвучало на фоне слушаний в Конгрессе США по поводу возможных поставок чипов в обход санкций.</li><li>Сенат США незадолго до этого одобрил новые экспортные ограничения на полупроводники.</li></ul>
-      </div>
-      <a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article>
-    <article class="card" data-category="Мировая политика">
-      <div>
-        <div class="meta"><span>#Мировая политика</span><span>BBC World</span></div>
-        <h2>Украина заявила, что удары по Крымскому мосту остановили железнодорожное сообщение</h2>
-        <ul><li>Движение поездов через мост было временно приостановлено.</li><li>Официальные лица проводят инспекцию конструкций для оценки полученного ущерба.</li></ul>
-      </div>
-      <a href="https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Читать первоисточник →</a>
-    </article></div>
-  <script>
-    document.querySelectorAll('.filters button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cat = btn.dataset.cat;
-        document.querySelectorAll('.card').forEach(card => {
-          card.style.display = (cat === 'Все' || card.dataset.category === cat) ? 'flex' : 'none';
-        });
-      });
+  <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект</button><button class="chip" data-cat="AI модели">AI модели</button><button class="chip" data-cat="Гаджеты">Гаджеты</button><button class="chip" data-cat="Новосибирск">Новосибирск</button><button class="chip" data-cat="Россия - Украина">Россия - Украина</button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i></button></nav>
+  
+  <section class="day">
+    <div class="section-head"><h2>Сегодня</h2><div class="widgets">
+      <div class="widget"><b class="dot"></b><strong>4</strong><sup>PM 2.5</sup></div>
+      <div class="widget"><strong>- 23</strong><sup>°C<small>в Новосибирске</small></sup></div>
+      <div class="widget"><strong>$ = 83,2</strong><sup>RUB</sup></div>
+    </div></div>
+    <div class="row">
+      <article class="card" data-category="Искусственный интеллект">
+        <span class="src">The Decoder</span>
+        <h3>ИИ-компании ставят барьеры для тестов на психические риски</h3>
+        <ul><li>Все 12 проверенных платформ чат-ботов создали препятствия для независимой безопасности.</li><li>Сервисы обслуживают более миллиарда пользователей ежедневно.</li><li>Потребительские приложения часто оказываются менее безопасными, чем их разработческие API.</li></ul>
+        <a class="more" href="https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели">
+        <span class="src">iXBT</span>
+        <h3>OpenAI представила экспериментальную модель GPT-Ada</h3>
+        <ul><li>Умеет проектировать процессорные ядра, ускорять разработку игр и помогать в физических расчетах.</li><li>Превосходит конкурентов в аппаратной оптимизации и решении сложных задач.</li></ul>
+        <a class="more" href="https://www.ixbt.com/news/2026/12/21/novaia-model-openai-gpt-ada-stala-pervoi-ucastnicei-programmy-voyager-kotoraia-dast-izbrannym-kompaniiam-dostup-zakrytym-ii-sistemam.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели">
+        <span class="src">MarkTechPost</span>
+        <h3>Prime Intellect выпустила INTELLECT-4 на 284 млрд параметров</h3>
+        <ul><li>Новая открытая агентная модель обучена как рекурсивная языковая модель.</li><li>Опережает шесть аналогов на бенчмарке APEX-Agents 1.1.</li></ul>
+        <a class="more" href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">MacRumors</span>
+        <h3>Apple выпустила экстренное обновление iOS 27.3.1 с исправлениями</h3>
+        <ul><li>Обновление приносит критические исправления безопасности и устраняет баги предыдущих версий.</li><li>Релиз состоялся спустя неделю после выхода iOS 27.3.</li></ul>
+        <a class="more" href="https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">Tom&#x27;s Hardware</span>
+        <h3>Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi</h3>
+        <ul><li>Число активных потоковых мультипроцессоров выросло с 56 до 112.</li><li>Модификация позволяет бюджетно превысить производительность стандартной карты A100.</li></ul>
+        <a class="more" href="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">SamMobile</span>
+        <h3>Samsung выпустила глобальное обновление One UI 9 Watch</h3>
+        <ul><li>Стабильная версия Wear OS 7 стала доступна для Galaxy Watch 7 и Watch Ultra.</li><li>Обновление приносит новые функции и улучшенную стабильность работы.</li></ul>
+        <a class="more" href="https://www.sammobile.com/news/galaxy-watch-7-watch-ultra-stable-one-ui-9-watch-update-goes-global/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск">
+        <span class="src">АиФ Новосибирск</span>
+        <h3>Андрей Травников подведёт итоги 2026 года в прямом эфире</h3>
+        <ul><li>Губернатор Новосибирской области проведёт прямую линию и большую пресс-конференцию.</li><li>Мероприятие освещает ключевые достижения и планы развития региона.</li></ul>
+        <a class="more" href="https://nsk.aif.ru/society/andrey-travnikov-podvedyot-itogi-2026-goda-v-pryamom-efire-22-dekabrya" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск">
+        <span class="src">АСТ-54</span>
+        <h3>Хоккейная «Сибирь» обыграла «Адмирал» со счетом 5:2 в матче КХЛ</h3>
+        <ul><li>Встреча регулярного чемпионата прошла на домашней «Сибирь-Арене».</li><li>Шайбы в ворота соперника забросили пять разных игроков новосибирской команды.</li></ul>
+        <a class="more" href="https://t.me/teleact54/77994" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск">
+        <span class="src">АСТ-54</span>
+        <h3>Массовое ДТП парализовало движение на Октябрьском мосту</h3>
+        <ul><li>В аварию попало сразу несколько автомобилей, включая машины каршеринга.</li><li>Для проезда в сторону левого берега осталась всего одна полоса, работают медики.</li></ul>
+        <a class="more" href="https://t.me/teleact54/78004" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина">
+        <span class="src">Meduza</span>
+        <h3>Удары ВСУ полностью остановили движение поездов по Крымскому мосту</h3>
+        <ul><li>Украинские силы нанесли очередную успешную атаку по инфраструктуре моста.</li><li>В генштабе ВСУ заявили о непригодности железнодорожного полотна для перевозок.</li></ul>
+        <a class="more" href="https://meduza.io/feature/2026/12/21/voyna" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина">
+        <span class="src">Meduza</span>
+        <h3>Валерий Залужный ушел в отставку с поста посла Украины в Британии</h3>
+        <ul><li>Решение принято на фоне усиленного политического давления на фоне разногласий с офисом президента.</li><li>Советники политика подтвердили факт его отставки.</li></ul>
+        <a class="more" href="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article></div>
+  </section>
+  <section class="month">
+    <div class="section-head"><h2>Главное за месяц</h2></div>
+    <div class="row">
+      <article class="card" data-category="AI модели">
+        <span class="src">iXBT</span>
+        <h3>OpenAI представила экспериментальную модель GPT-Ada</h3>
+        <ul><li>Умеет проектировать процессорные ядра, ускорять разработку игр и помогать в физических расчетах.</li><li>Превосходит конкурентов в аппаратной оптимизации и решении сложных задач.</li></ul>
+        <a class="more" href="https://www.ixbt.com/news/2026/12/21/novaia-model-openai-gpt-ada-stala-pervoi-ucastnicei-programmy-voyager-kotoraia-dast-izbrannym-kompaniiam-dostup-zakrytym-ii-sistemam.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина">
+        <span class="src">Meduza</span>
+        <h3>Удары ВСУ полностью остановили движение поездов по Крымскому мосту</h3>
+        <ul><li>Украинские силы нанесли очередную успешную атаку по инфраструктуре моста.</li><li>В генштабе ВСУ заявили о непригодности железнодорожного полотна для перевозок.</li></ul>
+        <a class="more" href="https://meduza.io/feature/2026/12/21/voyna" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Искусственный интеллект">
+        <span class="src">The Decoder</span>
+        <h3>ИИ-компании ставят барьеры для тестов на психические риски</h3>
+        <ul><li>Все 12 проверенных платформ чат-ботов создали препятствия для независимой безопасности.</li><li>Сервисы обслуживают более миллиарда пользователей ежедневно.</li><li>Потребительские приложения часто оказываются менее безопасными, чем их разработческие API.</li></ul>
+        <a class="more" href="https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели">
+        <span class="src">MarkTechPost</span>
+        <h3>Prime Intellect выпустила INTELLECT-4 на 284 млрд параметров</h3>
+        <ul><li>Новая открытая агентная модель обучена как рекурсивная языковая модель.</li><li>Опережает шесть аналогов на бенчмарке APEX-Agents 1.1.</li></ul>
+        <a class="more" href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">Tom&#x27;s Hardware</span>
+        <h3>Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi</h3>
+        <ul><li>Число активных потоковых мультипроцессоров выросло с 56 до 112.</li><li>Модификация позволяет бюджетно превысить производительность стандартной карты A100.</li></ul>
+        <a class="more" href="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина">
+        <span class="src">Meduza</span>
+        <h3>Валерий Залужный ушел в отставку с поста посла Украины в Британии</h3>
+        <ul><li>Решение принято на фоне усиленного политического давления на фоне разногласий с офисом президента.</li><li>Советники политика подтвердили факт его отставки.</li></ul>
+        <a class="more" href="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">MacRumors</span>
+        <h3>Apple выпустила экстренное обновление iOS 27.3.1 с исправлениями</h3>
+        <ul><li>Обновление приносит критические исправления безопасности и устраняет баги предыдущих версий.</li><li>Релиз состоялся спустя неделю после выхода iOS 27.3.</li></ul>
+        <a class="more" href="https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты">
+        <span class="src">SamMobile</span>
+        <h3>Samsung выпустила глобальное обновление One UI 9 Watch</h3>
+        <ul><li>Стабильная версия Wear OS 7 стала доступна для Galaxy Watch 7 и Watch Ultra.</li><li>Обновление приносит новые функции и улучшенную стабильность работы.</li></ul>
+        <a class="more" href="https://www.sammobile.com/news/galaxy-watch-7-watch-ultra-stable-one-ui-9-watch-update-goes-global/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск">
+        <span class="src">АиФ Новосибирск</span>
+        <h3>Андрей Травников подведёт итоги 2026 года в прямом эфире</h3>
+        <ul><li>Губернатор Новосибирской области проведёт прямую линию и большую пресс-конференцию.</li><li>Мероприятие освещает ключевые достижения и планы развития региона.</li></ul>
+        <a class="more" href="https://nsk.aif.ru/society/andrey-travnikov-podvedyot-itogi-2026-goda-v-pryamom-efire-22-dekabrya" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article></div>
+  </section>
+</div>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  function applyFilter(cat) {
+    document.querySelectorAll('.card').forEach(c => c.hidden = cat && c.dataset.category !== cat);
+    document.querySelectorAll('section').forEach(s => {
+      s.style.opacity = s.querySelector('.card:not([hidden])') ? '' : '.35';
     });
-  </script>
+  }
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const wasActive = chip.classList.contains('active');
+    chips.forEach(c => c.classList.remove('active'));
+    if (!wasActive) chip.classList.add('active');
+    applyFilter(wasActive ? null : chip.dataset.cat);
+  }));
+  const monthBtn = document.querySelector('.month-btn');
+  monthBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('month-mode');
+    monthBtn.classList.toggle('on', on);
+    monthBtn.textContent = on ? 'Вернуться к сегодня ⏩' : 'Главное за месяц ⏪';
+  });
+  applyFilter(document.querySelector('.chip.active')?.dataset.cat);
+</script>
 </body>
 </html>
