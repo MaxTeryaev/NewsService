@@ -1,7 +1,115 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Загрузка новостей...</title></head>
-<body style="background:#0f172a;color:#fff;font-family:sans-serif;padding:2rem;">
-  <h1>Идет первый сбор новостей... Обновите страницу через минуту.</h1>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мониторинг главных новостей</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #1e293b; padding-bottom: 1rem; margin-bottom: 1.5rem; gap: 1rem; }
+    .badge { background: #1e293b; color: #38bdf8; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.85rem; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    button { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.45rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+    button.active { background: #0284c7; color: white; border-color: #0284c7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.75rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 0.75rem 0; line-height: 1.4; }
+    ul { padding-left: 1.2rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; }
+    a { color: #38bdf8; text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚡ Главные новости мира</h1>
+    <span class="badge">Обновлено: 21.12.2026 18:26 EET</span>
+  </header>
+  <div class="filters"><button class="active" data-cat="Все">Все</button><button class="" data-cat="ИИ">ИИ</button><button class="" data-cat="Технологии">Технологии</button><button class="" data-cat="Экономика">Экономика</button><button class="" data-cat="Мировая политика">Мировая политика</button></div>
+  <div class="grid">
+    <article class="card" data-category="ИИ">
+      <div>
+        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
+        <h2>ИИ-агент Instinct теперь позволяет просматривать товары на Amazon, но для оформления покупки требуется Alexa</h2>
+        <ul><li>Amazon и Instinct объединили усилия в сфере агентской коммерции.</li><li>Сделка сохраняет интеграцию с голосовым помощником Alexa для завершения покупок.</li></ul>
+      </div>
+      <a href="https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="ИИ">
+      <div>
+        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
+        <h2>OpenAI считает, что метрика «перплексити» поможет ограничить скорость развития ИИ</h2>
+        <ul><li>Исследователи обсуждают новый способ точного измерения возможностей передовых ИИ-моделей.</li><li>Ученые указывают на потенциальные «слепые зоны» и сложности такого подхода.</li></ul>
+      </div>
+      <a href="https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="ИИ">
+      <div>
+        <div class="meta"><span>#ИИ</span><span>TechCrunch</span></div>
+        <h2>В Индии приложения для астрологии обогнали приложения для знакомств на фоне роста популярности ИИ</h2>
+        <ul><li>С января по ноябрь загрузки астрологических приложений выросли более чем на 100% год к году.</li><li>Загрузки приложений для знакомств за тот же период снизились на 15%.</li></ul>
+      </div>
+      <a href="https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Технологии">
+      <div>
+        <div class="meta"><span>#Технологии</span><span>TechCrunch</span></div>
+        <h2>Штаты США взыскали с AT&amp;T $59 млн после утечек данных миллионов клиентов</h2>
+        <ul><li>Генеральные прокуроры 43 штатов добились выплаты компенсаций потребителям.</li><li>Расследование последовало за серией масштабных утечек данных у телекоммуникационного гиганта в 2024 году.</li></ul>
+      </div>
+      <a href="https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Экономика">
+      <div>
+        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
+        <h2>Япония подняла процентные ставки до максимума за 31 год на фоне роста инфляции</h2>
+        <ul><li>Общая инфляция в стране поднялась с 2,3% до 2,5%.</li><li>Решение принято Банком Японии в ответ на ускорение ценового давления.</li></ul>
+      </div>
+      <a href="https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Экономика">
+      <div>
+        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
+        <h2>Европейский центральный банк повысил ставки вслед за ФРС США</h2>
+        <ul><li>ЕЦБ прогнозирует, что инфляция в еврозоне вернется к целевому уровню в 2% только к 2029 году.</li><li>Ключевые ставки ЕЦБ и Банка Англии были скорректированы в рамках декабрьских решений.</li></ul>
+      </div>
+      <a href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Экономика">
+      <div>
+        <div class="meta"><span>#Экономика</span><span>CNBC Economy</span></div>
+        <h2>Масштабные торговые сделки Нарендры Моди могут превратить Индию в экспортную сверхдержаву на $2 триллиона</h2>
+        <ul><li>Индия активно переориентирует свою экономику в сторону экспорта.</li><li>Новая стратегия направлена на диверсификацию от модели роста, основанной только на внутреннем потреблении.</li></ul>
+      </div>
+      <a href="https://www.cnbc.com/2026/12/17/us-india-eu-trade-deal-modi.html" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Мировая политика">
+      <div>
+        <div class="meta"><span>#Мировая политика</span><span>BBC World</span></div>
+        <h2>Китай пообещал принять меры против законов США, ограничивающих экспорт чипов для ИИ</h2>
+        <ul><li>Заявление прозвучало на фоне слушаний в Конгрессе США по поводу возможных поставок чипов в обход санкций.</li><li>Сенат США незадолго до этого одобрил новые экспортные ограничения на полупроводники.</li></ul>
+      </div>
+      <a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article>
+    <article class="card" data-category="Мировая политика">
+      <div>
+        <div class="meta"><span>#Мировая политика</span><span>BBC World</span></div>
+        <h2>Украина заявила, что удары по Крымскому мосту остановили железнодорожное сообщение</h2>
+        <ul><li>Движение поездов через мост было временно приостановлено.</li><li>Официальные лица проводят инспекцию конструкций для оценки полученного ущерба.</li></ul>
+      </div>
+      <a href="https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Читать первоисточник →</a>
+    </article></div>
+  <script>
+    document.querySelectorAll('.filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.card').forEach(card => {
+          card.style.display = (cat === 'Все' || card.dataset.category === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 </body>
 </html>
