@@ -34,7 +34,7 @@ prompt = f"""
 
 api_key = os.environ["GEMINI_API_KEY"]
 api_host = "".join(["https://generativelanguage.", "googleapis.com"])
-api_path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
+api_path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key="
 res = requests.post(api_host + api_path + api_key, json={"contents": [{"parts": [{"text": prompt}]}]}).json()
 
 if "candidates" not in res:
