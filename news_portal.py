@@ -494,9 +494,9 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
   .month-btn img {{ height: 52px; width: auto; display: block; transition: filter .3s; }}
   .month-btn.on img {{ filter: hue-rotate(190deg) saturate(1.8) brightness(.75); }}
-  .logo {{ display: flex; align-items: center; gap: 20px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
+  .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 56px; width: auto; display: block; }}
-  .logo .logo-icon {{ height: 64px; }}
+  .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
@@ -516,9 +516,9 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
-  .row {{ display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 0 8px;
+  .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: -80px; scrollbar-width: none; cursor: default; }}
-  .row.grabbing {{ scroll-snap-type: none; cursor: grabbing; user-select: none; }}
+  .row.grabbing {{ cursor: grabbing; user-select: none; }}
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
@@ -580,24 +580,30 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   fitScale();
   window.addEventListener('resize', fitScale);
 
-  // Протаскивание ленты правой кнопкой мыши (влево и вправо).
+  // Протаскивание ленты правой кнопкой мыши (влево и вправо). Pointer Events с захватом указателя:
+  // лента продолжает получать движение, даже если курсор ушёл за её пределы.
+  const zoom = () => parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
   document.querySelectorAll('.row').forEach(row => {{
     let drag = null;
     row.addEventListener('contextmenu', e => e.preventDefault());
-    row.addEventListener('mousedown', e => {{
+    row.addEventListener('pointerdown', e => {{
       if (e.button !== 2) return;
       e.preventDefault();
-      drag = {{ x: e.clientX, left: row.scrollLeft }};
+      drag = {{ id: e.pointerId, x: e.clientX, left: row.scrollLeft }};
+      try {{ row.setPointerCapture(e.pointerId); }} catch (err) {{ /* нет активного указателя */ }}
       row.classList.add('grabbing');
     }});
-    window.addEventListener('mousemove', e => {{
-      if (drag) row.scrollLeft = drag.left - (e.clientX - drag.x) / (parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1);
+    row.addEventListener('pointermove', e => {{
+      if (!drag || e.pointerId !== drag.id) return;
+      row.scrollLeft = drag.left - (e.clientX - drag.x) / zoom();
     }});
-    window.addEventListener('mouseup', () => {{
-      if (!drag) return;
+    const end = e => {{
+      if (!drag || e.pointerId !== drag.id) return;
       drag = null;
       row.classList.remove('grabbing');
-    }});
+    }};
+    row.addEventListener('pointerup', end);
+    row.addEventListener('pointercancel', end);
   }});
 
   // Появление карточек: задержка считается только по видимым карточкам, поэтому у каждой категории она короткая.
