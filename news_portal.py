@@ -423,10 +423,13 @@ ASSETS = Path(__file__).parent / "assets"
 
 
 def asset_uri(name, mime):
-    """Вкладываем файл из assets/ прямо в HTML, чтобы страница не зависела от других файлов репозитория."""
+    """Вкладываем файл из assets/ прямо в HTML. Нет файла — предупреждаем и обходимся без него."""
     import base64
-    data = base64.b64encode((ASSETS / name).read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{data}"
+    path = ASSETS / name
+    if not path.exists():
+        print(f"  ! нет файла {path}, пропускаю", file=sys.stderr)
+        return ""
+    return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
 def render(today_articles, yesterday_articles, yesterday, month, w, updated):
@@ -436,6 +439,9 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
         for i, c in enumerate(CATEGORIES))
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
     logo_src = asset_uri("logo-icon.png", "image/png")
+    font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
+                 f'font-weight: 100 900; font-display: block; }}') if font_src else ""
+    logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
@@ -453,8 +459,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.News — главное за день</title>
 <style>
-  @font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); font-weight: 100 900; font-display: block; }}
-  :root {{ --chip-w: 26px; --chip-w-hover: 36px; }}
+  {font_face}
+  :root {{ --chip-w: 1.5px; --chip-w-hover: 2.5px; --chip-w-active: 2px; --chip-w-active-hover: 3px; }}
   * {{ box-sizing: border-box; font-family: "Coolvetica", sans-serif; }}
   body {{ margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }}
@@ -472,8 +478,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
   .chip:hover {{ border-color: #7D7D7D; border-width: var(--chip-w-hover); }}
-  .chip.active {{ border-color: #1C38D3; }}
-  .chip.active:hover {{ border-color: #A1ADF2; border-width: var(--chip-w-hover); }}
+  .chip.active {{ border-color: #1C38D3; border-width: var(--chip-w-active); }}
+  .chip.active:hover {{ border-color: #A1ADF2; border-width: var(--chip-w-active-hover); }}
   .chip i {{ color: #ffb300; font-style: normal; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
@@ -501,8 +507,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }}
   .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 56px 24px 0 0; }}
-  .points {{ margin: 48px 40px 0 0; font-size: 13px; line-height: 1.12; font-weight: 600; }}
-  .points p {{ margin: 0 0 16px; }}
+  .points {{ margin: 48px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
+  .points p {{ margin: 0 0 18px; }}
   .more {{ margin-top: auto; align-self: flex-end; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
@@ -526,7 +532,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
       <button class="month-btn" type="button">Главное за месяц ⏪</button>
     </div>
     <div class="logo">
-      <img class="logo-icon" src="{logo_src}" alt="">
+      {logo_img}
       S.News
     </div>
   </header>
