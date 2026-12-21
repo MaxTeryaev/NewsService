@@ -33,10 +33,8 @@ prompt = f"""
 """
 
 api_key = os.environ["GEMINI_API_KEY"]
-res = requests.post(
-    f"https://googleapis.com{api_key}",
-    json={"contents": [{"parts": [{"text": prompt}]}]}
-).json()
+endpoint = "https://googleapis.com" + api_key
+res = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}).json()
 
 text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
 if text.startswith("```"):
