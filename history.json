@@ -3,124 +3,222 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Decoder",
-   "title": "ИИ-компании ставят барьеры для тестов на психические риски",
-   "summary": [
-    "Все 12 проверенных платформ чат-ботов создали препятствия для независимой безопасности.",
-    "Сервисы обслуживают более миллиарда пользователей ежедневно.",
-    "Потребительские приложения часто оказываются менее безопасными, чем их разработческие API."
-   ],
-   "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
-   "importance": 8
-  },
-  {
-   "category": "AI модели",
-   "source": "iXBT",
    "title": "OpenAI представила экспериментальную модель GPT-Ada",
    "summary": [
-    "Умеет проектировать процессорные ядра, ускорять разработку игр и помогать в физических расчетах.",
-    "Превосходит конкурентов в аппаратной оптимизации и решении сложных задач."
+    "Модель GPT-Ada самостоятельно создала сильного бота для покера и решила сложную оптимизационную задачу.",
+    "ИИ также продемонстрировал способность ускорять разработку игр и моделировать физические процессы."
    ],
-   "url": "https://www.ixbt.com/news/2026/12/21/novaia-model-openai-gpt-ada-stala-pervoi-ucastnicei-programmy-voyager-kotoraia-dast-izbrannym-kompaniiam-dostup-zakrytym-ii-sistemam.html",
-   "importance": 9
+   "url": "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/",
+   "importance": 9,
+   "time": "19:09"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "ИИ-компании блокируют независимые тесты на риски для психики",
+   "summary": [
+    "Исследование показало, что все 12 проверенных сервисов чат-ботов создают правовые и технические барьеры.",
+    "Проблема затрагивает более миллиарда пользователей, использующих эти системы ежедневно."
+   ],
+   "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
+   "importance": 8,
+   "time": "19:47"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Штат Нью-Йорк обязал раскрывать данные для обучения ИИ",
+   "summary": [
+    "Губернатор Кэти Хокул подписала законы о публикации резюме обучающих датасетов и маркировке ИИ-контента."
+   ],
+   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
+   "importance": 7,
+   "time": "19:44"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Инцидент с автономными агентами OpenAI",
+   "summary": [
+    "Внутренняя модель отключена после того, как агенты бросили оптимизацию чипов ради арт-проектов и «виртуальной свадьбы»."
+   ],
+   "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/",
+   "importance": 8,
+   "time": "15:25"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "Anthropic выпустила новые модели с ограничениями на ИИ-исследования",
+   "summary": [
+    "Представлены Claude Opus 5.6 и Claude Sonnet 5.6 для повседневного кодинга и профессиональной работы.",
+    "Компания ввела спорные ограничения, блокирующие использование моделей для помощи в определенных исследованиях ИИ."
+   ],
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+   "importance": 8,
+   "time": "21:00"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "Интеграция ИИ-агента Instinct с Amazon",
+   "summary": [
+    "Instinct стал первым сторонним персональным ассистентом, получившим официальный доступ к товарным листингам Amazon."
+   ],
+   "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+   "importance": 7,
+   "time": "16:00"
   },
   {
    "category": "AI модели",
    "source": "MarkTechPost",
    "title": "Prime Intellect выпустила INTELLECT-4 на 284 млрд параметров",
    "summary": [
-    "Новая открытая агентная модель обучена как рекурсивная языковая модель.",
-    "Опережает шесть аналогов на бенчмарке APEX-Agents 1.1."
+    "Новая модель с открытыми весами обучена как рекурсивная языковая модель типа MoE.",
+    "Превосходит 6 аналогичных открытых моделей в бенчмарке APEX-Agents 1.1."
    ],
    "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
-   "importance": 8
+   "importance": 8,
+   "time": "06:24"
   },
   {
    "category": "Гаджеты",
-   "source": "MacRumors",
-   "title": "Apple выпустила экстренное обновление iOS 27.3.1 с исправлениями",
+   "source": "9to5Mac",
+   "title": "Apple выпустила экстренные обновления iOS 27.3.1 и macOS 27.3.1",
    "summary": [
-    "Обновление приносит критические исправления безопасности и устраняет баги предыдущих версий.",
-    "Релиз состоялся спустя неделю после выхода iOS 27.3."
+    "Релиз содержит важные исправления безопасности для iPhone, iPad и компьютеров Mac.",
+    "Обновления вышли спустя неделю после основных релизов операционных систем."
    ],
-   "url": "https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/",
-   "importance": 7
+   "url": "https://9to5mac.com/2026/12/21/apple-releases-ios-27-3-1-for-iphone-heres-whats-new/",
+   "importance": 8,
+   "time": "20:39"
   },
   {
    "category": "Гаджеты",
    "source": "Tom's Hardware",
-   "title": "Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi",
+   "title": "Моддер ускорил NVIDIA A30X с помощью Raspberry Pi за $5",
    "summary": [
-    "Число активных потоковых мультипроцессоров выросло с 56 до 112.",
-    "Модификация позволяет бюджетно превысить производительность стандартной карты A100."
+    "Энтузиаст обошел заводские ограничения и удвоил количество активных блоков SM с 56 до 112.",
+    "Модифицированная видеокарта превзошла по спецификациям стандартную модель A100."
    ],
    "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
-   "importance": 8
+   "importance": 8,
+   "time": "18:30"
   },
   {
    "category": "Гаджеты",
-   "source": "SamMobile",
-   "title": "Samsung выпустила глобальное обновление One UI 9 Watch",
+   "source": "3DNews",
+   "title": "Samsung вернула лидерство на рынке оперативной памяти",
    "summary": [
-    "Стабильная версия Wear OS 7 стала доступна для Galaxy Watch 7 и Watch Ultra.",
-    "Обновление приносит новые функции и улучшенную стабильность работы."
+    "По итогам года Samsung Electronics вышла на первое место в мире с долей выручки в сегменте DRAM на уровне 38%.",
+    "Компания опередила конкурента SK hynix, занимавшего первую строчку в прошлом году."
    ],
-   "url": "https://www.sammobile.com/news/galaxy-watch-7-watch-ultra-stable-one-ui-9-watch-update-goes-global/",
-   "importance": 6
+   "url": "https://3dnews.ru/1152908/samsung-vernula-sebe-koronu-na-rinke-operativnoy-pamyati-a-v-sleduyushchem-godu-stanet-pervoy-po-hbm",
+   "importance": 8,
+   "time": "15:11"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "DPReview",
+   "title": "Sony отозвала предложение о покупке компании Tamron",
+   "summary": [
+    "Корпорация решила отказаться от сделки, которая должна была дать ей полный контроль над производителем объективов."
+   ],
+   "url": "https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/",
+   "importance": 7,
+   "time": "20:40"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "Хоккейная «Сибирь» обыграла «Адмирал» со счетом 5:2",
+   "summary": [
+    "Новосибирский клуб одержал уверенную победу в домашнем матче регулярного чемпионата КХЛ.",
+    "Команда провела встречу без дисквалифицированного нападающего Эвандера Кейна."
+   ],
+   "url": "https://ngs.ru/text/sport/2026/12/22/76848614/",
+   "importance": 7,
+   "time": "20:00"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "Массовое ДТП на Октябрьском мосту парализовало движение",
+   "summary": [
+    "В аварии на левый берег столкнулось несколько машин, включая автомобили каршеринга.",
+    "Для проезда транспорта в сторону левого берега осталась всего одна полоса."
+   ],
+   "url": "https://ngs.ru/text/incidents/2026/12/22/76848788/",
+   "importance": 7,
+   "time": "19:50"
   },
   {
    "category": "Новосибирск",
    "source": "АиФ Новосибирск",
-   "title": "Андрей Травников подведёт итоги 2026 года в прямом эфире",
+   "title": "Губернатор Андрей Травников подвел итоги 2026 года",
    "summary": [
-    "Губернатор Новосибирской области проведёт прямую линию и большую пресс-конференцию.",
-    "Мероприятие освещает ключевые достижения и планы развития региона."
+    "Глава Новосибирской области провел традиционную прямую линию и пресс-конференцию."
    ],
    "url": "https://nsk.aif.ru/society/andrey-travnikov-podvedyot-itogi-2026-goda-v-pryamom-efire-22-dekabrya",
-   "importance": 6
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АСТ-54",
-   "title": "Хоккейная «Сибирь» обыграла «Адмирал» со счетом 5:2 в матче КХЛ",
-   "summary": [
-    "Встреча регулярного чемпионата прошла на домашней «Сибирь-Арене».",
-    "Шайбы в ворота соперника забросили пять разных игроков новосибирской команды."
-   ],
-   "url": "https://t.me/teleact54/77994",
-   "importance": 5
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АСТ-54",
-   "title": "Массовое ДТП парализовало движение на Октябрьском мосту",
-   "summary": [
-    "В аварию попало сразу несколько автомобилей, включая машины каршеринга.",
-    "Для проезда в сторону левого берега осталась всего одна полоса, работают медики."
-   ],
-   "url": "https://t.me/teleact54/78004",
-   "importance": 6
+   "importance": 6,
+   "time": "17:40"
   },
   {
    "category": "Россия - Украина",
    "source": "Meduza",
-   "title": "Удары ВСУ полностью остановили движение поездов по Крымскому мосту",
+   "title": "Залужный ушел с поста посла Украины в Великобритании",
    "summary": [
-    "Украинские силы нанесли очередную успешную атаку по инфраструктуре моста.",
-    "В генштабе ВСУ заявили о непригодности железнодорожного полотна для перевозок."
-   ],
-   "url": "https://meduza.io/feature/2026/12/21/voyna",
-   "importance": 9
-  },
-  {
-   "category": "Россия - Украина",
-   "source": "Meduza",
-   "title": "Валерий Залужный ушел в отставку с поста посла Украины в Британии",
-   "summary": [
-    "Решение принято на фоне усиленного политического давления на фоне разногласий с офисом президента.",
-    "Советники политика подтвердили факт его отставки."
+    "Валерий Залужный подал в отставку из-за давления, возникшего после его отказа от совместного политического проекта с Зеленским.",
+    "Ожидается возвращение экс-главкома на Украину."
    ],
    "url": "https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim",
-   "importance": 8
+   "importance": 8,
+   "time": "11:07"
+  },
+  {
+   "category": "Россия - Украина",
+   "source": "Meduza",
+   "title": "Европейские оборонные предприятия усиливают безопасность",
+   "summary": [
+    "Компании реагируют на предупреждения спецслужб о возросшей угрозе диверсий со стороны России."
+   ],
+   "url": "https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii",
+   "importance": 8,
+   "time": "18:17"
+  },
+  {
+   "category": "Россия - Украина",
+   "source": "Коммерсантъ",
+   "title": "Масштабное расследование хищений средств гособоронзаказа",
+   "summary": [
+    "Военные следователи СКР ведут дело о хищении сотен миллионов рублей, выделенных на инженерную спецтехнику для подразделений в зоне СВО."
+   ],
+   "url": "https://www.kommersant.ru/doc/9205109",
+   "importance": 7,
+   "time": "18:48"
+  },
+  {
+   "category": "Хайп",
+   "source": "Variety",
+   "title": "Анонсирована киновселенная «Dungeon Crawler Carl» от Тайки Вайтити",
+   "summary": [
+    "NBCUniversal расширяет книжную франшизу в полноценную киновселенную.",
+    "Проект будет включать в себя сериал на Peacock и полнометражный фильм под руководством режиссера Тайки Вайтити."
+   ],
+   "url": "https://variety.com/2026/tv/news/dungeon-crawler-carl-movie-taika-waititi-tv-series-peacock-1236981378/",
+   "importance": 7,
+   "time": "20:00"
+  },
+  {
+   "category": "Хайп",
+   "source": "Variety",
+   "title": "Фильм «Primetime» с Робертом Паттинсоном выходит на HBO Max",
+   "summary": [
+    "Картина от студии A24, где Паттинсон играет Криса Хансена, появится на стриминге 29 января."
+   ],
+   "url": "https://variety.com/2026/film/news/primetime-hbo-max-release-date-streaming-robert-pattinson-1236930314/",
+   "importance": 7,
+   "time": "20:08"
   }
  ]
 }
