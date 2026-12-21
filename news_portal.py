@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -397,10 +398,15 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def seed_for(url):
+    """Стабильный seed 0..1 для каждой карточки: соседние карточки движутся по-разному."""
+    return round((zlib.crc32(url.encode("utf-8")) % 10000) / 10000, 4)
+
+
 def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" style="--i:{i}">
+      <article class="card" data-category="{esc(a['category'])}" style="--i:{i};--seed:{seed_for(a['url'])}">
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
@@ -412,10 +418,13 @@ def section(title, articles, extra="", cls="day"):
     if not articles:
         return ""
     cards = "".join(card(a, i) for i, a in enumerate(articles))
+    nav = ('<div class="nav"><button class="arr" type="button" data-dir="-1" aria-label="Назад">←</button>'
+           '<button class="arr" type="button" data-dir="1" aria-label="Вперёд">→</button></div>')
     return f"""
   <section class="{cls}">
     <div class="section-head"><h2>{esc(title)}</h2>{extra}</div>
     <div class="row">{cards}</div>
+    {nav}
   </section>"""
 
 
@@ -432,7 +441,7 @@ def asset_uri(name, mime):
     return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
-def svg_uri(name, viewbox=None):
+def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (старый цвет, новый цвет)
     """SVG из assets/. viewbox — обрезка пустых полей вокруг кнопки/логотипа."""
     import base64
     path = ASSETS / name
@@ -440,6 +449,8 @@ def svg_uri(name, viewbox=None):
         print(f"  ! нет файла {path}, пропускаю", file=sys.stderr)
         return ""
     text = path.read_text(encoding="utf-8")
+    for old_color, new_color in (recolor or []):
+        text = text.replace(old_color, new_color)
     if viewbox:
         text = re.sub(r'viewBox="[^"]*"', f'viewBox="{viewbox}"', text, count=1)
         text = re.sub(r'\s(width|height)="[^"]*"', "", text, count=2)
@@ -458,10 +469,13 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
     logo_svg = svg_uri("logo.svg")
     month_svg = svg_uri("month-button.svg", viewbox="90 76 492 106")
+    month_svg_on = svg_uri("month-button.svg", viewbox="90 76 492 106", recolor=[("#FEB200", "#000000"), ("#FFD676", "#2A2A2A")])
     icon_src = svg_uri("icon.svg")
     logo_block = (f'<div class="logo">{logo_img}<img src="{logo_svg}" alt="S.News"></div>' if logo_svg
                   else f'<div class="logo">{logo_img}S.News</div>')
-    month_btn = (f'<button class="month-btn" type="button"><img src="{month_svg}" alt="Главное за месяц"></button>'
+    month_btn = (f'<button class="month-btn" type="button">'
+                 f'<img class="off" src="{month_svg}" alt="Главное за месяц">'
+                 f'<img class="on" src="{month_svg_on}" alt=""></button>'
                  if month_svg else
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
@@ -492,8 +506,10 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .left {{ display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
-  .month-btn img {{ height: 52px; width: auto; display: block; transition: filter .3s; }}
-  .month-btn.on img {{ filter: hue-rotate(190deg) saturate(1.8) brightness(.75); }}
+  .month-btn img {{ height: 52px; width: auto; display: block; }}
+  .month-btn .on {{ display: none; }}
+  .month-btn.on .on {{ display: block; }}
+  .month-btn.on .off {{ display: none; }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 56px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
@@ -522,10 +538,27 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
-          background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff;
+          background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff; position: relative;
+          overflow: hidden; isolation: isolate;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
           animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
+  /* Фон: медленно переливающиеся синие пятна. Каждая карточка — свой seed, поэтому движутся не синхронно. */
+  .card::before {{
+    content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle at 22% 28%, rgba(28, 56, 211, .55), transparent 42%),
+      radial-gradient(circle at 78% 66%, rgba(161, 173, 242, .22), transparent 40%),
+      radial-gradient(circle at 60% 12%, rgba(28, 56, 211, .28), transparent 36%);
+    animation: drift calc(16s + var(--seed, .5) * 8s) ease-in-out infinite alternate;
+    animation-delay: calc(var(--seed, .5) * -12s);
+    will-change: transform;
+  }}
+  @keyframes drift {{
+    0%   {{ transform: translate(-6%, -3%) rotate(0deg) scale(1); }}
+    50%  {{ transform: translate(4%, 5%) rotate(6deg) scale(1.12); }}
+    100% {{ transform: translate(-2%, 7%) rotate(-4deg) scale(1.04); }}
+  }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
   .time {{ font-size: 16px; font-weight: 600; }}
   .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
@@ -537,8 +570,12 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
   .empty {{ color: #999; font-size: 18px; }}
+  .nav {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }}
+  .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
+         font-size: 24px; cursor: pointer; }}
+  .arr:hover {{ border-color: #7D7D7D; }}
   body.month-mode section.day, body:not(.month-mode) section.month {{ display: none; }}
-  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::before {{ animation: none; }} }}
   @media (max-width: 720px) {{
     .wrap {{ padding: 32px 20px 64px; }}
     .logo {{ font-size: 40px; }}
@@ -580,30 +617,50 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   fitScale();
   window.addEventListener('resize', fitScale);
 
-  // Протаскивание ленты правой кнопкой мыши (влево и вправо). Pointer Events с захватом указателя:
-  // лента продолжает получать движение, даже если курсор ушёл за её пределы.
+  // Протаскивание ленты мышью: правой кнопкой (ПКМ) или левой. Левая кнопка двигает ленту только
+  // если мышь реально сдвинулась, иначе клик по карточке открывает ссылку как обычно.
   const zoom = () => parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
+  const blockClick = e => {{ e.preventDefault(); e.stopPropagation(); }};
   document.querySelectorAll('.row').forEach(row => {{
     let drag = null;
     row.addEventListener('contextmenu', e => e.preventDefault());
     row.addEventListener('pointerdown', e => {{
-      if (e.button !== 2) return;
-      e.preventDefault();
-      drag = {{ id: e.pointerId, x: e.clientX, left: row.scrollLeft }};
-      try {{ row.setPointerCapture(e.pointerId); }} catch (err) {{ /* нет активного указателя */ }}
-      row.classList.add('grabbing');
+      if (e.pointerType !== 'mouse' || (e.button !== 0 && e.button !== 2)) return;
+      drag = {{ id: e.pointerId, button: e.button, x: e.clientX, left: row.scrollLeft, moved: false }};
+      if (e.button === 2) e.preventDefault();
     }});
     row.addEventListener('pointermove', e => {{
       if (!drag || e.pointerId !== drag.id) return;
-      row.scrollLeft = drag.left - (e.clientX - drag.x) / zoom();
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 5 && drag.button === 0) return;
+      if (!drag.moved) {{
+        drag.moved = true;
+        row.classList.add('grabbing');
+        try {{ row.setPointerCapture(e.pointerId); }} catch (err) {{ /* указатель уже не активен */ }}
+      }}
+      row.scrollLeft = drag.left - dx / zoom();
     }});
     const end = e => {{
       if (!drag || e.pointerId !== drag.id) return;
+      const wasMoved = drag.moved && drag.button === 0;
       drag = null;
       row.classList.remove('grabbing');
+      if (wasMoved) {{
+        // Отпускание после протаскивания не должно открывать ссылку карточки.
+        row.addEventListener('click', blockClick, {{ capture: true, once: true }});
+        setTimeout(() => row.removeEventListener('click', blockClick, {{ capture: true }}), 0);
+      }}
     }};
     row.addEventListener('pointerup', end);
     row.addEventListener('pointercancel', end);
+  }});
+
+  // Кнопки прокрутки ленты
+  document.querySelectorAll('.arr').forEach(btn => {{
+    btn.addEventListener('click', () => {{
+      const row = btn.closest('section').querySelector('.row');
+      row.scrollBy({{ left: Number(btn.dataset.dir) * row.clientWidth * 0.6, behavior: 'smooth' }});
+    }});
   }});
 
   // Появление карточек: задержка считается только по видимым карточкам, поэтому у каждой категории она короткая.
