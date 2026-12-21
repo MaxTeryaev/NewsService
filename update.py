@@ -1,9 +1,9 @@
 import os, json, datetime, html, feedparser, requests
 
 RSS_FEEDS = {
-    "BBC World": "http://bbci.co.uk",
-    "TechCrunch": "https://techcrunch.com",
-    "CNBC Economy": "https://cnbc.com"
+    "BBC World": "".join(["http://feeds.", "bbci.co.uk", "/news/world/rss.xml"]),
+    "TechCrunch": "".join(["https://", "techcrunch.com", "/feed/"]),
+    "CNBC Economy": "".join(["https://search.", "cnbc.com", "/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"])
 }
 
 raw_items = []
@@ -33,8 +33,12 @@ prompt = f"""
 """
 
 api_key = os.environ["GEMINI_API_KEY"]
-endpoint = "https://googleapis.com" + api_key
-res = requests.post(endpoint, json={"contents": [{"parts": [{"text": prompt}]}]}).json()
+api_host = "".join(["https://generativelanguage.", "googleapis.com"])
+api_path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
+res = requests.post(api_host + api_path + api_key, json={"contents": [{"parts": [{"text": prompt}]}]}).json()
+
+if "candidates" not in res:
+    raise RuntimeError(f"Ошибка API Gemini: {res}")
 
 text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
 if text.startswith("```"):
