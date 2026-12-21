@@ -143,6 +143,11 @@ def clean(text, limit=300):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()[:limit]
 
 
+def fmt_time(dt):
+    """Время публикации в EET, в формате ЧЧ:ММ как в макете."""
+    return dt.astimezone(TZ).strftime("%H:%M")
+
+
 def fetch_rss(source, url, kw):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -162,7 +167,8 @@ def fetch_rss(source, url, kw):
         if pattern and not pattern.search(f"{title} {desc}"):
             continue
         if title and e.get("link"):
-            items.append({"source": source, "title": title, "link": e.link, "desc": desc})
+            when = fmt_time(datetime.datetime(*stamp[:6], tzinfo=datetime.timezone.utc)) if stamp else ""
+            items.append({"source": source, "title": title, "link": e.link, "desc": desc, "time": when})
         if len(items) >= PER_FEED:
             break
     return items
@@ -184,7 +190,15 @@ def fetch_telegram(source, channel):
         body = clean(text.group(1), 400)
         if len(body) < 40:
             continue
-        items.append({"source": source, "title": body[:120], "link": f"https://t.me/{post.group(1)}", "desc": body})
+        when = ""
+        t = re.search(r'<time datetime="([^"]+)"', block)
+        if t:
+            try:
+                when = fmt_time(datetime.datetime.fromisoformat(t.group(1)))
+            except ValueError:
+                pass
+        items.append({"source": source, "title": body[:120], "link": f"https://t.me/{post.group(1)}",
+                      "desc": body, "time": when})
     return items[-PER_FEED:]
 
 
@@ -281,6 +295,7 @@ def ask_gemini(candidates):
 def validate(articles, candidates):
     """Оставляем только новости с настоящими ссылками и известными категориями."""
     links = {it["link"] for items in candidates.values() for it in items}
+    times = {it["link"]: it.get("time", "") for items in candidates.values() for it in items}
     good, count = [], {}
     for a in articles:
         cat = a.get("category")
@@ -291,13 +306,15 @@ def validate(articles, candidates):
         count[cat] = count.get(cat, 0) + 1
         a["summary"] = [str(s) for s in (a.get("summary") or [])][:3]
         a["importance"] = int(a.get("importance") or 5)
+        a["time"] = times.get(a["url"], "")
         good.append(a)
     return good
 
 
 def demo_pick(candidates):
     return [{"category": cat, "source": it["source"], "title": it["title"],
-             "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5}
+             "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5,
+             "time": it.get("time", "")}
             for cat, items in candidates.items() for it in items[:PER_CATEGORY]]
 
 
@@ -329,8 +346,26 @@ def month_top(history):
 
 # ---------- виджеты (открытые источники) ----------
 
+# Уровни PM2.5 (µg/m³, среднесуточные границы US EPA). Цвет индикатора берётся отсюда.
+AIR_LEVELS = [
+    (12.0, "Хорошо", "#2DB36A"),
+    (35.4, "Умеренно", "#F5C400"),
+    (55.4, "Вредно для чувствительных", "#FF7E00"),
+    (150.4, "Вредно", "#E5312E"),
+    (250.4, "Очень вредно", "#8F3F97"),
+    (float("inf"), "Опасно", "#7E0023"),
+]
+
+
+def air_level(pm25):
+    for limit, label, color in AIR_LEVELS:
+        if pm25 <= limit:
+            return label, color
+    return AIR_LEVELS[-1][1], AIR_LEVELS[-1][2]
+
+
 def widgets():
-    w = {"pm25": "—", "temp": "—", "usd": "—"}
+    w = {"pm25": "—", "pm25_level": "", "pm25_color": "#ffb300", "temp": "—", "usd": "—"}
     nsk = {"latitude": 55.03, "longitude": 82.92, "timezone": "Asia/Novosibirsk"}
     try:
         r = requests.get("https://api.open-meteo.com/v1/forecast",
@@ -341,7 +376,9 @@ def widgets():
     try:
         r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality",
                          params={**nsk, "current": "pm2_5"}, timeout=10).json()
-        w["pm25"] = str(round(r["current"]["pm2_5"]))
+        value = float(r["current"]["pm2_5"])
+        w["pm25"] = str(round(value))
+        w["pm25_level"], w["pm25_color"] = air_level(value)
     except Exception as e:
         print(f"  ! PM2.5: {e}", file=sys.stderr)
     try:
@@ -360,13 +397,13 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def card(a):
-    points = "".join(f"<li>{esc(p)}</li>" for p in a.get("summary", []))
+def card(a, i=0):
+    points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
     return f"""
-      <article class="card" data-category="{esc(a['category'])}">
-        <span class="src">{esc(a['source'])}</span>
+      <article class="card" data-category="{esc(a['category'])}" style="--i:{i}">
+        <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
-        <ul>{points}</ul>
+        <div class="points">{points}</div>
         <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>"""
 
@@ -374,7 +411,7 @@ def card(a):
 def section(title, articles, extra="", cls="day"):
     if not articles:
         return ""
-    cards = "".join(card(a) for a in articles)
+    cards = "".join(card(a, i) for i, a in enumerate(articles))
     return f"""
   <section class="{cls}">
     <div class="section-head"><h2>{esc(title)}</h2>{extra}</div>
@@ -382,13 +419,25 @@ def section(title, articles, extra="", cls="day"):
   </section>"""
 
 
+ASSETS = Path(__file__).parent / "assets"
+
+
+def asset_uri(name, mime):
+    """Вкладываем файл из assets/ прямо в HTML, чтобы страница не зависела от других файлов репозитория."""
+    import base64
+    data = base64.b64encode((ASSETS / name).read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{data}"
+
+
 def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
         f'{" <i>⚡</i>" if c == "Хайп" else ""}</button>'
         for i, c in enumerate(CATEGORIES))
+    font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
+    logo_src = asset_uri("logo-icon.png", "image/png")
     widgets_html = f"""<div class="widgets">
-      <div class="widget"><b class="dot"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
+      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
@@ -404,10 +453,12 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.News — главное за день</title>
 <style>
-  * {{ box-sizing: border-box; }}
-  body {{ margin: 0; background: #fff; color: #000; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  @font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); font-weight: 100 900; font-display: block; }}
+  :root {{ --chip-w: 26px; --chip-w-hover: 36px; }}
+  * {{ box-sizing: border-box; font-family: "Coolvetica", sans-serif; }}
+  body {{ margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }}
-  .wrap {{ max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; }}
+  .wrap {{ max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; zoom: var(--z, 1); }}
   header {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
   .left {{ display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: -0.02em; }}
@@ -415,12 +466,14 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; cursor: pointer;
                box-shadow: 0 4px 14px rgba(255, 179, 0, .35); }}
   .month-btn.on {{ background: #0b1a6b; box-shadow: none; }}
-  .logo {{ display: flex; align-items: center; gap: 16px; font-size: 56px; font-weight: 800; letter-spacing: -0.05em; }}
-  .logo svg {{ width: 24px; height: 24px; }}
+  .logo {{ display: flex; align-items: center; gap: 20px; font-size: 56px; font-weight: 800; letter-spacing: -0.05em; }}
+  .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
-  .chip {{ background: #fff; border: 1.5px solid #e2e2e2; border-radius: 999px; padding: 14px 28px;
+  .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
-  .chip.active {{ border: 2px solid #0b1a6b; }}
+  .chip:hover {{ border-color: #7D7D7D; border-width: var(--chip-w-hover); }}
+  .chip.active {{ border-color: #1C38D3; }}
+  .chip.active:hover {{ border-color: #A1ADF2; border-width: var(--chip-w-hover); }}
   .chip i {{ color: #ffb300; font-style: normal; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
@@ -434,22 +487,28 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .widget small {{ font-size: 6px; font-weight: 500; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
-         margin-right: -80px; scrollbar-width: none; }}
+         margin-right: -80px; scrollbar-width: none; cursor: default; }}
+  .row.grabbing {{ scroll-snap-type: none; cursor: grabbing; user-select: none; }}
+  @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
           background: linear-gradient(180deg, #02030c 0%, #08135e 100%); color: #fff;
-          display: flex; flex-direction: column; }}
+          display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
+          animation-delay: calc(var(--i, 0) * 90ms); }}
   .card[hidden] {{ display: none; }}
-  .src {{ align-self: flex-end; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
+  .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
+  .time {{ font-size: 16px; font-weight: 600; }}
+  .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }}
   .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 56px 24px 0 0; }}
-  .card ul {{ margin: 48px 40px 0 0; padding-left: 14px; font-size: 13px; line-height: 1.12; font-weight: 600; }}
-  .card li {{ margin-bottom: 16px; }}
-  .more {{ margin-top: auto; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
+  .points {{ margin: 48px 40px 0 0; font-size: 13px; line-height: 1.12; font-weight: 600; }}
+  .points p {{ margin: 0 0 16px; }}
+  .more {{ margin-top: auto; align-self: flex-end; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
   .empty {{ color: #999; font-size: 18px; }}
   body.month-mode section.day, body:not(.month-mode) section.month {{ display: none; }}
+  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} }}
   @media (max-width: 720px) {{
     .wrap {{ padding: 32px 20px 64px; }}
     .logo {{ font-size: 40px; }}
@@ -467,7 +526,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
       <button class="month-btn" type="button">Главное за месяц ⏪</button>
     </div>
     <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0b1a6b" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M8 10h8M8 14h8M14 7l-4 10"/></svg>
+      <img class="logo-icon" src="{logo_src}" alt="">
       S.News
     </div>
   </header>
@@ -475,6 +534,35 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   {body or '<p class="empty">Новостей пока нет.</p>'}
 </div>
 <script>
+  // Масштаб страницы: макет рассчитан на ширину ~2200 px, на меньших экранах уменьшаем пропорционально.
+  function fitScale() {{
+    document.documentElement.style.setProperty('--z', Math.min(1, window.innerWidth / 2200).toFixed(3));
+  }}
+  fitScale();
+  window.addEventListener('resize', fitScale);
+
+  // Протаскивание ленты правой кнопкой мыши: удерживаем ПКМ и двигаем влево или вправо.
+  document.querySelectorAll('.row').forEach(row => {{
+    let drag = null;
+    row.addEventListener('contextmenu', e => e.preventDefault());
+    row.addEventListener('mousedown', e => {{
+      if (e.button !== 2) return;
+      drag = {{ x: e.clientX, left: row.scrollLeft }};
+      row.classList.add('grabbing');
+      e.preventDefault();
+    }});
+    window.addEventListener('mousemove', e => {{
+      if (!drag) return;
+      const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
+      row.scrollLeft = drag.left - (e.clientX - drag.x) / z;
+    }});
+    window.addEventListener('mouseup', () => {{
+      if (!drag) return;
+      drag = null;
+      row.classList.remove('grabbing');
+    }});
+  }});
+
   const chips = document.querySelectorAll('.chip');
   function applyFilter(cat) {{
     document.querySelectorAll('.card').forEach(c => c.hidden = cat && c.dataset.category !== cat);
