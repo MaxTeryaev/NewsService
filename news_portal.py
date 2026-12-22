@@ -415,19 +415,10 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-PALETTE = ["#1C38D3", "#2F4BE6", "#0E2A9C", "#3B3FD8", "#16329F"]
-
-
 def card_style(url):
-    """Стабильные параметры фона для карточки (из ссылки): seed, положение пятен, цвета, скорость."""
+    """Параметры карточки из ссылки: смещение зерна и скорость (у соседних карточек шум разный)."""
     h = zlib.crc32(url.encode("utf-8"))
-    def r(shift, mod):
-        return (h >> shift) % mod
-    return (f"--seed:{round((h % 10000) / 10000, 4)};"
-            f"--x1:{12 + r(0, 56)}%;--y1:{40 + r(6, 40)}%;"
-            f"--x2:{35 + r(12, 50)}%;--y2:{55 + r(18, 35)}%;"
-            f"--c1:{PALETTE[r(24, len(PALETTE))]};--c2:{PALETTE[r(27, len(PALETTE))]};"
-            f"--dur:{4 + r(4, 4)}s")
+    return f"--seed:{round((h % 10000) / 10000, 4)};--gdur:{0.4 + ((h >> 8) % 4) * 0.1:.1f}s"
 
 
 def card(a, i=0):
@@ -436,7 +427,7 @@ def card(a, i=0):
              if a.get("image") else "")
     return f"""
       <article class="card" data-category="{esc(a['category'])}" style="--i:{i};{card_style(a['url'])}">
-        {photo}<div class="glow"></div>
+        {photo}
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
@@ -518,7 +509,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     y_title = f"Вчера, {yesterday.day} {MONTHS_RU[yesterday.month - 1]}"
-    body = (section("Сегодня", today_articles, widgets_html)
+    body = (section("Сегодня", today_articles)
             + section(y_title, yesterday_articles)
             + section("Главное за месяц", month, cls="month"))
 
@@ -536,8 +527,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   body {{ margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }}
   .wrap {{ max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; zoom: var(--z, 1); }}
-  header {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
-  .left {{ display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }}
+  .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
+  .brand {{ display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 110px 0 0; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
   .month-btn svg {{ height: 52px; width: auto; display: block; overflow: visible; }}
@@ -551,7 +542,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .logo img {{ height: 63px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
-  .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
+  .chips {{ display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }}
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
   .chip:hover {{ border-color: #7D7D7D; border-width: var(--chip-w-hover); }}
@@ -580,39 +571,25 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
           animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
-  /* Фон: переливающиеся синие пятна в нижней части карточки. У каждой карточки свои позиции, цвета и скорость. */
+  /* Фон: статичный градиент, фото статьи 20 %, анимированное зерно поверх */
   .card > * {{ position: relative; z-index: 1; }}
-  .card::before {{
-    content: ""; position: absolute; inset: -35%; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(circle at calc(var(--x1, 30%) + (var(--mx, 50%) - 50%) * .6) calc(var(--y1, 55%) + (var(--my, 60%) - 60%) * .6), color-mix(in srgb, var(--c1, #1C38D3) 85%, transparent), transparent 40%),
-      radial-gradient(circle at calc(var(--x2, 70%) - (var(--mx, 50%) - 50%) * .8) calc(var(--y2, 75%) - (var(--my, 60%) - 60%) * .8), color-mix(in srgb, var(--c2, #2F4BE6) 70%, transparent), transparent 38%),
-      radial-gradient(circle at 60% 98%, rgba(161, 173, 242, .22), transparent 34%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
-    animation: drift var(--dur, 12s) ease-in-out infinite alternate;
-    animation-delay: calc(var(--seed, .5) * -14s);
-    will-change: transform;
-  }}
-  @keyframes drift {{
-    0%   {{ transform: translate(-8%, -4%) rotate(0deg) scale(1); }}
-    50%  {{ transform: translate(7%, 5%) rotate(9deg) scale(1.16); }}
-    100% {{ transform: translate(-4%, 9%) rotate(-6deg) scale(1.05); }}
-  }}
-  @property --mx {{ syntax: "<percentage>"; inherits: true; initial-value: 50%; }}
-  @property --my {{ syntax: "<percentage>"; inherits: true; initial-value: 60%; }}
-  .card {{ transition: --mx .7s ease-out, --my .7s ease-out; }}
-  /* Картинка статьи: 20 % прозрачности, под синим слоем и шумом */
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-                   opacity: .2; z-index: -1; pointer-events: none; border-radius: inherit; }}
-  /* Подсветка, которая следует за курсором */
-  .card > .glow {{ position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: screen;
-                  background: radial-gradient(circle at var(--mx) var(--my), rgba(161, 173, 242, .38), transparent 42%); }}
-  /* Зерно поверх фона, под текстом */
+                   opacity: .2; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
+    content: ""; position: absolute; inset: -20px; z-index: 0; pointer-events: none; opacity: .32;
     mix-blend-mode: overlay; border-radius: inherit;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain var(--gdur, .5s) steps(6) infinite;
+    animation-delay: calc(var(--seed, .5) * -1s);
+  }}
+  @keyframes grain {{
+    0%   {{ transform: translate(0, 0); }}
+    17%  {{ transform: translate(-6%, -4%); }}
+    33%  {{ transform: translate(4%, 7%); }}
+    50%  {{ transform: translate(-3%, 5%); }}
+    67%  {{ transform: translate(7%, -6%); }}
+    83%  {{ transform: translate(-5%, 3%); }}
+    100% {{ transform: translate(0, 0); }}
   }}
   .more {{ position: relative; transition: opacity .25s ease; }}
   .more::after {{
@@ -637,7 +614,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
          font-size: 24px; cursor: pointer; }}
   .arr:hover {{ border-color: #7D7D7D; }}
   body.month-mode section.day, body:not(.month-mode) section.month {{ display: none; }}
-  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::before {{ animation: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
   @media (max-width: 720px) {{
     .wrap {{ padding: 32px 20px 64px; }}
     .logo {{ font-size: 40px; }}
@@ -649,12 +626,13 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="left">
-      <span class="updated">Обновлено: {esc(updated)}</span>
-      {month_btn}
-    </div>
+  <div class="topbar">
+    {widgets_html}
+    {month_btn}
+  </div>
+  <header class="brand">
     {logo_block}
+    <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
   {body or '<p class="empty">Новостей пока нет.</p>'}
@@ -671,7 +649,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   // Ленты тянутся до правого края окна, чтобы было видно все карточки.
   function fitRows() {{
     const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
-    const contentLeft = document.querySelector('header').getBoundingClientRect().left;
+    const contentLeft = document.querySelector('.topbar').getBoundingClientRect().left;
     const vw = document.documentElement.clientWidth;
     document.querySelectorAll('.row').forEach(row => {{
       row.style.marginLeft = (-contentLeft / z) + 'px';
@@ -718,19 +696,6 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     }};
     row.addEventListener('pointerup', end);
     row.addEventListener('pointercancel', end);
-  }});
-
-  // Подсветка карточки следует за курсором (плавно, через transition у @property).
-  document.querySelectorAll('.card').forEach(card => {{
-    card.addEventListener('pointermove', e => {{
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    }});
-    card.addEventListener('pointerleave', () => {{
-      card.style.setProperty('--mx', '50%');
-      card.style.setProperty('--my', '60%');
-    }});
   }});
 
   // Кнопки прокрутки ленты
