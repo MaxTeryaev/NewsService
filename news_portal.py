@@ -194,7 +194,10 @@ CATEGORIES = {
                   "бренды (Aurus, Lada, Москвич). Не брать обзоры и тест-драйвы, б/у, скидки, распродажи, ДТП, штрафы, "
                   "слухи без подтверждения и мелкие обновления."),
         "feeds": [
-            ("Google News Авто EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Audi OR "Mercedes-Benz" OR BMW OR Porsche OR "Alfa Romeo" OR "Aston Martin" OR Bentley OR Nissan OR "Rolls-Royce" OR "Li Auto" OR Zeekr OR Polestar OR Volvo OR Toyota OR Ferrari OR Lamborghini OR Maserati OR Geely OR Tank OR Voyah OR Hongqi OR Exeed OR Chery) (new OR unveils OR launch OR reveals OR debut OR concept)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News Авто EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Audi OR "Mercedes-Benz" OR BMW OR Porsche OR "Alfa Romeo" OR "Aston Martin" OR Bentley OR Nissan OR "Rolls-Royce" OR "Li Auto" OR Zeekr OR Polestar OR Volvo OR Toyota OR Ferrari OR Lamborghini OR Maserati OR Geely OR Tank OR Voyah OR Hongqi OR Exeed OR Chery) (unveils OR unveiled OR debuts OR revealed OR "new model" OR concept OR "new electric") -review -used -shares -stock -investor -F1 -tests') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Carscoops", "https://www.carscoops.com/feed/", None),
+            ("Autocar", "https://www.autocar.co.uk/rss", None),
+            ("Car and Driver", "https://www.caranddriver.com/rss/all.xml/", None),
             ("Google News Авто RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Aurus OR Lada OR Москвич OR Аурус) (новинка OR премьера OR представил OR анонсировал)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
@@ -206,6 +209,9 @@ CATEGORIES = {
                   "подтверждения."),
         "feeds": [
             ("Google News Игры EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("GTA" OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft OR "Electronic Arts" OR Activision OR "Call of Duty" OR "Take-Two" OR Valve OR "Final Fantasy" OR "Elder Scrolls" OR "Resident Evil") (trailer OR release OR delay OR reveal OR announced OR sales)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("PC Gamer", "https://www.pcgamer.com/rss/", None),
+            ("Eurogamer", "https://www.eurogamer.net/feed", None),
+            ("GameSpot", "https://www.gamespot.com/feeds/mashup/", None),
             ("Google News Игры RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
@@ -578,7 +584,7 @@ CAR_EVENT_RE = re.compile(r"(новинк|премьер|представ|ано
 CAR_EXCLUDE_RE = re.compile(r"(обзор|тест-драйв|review|road test|скидк|распродаж|б/у|подержан|used|штраф|дтп|авари|crash|рекламн)", re.I)
 GAME_PUB_RE = re.compile(r"(\bgta\b|rockstar|playstation|\bps5\b|xbox|nintendo|switch 2|ubisoft|electronic arts|\bea\b|activision|call of duty|take-two|valve|final fantasy|elder scrolls|resident evil)", re.I)
 GAME_EVENT_RE = re.compile(r"(трейлер|релиз|перенос|анонс|продаж|trailer|release|delay|reveal|announc|sales|launch)", re.I)
-GAME_EXCLUDE_RE = re.compile(r"(мобильн|mobile|гача|бесплатн|free-to-play|инди|indie|скидк|распродаж|\\bsale\\b|обзор|review|патч|patch)", re.I)
+GAME_EXCLUDE_RE = re.compile(r"(мобильн|mobile|гача|бесплатн|free-to-play|инди|indie|скидк|распродаж|\bsale\b|обзор|review|патч|patch)", re.I)
 KINO_RELEASE_RE = re.compile(r"(hits theaters|hit theaters|in theaters|now streaming|streaming now|opens? (in|this)|"
                              r"opening weekend|box office|premieres? (today|now|this)|released|out now|now available|"
                              r"stream(s|ing) (now|today)|вышел|вышла|вышли|премьера|состоялась|в прокат|стартовал|"
@@ -608,7 +614,7 @@ def on_topic(cat, *texts):
     if cat == "Авто":
         return bool(CAR_BRAND_RE.search(text) and CAR_EVENT_RE.search(text)) and not CAR_EXCLUDE_RE.search(text)
     if cat == "Игры":
-        return bool(GAME_PUB_RE.search(text) and GAME_EVENT_RE.search(text)) and not GAME_EXCLUDE_RE.search(text)
+        return bool(GAME_PUB_RE.search(text)) and not GAME_EXCLUDE_RE.search(text)
     if cat == "Недвижимость":
         return bool(REALTY_RE.search(text)) and not REALTY_EXCLUDE_RE.search(text)
     if cat == "Афиша":
