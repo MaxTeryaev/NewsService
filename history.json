@@ -1237,6 +1237,98 @@
    "image": "https://cff2.earth.com/media-2026/2026/12/22083001/solar-desalination.jpg",
    "image_query": "zebra stripes solar desalination",
    "release": "2026-12-22T16:03:21.227727+00:00"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "Google удалила публикацию с признанием вреда от ИИ-поиска",
+   "summary": [
+    "Компания Google удалила статью из блога Google Cloud из-за «редакционной ошибки».",
+    "В материале признавалось, что из-за использования ИИ в поиске меньше людей переходят по ссылкам на первоисточники."
+   ],
+   "url": "https://habr.com/ru/articles/1123658/?utm_campaign=1123658&utm_source=habrahabr&utm_medium=rss",
+   "importance": 7,
+   "time": "20:57",
+   "ts": "2026-12-22T13:57:22+00:00",
+   "image": "https://habrastorage.org/extt/e0/41/20/e0412049d0d35a7846be7dc3c5d9ff7c.JPG",
+   "image_query": "Google logo and search"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "Фестиваль снежной скульптуры в Новосибирске посвятят Году географии",
+   "summary": [
+    "Традиционный фестиваль снежной скульптуры в Новосибирске получил новую тематику.",
+    "Мероприятие будет посвящено Году географии."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUHpjUGNOSk95QUN5c09QblNJM2JCMENObWxWUUNLRWlTWUNxakRkNktGc292c2FvajF5MDVvUnBBd0l6QXU2RVA1WjIwTHlIeWtybGVrRmFScnhyWEMzS0d5aDJwVFRaSjFkVGcwOU1rQ0hGemVfaXBtNDBzbzR0Vy13a0tVLU9FY2V0dlc4X0U1NmUtcVU0RTBSaXhQaGtCMnptR054aVdhX1U?oc=5",
+   "importance": 6,
+   "time": "20:50",
+   "ts": "2026-12-22T13:50:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Opera-and-Ballet-theatre-Novosibirsk.jpg/960px-Opera-and-Ballet-theatre-Novosibirsk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Novosibirsk snow sculpture festival"
+  },
+  {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Мэр Москвы рассказал о реконструкции развязки Звенигородского шоссе и ТТК",
+   "summary": [
+    "Мэр Москвы сообщил подробности о масштабной реконструкции транспортной развязки.",
+    "Работы затрагивают пересечение Звенигородского шоссе и Третьего транспортного кольца."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSWdueWRsMWZBMnd0ZmprMDJyMmZKeUZUTEJCNktQcEViY1lhRmhjV0FhOGtMOVRJaUptUVdRTF9qRU9ZYy1oaTFpaVhqamkydk93TGRhMENpbVRfZU5GU09VUVdKWnRxLXE2Z0NjWmdHQmVncjZtQm9xWmtrWUt1eG5RZk9sM3lvbUtFcjIxaVJONWpTZmc1RnVWa2lpdDZkNUJobFJVajBNUdIBrwFBVV95cUxOU1NYNVJzd2JMNWhzbF9STHF6TGNDcXljVGt3OHVYcGc5RXZkN1gxR01KYlFINERfTEJjQUZWVGZ1TlFfZ1E3UHNSX0tRTXV6cXNqNTlRU3pIdVY1SkdLR1JHaXlKbXVtSGZ5VmIyYWdVUDRnMG4zYThDLTBQc2tDdnJXS2FrRld0Z3dmTzhoUHZoQ2Q0dU45RTBJQ00zUkRKcXFibWU4blVqT0hiU1Jn?oc=5",
+   "importance": 8,
+   "time": "16:55",
+   "ts": "2026-12-21T09:55:27+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Moscow_July_2011-16.jpg/960px-Moscow_July_2011-16.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Moscow Zvenigorodsky highway TTK"
+  },
+  {
+   "category": "Кино",
+   "source": "Box office",
+   "title": "В прокат вышли «Мстители» и «Дюна», установив рекорд кассовых сборов",
+   "summary": [
+    "Релизы франшиз 'Avengers' и 'Dune' обеспечили рекордный уикенд для мирового бокс-офиса.",
+    "Фильмы можно посмотреть в кинотеатрах."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZC1aZ1JRQUU2WnZRMWJGRzVSM2c2Y3M5M0dySnlpODFGckxVeEcwX25VWHJHNFNzRWd2N0lOY21nVkdrWWF3UjZJdXJMbHpkaGlyTXUzR2lfZXI5bDlieDlfZndqMkZ1U2NIVFp2WGZ4Z3lpYzd1Wm9kWTNHNzZNYUdaRTdrNms?oc=5",
+   "importance": 9,
+   "time": "20:37",
+   "ts": "2026-12-22T13:37:23+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Billy_Bitzer_NYWTS.jpg/960px-Billy_Bitzer_NYWTS.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Dune and Avengers movie posters"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ZME Science",
+   "title": "Ученые восстановили 100 потерянных строк трехтысячелетнего эпоса",
+   "summary": [
+    "Исследователи расшифровали новые фрагменты древнего произведения.",
+    "В тексте обнаружился неожиданный сюжетный поворот с божественным предательством."
+   ],
+   "url": "https://www.zmescience.com/science/archaeology/babylonian-epic-lost-lines-marduk/",
+   "importance": 7,
+   "time": "20:16",
+   "ts": "2026-12-22T13:16:37+00:00",
+   "image": "https://cdn.zmescience.com/wp-content/uploads/2026/12/enrique-jimenez_-tontafeln_id348167_flex_gr_format_l-750x983.jpg",
+   "image_query": "ancient epic tablet manuscript",
+   "release": "2026-12-22T16:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Space.com",
+   "title": "Астрономы открыли таинственную древнюю звезду",
+   "summary": [
+    "Обнаруженный космический объект может пролить свет на рождение первых звезд.",
+    "Находка стала неожиданным открытием для исследователей Вселенной."
+   ],
+   "url": "https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers",
+   "importance": 7,
+   "time": "20:00",
+   "ts": "2026-12-22T13:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/XEwP5QbJBhnDN2WVe9Dik6-1920-80.png",
+   "image_query": "ancient star space telescope astronomy",
+   "release": "2026-12-22T16:27:21.227727+00:00"
   }
  ]
 }
