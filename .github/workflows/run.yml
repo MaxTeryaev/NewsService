@@ -21,6 +21,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
         run: python news_portal.py
       - name: Save changes
         run: |
