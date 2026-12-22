@@ -14,6 +14,7 @@ import sys
 import time
 import urllib.parse
 import zlib
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -954,22 +955,28 @@ def validate(articles, candidates, limit=None, limits=None):
     by_id = {it["id"]: it for items in candidates.values() for it in items if "id" in it}
     by_link = {it["link"]: it for items in candidates.values() for it in items}
     good, count, used = [], {}, set()
+    drops = Counter()
     for a in articles:
         cat = a.get("category")
         it = by_id.get(str(a.get("id", "")).strip()) or by_link.get(a.get("url"))
         if cat not in CATEGORIES or not it or it.get("cat", cat) != cat or not a.get("title"):
+            drops["нет id, категория не совпала или пустой заголовок"] += 1
             continue
         if it["link"] in used or count.get(cat, 0) >= (limit or (limits or {}).get(cat, PER_CATEGORY)):
+            drops["дубль или лимит категории"] += 1
             continue
         if is_announcement(cat, it["title"], it.get("desc", ""), a.get("title", "")):
+            drops["анонс"] += 1
             continue
         if not on_topic(cat, it["title"], it.get("desc", ""), a.get("title", ""), " ".join(a.get("summary") or [])):
+            drops["не проходит тематический фильтр"] += 1
             continue
         try:
             importance = int(float(a.get("importance") or 5))
         except (TypeError, ValueError):
             importance = 5
         if cat not in ("Ютуб", FUN) and importance < MIN_IMPORTANCE:
+            drops[f"оценка значимости ниже {MIN_IMPORTANCE}"] += 1
             continue
         used.add(it["link"])
         count[cat] = count.get(cat, 0) + 1
@@ -977,6 +984,8 @@ def validate(articles, candidates, limit=None, limits=None):
                      "summary": [str(x) for x in (a.get("summary") or []) if x][:3], "url": it["link"],
                      "importance": importance, "time": it.get("time", ""), "ts": it.get("ts", ""),
                      "image": it.get("image", ""), "image_query": str(a.get("image_query") or a["title"])[:80]})
+    print(f"  validate: принято {len(good)} из {len(articles)}; отброшено: " +
+          (", ".join(f"{k} — {v}" for k, v in drops.items()) or "ничего"))
     return good
 
 
@@ -1989,6 +1998,10 @@ def main():
         try:
             raw_answer = ask_gemini(candidates, published=published, limits=limits)
             print(f"Gemini вернул {len(raw_answer)} записей из {sum(len(v) for v in candidates.values())} кандидатов")
+            imps = Counter(str(a.get("importance")) for a in raw_answer)
+            print("  оценки значимости в ответе: " + (", ".join(f"{k}: {v}" for k, v in sorted(imps.items())) or "нет"))
+            per_cat = Counter(a.get("category") for a in raw_answer)
+            print("  по категориям в ответе: " + (", ".join(f"{k}: {v}" for k, v in per_cat.items()) or "нет"))
             articles = validate(raw_answer, candidates, limits=limits)
             save_seen(seen, candidates, today)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
