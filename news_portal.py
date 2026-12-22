@@ -4,6 +4,7 @@
 Тест без ключа:  python news_portal.py --demo   (без Gemini, берёт свежие записи как есть)
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -21,6 +22,8 @@ import requests
 ROOT = Path(__file__).parent
 HISTORY_FILE = ROOT / "history.json"
 BACKFILL_FILE = ROOT / "month_backfill.json"   # разовое наполнение ленты месяца
+SEEN_FILE = ROOT / "seen.json"                  # новости, которые Gemini уже оценил: повторно не отправляем
+MONTH_FILE = ROOT / "month_top.json"            # подборка «Главное за месяц», которую составил Gemini
 OUTPUT_FILE = ROOT / "index.html"
 
 TZ = datetime.timezone(datetime.timedelta(hours=7))  # Новосибирск (UTC+7)
@@ -32,7 +35,16 @@ MONTH_TOP = 30           # сколько новостей в ленте «Гл�
 MONTH_PER_CATEGORY = 6   # не больше стольких новостей одной категории в ленте месяца
 DAYS_SHOWN = 3           # дневные ленты: сегодня, вчера, позавчера
 FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
-FUN_SHOWN = 40           # сколько карточек показывать во вкладке Fun-facts
+FUN_SHOWN = 60           # сколько вышедших карточек показывать во вкладке Fun-facts
+FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
+FUN_BUFFER_MIN = 150     # запас очереди Fun-facts на случай задержки запуска
+FUN_CANDIDATES = 120     # сколько кандидатов Fun-facts показывать Gemini за раз
+MIN_IMPORTANCE = 6       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
+SEEN_DAYS = 9            # сколько дней помнить уже оценённые новости
+MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает ленту месяца
+BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
+BACKFILL_VERSION = 2        # версия 1 потеряла новости со ссылками Google News, версия 2 собирает заново
+MONTH_CANDIDATES = 100      # кандидатов на категорию для разового наполнения
 MERGE_CAP = 12           # сколько новостей категории может накопиться на «Сегодня» за день
 HISTORY_DAYS = 31
 
@@ -75,12 +87,14 @@ CATEGORIES = {
         ],
     },
     "Гаджеты": {
-        "brief": ("Только громкие новинки, которые уже можно купить: новый телефон, камера, объектив, ноутбук, "
-                  "наушники, монитор, велосипед брендов Apple, Samsung, Sony, RED, Canon, Nikon, Bose, Logitech, "
-                  "GT, Cannondale, а также топовая игровая периферия. Плюс серьёзные инфоповоды об этих брендах "
-                  "уровня мировой новости. Не брать анонсы и слухи, обновления прошивок и софта, новости о памяти "
-                  "и комплектующих, мелкие новости Nvidia, коллаборации и спецсерии, фото дня, конкурсы, скидки и "
-                  "подборки."),
+        "brief": ("Только громкие новинки, которые уже можно купить или заказать: новый смартфон, камера, объектив, "
+                  "ноутбук, планшет, часы, наушники, монитор, велосипед брендов Apple, Samsung, Sony, RED, Canon, "
+                  "Nikon, Bose, Logitech, GT, Cannondale, а также флагманская игровая периферия. Плюс инфоповоды о "
+                  "продуктах этих брендов уровня мировой новости, например массовый отзыв устройства. Не брать: "
+                  "анонсы, слухи и утечки; процессоры, чипы, видеокарты, память и другие комплектующие; обновления "
+                  "ОС, прошивок и приложений, патчи безопасности; браузеры и сервисы; сделки, суды и финансы "
+                  "компаний; моддинг; коллаборации и спецсерии; фото дня, конкурсы, скидки, обзоры, подборки и "
+                  "мелкие аксессуары."),
         "feeds": [
             ("Photar", "https://photar.ru/feed/", "gadgets"),
             ("DPReview", "https://www.dpreview.com/feeds/news.xml", None),
@@ -106,44 +120,56 @@ CATEGORIES = {
         ],
     },
     "Новосибирск": {
-        "brief": ("Только значимые события города для взыскательного читателя: большие стройки и знаковые объекты, "
-                  "серьёзные происшествия, приезд важнейших людей, очень крупные и редкие события (концерты звёзд "
-                  "уровня Макана, большие фестивали), открытие и закрытие заметных ресторанов, красивые и "
-                  "эстетичные городские проекты, знаковые решения для города. Не брать бытовые советы, коммуналку, "
-                  "погоду, статистику застолий, рядовые спортивные матчи, мелкие происшествия, рекламу и новости "
-                  "для обывателя."),
+        "per_feed": 40,  # у НГС около сотни новостей в сутки, 8 последних — слишком мало
+        "brief": ("Только значимые события города для взыскательного читателя: большие стройки, высотки и знаковые "
+                  "объекты, снос и застройка знаковых мест, серьёзные происшествия, приезд важнейших людей, очень "
+                  "крупные и редкие события (концерты звёзд уровня Макана, большие фестивали), открытие и закрытие "
+                  "заметных ресторанов, красивые и эстетичные городские проекты, знаковые решения для города. Новость "
+                  "должна быть именно о Новосибирске. Не брать бытовые советы, коммуналку, погоду, цены, статистику "
+                  "застолий, рядовые спортивные матчи, мелкие ДТП и происшествия, рекламу и новости для обывателя."),
         "feeds": [
             ("НГС", "https://ngs.ru/rss-feeds/rss.xml", None),
             ("АиФ Новосибирск", "https://nsk.aif.ru/rss/all.php", None),
             ("Academ.info", "https://academ.info/news/rss/", None),
             ("АСТ-54", "tg:teleact54", None),
+            ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Новосибирск (ЖК OR высотка OR небоскрёб OR снос OR реконструкция OR ресторан OR фестиваль OR концерт OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
     "Кино": {
-        "hours": 72,
-        "brief": ("Только выход крупных мировых фильмов и сериалов, которые можно посмотреть уже сегодня: вышли в "
-                  "кинотеатрах или на стриминге, вышел новый сезон. Без исключений. Не брать анонсы и даты будущих "
-                  "премьер, трейлеры, кастинг, новости о режиссёрах, актёрах, студиях, скандалах и сборах, "
-                  "ретроспективы и старые фильмы. Если таких новостей нет, не возвращай ничего."),
+        "hours": 168,  # крупный фильм, вышедший на этой неделе, всё ещё «можно посмотреть сегодня»
+        "brief": ("Новость — факт выхода крупного мирового фильма или сериала, который можно посмотреть уже сегодня: "
+                  "стартовал прокат в кинотеатрах, вышел на стриминге, вышел новый сезон. Подходит любая статья, из "
+                  "которой ясно, что релиз уже состоялся: о старте проката, рекордах первого уикенда, реакции зрителей. "
+                  "Заголовок пиши как факт выхода, например «В прокат вышла „Дюна: Часть третья“», в тезисах — где "
+                  "смотреть и чем релиз заметен. Крупный — это блокбастеры и громкие релизы мировых студий и "
+                  "стримингов, лидеры мирового проката и самые громкие российские премьеры. Каждый фильм — одна "
+                  "новость за всё время. Не брать: анонсы и даты будущих выходов, трейлеры, кастинг, новости о "
+                  "режиссёрах, актёрах, студиях, скандалах и судьбе персонажей, ретроспективы, малые и фестивальные "
+                  "фильмы."),
         "feeds": [
             ("Deadline", "https://deadline.com/feed/", "premiere"),
             ("IndieWire", "https://www.indiewire.com/feed/", "premiere"),
             ("Variety", "https://variety.com/feed/", "premiere"),
             ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
             ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
-            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" фильма') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" сериала') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
-            ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"premieres on" series') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" фильма') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" сериала') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
+            ("В прокате", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"вышел в прокат" OR "стартовал прокат" OR "уже в кинотеатрах" OR "вышел на Кинопоиске" OR "вышел на Okko"') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Box office", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"box office" ("opening weekend" OR "record opening" OR "global debut")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Now streaming", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"premieres on" series') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Музыка": {
         "hours": 168,
-        "brief": ("Три типа новостей. 1) Новый трек мировой звезды, который уже стал хитом: взорвал чарты, стриминги "
-                  "или соцсети. 2) Трек исполнителя без мировой известности, который разлетелся на весь мир. 3) Новый "
-                  "трек, альбом или EP любимых исполнителей: " + ", ".join(FAVORITE_ARTISTS) + ". Релиз уже должен "
-                  "быть доступен для прослушивания. Не брать анонсы, туры, концерты, интервью, личную жизнь, болезни, "
-                  "свадьбы, рождественские чарты и подборки."),
+        "brief": ("Три типа новостей. 1) Новый трек или альбом мировой суперзвезды уровня Taylor Swift, Drake, The "
+                  "Weeknd, Billie Eilish, Bad Bunny, Beyoncé, Rihanna, Ed Sheeran, Dua Lipa, который уже вышел и стал "
+                  "хитом: взорвал чарты, стриминги или соцсети. 2) Трек исполнителя без мировой известности, который "
+                  "уже разлетелся на весь мир. 3) Вышедший трек, альбом, EP или клип любимых исполнителей: "
+                  + ", ".join(FAVORITE_ARTISTS) + ". Релиз должен быть уже доступен: если в новости дата выхода в "
+                  "будущем — не брать. Не брать нишевые и малоизвестные группы вне списка любимых, анонсы, туры, "
+                  "концерты, интервью, личную жизнь, болезни, свадьбы, праздничные чарты и подборки."),
         "feeds": [
             ("Stereogum", "https://www.stereogum.com/feed/", "music_release"),
             ("Pitchfork", "https://pitchfork.com/feed/feed-news/rss", "music_release"),
@@ -182,11 +208,11 @@ CATEGORIES = {
         ],
     },
     "Хайп": {
-        "brief": ("Только события настоящего мирового масштаба, о которых говорит вся планета: вирусные явления "
-                  "уровня Ice Bucket Challenge, Harlem Shake или мема «Ждун», резкие скачки биткоина, Олимпиада и "
-                  "крупнейшие мировые турниры, пандемии, глобальные открытия и катастрофы. Не брать политику и "
-                  "войны, светскую хронику, свадьбы знаменитостей, подборки подарков, локальные и отраслевые "
-                  "новости. Если такого сегодня нет, не возвращай ничего."),
+        "brief": ("Только события настоящего мирового масштаба, о которых говорит вся планета: вирусные явления уровня "
+                  "Ice Bucket Challenge, Harlem Shake или мема «Ждун», исторические скачки биткоина (рекорд или обвал "
+                  "на десятки процентов), Олимпиада и крупнейшие мировые турниры, пандемии, глобальные открытия и "
+                  "катастрофы. Не брать политику и войны, светскую хронику, свадьбы знаменитостей, подборки "
+                  "подарков, локальные и отраслевые новости. Если такого сегодня нет, не возвращай ничего."),
         "feeds": [
             ("Google News", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", None),
             ("Google News: мир", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en", None),
@@ -197,16 +223,16 @@ CATEGORIES = {
     },
     FUN: {
         "tab": True,     # не чип, а отдельная вкладка
-        "hours": 48,
-        "pick": 8,       # сколько новых карточек брать за один запуск
-        "cap": 40,       # сколько может накопиться за день
+        "hours": 168,    # факты не стареют так быстро, как новости
+        "per_feed": 20,
+        "cap": 200,      # сколько может накопиться за день (выходит по одной каждые FUN_INTERVAL_MIN минут)
         "brief": ("Лёгкие, увлекательные и поднимающие настроение новости и факты из всех сфер жизни: наука, космос, "
                   "природа и животные, путешествия, еда, история, рекорды, изобретения, курьёзы, спорт, культура. "
                   "Примерно 70% — то, что интересно большинству людей на Земле, 30% — темы читателя: ИИ, гаджеты и "
                   "камеры, дизайн, архитектура и эстетика, электронная музыка, кино, велосипеды. Каждая новость "
-                  "должна удивлять или радовать. Строго не брать: смерти, болезни, трагедии, катастрофы, "
-                  "преступления, войны, политику, скандалы, рекламу и скидки. Отбирай не меньше пяти, если есть "
-                  "подходящие. В заголовке — суть факта, без кликбейта."),
+                  "должна удивлять или радовать. Строго не брать: смерти, болезни, травмы, трагедии, катастрофы, "
+                  "вымирание, преступления, войны, политику, скандалы, рекламу, скидки и подборки товаров. В "
+                  "заголовке — суть факта, без кликбейта."),
         "feeds": [
             ("Good News Network", "https://www.goodnewsnetwork.org/feed/", None),
             ("Atlas Obscura", "https://www.atlasobscura.com/feeds/latest", None),
@@ -224,18 +250,37 @@ CATEGORIES = {
             ("Dezeen", "https://www.dezeen.com/feed/", None),
             ("Designboom", "https://www.designboom.com/feed/", None),
             ("Yanko Design", "https://www.yankodesign.com/feed/", None),
+            ("Phys.org", "https://phys.org/rss-feed/breaking/", None),
+            ("Earth.com", "https://www.earth.com/feed/", None),
+            ("Live Science", "https://www.livescience.com/feeds/all", None),
+            ("ZME Science", "https://www.zmescience.com/feed/", None),
+            ("Bored Panda", "https://www.boredpanda.com/feed/", None),
+            ("My Modern Met", "https://mymodernmet.com/feed/", None),
+            ("Laughing Squid", "https://laughingsquid.com/feed/", None),
+            ("Neatorama", "https://www.neatorama.com/feed", None),
+            ("Upworthy", "https://www.upworthy.com/feeds/feed.rss", None),
+            ("NASA", "https://www.nasa.gov/feed/", None),
+            ("Популярная механика", "https://www.popmech.ru/out/public-all.xml", None),
+            ("Discover", "https://www.discovermagazine.com/rss/all", None),
         ],
     },
 }
 
 # Запросы Google News для разового наполнения ленты месяца: (язык, запрос). Дата начала месяца добавляется сама.
 BACKFILL_QUERIES = {
-    "Искусственный интеллект": [("en", 'OpenAI OR Anthropic OR "Google DeepMind" OR Nvidia AI (launches OR announces OR releases)')],
+    "Искусственный интеллект": [("en", 'OpenAI OR Anthropic OR "Google DeepMind" OR Meta AI (launches OR releases OR unveils)')],
     "AI модели": [("en", '"AI model" (video OR image OR design OR music) (launches OR released OR "now available")')],
-    "Гаджеты": [("en", '(Apple OR Samsung OR Sony OR Canon OR Nikon OR Bose OR Logitech) (launches OR "now available" OR "goes on sale")')],
-    "Новосибирск": [("ru", 'Новосибирск (открылся OR открытие OR строительство OR фестиваль OR концерт OR ресторан)')],
-    "Кино": [("en", '"now in theaters" OR "now streaming" OR "opening weekend"'), ("ru", '"вышел в прокат" OR "уже в кино"')],
-    "Хайп": [("en", '"took over the internet" OR "viral sensation" OR "record high" OR "world record"')],
+    "Гаджеты": [("en", '(Apple OR Samsung OR Sony OR Canon OR Nikon OR Bose OR Logitech) ("now available" OR "goes on sale" OR "available to order")'),
+                ("en", '(iPhone OR Galaxy OR "Canon EOS" OR "Nikon Z" OR "Sony Alpha" OR PlayStation) (launch OR "on sale")')],
+    "Новосибирск": [("ru", 'Новосибирск (ЖК OR высотка OR небоскрёб OR снос OR застройка OR реконструкция)'),
+                    ("ru", 'Новосибирск (ресторан OR фестиваль OR концерт OR гастроли OR открылся OR закрылся)')],
+    "Кино": [("en", '"box office" ("opening weekend" OR "record opening" OR "global debut")'),
+             ("en", '"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)'),
+             ("en", '"in theaters" ("this weekend" OR "now playing" OR premiere)'),
+             ("ru", '"вышел в прокат" OR "стартовал прокат" OR "уже в кинотеатрах"')],
+    "Музыка": [("en", '"Billboard Hot 100" (debuts OR "No. 1" OR "number one")'),
+               ("en", '("Taylor Swift" OR Drake OR "The Weeknd" OR "Billie Eilish" OR "Bad Bunny" OR "Dua Lipa") (album OR single) (released OR "out now")')],
+    "Хайп": [("en", '"took over the internet" OR "viral sensation" OR "world record" OR "all-time high"')],
 }
 
 KEYWORDS = {
@@ -364,8 +409,43 @@ def gather(jobs, limit=None):
 
 
 def collect():
-    return gather([(cat, src, url, kw, c.get("hours", MAX_AGE_HOURS), PER_FEED)
+    return gather([(cat, src, url, kw, c.get("hours", MAX_AGE_HOURS), c.get("per_feed", PER_FEED))
                    for cat, c in CATEGORIES.items() for src, url, kw in c["feeds"]])
+
+
+def link_key(link):
+    return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
+
+
+def load_seen(today):
+    """Ключи ссылок, которые Gemini уже оценил, с датой оценки. Старше SEEN_DAYS забываем."""
+    data = json.loads(SEEN_FILE.read_text(encoding="utf-8")) if SEEN_FILE.exists() else {}
+    border = (today - datetime.timedelta(days=SEEN_DAYS)).isoformat()
+    return {k: d for k, d in data.items() if d >= border}
+
+
+def save_seen(seen, candidates, today):
+    for cat, items in candidates.items():
+        if not CATEGORIES[cat].get("tab"):  # у Fun-facts непрошедшие кандидаты пригодятся следующим запускам
+            for it in items:
+                seen[link_key(it["link"])] = today.isoformat()
+    SEEN_FILE.write_text(json.dumps(seen, separators=(",", ":")), encoding="utf-8")
+
+
+def fresh_candidates(raw, seen, published_urls, fun_quota):
+    """Отдаём Gemini только то, что он ещё не оценивал и чего ещё нет на сайте."""
+    result = {}
+    for cat, items in raw.items():
+        tab = CATEGORIES[cat].get("tab")
+        if tab and fun_quota <= 0:
+            continue
+        items = [it for it in items if it["link"] not in published_urls and (tab or link_key(it["link"]) not in seen)]
+        if tab:
+            items = sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:FUN_CANDIDATES]
+        if items:
+            result[cat] = items
+        print(f"  {cat}: новых для оценки {len(items)}")
+    return result
 
 
 def collect_month(today):
@@ -385,10 +465,10 @@ def collect_month(today):
             jobs.append((cat, "Google News", url, None, hours, 40))
     result = gather(jobs)
     for cat, items in result.items():
-        # Берём 80 кандидатов равномерно по датам, иначе весь список займут новости последних дней.
+        # Берём кандидатов равномерно по датам, иначе весь список займут новости последних дней.
         items.sort(key=lambda it: it.get("ts", ""))
-        step = max(1, len(items) / 80)
-        result[cat] = [items[int(i * step)] for i in range(min(80, len(items)))]
+        step = max(1, len(items) / MONTH_CANDIDATES)
+        result[cat] = [items[int(i * step)] for i in range(min(MONTH_CANDIDATES, len(items)))]
     return result
 
 
@@ -432,40 +512,7 @@ def call_gemini(body):
     raise RuntimeError(f"Ошибка API Gemini после {GEMINI_ATTEMPTS} попыток: {last_error}")
 
 
-def ask_gemini(candidates, task=None):
-    briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if cat in candidates)
-    task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых важных новостей из её кандидатов "
-                    f"(для «{FUN}» — до {CATEGORIES[FUN]['pick']}).")
-    # Модели отдаём только текст: картинки и метки времени подставим сами по ссылке.
-    slim = {cat: [{k: it[k] for k in ("source", "title", "link", "desc")} for it in items]
-            for cat, items in candidates.items()}
-    prompt = f"""Ты главный редактор новостного сайта. {task}
-Если о событии пишут несколько источников, объедини их в одну новость и выбери лучший первоисточник. Если в категории нет достойных новостей, верни для неё меньше или ни одной.
-
-Категории:
-{briefs}
-
-Верни JSON-массив объектов:
-{{"category": "точное название категории из списка",
-  "source": "название источника из данных",
-  "title": "заголовок на русском, до 110 символов",
-  "summary": ["тезис 1: суть события", "тезис 2: цифры или почему это важно", "тезис 3, если нужен"],
-  "url": "ссылка ровно из поля link исходных данных",
-  "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или "
-                 "фильма, город или страна, либо общее понятие, если конкретного объекта нет",
-  "importance": число от 1 до 10, насколько событие важно в мировом масштабе}}
-
-Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
-Для остальных категорий, кроме «Fun-facts», строгость важнее количества: лучше ни одной новости, чем незначительная.
-
-Правила достоверности (обязательны):
-- Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
-- Пиши только то, что сообщил источник. Если это заявление, а не установленный факт, так и напиши: «заявил», «по данным».
-- Новости о политике, государственных органах, армии и военных действиях: только события, подтверждённые источником из списка. Без оценок, без выводов от себя, без цифр потерь и без утверждений о действиях властей, которых нет в источнике.
-- Не бери сообщения из анонимных каналов, слухов и непроверенных сообщений. При сомнении не включай новость.
-
-Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
-
+def gemini_json(prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}
     res = call_gemini(body)
@@ -475,38 +522,100 @@ def ask_gemini(candidates, task=None):
     return json.loads(text)
 
 
-def validate(articles, candidates, limit=None):
-    """Оставляем только новости с настоящими ссылками и известными категориями."""
-    links = {it["link"] for items in candidates.values() for it in items}
-    stamps = {it["link"]: it.get("ts", "") for items in candidates.values() for it in items}
-    times = {it["link"]: it.get("time", "") for items in candidates.values() for it in items}
-    images = {it["link"]: it.get("image", "") for items in candidates.values() for it in items}
-    good, count = [], {}
+def as_list(data):
+    """Gemini иногда заворачивает массив в объект: {"articles": [...]}."""
+    if isinstance(data, dict):
+        data = next((v for v in data.values() if isinstance(v, list)), [])
+    return [x for x in data if isinstance(x, dict)] if isinstance(data, list) else []
+
+
+RELIABILITY = """Правила достоверности (обязательны):
+- Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
+- Пиши только то, что сообщил источник. Если это заявление, а не установленный факт, так и напиши: «заявил», «по данным».
+- Новости о политике, государственных органах, армии и военных действиях: только события, подтверждённые источником из списка. Без оценок, без выводов от себя, без цифр потерь и без утверждений о действиях властей, которых нет в источнике.
+- Не бери сообщения из анонимных каналов, слухов и непроверенных сообщений. При сомнении не включай новость."""
+
+
+def ask_gemini(candidates, task=None, published=None, limits=None):
+    """Каждому кандидату даём короткий номер: длинные ссылки Google News модель переписывает с ошибками."""
+    limits = limits or {}
+    n = 0
+    for cat, items in candidates.items():
+        for it in items:
+            n += 1
+            it["id"], it["cat"] = f"n{n}", cat
+    briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if cat in candidates)
+    quotas = "; ".join(f"для «{cat}» — до {k}" for cat, k in limits.items() if cat in candidates)
+    task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых значимых новостей из её кандидатов"
+                    + (f" ({quotas})" if quotas else "") + ".")
+    slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:250]}
+                  for it in items] for cat, items in candidates.items()}
+    done = ""
+    if published:
+        lines = "\n".join(f"- «{cat}»: " + "; ".join(titles) for cat, titles in published.items() if titles)
+        done = ("\nУже опубликовано на сайте. Эти события не повторяй, даже если о них пишет другой источник "
+                f"или с другими подробностями:\n{lines}\n")
+    prompt = f"""Ты главный редактор новостного сайта для взыскательного читателя. {task}
+Если о событии пишут несколько кандидатов, возьми одну новость — из лучшего первоисточника. Каждое событие — не больше одной новости. Если в категории нет достойных новостей, верни для неё меньше или ни одной.
+Новость относится только к своей категории: бери кандидата лишь в ту категорию, в которой он дан.
+
+Категории и правила отбора:
+{briefs}
+{done}
+Верни JSON-массив объектов:
+{{"category": "точное название категории из списка",
+  "id": "номер кандидата из поля id, например n12",
+  "title": "заголовок на русском, до 110 символов",
+  "summary": ["тезис 1: суть события", "тезис 2: цифры или почему это важно", "тезис 3, если нужен"],
+  "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или фильма, город или страна, либо общее понятие",
+  "importance": число от 1 до 10 — насколько событие значимо в своей категории для взыскательного читателя: 10 — о нём узнает весь мир (или весь город для «Новосибирска»), 8 — заметное событие, 6 — интересно, но не главное, 5 и ниже — второстепенное}}
+
+Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
+Для «{FUN}» отбери ровно указанное количество, если хватает подходящих.
+Для остальных категорий строгость важнее количества: лучше ни одной новости, чем незначительная. Новости с оценкой 5 и ниже не возвращай.
+
+{RELIABILITY}
+
+Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
+    return as_list(gemini_json(prompt))
+
+
+def validate(articles, candidates, limit=None, limits=None):
+    """Оставляем новости, номер которых есть среди кандидатов этой же категории. Ссылку, источник,
+    время и картинку берём у кандидата, а не из ответа модели."""
+    by_id = {it["id"]: it for items in candidates.values() for it in items if "id" in it}
+    by_link = {it["link"]: it for items in candidates.values() for it in items}
+    good, count, used = [], {}, set()
     for a in articles:
         cat = a.get("category")
-        if cat not in CATEGORIES or a.get("url") not in links or not a.get("title"):
+        it = by_id.get(str(a.get("id", "")).strip()) or by_link.get(a.get("url"))
+        if cat not in CATEGORIES or not it or it.get("cat", cat) != cat or not a.get("title"):
             continue
-        if count.get(cat, 0) >= (limit or CATEGORIES[cat].get("pick", PER_CATEGORY)):
+        if it["link"] in used or count.get(cat, 0) >= (limit or (limits or {}).get(cat, PER_CATEGORY)):
             continue
+        try:
+            importance = int(float(a.get("importance") or 5))
+        except (TypeError, ValueError):
+            importance = 5
+        if cat not in ("Ютуб", FUN) and importance < MIN_IMPORTANCE:
+            continue
+        used.add(it["link"])
         count[cat] = count.get(cat, 0) + 1
-        a["summary"] = [str(s) for s in (a.get("summary") or [])][:3]
-        a["importance"] = int(a.get("importance") or 5)
-        a["time"] = times.get(a["url"], "")
-        a["ts"] = stamps.get(a["url"], "")
-        a["image"] = images.get(a["url"], "")
-        a["image_query"] = str(a.get("image_query") or a["title"])[:80]
-        good.append(a)
+        good.append({"category": cat, "source": it["source"], "title": str(a["title"])[:160],
+                     "summary": [str(x) for x in (a.get("summary") or []) if x][:3], "url": it["link"],
+                     "importance": importance, "time": it.get("time", ""), "ts": it.get("ts", ""),
+                     "image": it.get("image", ""), "image_query": str(a.get("image_query") or a["title"])[:80]})
     return good
 
 
-def demo_pick(candidates):
+def demo_pick(candidates, limits=None):
     return [{"category": cat, "source": it["source"], "title": it["title"],
              "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5,
              "time": it.get("time", ""), "ts": it.get("ts", ""), "image": it.get("image", ""),
              "image_query": it["title"][:80]}
             for cat, items in candidates.items()
             # без отбора берём самые свежие, чтобы в подборке были разные источники
-            for it in sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:CATEGORIES[cat].get("pick", PER_CATEGORY)]]
+            for it in sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:(limits or {}).get(cat, PER_CATEGORY)]]
 
 
 # ---------- история и «Главное за месяц» ----------
@@ -520,7 +629,9 @@ def load_history():
 def save_history(history, today, articles):
     history[today.isoformat()] = articles
     keep = {(today - datetime.timedelta(days=i)).isoformat() for i in range(HISTORY_DAYS)}
-    history = {d: v for d, v in history.items() if d in keep}
+    fun_keep = {(today - datetime.timedelta(days=i)).isoformat() for i in range(DAYS_SHOWN)}
+    # Fun-facts храним только за дни, которые видны на сайте, иначе history.json разрастается.
+    history = {d: [a for a in v if a.get("category") != FUN or d in fun_keep] for d, v in history.items() if d in keep}
     HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=1), encoding="utf-8")
     return history
 
@@ -529,20 +640,79 @@ def date_label(d):
     return f"{d.day} {MONTHS_RU[d.month - 1]}"
 
 
-def month_top(history, today, backfill=()):
-    """Самые важные новости текущего месяца из тех, что уже были в ленте. Вместо времени на карточке — дата."""
+def article_dt(a, day=None):
+    """Момент публикации для сортировки: метка времени, иначе день ленты и время ЧЧ:ММ."""
+    if a.get("ts"):
+        try:
+            return datetime.datetime.fromisoformat(a["ts"])
+        except ValueError:
+            pass
+    d = datetime.date.fromisoformat(day) if day else datetime.date(2000, 1, 1)
+    try:
+        hh, mm = map(int, (a.get("time") or "00:00").split(":"))
+    except ValueError:
+        hh, mm = 0, 0
+    dt = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=TZ)
+    # Старые записи без даты: время позже текущего значит, что новость вышла накануне (окно сбора 36 часов).
+    return dt - datetime.timedelta(days=1) if dt > datetime.datetime.now(TZ) else dt
+
+
+STOP_STEMS = {"новос", "облас", "город", "росси", "компа", "предс", "выпус", "сообщ", "заяви", "стало", "может",
+              "будет", "после", "около", "более", "новый", "новая", "новое", "новые", "офици", "about", "after",
+              "with", "from", "that", "this", "will", "года", "году"}
+
+
+def title_key(title):
+    words = re.findall(r"[a-zа-яё0-9]+(?:[.:][0-9]+)*", title.lower().replace("ё", "е"))
+    return {w[:5] for w in words
+            if (len(w) >= 4 or (len(w) >= 2 and any(ch.isdigit() for ch in w))) and w[:5] not in STOP_STEMS}
+
+
+def same_event(a, b):
+    """Грубая проверка на дубль: у заголовков совпадает половина значимых слов (и не меньше трёх)."""
+    if a.get("category") != b.get("category"):
+        return False
+    ka, kb = title_key(a.get("title", "")), title_key(b.get("title", ""))
+    common = len(ka & kb)
+    return common >= 3 and common / max(1, min(len(ka), len(kb))) >= 0.5
+
+
+def dedupe_days(days):
+    """days: список (день, новости) от старого к новому. Повтор события оставляем там, где оно вышло впервые."""
+    kept, result = [], []
+    for day, arts in days:
+        fresh = []
+        for a in sorted(arts, key=lambda a: article_dt(a, day)):
+            if not any(same_event(a, k) for k in kept):
+                kept.append(a)
+                fresh.append(a)
+        result.append((day, fresh))
+    return result
+
+
+def date_label(d):
+    return f"{d.day} {MONTHS_RU[d.month - 1]}"
+
+
+def month_pool(history, today, backfill=()):
+    """Все новости текущего месяца, которые уже были в лентах, плюс разовое наполнение. Без Fun-facts."""
     prefix = today.strftime("%Y-%m")
     seen, pool = set(), []
-    for day in sorted((d for d in history if d.startswith(prefix)), reverse=True):
+    for day in sorted(d for d in history if d.startswith(prefix)):
         for a in history[day]:
             if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab") and a["url"] not in seen:
                 seen.add(a["url"])
-                pool.append({**a, "time": date_label(datetime.date.fromisoformat(day))})
+                pool.append({**a, "day": day})
     for a in backfill:
         if a.get("category") in CATEGORIES and a["url"] not in seen:
             seen.add(a["url"])
             ts = a.get("ts")
-            pool.append({**a, "time": date_label(datetime.datetime.fromisoformat(ts).astimezone(TZ)) if ts else ""})
+            day = datetime.datetime.fromisoformat(ts).astimezone(TZ).date().isoformat() if ts else today.isoformat()
+            pool.append({**a, "day": day})
+    return pool
+
+
+def rank_by_importance(pool):
     top, count = [], {}
     for a in sorted(pool, key=lambda a: a.get("importance", 5), reverse=True):
         if count.get(a["category"], 0) < MONTH_PER_CATEGORY and len(top) < MONTH_TOP:
@@ -551,17 +721,106 @@ def month_top(history, today, backfill=()):
     return top
 
 
-def fun_feed(history, today, articles):
-    """Вкладка Fun-facts: карточки за последние дни, свежие сверху."""
+def curate_month(pool, today, now, use_gemini=True):
+    """Ленту месяца составляет Gemini по текущим правилам категорий: убирает мелочь и повторы.
+    Подборка хранится в month_top.json и пересобирается раз в MONTH_REBUILD_HOURS часов."""
+    month = today.strftime("%Y-%m")
+    cache = json.loads(MONTH_FILE.read_text(encoding="utf-8")) if MONTH_FILE.exists() else {}
+    by_url = {a["url"]: a for a in pool}
+    fresh_cache = (cache.get("month") == month and cache.get("built")
+                   and now - datetime.datetime.fromisoformat(cache["built"]) < datetime.timedelta(hours=MONTH_REBUILD_HOURS))
+    if use_gemini and pool and not fresh_cache:
+        items = [{"id": f"m{i}", "category": a["category"], "date": a["day"], "source": a["source"],
+                  "title": a["title"]} for i, a in enumerate(pool)]
+        briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if not c.get("tab"))
+        prompt = f"""Ты главный редактор новостного сайта для взыскательного читателя. Составь ленту «Главное за {MONTHS_NOM[today.month - 1]}»: до {MONTH_TOP} самых значимых событий месяца из списка, не больше {MONTH_PER_CATEGORY} на категорию.
+Строго соблюдай правила категорий: новость, которая им не соответствует, в ленту не попадает, даже если места остаются. Каждое событие — один раз: из повторов выбери самую полную новость.
+
+Правила категорий:
+{briefs}
+
+Верни JSON-массив номеров выбранных новостей, например ["m3", "m17"].
+
+Новости месяца: {json.dumps(items, ensure_ascii=False)}"""
+        try:
+            data = gemini_json(prompt)
+            if isinstance(data, dict):
+                data = next((v for v in data.values() if isinstance(v, list)), [])
+            ids = [str(x.get("id") if isinstance(x, dict) else x).strip() for x in data]
+            urls, count = [], {}
+            for i in ids:
+                if i.startswith("m") and i[1:].isdigit() and int(i[1:]) < len(pool):
+                    a = pool[int(i[1:])]
+                    if a["url"] not in urls and count.get(a["category"], 0) < MONTH_PER_CATEGORY:
+                        count[a["category"]] = count.get(a["category"], 0) + 1
+                        urls.append(a["url"])
+            urls = urls[:MONTH_TOP]
+            cache = {"month": month, "built": now.isoformat(), "urls": urls}
+            MONTH_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"Лента месяца пересобрана: {len(urls)} новостей")
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            print(f"! Лента месяца не пересобрана, беру прошлую подборку: {e}", file=sys.stderr)
+    if cache.get("month") == month and cache.get("urls"):
+        top = [by_url[u] for u in cache["urls"] if u in by_url]
+    else:
+        top = rank_by_importance(pool)
+    # Показываем по датам: свежие первыми. На карточке вместо времени — дата.
+    top = sorted(top, key=lambda a: (a["day"], article_dt(a, a["day"])), reverse=True)
+    return [{**a, "time": date_label(datetime.date.fromisoformat(a["day"]))} for a in top]
+
+
+def last_fun_release(history):
+    stamps = [a["release"] for v in history.values() for a in v if a.get("category") == FUN and a.get("release")]
+    return datetime.datetime.fromisoformat(max(stamps)) if stamps else None
+
+
+def fun_queue_start(history, now):
+    last = last_fun_release(history)
+    step = datetime.timedelta(minutes=FUN_INTERVAL_MIN)
+    return now if last is None or last + step <= now else last + step
+
+
+def fun_quota(history, now):
+    """Сколько карточек Fun-facts нужно, чтобы очередь была расписана на FUN_BUFFER_MIN минут вперёд."""
+    start = fun_queue_start(history, now)
+    left = (now + datetime.timedelta(minutes=FUN_BUFFER_MIN) - start).total_seconds() / 60
+    return 0 if left < 0 else min(15, int(left // FUN_INTERVAL_MIN) + 1)
+
+
+def schedule_fun(items, history, now):
+    """Карточки Fun-facts выходят по одной каждые FUN_INTERVAL_MIN минут, даже если сайт пересобирается раз в час."""
+    t = fun_queue_start(history, now)
+    for a in items:
+        a["release"] = t.astimezone(datetime.timezone.utc).isoformat()
+        t += datetime.timedelta(minutes=FUN_INTERVAL_MIN)
+
+
+def fun_feed(history, today, articles, now):
+    """Вкладка Fun-facts: вышедшие карточки (свежие первыми) и очередь на ближайшие часы."""
     days = [(today - datetime.timedelta(days=i)).isoformat() for i in range(1, DAYS_SHOWN)]
     pool = [a for a in articles if a["category"] == FUN]
     pool += [a for d in days for a in history.get(d, []) if a.get("category") == FUN]
-    seen, unique = set(), []
-    for a in sorted(pool, key=lambda a: a.get("ts", ""), reverse=True):
-        if a["url"] not in seen:
-            seen.add(a["url"])
-            unique.append(a)
-    return unique[:FUN_SHOWN]
+    when = lambda a: datetime.datetime.fromisoformat(a["release"]) if a.get("release") else article_dt(a)
+    seen, out, shown = set(), [], 0
+    for a in sorted(pool, key=when, reverse=True):
+        if a["url"] in seen:
+            continue
+        seen.add(a["url"])
+        released = when(a) <= now
+        if released:
+            shown += 1
+            if shown > FUN_SHOWN:
+                continue
+        out.append({**a, "time": fmt_time(when(a)) if a.get("release") else a.get("time", "")})
+    return out
+
+
+def backfill_needed(today):
+    if today.strftime("%Y-%m") != BACKFILL_MONTH:
+        return False
+    if not BACKFILL_FILE.exists():
+        return True
+    return json.loads(BACKFILL_FILE.read_text(encoding="utf-8")).get("version", 1) < BACKFILL_VERSION
 
 
 def load_backfill(today):
@@ -574,16 +833,19 @@ def load_backfill(today):
 
 
 def run_backfill(today):
-    """Один раз собираем главные новости с начала месяца по каждой категории. Повторно не запускается."""
+    """Разово собираем главные новости с начала месяца по каждой категории. Прошлые находки сохраняем."""
+    previous = load_backfill(today)
     candidates = collect_month(today)
     month = MONTHS_NOM[today.month - 1]
     task = (f"Это разовая подборка главных событий за {month} {today.year} года. Для каждой категории отбери до "
             f"{MONTH_PER_CATEGORY} самых значимых событий месяца из её кандидатов, строго по правилам категории. "
             f"Оценку importance ставь честно: по ней новости попадут в общий рейтинг месяца.")
-    articles = fill_images(validate(ask_gemini(candidates, task), candidates, limit=MONTH_PER_CATEGORY))
-    BACKFILL_FILE.write_text(json.dumps({"month": today.strftime("%Y-%m"), "articles": articles},
-                                        ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Разовое наполнение месяца: {len(articles)} новостей")
+    found = validate(ask_gemini(candidates, task), candidates, limit=MONTH_PER_CATEGORY)
+    urls = {a["url"] for a in found}
+    articles = fill_images(found) + [a for a in previous if a["url"] not in urls]
+    BACKFILL_FILE.write_text(json.dumps({"month": today.strftime("%Y-%m"), "version": BACKFILL_VERSION,
+                                         "articles": articles}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Разовое наполнение месяца: найдено {len(found)}, всего {len(articles)}")
     return articles
 
 
@@ -650,8 +912,11 @@ def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
     photo = (f'<img class="photo" src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
              if a.get("image") else "")
+    release = ""
+    if a.get("release"):
+        release = f' data-release="{int(datetime.datetime.fromisoformat(a["release"]).timestamp() * 1000)}"'
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" style="--i:{i};{card_style(a['url'])}">
+      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}"{release} style="--i:{i};{card_style(a['url'])}">
         {photo}
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
@@ -724,7 +989,8 @@ def render(days, month_title, month, fun, w, updated):
     icon_src = svg_uri("icon.svg")
     logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="S.News"></a>' if logo_svg
                   else f'<a class="logo" href="./">{logo_img}S.News</a>')
-    fun_btn = f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}</button>'
+    fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
+               f'<span class="badge" hidden></span></button>')
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
@@ -754,7 +1020,9 @@ def render(days, month_title, month, fun, w, updated):
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #FEB200; border: 2px solid #FFD676; color: #fff; cursor: pointer; font-family: inherit;
               font-size: 21px; font-weight: 600; line-height: 1; transition: background .3s ease, border-color .3s ease; }}
+  .fun-btn {{ position: relative; }}
   .fun-btn.on {{ background: #000; border-color: #2A2A2A; }}
+  .card.pending {{ display: none; }}
   .fun-btn .arrows {{ height: 15px; width: auto; fill: #fff; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
@@ -1004,6 +1272,13 @@ def render(days, month_title, month, fun, w, updated):
       badge.hidden = n === 0;
       badge.textContent = n;
     }});
+    const funUnseen = new Set();
+    document.querySelectorAll('section.fun .card:not(.pending)').forEach(card => {{
+      if (!seen.has(card.dataset.url)) funUnseen.add(card.dataset.url);
+    }});
+    const funBadge = funBtn.querySelector('.badge');
+    funBadge.hidden = funUnseen.size === 0;
+    funBadge.textContent = funUnseen.size;
   }}
 
   const viewObserver = new IntersectionObserver(entries => {{
@@ -1027,11 +1302,27 @@ def render(days, month_title, month, fun, w, updated):
     }});
   }}, {{ threshold: 0.5 }});
 
-  document.querySelectorAll('section.today .card').forEach(card => {{
+  document.querySelectorAll('section.today .card, section.fun .card').forEach(card => {{
     card.classList.add('fresh');
     if (seen.has(card.dataset.url)) card.classList.add('read');
     viewObserver.observe(card);
   }});
+
+  // Fun-facts выходят по расписанию: карточка с будущим временем выхода скрыта, пока это время не наступит.
+  function releaseFun() {{
+    const now = Date.now();
+    let changed = false;
+    document.querySelectorAll('section.fun .card[data-release]').forEach(card => {{
+      const pending = Number(card.dataset.release) > now;
+      if (card.classList.contains('pending') !== pending) {{
+        card.classList.toggle('pending', pending);
+        changed = true;
+      }}
+    }});
+    if (changed) updateBadges();
+  }}
+  releaseFun();
+  setInterval(releaseFun, 20000);
   updateBadges();
 
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
@@ -1162,55 +1453,74 @@ def main():
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
     today = now.date()
+    history = load_history()
+    shown_days = [(today - datetime.timedelta(days=i)).isoformat() for i in range(DAYS_SHOWN)]
 
-    candidates = collect()
+    # Что уже на сайте: эти события Gemini не должен повторять.
+    published, published_urls = {}, set()
+    for d in shown_days:
+        for a in history.get(d, []):
+            published_urls.add(a["url"])
+            published.setdefault(a["category"], []).append(a["title"])
+    if FUN in published:
+        published[FUN] = published[FUN][-60:]
+
+    quota = fun_quota(history, now)
+    limits = {FUN: quota}
+    seen = load_seen(today)
+    candidates = fresh_candidates(collect(), seen, published_urls, quota)
     fallback = demo
     if demo:
-        articles = demo_pick(candidates)
+        articles = demo_pick(candidates, limits)
     else:
         try:
-            articles = validate(ask_gemini(candidates), candidates)
-        except RuntimeError as e:
-            # Gemini недоступен: показываем сырые новости в новом дизайне, без отбора и перевода.
+            articles = validate(ask_gemini(candidates, published=published, limits=limits), candidates, limits=limits)
+            save_seen(seen, candidates, today)
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            # Gemini недоступен: показываем сырые новости без отбора. Fun-facts без проверки не публикуем.
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
-            articles, fallback = demo_pick(candidates), True
-    print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}")
+            articles = [a for a in demo_pick(candidates, limits) if a["category"] != FUN]
+            fallback = True
+    print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}, Fun-facts в очередь: "
+          f"{sum(a['category'] == FUN for a in articles)} из {quota}")
     if fallback:
         articles = translate_articles(articles)
+    schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
-    history = load_history()
     articles = merge_today(articles, history.get(today.isoformat(), []))
     print(f"На сайте за сегодня: {len(articles)}")
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
         history = save_history(history, today, articles)
 
-    # Разовое наполнение ленты месяца: только с Gemini и только пока нет файла month_backfill.json.
-    backfill = load_backfill(today)
-    if not fallback and not BACKFILL_FILE.exists():
+    # Разовое наполнение ленты месяца (только декабрь 2026): только с Gemini и только пока не собрана версия 2.
+    if not fallback and backfill_needed(today):
         try:
-            backfill = run_backfill(today)
-        except (RuntimeError, ValueError, KeyError) as e:
+            run_backfill(today)
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
             print(f"! Разовое наполнение месяца не удалось, повторим в следующий запуск: {e}", file=sys.stderr)
+    backfill = load_backfill(today)
 
     def plain(arts):
         return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")]
 
+    # Дневные ленты: без повторов событий, свежие новости первыми.
+    raw_days = [(d, plain(articles if i == 0 else history.get(d, []))) for i, d in enumerate(shown_days)]
+    clean_days = dict(dedupe_days(list(reversed(raw_days))))
     titles = ["Сегодня", "Вчера", "Позавчера"]
     days = []
-    for i in range(DAYS_SHOWN):
-        d = today - datetime.timedelta(days=i)
-        arts = plain(articles if i == 0 else history.get(d.isoformat(), []))
-        days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(d)}", arts))
+    for i, d in enumerate(shown_days):
+        arts = sorted(clean_days[d], key=lambda a: article_dt(a, d), reverse=True)
+        days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(datetime.date.fromisoformat(d))}", arts))
 
-    # В резервном режиме сырые новости в рейтинг месяца не идут, кроме пустой истории (локальный просмотр).
-    month = month_top(history, today, backfill)
-    if fallback and not month:
-        month = month_top({today.isoformat(): articles}, today)
+    pool = month_pool(history if not fallback else {**history}, today, backfill)
+    if not pool:  # пустая история (локальный просмотр): показываем то, что есть
+        pool = month_pool({today.isoformat(): plain(articles)}, today)
+    month = curate_month(pool, today, now, use_gemini=not fallback)
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
 
-    page = render(days, month_title, month, fun_feed(history, today, articles), widgets(),
+    page = render(days, month_title, month, fun_feed(history, today, articles, now), widgets(),
                   now.strftime("%d.%m.%Y %H:%M НСК"))
     OUTPUT_FILE.write_text(page, encoding="utf-8")
     print(f"Готово: {OUTPUT_FILE}")
