@@ -97,9 +97,9 @@ CATEGORIES = {
     },
     "Россия - Украина": {
         "brief": ("Только главные масштабные события конфликта России и Украины: переговоры, крупные удары, "
-                  "решения лидеров, санкции. Без мелочей и локальных эпизодов."),
+                  "решения лидеров, санкции. Без мелочей и локальных эпизодов. Ничего не оценивать от себя: "
+                  "указывать, кто сообщил, и не выдавать непроверенные сообщения за факт."),
         "feeds": [
-            ("Meduza", "https://meduza.io/rss/all", "ru_ua"),
             ("BBC Русская служба", "https://www.bbc.com/russian/index.xml", "ru_ua"),
             ("Коммерсантъ", "https://www.kommersant.ru/RSS/main.xml", "ru_ua"),
             ("ТАСС", "https://tass.ru/rss/v2.xml", "ru_ua"),
@@ -358,6 +358,12 @@ def ask_gemini(candidates):
                  "фильма, город или страна, либо общее понятие, если конкретного объекта нет",
   "importance": число от 1 до 10, насколько событие важно в мировом масштабе}}
 
+Правила достоверности (обязательны):
+- Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
+- Пиши только то, что сообщил источник. Если это заявление, а не установленный факт, так и напиши: «заявил», «по данным».
+- Новости о политике, государственных органах, армии и военных действиях: только события, подтверждённые источником из списка. Без оценок, без выводов от себя, без цифр потерь и без утверждений о действиях властей, которых нет в источнике.
+- Не бери сообщения из анонимных каналов, слухов и непроверенных сообщений. При сомнении не включай новость.
+
 Кандидаты по категориям: {json.dumps(candidates, ensure_ascii=False)}"""
 
     body = {"contents": [{"parts": [{"text": prompt}]}],
@@ -568,7 +574,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
-      <div class="widget widget-temp"><strong>{esc(w['temp'])}</strong><span class="unit"><b>°C</b><small>в Новосибирске</small></span></div>
+      <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     y_title = f"Вчера, {yesterday.day} {MONTHS_RU[yesterday.month - 1]}"
@@ -617,31 +623,14 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                   margin-bottom: 56px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
   section {{ margin-bottom: 104px; }}
-  .widgets {{ display: flex; gap: 16px; align-items: center; }}
+  .widgets {{ display: flex; gap: 16px; }}
   .widget {{ display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
             padding: 14px 24px; }}
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
-  .widget-temp {{ align-items: center; gap: 10px; padding: 22px 44px; }}
-  .widget-temp strong {{ font-size: 56px; font-weight: 800; line-height: 1; }}
-  .widget-temp .unit {{ display: flex; flex-direction: column; align-items: flex-start; margin-top: 4px; }}
-  .widget-temp .unit b {{ font-size: 20px; font-weight: 600; line-height: 1; }}
-  .widget-temp .unit small {{ font-size: 11px; font-weight: 500; line-height: 1.2; margin-top: 4px; white-space: nowrap; }}
-  .chip {{ position: relative; }}
-  .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
-           border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
-           text-align: center; box-sizing: border-box; }}
-  .badge[hidden] {{ display: none; }}
-  /* Индикатор непрочитанной новости: пульсирует, плавно гаснет, когда новость засчитана */
-  .card .unread {{ display: none; position: absolute; left: 64px; bottom: 66px; z-index: 2; width: 10px; height: 10px;
-                  transition: opacity .8s ease; pointer-events: none; }}
-  .card.fresh .unread {{ display: block; }}
-  .card.fresh.read .unread {{ opacity: 0; }}
-  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
-                    animation: unreadPulse 2.8s ease-in-out infinite; }}
-  @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
+  .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
+                color: #8A8A8A; text-align: center; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
@@ -877,6 +866,10 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
+<footer class="disclaimer">
+  Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат их
+  правообладателям. Новости ведут на первоисточники. По запросу правообладателя материал будет удалён.
+</footer>
 </body>
 </html>"""
 
@@ -929,8 +922,24 @@ def og_image(url):
     return img if img.startswith("http") else ""
 
 
-def wiki_image(query):
-    """Картинка по смыслу: главное изображение статьи Википедии по запросу (ru, затем en)."""
+def local_photo(texts):
+    """Ручные фото людей: файл assets/people/<имя>.jpg|png, имя ищем в заголовке и запросе (без учёта регистра)."""
+    import base64
+    folder = ASSETS / "people"
+    if not folder.exists():
+        return ""
+    haystack = " ".join(texts).lower()
+    for f in sorted(folder.iterdir()):
+        mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}.get(f.suffix.lower())
+        if mime and len(f.stem) >= 3 and f.stem.lower() in haystack:
+            return f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+    return ""
+
+
+def wiki_image(query, strict=True):
+    """Картинка по смыслу: главное изображение статьи Википедии по запросу (ru, затем en).
+    strict: берём только статьи, в заголовке которых есть запрос, иначе поиск даёт случайные фото."""
+    first = query.lower().split()[0] if query.split() else ""
     for host in ("ru", "en"):
         try:
             resp = requests.get(f"https://{host}.wikipedia.org/w/api.php", headers=HEADERS, timeout=8, params={
@@ -941,13 +950,17 @@ def wiki_image(query):
             continue
         for page in pages.values():
             src = page.get("thumbnail", {}).get("source", "")
-            if src.startswith("http"):
+            title = page.get("title", "").lower()
+            if src.startswith("http") and (not strict or (first and first in title)):
                 return src
     return ""
 
 
 def fill_images(articles):
-    """Для карточек без картинки: сначала со страницы статьи, потом по image_query через Википедию."""
+    """Для карточек без картинки: ручное фото, потом страница статьи, потом Википедия по image_query и категории."""
+    for a in articles:
+        if not a.get("image"):
+            a["image"] = local_photo([a["title"], a.get("image_query", "")])
     with ThreadPoolExecutor(8) as ex:
         missing = [a for a in articles if not a.get("image")]
         for a, img in zip(missing, ex.map(lambda a: og_image(a["url"]), missing)):
@@ -956,7 +969,7 @@ def fill_images(articles):
         for a, img in zip(missing, ex.map(lambda a: wiki_image(a.get("image_query") or a["title"]), missing)):
             a["image"] = img
         missing = [a for a in articles if not a.get("image")]
-        for a, img in zip(missing, ex.map(lambda a: wiki_image(a["category"]), missing)):
+        for a, img in zip(missing, ex.map(lambda a: wiki_image(a["category"], strict=False), missing)):
             a["image"] = img
     print(f"Картинки без фото: {sum(1 for a in articles if not a.get('image'))} из {len(articles)}")
     return articles
