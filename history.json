@@ -990,6 +990,38 @@
    "image": "https://cdn.mos.cms.futurecdn.net/o3LMm9U3zJFcvCQ8dFvajk-1920-80.jpg",
    "image_query": "SpaceX Starship launch",
    "release": "2026-12-22T14:51:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Live Science",
+   "title": "На побережье Чукотки спутник зафиксировал замерзшие лагуны в форме 22-километрового снеговика",
+   "summary": [
+    "Спутниковый снимок зафиксировал на побережье Чукотского полуострова цепочку замерзших лагун, сложившихся в фигуру снеговика",
+    "Протяженность природного объекта составляет около 22 километров (14 миль), что сопоставимо с размерами Манхэттена"
+   ],
+   "url": "https://www.livescience.com/planet-earth/arctic/14-mile-long-siberian-snowman-stands-out-along-russian-coastline-earth-from-space",
+   "importance": 7,
+   "time": "15:00",
+   "ts": "2026-12-22T08:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/aWCRkq4kSzo7ALvb752PVA-1920-80.jpg",
+   "image_query": "Chukchi Peninsula satellite snowman frozen lagoons",
+   "release": "2026-12-22T15:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "NASA",
+   "title": "NASA научила лунный зонд LRO летать десятилетиями на одном баке топлива",
+   "summary": [
+    "Инженеры практически полностью исключили необходимость включения двигателей аппарата LRO для ключевых орбитальных маневров",
+    "Оптимизация навигации позволила сберечь основной запас топлива, расходовавшийся на коррекции орбиты"
+   ],
+   "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+   "importance": 7,
+   "time": "03:28",
+   "ts": "2026-12-21T20:28:21+00:00",
+   "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/lro/Fuel%20Graph%202040.png?w=1228&h=861&fit=clip",
+   "image_query": "Lunar Reconnaissance Orbiter spacecraft",
+   "release": "2026-12-22T15:15:21.227727+00:00"
   }
  ]
 }
