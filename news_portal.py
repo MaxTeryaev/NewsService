@@ -494,6 +494,7 @@ def card(a, i=0):
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
         <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        <span class="unread"><i></i></span>
       </article>"""
 
 
@@ -616,7 +617,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                   margin-bottom: 56px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
   section {{ margin-bottom: 104px; }}
-  .widgets {{ display: flex; gap: 16px; }}
+  .widgets {{ display: flex; gap: 16px; align-items: center; }}
   .widget {{ display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
             padding: 14px 24px; }}
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
@@ -632,6 +633,15 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
            border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
            text-align: center; box-sizing: border-box; }}
   .badge[hidden] {{ display: none; }}
+  /* Индикатор непрочитанной новости: пульсирует, плавно гаснет, когда новость засчитана */
+  .card .unread {{ display: none; position: absolute; left: 64px; bottom: 66px; z-index: 2; width: 10px; height: 10px;
+                  transition: opacity .8s ease; pointer-events: none; }}
+  .card.fresh .unread {{ display: block; }}
+  .card.fresh.read .unread {{ opacity: 0; }}
+  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+                    animation: unreadPulse 2.8s ease-in-out infinite; }}
+  @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
@@ -813,7 +823,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     playIn();
   }});
 
-  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 5 секунд.
+  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 2,5 секунды.
   // Прочитанные ссылки запоминаем в localStorage, чтобы перезагрузка страницы не возвращала счётчики.
   const SEEN_KEY = 'snews-seen';
   const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
@@ -846,8 +856,11 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
           dwell.delete(url);
           seen.add(url);
           saveSeen();
+          document.querySelectorAll('.card').forEach(c => {{
+            if (c.dataset.url === url) c.classList.add('read');
+          }});
           updateBadges();
-        }}, 5000));
+        }}, 2500));
       }} else {{
         clearTimeout(dwell.get(url));
         dwell.delete(url);
@@ -855,13 +868,51 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     }});
   }}, {{ threshold: 0.5 }});
 
-  document.querySelectorAll('section.today .card').forEach(card => viewObserver.observe(card));
+  document.querySelectorAll('section.today .card').forEach(card => {{
+    card.classList.add('fresh');
+    if (seen.has(card.dataset.url)) card.classList.add('read');
+    viewObserver.observe(card);
+  }});
   updateBadges();
 
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 </body>
 </html>"""
+
+
+TRANSLATE_CACHE = Path(__file__).parent / "translations.json"
+
+
+def is_ru(text):
+    return bool(re.search(r"[А-Яа-яЁё]", text))
+
+
+def translate_texts(texts):
+    """Перевод через MyMemory (бесплатно, без ключа). Результаты кэшируем; ошибки и лимит не кэшируем."""
+    cache = json.loads(TRANSLATE_CACHE.read_text(encoding="utf-8")) if TRANSLATE_CACHE.exists() else {}
+    for text in dict.fromkeys(t for t in texts if t):
+        if text in cache or is_ru(text):
+            continue
+        try:
+            resp = requests.get("https://api.mymemory.translated.net/get", headers=HEADERS, timeout=10,
+                                params={"q": text, "langpair": "en|ru"})
+            data = resp.json()
+        except (requests.RequestException, ValueError):
+            break
+        out = data.get("responseData", {}).get("translatedText", "")
+        if data.get("responseStatus") == 200 and out and "MYMEMORY" not in out.upper():
+            cache[text] = html.unescape(out)
+    TRANSLATE_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    return cache
+
+
+def translate_articles(articles):
+    cache = translate_texts([a["title"] for a in articles] + [p for a in articles for p in a["summary"]])
+    for a in articles:
+        a["title"] = cache.get(a["title"], a["title"])
+        a["summary"] = [cache.get(p, p) for p in a["summary"]]
+    return articles
 
 
 def og_image(url):
@@ -904,6 +955,9 @@ def fill_images(articles):
         missing = [a for a in articles if not a.get("image")]
         for a, img in zip(missing, ex.map(lambda a: wiki_image(a.get("image_query") or a["title"]), missing)):
             a["image"] = img
+        missing = [a for a in articles if not a.get("image")]
+        for a, img in zip(missing, ex.map(lambda a: wiki_image(a["category"]), missing)):
+            a["image"] = img
     print(f"Картинки без фото: {sum(1 for a in articles if not a.get('image'))} из {len(articles)}")
     return articles
 
@@ -925,6 +979,8 @@ def main():
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
             articles, fallback = demo_pick(candidates), True
     print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}")
+    if fallback:
+        articles = translate_articles(articles)
     articles = fill_images(articles)
 
     history = load_history()
