@@ -117,10 +117,10 @@ CATEGORIES = {
             ("Variety", "https://variety.com/feed/", "premiere"),
             ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
             ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
-            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote("премьера фильма") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote("премьера сериала") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Movie premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote("movie premiere in theaters") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
-            ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new series premiere streaming") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" фильма') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" сериала') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"premieres on" series') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Музыка": {
@@ -133,10 +133,8 @@ CATEGORIES = {
             ("Consequence", "https://consequence.net/feed/", "music_release"),
             ("Billboard", "https://www.billboard.com/feed/", "music_release"),
             ("NME", "https://www.nme.com/news/music/feed", "music_release"),
-            ("Новые альбомы", "https://news.google.com/rss/search?q=" + urllib.parse.quote("вышел новый альбом") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Новые синглы", "https://news.google.com/rss/search?q=" + urllib.parse.quote("новый сингл вышел") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("New albums", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new album out now") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
-            ("New singles", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new single released") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("New albums", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new album" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("New singles", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new single" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Ютуб": {
@@ -356,6 +354,8 @@ def ask_gemini(candidates):
   "title": "заголовок на русском, до 110 символов",
   "summary": ["тезис 1: суть события", "тезис 2: цифры или почему это важно", "тезис 3, если нужен"],
   "url": "ссылка ровно из поля link исходных данных",
+  "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или "
+                 "фильма, город или страна, либо общее понятие, если конкретного объекта нет",
   "importance": число от 1 до 10, насколько событие важно в мировом масштабе}}
 
 Кандидаты по категориям: {json.dumps(candidates, ensure_ascii=False)}"""
@@ -386,6 +386,7 @@ def validate(articles, candidates):
         a["importance"] = int(a.get("importance") or 5)
         a["time"] = times.get(a["url"], "")
         a["image"] = images.get(a["url"], "")
+        a["image_query"] = str(a.get("image_query") or a["title"])[:80]
         good.append(a)
     return good
 
@@ -393,7 +394,7 @@ def validate(articles, candidates):
 def demo_pick(candidates):
     return [{"category": cat, "source": it["source"], "title": it["title"],
              "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5,
-             "time": it.get("time", ""), "image": it.get("image", "")}
+             "time": it.get("time", ""), "image": it.get("image", ""), "image_query": it["title"][:80]}
             for cat, items in candidates.items() for it in items[:PER_CATEGORY]]
 
 
@@ -487,7 +488,7 @@ def card(a, i=0):
     photo = (f'<img class="photo" src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
              if a.get("image") else "")
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" style="--i:{i};{card_style(a['url'])}">
+      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" style="--i:{i};{card_style(a['url'])}">
         {photo}
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
@@ -542,7 +543,7 @@ def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (
 def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
-        f'{" <i>⚡</i>" if c == "Хайп" else ""}</button>'
+        f'{" <i>⚡</i>" if c == "Хайп" else ""}<span class="badge" hidden></span></button>'
         for i, c in enumerate(CATEGORIES))
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
     logo_src = asset_uri("logo-icon.png", "image/png")
@@ -566,11 +567,11 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
-      <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
+      <div class="widget widget-temp"><strong>{esc(w['temp'])}</strong><span class="unit"><b>°C</b><small>в Новосибирске</small></span></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     y_title = f"Вчера, {yesterday.day} {MONTHS_RU[yesterday.month - 1]}"
-    body = (section("Сегодня", today_articles)
+    body = (section("Сегодня", today_articles, cls="day today")
             + section(y_title, yesterday_articles)
             + section("Главное за месяц", month, cls="month"))
 
@@ -621,6 +622,16 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
+  .widget-temp {{ align-items: center; gap: 10px; padding: 22px 44px; }}
+  .widget-temp strong {{ font-size: 56px; font-weight: 800; line-height: 1; }}
+  .widget-temp .unit {{ display: flex; flex-direction: column; align-items: flex-start; margin-top: 4px; }}
+  .widget-temp .unit b {{ font-size: 20px; font-weight: 600; line-height: 1; }}
+  .widget-temp .unit small {{ font-size: 11px; font-weight: 500; line-height: 1.2; margin-top: 4px; white-space: nowrap; }}
+  .chip {{ position: relative; }}
+  .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
+           border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
+           text-align: center; box-sizing: border-box; }}
+  .badge[hidden] {{ display: none; }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
@@ -802,10 +813,99 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     playIn();
   }});
 
+  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 5 секунд.
+  // Прочитанные ссылки запоминаем в localStorage, чтобы перезагрузка страницы не возвращала счётчики.
+  const SEEN_KEY = 'snews-seen';
+  const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
+  const dwell = new Map();
+
+  function saveSeen() {{
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-1000)));
+  }}
+
+  function updateBadges() {{
+    const unseen = {{}};
+    document.querySelectorAll('section.today .card').forEach(card => {{
+      if (seen.has(card.dataset.url)) return;
+      (unseen[card.dataset.category] ||= new Set()).add(card.dataset.url);
+    }});
+    chips.forEach(chip => {{
+      const n = unseen[chip.dataset.cat]?.size || 0;
+      const badge = chip.querySelector('.badge');
+      badge.hidden = n === 0;
+      badge.textContent = n;
+    }});
+  }}
+
+  const viewObserver = new IntersectionObserver(entries => {{
+    entries.forEach(e => {{
+      const url = e.target.dataset.url;
+      if (seen.has(url)) return;
+      if (e.isIntersecting) {{
+        if (!dwell.has(url)) dwell.set(url, setTimeout(() => {{
+          dwell.delete(url);
+          seen.add(url);
+          saveSeen();
+          updateBadges();
+        }}, 5000));
+      }} else {{
+        clearTimeout(dwell.get(url));
+        dwell.delete(url);
+      }}
+    }});
+  }}, {{ threshold: 0.5 }});
+
+  document.querySelectorAll('section.today .card').forEach(card => viewObserver.observe(card));
+  updateBadges();
+
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 </body>
 </html>"""
+
+
+def og_image(url):
+    """Картинка статьи: og:image со страницы публикации."""
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=8)
+        resp.raise_for_status()
+    except requests.RequestException:
+        return ""
+    page = resp.text[:300000]
+    m = (re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', page)
+         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page))
+    img = html.unescape(m.group(1)) if m else ""
+    return img if img.startswith("http") else ""
+
+
+def wiki_image(query):
+    """Картинка по смыслу: главное изображение статьи Википедии по запросу (ru, затем en)."""
+    for host in ("ru", "en"):
+        try:
+            resp = requests.get(f"https://{host}.wikipedia.org/w/api.php", headers=HEADERS, timeout=8, params={
+                "action": "query", "generator": "search", "gsrsearch": query, "gsrlimit": 1,
+                "prop": "pageimages", "piprop": "thumbnail", "pithumbsize": 800, "format": "json"})
+            pages = resp.json().get("query", {}).get("pages", {})
+        except (requests.RequestException, ValueError):
+            continue
+        for page in pages.values():
+            src = page.get("thumbnail", {}).get("source", "")
+            if src.startswith("http"):
+                return src
+    return ""
+
+
+def fill_images(articles):
+    """Для карточек без картинки: сначала со страницы статьи, потом по image_query через Википедию."""
+    with ThreadPoolExecutor(8) as ex:
+        missing = [a for a in articles if not a.get("image")]
+        for a, img in zip(missing, ex.map(lambda a: og_image(a["url"]), missing)):
+            a["image"] = img
+        missing = [a for a in articles if not a.get("image")]
+        for a, img in zip(missing, ex.map(lambda a: wiki_image(a.get("image_query") or a["title"]), missing)):
+            a["image"] = img
+    print(f"Картинки без фото: {sum(1 for a in articles if not a.get('image'))} из {len(articles)}")
+    return articles
 
 
 def main():
@@ -825,6 +925,7 @@ def main():
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
             articles, fallback = demo_pick(candidates), True
     print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}")
+    articles = fill_images(articles)
 
     history = load_history()
     if not fallback:
