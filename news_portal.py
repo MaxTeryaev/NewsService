@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -107,6 +108,7 @@ CATEGORIES = {
         ],
     },
     "Кино": {
+        "hours": 72,
         "brief": ("Только премьеры фильмов и сериалов: вышли в кинотеатрах, на стриминге, вышел новый сезон или "
                   "серия. Не брать анонсы, кастинг, трейлеры, тизеры, слухи, продления, интервью и кассовые сборы."),
         "feeds": [
@@ -115,9 +117,14 @@ CATEGORIES = {
             ("Variety", "https://variety.com/feed/", "premiere"),
             ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
             ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
+            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote("премьера фильма") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote("премьера сериала") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Movie premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote("movie premiere in theaters") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new series premiere streaming") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Музыка": {
+        "hours": 72,
         "brief": ("Только новые музыкальные релизы, которые уже можно послушать: альбомы, синглы, EP, вышедшие "
                   "сегодня или недавно. Не брать анонсы, гастроли, интервью, концерты, билеты и обзоры без релиза."),
         "feeds": [
@@ -126,6 +133,32 @@ CATEGORIES = {
             ("Consequence", "https://consequence.net/feed/", "music_release"),
             ("Billboard", "https://www.billboard.com/feed/", "music_release"),
             ("NME", "https://www.nme.com/news/music/feed", "music_release"),
+            ("Новые альбомы", "https://news.google.com/rss/search?q=" + urllib.parse.quote("вышел новый альбом") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Новые синглы", "https://news.google.com/rss/search?q=" + urllib.parse.quote("новый сингл вышел") + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("New albums", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new album out now") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("New singles", "https://news.google.com/rss/search?q=" + urllib.parse.quote("new single released") + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+        ],
+    },
+    "Ютуб": {
+        "hours": 168,
+        "brief": ("Главные новости о блогерах: их новые видео и треки, а также события из жизни — проекты, скандалы, "
+                  "суды, переезды, семья, бизнес, болезни. Не брать рекламу, сплетни без подтверждения и мелочи."),
+        "feeds": [
+            ("Exile", "https://news.google.com/rss/search?q=Exile%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80+when:7d&hl=ru&gl=RU&ceid=RU:ru", "exile|экзайл"),
+            ("Парадеевич", "https://news.google.com/rss/search?q=%D0%9F%D0%B0%D1%80%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%D0%B8%D1%87+when:7d&hl=ru&gl=RU&ceid=RU:ru", "парадеевич"),
+            ("Лёша Кореш", "https://news.google.com/rss/search?q=%D0%9B%D1%91%D1%88%D0%B0%20%D0%9A%D0%BE%D1%80%D0%B5%D1%88+when:7d&hl=ru&gl=RU&ceid=RU:ru", "кореш"),
+            ("Wylsacom", "https://news.google.com/rss/search?q=Wylsacom+when:7d&hl=ru&gl=RU&ceid=RU:ru", "wylsa|вилсаком|вильсаком"),
+            ("Амиран Сардаров", "https://news.google.com/rss/search?q=%D0%90%D0%BC%D0%B8%D1%80%D0%B0%D0%BD%20%D0%A1%D0%B0%D1%80%D0%B4%D0%B0%D1%80%D0%BE%D0%B2+when:7d&hl=ru&gl=RU&ceid=RU:ru", "сардаров"),
+            ("Ксения Собчак", "https://news.google.com/rss/search?q=%D0%9A%D1%81%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A1%D0%BE%D0%B1%D1%87%D0%B0%D0%BA+when:7d&hl=ru&gl=RU&ceid=RU:ru", "собчак"),
+            ("Александр Купный", "https://news.google.com/rss/search?q=%D0%9A%D1%83%D0%BF%D0%BD%D1%8B%D0%B9+when:7d&hl=ru&gl=RU&ceid=RU:ru", "купн"),
+            ("Itpedia", "https://news.google.com/rss/search?q=Itpedia+when:7d&hl=ru&gl=RU&ceid=RU:ru", "itpedia|итпедия"),
+            ("FaZe Clan", "https://news.google.com/rss/search?q=FaZe%20Clan+when:7d&hl=ru&gl=RU&ceid=RU:ru", "faze"),
+            ("Дмитрий Симонов", "https://news.google.com/rss/search?q=%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9%20%D0%A1%D0%B8%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2+when:7d&hl=ru&gl=RU&ceid=RU:ru", "симонов"),
+            ("Юрий Хованский", "https://news.google.com/rss/search?q=%D0%AE%D1%80%D0%B8%D0%B9%20%D0%A5%D0%BE%D0%B2%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9+when:7d&hl=ru&gl=RU&ceid=RU:ru", "хованск"),
+            ("Бустер", "https://news.google.com/rss/search?q=%D0%91%D1%83%D1%81%D1%82%D0%B5%D1%80%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80+when:7d&hl=ru&gl=RU&ceid=RU:ru", "бустер"),
+            ("Андрей Кокошка", "https://news.google.com/rss/search?q=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%BE%D0%BA%D0%BE%D1%88%D0%BA%D0%B0+when:7d&hl=ru&gl=RU&ceid=RU:ru", "кокошк"),
+            ("Вдудь", "https://news.google.com/rss/search?q=%D0%92%D0%B4%D1%83%D0%B4%D1%8C+when:7d&hl=ru&gl=RU&ceid=RU:ru", "вдуд"),
+            ("Моргенштерн", "https://news.google.com/rss/search?q=%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD+when:7d&hl=ru&gl=RU&ceid=RU:ru", "моргенштерн"),
         ],
     },
     "Хайп": {
@@ -190,7 +223,7 @@ def entry_image(e):
     return html.unescape(m.group(1)) if m else ""
 
 
-def fetch_rss(source, url, kw):
+def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
@@ -198,8 +231,8 @@ def fetch_rss(source, url, kw):
         print(f"  ! {source}: {e}", file=sys.stderr)
         return []
     feed = feedparser.parse(resp.content)
-    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=MAX_AGE_HOURS)
-    pattern = re.compile(KEYWORDS[kw], re.I) if kw else None
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=max_age_hours)
+    pattern = re.compile(KEYWORDS.get(kw, kw), re.I) if kw else None
     items = []
     for e in feed.entries:
         stamp = e.get("published_parsed") or e.get("updated_parsed")
@@ -250,7 +283,8 @@ def collect():
 
     def run(job):
         cat, src, url, kw = job
-        items = fetch_telegram(src, url[3:]) if url.startswith("tg:") else fetch_rss(src, url, kw)
+        hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
+        items = fetch_telegram(src, url[3:]) if url.startswith("tg:") else fetch_rss(src, url, kw, hours)
         return cat, items
 
     result = {cat: [] for cat in CATEGORIES}
@@ -601,7 +635,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   /* Фон: статичный градиент, фото статьи 20 %, анимированное зерно поверх */
   .card > * {{ position: relative; z-index: 1; }}
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-                   opacity: .2; z-index: 0; pointer-events: none; border-radius: inherit; }}
+                   opacity: .4; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
     mix-blend-mode: overlay; border-radius: inherit;
