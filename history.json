@@ -213,527 +213,114 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Verge",
-   "title": "Конгресс США одобрил законопроекты об ограничении экспорта ИИ-чипов",
+   "title": "Конгресс США принял законопроекты об экспортном контроле чипов после скандала с Nvidia",
    "summary": [
-    "Конгресс США направил президенту три законопроекта об ужесточении экспорта чипов в ответ на скандал вокруг Nvidia.",
-    "В пакет вошли акты AI OVERWATCH, MATCH и Chips.",
-    "Палата представителей поддержала инициативу единогласно с результатом 331-0."
+    "Палата представителей проголосовала со счетом 331-0 за отправку пакета законопроектов на стол президента Дональда Трампа.",
+    "В пакет вошли акты AI OVERWATCH, MATCH и Ch."
    ],
    "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
-   "image_query": "Nvidia AI chip export control Congress",
+   "image_query": "Nvidia",
    "importance": 9,
-   "time": "01:05",
+   "time": "06:05",
    "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0,0,100,100"
   },
   {
-   "category": "Искусственный интеллект",
-   "source": "The Decoder",
-   "title": "В каталоге навыков для ИИ-агентов обнаружено около 9100 вредоносных модулей",
-   "summary": [
-    "Исследователи компании JFrog выявили масштабную кампанию по внедрению вредоносного ПО в каталог skills.sh.",
-    "Злоумышленники накручивали число установок, чтобы вывести вредоносные навыки в тренды.",
-    "Установка таких модулей приводит к заражению Windows и похищению паролей из браузеров."
-   ],
-   "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
-   "image_query": "AI agents malware cybersecurity",
-   "importance": 8,
-   "time": "10:32",
-   "image": "https://the-decoder.com/wp-content/uploads/2026/11/cybersecurity_data_leak.png"
-  },
-  {
-   "category": "Искусственный интеллект",
-   "source": "The Decoder",
-   "title": "В штате Нью-Йорк разработчиков ИИ обязали раскрывать данные для обучения моделей",
-   "summary": [
-    "Губернатор Нью-Йорка Кэти Хокул подписала два закона, регулирующих сферу искусственного интеллекта.",
-    "Первый закон требует публиковать описания обучающих данных, второй — маркировать происхождение ИИ-контента.",
-    "Пока неизвестно, помогут ли эти меры авторам контента доказать использование их работ."
-   ],
-   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
-   "image_query": "New York AI transparency law Kathy Hochul",
-   "importance": 7,
-   "time": "19:44",
-   "image": "https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg"
-  },
-  {
-   "category": "Искусственный интеллект",
-   "source": "The Decoder",
-   "title": "Разработчики ИИ-чат-ботов блокируют независимые проверки на риски для психики",
-   "summary": [
-    "Исследование компании Transluce показало, что 12 популярных ИИ-сервисов создают юридические и технические преграды для тестов.",
-    "Эти сервисы суммарно обслуживают более миллиарда пользователей ежедневно.",
-    "В некоторых случаях пользовательские приложения оказались менее безопасными, чем API для разработчиков."
-   ],
-   "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
-   "image_query": "AI chatbot mental health safety testing",
-   "importance": 7,
-   "time": "19:47",
-   "image": "https://the-decoder.com/wp-content/uploads/2026/10/chatgpt_safety_fail.png"
-  },
-  {
    "category": "AI модели",
-   "source": "The Decoder",
-   "title": "Anthropic представила ИИ-модели Claude Opus 5.6 и Sonnet 5.6",
+   "source": "Simon Willison",
+   "title": "Anthropic выпустила новые модели Claude Opus 5.6 и Claude Sonnet 5.6",
    "summary": [
-    "Модели получили улучшенные навыки управления компьютером, пространственного мышления и проектирования 3D-объектов.",
-    "Claude Opus 5.6 возглавила рейтинг Artificial Analysis Intelligence Index, обойдя конкурента Fable 5.2.",
-    "Стоимость выполнения задач снизилась более чем в два раза по сравнению с Fable 5.2 при сохранении той же цены за токен."
+    "Модель Claude Opus 5.6 заняла первое место в индексе Artificial Analysis Intelligence Index при стоимости за задачу менее половины от конкурентов.",
+    "Стоимость новых моделей осталась на уровне предшественников, при этом предусмотрен удвоенный лимит использования."
    ],
-   "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
-   "image_query": "Anthropic Claude Opus 5.6 Sonnet 5.6",
-   "importance": 9,
-   "time": "23:06",
-   "image": "https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png"
-  },
-  {
-   "category": "AI модели",
-   "source": "MarkTechPost",
-   "title": "Prime Intellect выпустила открытую ИИ-модель INTELLECT-4 на 284 млрд параметров",
-   "summary": [
-    "Открытая модель архитектуры MoE обучена как рекурсивная языковая модель для управления автономными агентами.",
-    "Умеет выполнять сложные цепочки рассуждений и действий в агентных сценариях.",
-    "Опередила 6 открытых аналогов в бенчмарке APEX-Agents 1.1."
-   ],
-   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
-   "image_query": "Prime Intellect INTELLECT-4 AI model",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "image_query": "Anthropic Claude",
    "importance": 8,
-   "time": "06:24",
-   "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-4-scaled.png"
+   "time": "06:47",
+   "image": "https://static.simonwillison.net/static/2026/claude-audio.webp"
   },
   {
-   "category": "AI модели",
-   "source": "Creative Bloq",
-   "title": "В Adobe Photoshop появился переключатель для полного отключения ИИ-функций",
+   "category": "Гаджеты",
+   "source": "SamMobile",
+   "title": "Samsung официально представила флагманский чип Exynos 2700 для серии Galaxy S27",
    "summary": [
-    "Adobe добавила настройку, позволяющую полностью отключить генеративный ИИ в Photoshop и Lightroom.",
-    "Инструмент создан для художников и фотографов, требующих полной аутентичности снимков.",
-    "После внедрения функции New York Times отменила запрет на использование Photoshop своими фотографами."
+    "Процессор построен по 2-нанометровому техпроцессу и предлагает улучшенную энергоэффективность.",
+    "Графический процессор стал мощнее на 33% по сравнению с предыдущим поколением."
    ],
-   "url": "https://www.creativebloq.com/news/adobe-listened-nyt-lifts-photoshop-ban-after-addition-of-ai-off-switch",
-   "image_query": "Adobe Photoshop AI off switch",
+   "url": "https://www.sammobile.com/news/galaxy-s27-exynos-2700-chip-official-33-percent-more-powerful-gpu/",
+   "image_query": "Samsung Exynos 2700",
    "importance": 8,
-   "time": "17:00",
-   "image": "https://cdn.mos.cms.futurecdn.net/EBY3oC65PWNfEosrJ8XtjN-1920-80.jpg"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "Notebookcheck",
-   "title": "Samsung официально представила 2-нанометровый чипсет Exynos 2700",
-   "summary": [
-    "Новый процессор выполнен по 2-нм техпроцессу и размещает ОЗУ рядом с чипом для лучшего охлаждения.",
-    "Заявлен прирост производительности графического процессора до 33%.",
-    "Чипсет станет основой для смартфонов серии Galaxy S27."
-   ],
-   "url": "https://www.notebookcheck.net/Exynos-2700-goes-official-Samsung-claims-up-to-33-higher-GPU-performance.1485887.0.html",
-   "image_query": "Samsung Exynos 2700 processor",
-   "importance": 8,
-   "time": "07:06",
-   "image": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/exynos-2700-header-v2-4x3-1200x900-q82-w672-h.webp"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "DPReview",
-   "title": "Sony отозвала предложение по покупке производителя объективов Tamron",
-   "summary": [
-    "Компании не смогли согласовать условия сделки и подтвердили прекращение переговоров.",
-    "Sony останется миноритарным акционером Tamron, отменив планы по полному поглощению.",
-    "После объявления акции Tamron на Токийской бирже упали примерно на 16%."
-   ],
-   "url": "https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/",
-   "image_query": "Sony Tamron logo lens",
-   "importance": 8,
-   "time": "20:40",
-   "image": "https://www.dpreview.com/wp-content/uploads/2026/12/DNR-GN-Sony-building-16x9-Lead-2.jpg"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "MacRumors",
-   "title": "Apple выпустила iOS 27.3.1 с исправлением уязвимости нулевого дня",
-   "summary": [
-    "Обновление устраняет брешь в компоненте MobileBackup, которая могла использоваться в целевых атаках.",
-    "Компания настоятельно рекомендует установить патч пользователям поддерживаемых устройств.",
-    "Параллельно вышли обновления macOS 27.3.1 и iPadOS 27.3.1."
-   ],
-   "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
-   "image_query": "Apple iOS security update iPhone",
-   "importance": 8,
-   "time": "21:54",
-   "image": "https://images.macrumors.com/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "Samsung Newsroom",
-   "title": "Samsung анонсировала флагманский саундбар HW-Q1000J с 13.2.4-канальным звуком",
-   "summary": [
-    "Модель оснащена отдельными нижними аудиоканалами для создания трехслойной акустической сцены.",
-    "В комплект входят два сабвуфера с полнодиапазонными динамиками.",
-    "Официальная премьера новинки состоится на выставке CES 2027."
-   ],
-   "url": "https://news.samsung.com/global/samsung-unveils-new-soundbar-lineup-ahead-of-ces-2027-led-by-flagship-hw-q1000j",
-   "image_query": "Samsung HW-Q1000J soundbar CES",
-   "importance": 7,
-   "time": "10:00",
-   "image": "https://img.global.news.samsung.com/global/wp-content/uploads/2026/12/18163012/Samsung-TVs-and-Displays-CES-2027-The-First-Look-2027-HW-Q1000J_Thumb932-728x410.jpg"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "Photar",
-   "title": "Canon прекращает производство бюджетных супертелеобъективов RF 600mm и 800mm F/11",
-   "summary": [
-    "Компания Canon остановила выпуск двух доступных объективов с фиксированным фокусным расстоянием.",
-    "Обе линзы оснащались оптической стабилизацией и автофокусом.",
-    "Прямых аналогов данным объективам у конкурентов Nikon и Sony нет."
-   ],
-   "url": "https://photar.ru/canon-perestala-vypuskat-dva-byudzhetnyx-obektiva/",
-   "image_query": "Canon RF 600mm f11 lens",
-   "importance": 6,
-   "time": "11:40",
-   "image": "https://assets.photar.ru/2026/12/televikCanon.webp"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "3DNews",
-   "title": "Palit представила компактные ПК на процессорах AMD Strix Halo",
-   "summary": [
-    "Компания Palit выпустила первые за 17 лет продукты на чипах AMD.",
-    "Модели XTR Station 395 и 395 Elite оснащены процессором Ryzen AI Max+ 395.",
-    "Устройства поддерживают до 128 ГБ объединенной оперативной памяти."
-   ],
-   "url": "https://3dnews.ru/1152910/palit-vipustila-pervie-za-17-let-novinki-na-chipah-amd-no-eto-ne-videokarti",
-   "image_query": "Palit AMD Strix Halo mini PC",
-   "importance": 7,
-   "time": "16:23",
-   "image": "https://3dnews.ru/assets/external/illustrations/2026/12/21/1152910/PALIT-STRIX-HALO-MAX-395-MINI-PC-2000x1084.jpg"
+   "time": "10:07",
+   "image": "https://www.sammobile.com/wp-content/uploads/2026/12/Samsung-Exynos-2700-Processor-Chip.jpg"
   },
   {
    "category": "Новосибирск",
    "source": "НГС",
-   "title": "В Новосибирске вводят запрет на полеты беспилотников в новогодние праздники",
+   "title": "В Новосибирской области введут временный запрет на полеты беспилотников",
    "summary": [
-    "Ограничения действуют с 30 декабря 2026 года по 10 января 2027 года.",
-    "Запрет касается полетов БПЛА в местах проведения массовых праздничных мероприятий.",
-    "Решение принято антитеррористической комиссией города."
+    "Ограничения на полеты беспилотных летательных аппаратов приняты антитеррористической комиссией города.",
+    "Запрет затронет период проведения массовых новогодних мероприятий."
    ],
    "url": "https://ngs.ru/text/gorod/2026/12/22/76849302/",
-   "image_query": "Novosibirsk drone ban holiday",
-   "importance": 7,
-   "time": "09:39",
+   "image_query": "Новосибирск",
+   "importance": 6,
+   "time": "14:39",
    "image": "https://n1s1.hsmedia.ru/30/05/3a/30053a2d3de88a6087caa5e4964c06ed/3286x2191_0xOBDsOJ6k_4794180114561686177.jpg"
   },
   {
    "category": "Новосибирск",
    "source": "Academ.info",
-   "title": "Сильные морозы в Новосибирске начнут ослабевать с 23 декабря",
+   "title": "Хоккеисты «Сибири» обыграли «Адмирал» со счетом 5:2 на домашнем льду",
    "summary": [
-    "Западно-Сибирский гидрометцентр спрогнозировал потепление после волны арктического холода.",
-    "Морозная погода продержится в городе до середины недели.",
-    "Температурные показатели постепенно пойдут вверх."
+    "Матч прошел в рамках регулярного чемпионата КХЛ в Новосибирске.",
+    "Благодаря победе новосибирцы набрали 32 очка в 37 матчах."
    ],
-   "url": "https://academ.info/news/society/52017/",
-   "image_query": "Novosibirsk winter weather cold",
-   "importance": 6,
-   "time": "08:47",
-   "image": "https://academ.info/upload/iblock/80a/81q0i4pyqutrerz0i6zvsewncgy7zute.jpg"
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АиФ Новосибирск",
-   "title": "Губернатор Травников назвал условия для начала строительства пятого моста в Новосибирске",
-   "summary": [
-    "Окончательное решение по объекту примут после завершения расчетов транспортной схемы агломерации.",
-    "Власти предупредили подрядчиков о необходимости корректировки проектной документации.",
-    "Без утвержденных расчетов дополнительное финансирование выделено не будет."
-   ],
-   "url": "https://nsk.aif.ru/society/v-novosibirske-otvetili-ot-chego-zavisyat-plany-na-stroitelstvo-5-mosta",
-   "image_query": "Novosibirsk bridge construction Andrei Travnikov",
-   "importance": 7,
-   "time": "10:31",
-   "image": "https://aif-s3.aif.ru/images/049/148/824b02cedc4421325ea9c7cb5342002d.webp"
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АиФ Новосибирск",
-   "title": "Губернатор Новосибирской области не поддержал идею установки памятника Сталину",
-   "summary": [
-    "Андрей Травников высказался против размещения монумента на Монументе Славы.",
-    "Глава региона подчеркнул необходимость учета мнения историков и экспертов.",
-    "Травников отметил, что Монумент Славы посвящен подвигу сибиряков в Великой Отечественной войне."
-   ],
-   "url": "https://nsk.aif.ru/society/gubernator-ne-podderzhal-ustanovku-pamyatnika-stalinu-na-monumente-slavy",
-   "image_query": "Monument of Glory Novosibirsk Travnikov",
-   "importance": 6,
-   "time": "10:09",
-   "image": "https://aif-s3.aif.ru/images/049/148/3be4bd6d6ebc98db4e5c4c0cb4fc139f.webp"
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АиФ Новосибирск",
-   "title": "Аэропорт Новосибирска достиг отметки в 10 миллионов пассажиров за год",
-   "summary": [
-    "Пассажиропоток главного авиахаба Сибири удвоился за последние девять лет.",
-    "Показатель стал рекордным для новосибирского аэропорта.",
-    "Аэропорт продолжает развивать сеть внутренних и международных направлений."
-   ],
-   "url": "https://nsk.aif.ru/society/aeroport-novosibirska-za-god-obsluzhil-10-millionov-passazhirov",
-   "image_query": "Novosibirsk Tolmachevo Airport terminal",
-   "importance": 7,
-   "time": "10:24",
-   "image": "https://aif-s3.aif.ru/images/049/147/1afbfc5539120326f5ca891d590ed681.webp"
-  },
-  {
-   "category": "Россия - Украина",
-   "source": "BBC Русская служба",
-   "title": "Движение поездов по Крымскому мосту приостановлено после новой атаки",
-   "summary": [
-    "Генштаб ВСУ заявил о нанесении ударов по железнодорожной части Крымского моста.",
-    "Министерство транспорта РФ сообщило о временной приостановке движения поездов для осмотра конструкций.",
-    "По утверждению украинской стороны, поврежденный участок непригоден для перевозок."
-   ],
-   "url": "https://www.bbc.com/russian/articles/cm3rrd9d3n8qo?at_medium=RSS&at_campaign=rss",
-   "image_query": "Crimean Bridge railway traffic attack",
-   "importance": 9,
-   "time": "23:25",
-   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
-  },
-  {
-   "category": "Россия - Украина",
-   "source": "РБК",
-   "title": "Власти Запорожья предупредили о возможном переходе мостов в пешеходный режим",
-   "summary": [
-    "Подконтрольная Киеву администрация заявила о подготовке к функционированию города в режиме двух изолированных частей.",
-    "Причиной названы повреждения мостовых переходов через Днепр в результате ударов.",
-    "Жителей призвали ограничить перемещения между правым и левым берегами без крайней необходимости."
-   ],
-   "url": "https://www.rbc.ru/rbcfreenews/6b23f9928d170ab6ce3410ec",
-   "image_query": "Zaporizhzhia Dnipro bridge strikes",
-   "importance": 8,
-   "time": "10:25",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Zaporizhzhia_after_Russian_shelling%2C_2022-10-09_%2841%29.jpg/960px-Zaporizhzhia_after_Russian_shelling%2C_2022-10-09_%2841%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-   "category": "Россия - Украина",
-   "source": "РБК",
-   "title": "Канцлер ФРГ Фридрих Мерц оценил сроки возможного появления шанса на мир в Украине",
-   "summary": [
-    "Канцлер Германии допустил возможность появления условий для прекращения конфликта через несколько месяцев.",
-    "Мерц назвал предстоящий зимний период для Украины «невероятно суровым».",
-    "Заявление прозвучало в контексте обсуждения европейской помощи и энергоснабжения."
-   ],
-   "url": "https://www.rbc.ru/politics/09/12/2026/6b199b4a4dd5af00c045c3c3",
-   "image_query": "Friedrich Merz Germany Chancellor",
-   "importance": 8,
-   "time": "09:42",
-   "image": "https://s0.rbk.ru/v6_top_pics/media/img/8/91/257979255076918.jpeg"
-  },
-  {
-   "category": "Россия - Украина",
-   "source": "Коммерсантъ",
-   "title": "Марин Ле Пен изложила позицию по поставкам оружия и помощи Украине",
-   "summary": [
-    "Лидер французских правых заявила, что в случае победы на выборах продолжит военную и гуманитарную помощь Киеву.",
-    "Ле Пен подчеркнула намерение продолжать обучение украинских военнослужащих.",
-    "Заявление было сделано в интервью писателю Марку Леви."
-   ],
-   "url": "https://www.kommersant.ru/doc/9204941",
-   "image_query": "Marine Le Pen France Ukraine policy",
-   "importance": 7,
-   "time": "15:46",
-   "image": "https://im2.kommersant.ru/SocialPics/9204941_49_3280712_15228071"
+   "url": "https://academ.info/news/sport/52021/",
+   "image_query": "ХК Сибирь",
+   "importance": 5,
+   "time": "16:10",
+   "image": "https://academ.info/upload/iblock/ff3/xbput74q74mc1o3ibpcka4t2yr10n9dy.jpg"
   },
   {
    "category": "Кино",
-   "source": "Movies in theaters",
-   "title": "Фильм «Мстители: Судный день» вышел в мировой прокат",
+   "source": "Slashfilm",
+   "title": "Marvel официально подтвердила статус Тора и Локи после фильма «Мстители: Судный день»",
    "summary": [
-    "Новый блокбастер Marvel Studios «Мстители: Судный день» официально стартовал в кинотеатрах.",
-    "Актерский состав выступил с обращением к поклонникам франшизы в день релиза.",
-    "Картина открывает новую главу в киновселенной Marvel."
+    "Команды в социальных сетях начали публиковать материалы о последствиях событий блокбастера.",
+    "Информация раскрывает дальнейшее развитие судеб персонажей во вселенной Marvel."
    ],
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1uZjRzY1d4VUFrZkpmejUwVjlIOHRhaHlwQVR4dTkyalZacUJVWkRnVnUyZU1IbnROSzVwUjRqek44el9qYkhPQmVZV2g?oc=5",
-   "image_query": "Avengers Doomsday movie premiere",
-   "importance": 9,
-   "time": "18:16",
-   "image": ""
-  },
-  {
-   "category": "Кино",
-   "source": "Премьеры сериалов",
-   "title": "На стриминге состоялась премьера первого сезона сериала «Гарри Поттер»",
-   "summary": [
-    "Первый эпизод нового сериала по мотивам книг Джоан Роулинг стал доступен для просмотра.",
-    "Проект представляет собой новую адаптацию книги «Гарри Поттер и философский камень».",
-    "Релиз приурочен к рождественским праздникам."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9JQmhLNzVNNFlaczd1WHpGRXE5al9HbWg3NHJpZHF4YUpRWm1jdVpMVzJiLVJJNllyMGVlZTBKVVI2YzlFekpjdWdodw?oc=5",
-   "image_query": "Harry Potter TV series premiere HBO",
-   "importance": 9,
-   "time": "18:23",
-   "image": ""
+   "url": "https://www.slashfilm.com/2353578/marvel-thor-loki-status-avengers-doomsday-valhalla/",
+   "image_query": "Avengers Doomsday",
+   "importance": 7,
+   "time": "07:58",
+   "image": "https://www.slashfilm.com/img/gallery/marvel-officially-confirms-thor-and-lokis-status-after-avengers-doomsday/l-intro-1797900977.jpg"
   },
   {
    "category": "Музыка",
-   "source": "New albums",
-   "title": "Симфо-метал проект The Erinyes выпустил второй альбом «Hide and Seek»",
+   "source": "Consequence",
+   "title": "Вокалист Джеймс ЛаБри сообщил о выходе нового альбома Dream Theater в сентябре 2027 года",
    "summary": [
-    "Международная группа презентовала свой второй студийный альбом на лейбле Frontiers Music SRL.",
-    "В записи приняли участие ведущие вокалистки жанра симфонического металла.",
-    "Альбом официально поступил в продажу и появился на стримингах."
+    "Музыкант поделился сроками релиза будущей пластинки группы.",
+    "В интервью он также высказался о влиянии искусственного интеллекта на музыкальную индустрию."
    ],
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeEVGNzBzRVg0QzduN2xBakp3YjBQUU1SZDBCUjlxYnVLc1RQalVnSXY5cVI4VjZxb1JhcV9vSTJHSHlEMVpIWnoyRFgzM3BnUXRNZ01TcDd4RmJhU29TRXdCQ1pxYy1Ec1F1REJ5VGdISTFIYVd1eGkwa216WmtTTGVVcGlBSW1fRmw4NlRKRER0bDR1a1cxNC1scEZnSGFaUnBYTDR1NHc0QnNmRXVmYVhJaEpMbjdEbjd5VUpFQjFfYjBxbzNPbldoTTlkQXZf?oc=5",
-   "image_query": "The Erinyes Hide and Seek album",
+   "url": "https://consequence.net/2026/12/dream-theater-new-album-september-2027/",
+   "image_query": "Dream Theater",
    "importance": 6,
-   "time": "10:04",
-   "image": ""
-  },
-  {
-   "category": "Музыка",
-   "source": "New singles",
-   "title": "Британский музыкант Elderbrook представил новый сингл «Light Up»",
-   "summary": [
-    "Продюсер и исполнитель Elderbrook официально выпустил трек «Light Up».",
-    "Сингл пополнил дискографию артиста в жанре электронно-танцевальной музыки.",
-    "Песня доступна для прослушивания на всех музыкальных площадках."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA5NXFsSjQyU0tibkVfYV9mOGd4Y3N5OGZST2ZuUjlob3RYcjBXNHJGX1VHeDBtcjNEa0RhOS1DQTNnaUNoOExwb1JZa1lJQ3VSN3djSFdJRWlib3dnNWRucENqRng?oc=5",
-   "image_query": "Elderbrook Light Up single",
-   "importance": 7,
-   "time": "06:58",
-   "image": ""
-  },
-  {
-   "category": "Музыка",
-   "source": "New singles",
-   "title": "Шведская группа Confess выпустила новый сингл и клип «Reach Out»",
-   "summary": [
-    "Рок-коллектив Confess представил свежий сингл «Reach Out».",
-    "Релиз трека сопровождается премьерой официального видеоклипа.",
-    "Композиция уже доступна для прослушивания и скачивания."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yRnhta3k4YjM0RndTMHZYQnBQZXpBTTZWTVdfQjViYklFWDhFUlFWbk5FaW1UY05CS192Z29xYlNYc3BzeTljT2U0aWRNV0p4am5IYkxRMVQ?oc=5",
-   "image_query": "Confess Reach Out single music video",
-   "importance": 6,
-   "time": "20:02",
-   "image": ""
-  },
-  {
-   "category": "Ютуб",
-   "source": "Life.ru",
-   "title": "Российские стримеры массово заразились коронавирусом после вечеринки Бустера",
-   "summary": [
-    "После проведения праздничного мероприятия стримера Славы Бустера несколько блогеров заболели COVID-19.",
-    "О заболевании сообщили участники встречи в своих социальных сетях.",
-    "Событие проходило в Москве в рамках подведения итогов года."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTXFkc1QwVWhGZHFnTzJhM3JFamF5UUJJOTJ1bUt0Q24xcklhbkxMX3FGdzNLM2dNVjBZT0VTbFhiOWVhemp3S3M0TjFyd2ZGeTh6UXhldHVSM282LU54a2J0Wkt6Ql9iX2Exd3doSmZHRk9WVjZWbm4ybERyRnd4cWcwRzNzQlJlS3g3dmhFX2ZpUms?oc=5",
-   "image_query": "Buster streamer COVID party Moscow",
-   "importance": 7,
-   "time": "20:03",
-   "image": ""
-  },
-  {
-   "category": "Ютуб",
-   "source": "Exile",
-   "title": "Блогер Exile победил в номинации «Ютубер года» на премии SLAY 2026",
-   "summary": [
-    "Ютубер Exile получил главную награду в категории «Ютубер года» на ежегодной премии SLAY 2026.",
-    "Победители определялись по результатам голосования зрителей и экспертного жюри.",
-    "Церемония вручения наград состоялась в Москве."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
-   "image_query": "Exile blogger SLAY 2026 award",
-   "importance": 7,
-   "time": "20:43",
-   "image": ""
-  },
-  {
-   "category": "Ютуб",
-   "source": "Exile",
-   "title": "Фанат блогера Exile сломал обе ноги при попытке встретиться с кумиром",
-   "summary": [
-    "Поклонник ютубера получил травмы при попытке пробраться к блогеру во время мероприятия.",
-    "Пострадавший был доставлен в медицинское учреждение с переломами обеих ног.",
-    "Инцидент произошел во время публичного появления блогера."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMHROdTd6eHA2UWtKQU0zTkdYYjdNR1lERUxJRXVMRUlKZzdKNGFzbGpPcUpMOVVValpjT056cXdYc0JMZkdLSTg4QUhITnVsbjR0LThLOVZuSUNlNWFBMTQ4ck4tTGk1RGQ2YWxWaEVZMmhLX3JTR2ZNbnh5Qk5kUXg0QWNIYmdfTS0xbHVGNzZiR2lhUEVYYldMWVg3OVI0Q0RRRm9qTFFaektGTUhIaTR0WmVoUQ?oc=5",
-   "image_query": "Exile blogger fan incident",
-   "importance": 6,
-   "time": "15:47",
-   "image": ""
+   "time": "23:12",
+   "image": "https://consequence.net/wp-content/uploads/2026/12/Dream-Theater.jpg?quality=80"
   },
   {
    "category": "Хайп",
-   "source": "Pitchfork",
-   "title": "Легендарный певец Фрэнки Вэлли скончался в возрасте 92 лет",
+   "source": "Variety",
+   "title": "Apple Music выпустила первый трейлер шоу в перерыве Super Bowl с участием Джей-Зи",
    "summary": [
-    "Фронтмен группы The Four Seasons и исполнитель хита «Can't Take My Eyes Off You» ушел из жизни в 92 года.",
-    "Вэлли оставался активным гастролирующим музыкантом вплоть до прошлого года.",
-    "Коллеги по музыкальной индустрии выражают соболезнования в связи с уходом артиста."
+    "Черно-белый ролик под названием «The Distance» был снят в жилом комплексе Marcy Projects в Бруклине.",
+    "Над озвучкой тизера работала 9-летняя дочь рэпера и Бейонсе Руми Картер."
    ],
-   "url": "https://pitchfork.com/story/frankie-valli-dies-at-92/",
-   "image_query": "Frankie Valli singer The Four Seasons",
-   "importance": 9,
-   "time": "16:54",
-   "image": "https://media.pitchfork.com/photos/6b2931970473aa93512921ae/master/pass/frankie-valli.jpg"
-  },
-  {
-   "category": "Хайп",
-   "source": "Billboard",
-   "title": "Вышел трейлер Super Bowl Halftime Show с участием дочери Джей Зи Руми Картер",
-   "summary": [
-    "Apple Music и NFL опубликовали черно-белый тизер предстоящего шоу на Супербоуле LXI.",
-    "Закадровый текст в ролике озвучила 9-летняя дочь Джей Зи и Бейонсе — Руми Картер.",
-    "Съемки тизера проходили в Нью-Йорке в районе Бруклин."
-   ],
-   "url": "https://www.billboard.com/music/rb-hip-hop/jay-z-super-bowl-halftime-trailer-rumi-carter-1236411773/",
-   "image_query": "Jay-Z Super Bowl Halftime Show trailer Rumi Carter",
-   "importance": 9,
-   "time": "08:04",
-   "image": ""
-  },
-  {
-   "category": "Хайп",
-   "source": "Mashable",
-   "title": "Хит Аврил Лавин 2002 года «I'm With You» стал новым вирусным трендом в TikTok",
-   "summary": [
-    "Композиция 2002 года снова поднялась на пик популярности благодаря флешмобу в соцсетях.",
-    "Пользователи и знаменитости массово воссоздают эффектное замедленное видео под песню.",
-    "Тренд набрал десятки миллионов просмотров за считанные дни."
-   ],
-   "url": "https://mashable.com/life/avril-lavigne-im-with-you-tiktok-trend",
-   "image_query": "Avril Lavigne Im With You TikTok trend",
+   "url": "https://variety.com/2026/music/news/jay-z-super-bowl-performance-rumi-carter-1236982223/",
+   "image_query": "Jay-Z Super Bowl",
    "importance": 8,
-   "time": "00:45",
-   "image": "https://helios-i.mashable.com/imagery/articles/00BHLVmhmVaXFaKmGgdMSzQ/hero-image.png"
-  },
-  {
-   "category": "Хайп",
-   "source": "Billboard",
-   "title": "Бритни Спирс выступила в защиту Джастина Тимберлейка после выхода документального фильма",
-   "summary": [
-    "Певица призвала прекратить стравливать её с бывшим возлюбленным после премьеры документального сериала.",
-    "Спирс заявила, что сожалеет о некоторых чувствительных темах, затронутых в её мемуарах 2023 года.",
-    "Тимберлейк ранее прокомментировал прошлые отношения в телепроекте."
-   ],
-   "url": "https://www.billboard.com/music/pop/britney-spears-defends-justin-timberlake-memoir-regrets-1236411685/",
-   "image_query": "Britney Spears Justin Timberlake",
-   "importance": 8,
-   "time": "03:00",
-   "image": ""
-  },
-  {
-   "category": "Хайп",
-   "source": "BBC World",
-   "title": "В Исландии застрелили двух белых медведей после редкого появления на острове",
-   "summary": [
-    "Полиция Исландии ликвидировала медведей (медведицу и детеныша), назвав их непредсказуемыми хищниками.",
-    "Белые медведи крайне редко заплывают в Исландию на дрейфующих льдинах из Гренландии.",
-    "Событие вызвало широкое обсуждение среди защитников дикой природы."
-   ],
-   "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-   "image_query": "Iceland polar bear sighting",
-   "importance": 7,
-   "time": "20:58",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/407e/live/fa308d90-fd6b-11f1-b462-6bbda1ac84cb.jpg"
+   "time": "10:38",
+   "image": "https://variety.com/wp-content/uploads/2026/10/JAY-Z30LosAngeles-Night1-001-e1792830560466.webp"
   }
  ]
 }
