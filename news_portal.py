@@ -585,8 +585,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .card::before {{
     content: ""; position: absolute; inset: -35%; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(circle at var(--x1, 30%) var(--y1, 55%), color-mix(in srgb, var(--c1, #1C38D3) 85%, transparent), transparent 40%),
-      radial-gradient(circle at var(--x2, 70%) var(--y2, 75%), color-mix(in srgb, var(--c2, #2F4BE6) 70%, transparent), transparent 38%),
+      radial-gradient(circle at calc(var(--x1, 30%) + (var(--mx, 50%) - 50%) * .6) calc(var(--y1, 55%) + (var(--my, 60%) - 60%) * .6), color-mix(in srgb, var(--c1, #1C38D3) 85%, transparent), transparent 40%),
+      radial-gradient(circle at calc(var(--x2, 70%) - (var(--mx, 50%) - 50%) * .8) calc(var(--y2, 75%) - (var(--my, 60%) - 60%) * .8), color-mix(in srgb, var(--c2, #2F4BE6) 70%, transparent), transparent 38%),
       radial-gradient(circle at 60% 98%, rgba(161, 173, 242, .22), transparent 34%);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
@@ -599,8 +599,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     50%  {{ transform: translate(7%, 5%) rotate(9deg) scale(1.16); }}
     100% {{ transform: translate(-4%, 9%) rotate(-6deg) scale(1.05); }}
   }}
-  @property --mx {{ syntax: "<percentage>"; inherits: false; initial-value: 50%; }}
-  @property --my {{ syntax: "<percentage>"; inherits: false; initial-value: 60%; }}
+  @property --mx {{ syntax: "<percentage>"; inherits: true; initial-value: 50%; }}
+  @property --my {{ syntax: "<percentage>"; inherits: true; initial-value: 60%; }}
   .card {{ transition: --mx .7s ease-out, --my .7s ease-out; }}
   /* Картинка статьи: 20 % прозрачности, под синим слоем и шумом */
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
