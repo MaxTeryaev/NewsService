@@ -152,10 +152,7 @@ CATEGORIES = {
             ("Variety", "https://variety.com/feed/", "premiere"),
             ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
             ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
-            ("Премьеры фильмов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" фильма') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
-            ("Премьеры сериалов", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"состоялась премьера" сериала') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
-            ("В прокате", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"вышел в прокат" OR "стартовал прокат" OR "уже в кинотеатрах" OR "вышел на Кинопоиске" OR "вышел на Okko"') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Box office", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"box office" ("opening weekend" OR "record opening" OR "global debut")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Now streaming", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Series premieres", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"premieres on" series') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
@@ -216,7 +213,7 @@ CATEGORIES = {
         "feeds": [
             ("Google News", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", None),
             ("Google News: мир", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en", None),
-            ("Вирусное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"goes viral" OR "viral trend" OR "internet sensation" OR challenge') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Вирусное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"goes viral" OR "viral trend" OR "internet sensation"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("Биткоин", "https://news.google.com/rss/search?q=" + urllib.parse.quote('bitcoin (surges OR plunges OR "record high" OR crash)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
         ],
@@ -413,6 +410,92 @@ def collect():
                    for cat, c in CATEGORIES.items() for src, url, kw in c["feeds"]])
 
 
+ANNOUNCE_RE = re.compile(
+    r"\b(анонс\w*|состоится|состоятся|ожидается|ожидаем\w*|готовится|в январе|в феврале|в марте|в апреле|в мае|"
+    r"в июне|в июле|в августе|в сентябре|в октябре|в ноябре|в декабре|2027|будет показан\w*|выйдет|выйдут|"
+    r"трейлер\w*|тизер\w*|кастинг\w*|слух\w*|coming|upcoming|will|to premiere|set to|announc\w*|teaser|trailer|"
+    r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere|premieres? (in|on) \w+ 20\d\d)\b", re.I)
+# Эти категории не публикуют анонсы и слухи: заголовок или описание с такими словами отбрасываем.
+NO_ANNOUNCE = {"Кино", "Музыка", "Гаджеты", "Хайп"}
+
+
+# ---- проверка «по теме»: категория принимает новость, только если в тексте есть признаки нужного типа события ----
+
+# Имена из списка любимых исполнителей, включая написание латиницей и кириллицей, без учёта регистра.
+FAV_VARIANTS = {"ATL", "Моргенштерн", "Morgenshtern", "Макан", "Macan", "Years & Years", "ATNA", "Danger",
+                "Scann-Tec", "Ape Drums", "Bob Moses", "Unlike Pluto", "Gorgon City", "Stalgia", "BDY", "Rawwtekk",
+                "MARINA", "Agnes", "Moonbootica", "Tim Schaufert", "Seeb", "NEEV", "Swedish House Mafia", "ISHOME",
+                "Андрей Кокошка", "Satyr", "Flume", "Sgarz", "Mr. FijiWiji", "Keeno", "Menual", "Yan Shaim", "Plaitum"}
+GLOBAL_STARS = ["Taylor Swift", "Drake", "The Weeknd", "Billie Eilish", "Bad Bunny", "Beyoncé", "Rihanna",
+                "Ed Sheeran", "Dua Lipa", "Post Malone", "Olivia Rodrigo", "Kendrick Lamar", "Travis Scott",
+                "Ariana Grande", "Adele", "Bruno Mars", "Coldplay", "BTS"]
+MUSIC_RELEASE_RE = re.compile(r"\b(вышел|вышла|выпустил|выпустила|выпустили|выходит|новый альбом|новый сингл|новый трек|"
+                              r"new album|new single|new song|new track|new ep|new video|out now|releases?|released|"
+                              r"drops?|debuts?|дебютир\w*|релиз\w*)\b", re.I)
+MUSIC_WORK_RE = re.compile(r"(трек|track|песн|song|сингл|single|альбом|album|клип|video|ep\b)", re.I)
+MUSIC_RETRO_RE = re.compile(r"(long road|took years|that took|songs that|explained|долгий путь|история|лучш\w*|топ[- ]?\d|top \d|best|greatest|ranked|список|годы спустя|"
+                            r"years later|обзор|review|интервью|interview|scandal|скандал|вердикт|разделил)", re.I)
+HIT_RE = re.compile(r"(hot 100|billboard|чарт|chart|№ ?1|no\. ?1|number one|number 1|первое место|вирусн|viral|"
+                    r"взорвал|стриминг|stream|миллион|million|рекорд|record|\bхит|\bhit|top 10|топ-?10)", re.I)
+HYPE_VIRAL_RE = re.compile(r"(viral|вирус|\bmeme|\bмем)", re.I)
+HYPE_WORLD_RE = re.compile(r"(worldwide|millions?|billions?|миллион|миллиард|globally|global|весь мир|по всему миру|"
+                           r"across the world|tiktok|planet)", re.I)
+HYPE_RE = re.compile(r"(трлн|trillion|триллион|ice bucket|harlem|ждун|челлендж|all-time high|record high|рекорд|world record|"
+                     r"bitcoin|биткоин|olymp|олимп|world cup|чемпионат мира|pandemic|пандеми|outbreak|вспышк|"
+                     r"ice bucket|harlem|ждун|crash|обвал|surge|взлет)", re.I)
+POLITICS_RE = re.compile(r"(opposition|meloni|мелони|prime minister|премьер-министр|политик|президент|войн|war\b|sanction|санкц|parliament|парламент|оппозиц|election|выборы|"
+                         r"минист|government|правительств|трамп|trump|путин|putin|зеленск|zelensk|армия|army)", re.I)
+GADGET_PRODUCT_RE = re.compile(r"(phone|смартфон|iphone|galaxy|camera|камер|объектив|lens|ноутбук|laptop|watch|часы|"
+                               r"наушник|headphone|earbud|monitor|монитор|tablet|планшет|телевизор|\btv\b|speaker|"
+                               r"колонк|велосипед|bike|console|консол|playstation|xbox|drone|дрон|mirrorless|беззеркальн|"
+                               r"eos|nikon z|sony a)", re.I)
+GADGET_EXCLUDE_RE = re.compile(r"(чип|chip|процессор|processor|gpu|видеокарт|оперативн|\bram\b|память|firmware|прошивк|"
+                               r"обновлен|update|патч|patch|уязвим|vulnerab|security|безопасн|\bios\b|android|macos|"
+                               r"windows|подкаст|podcast|моддер|mod\b|raspberry|софт|software|приложени|app\b|подписк|"
+                               r"subscription|скидк|discount|распродаж|sale\b|сделк|deal|покупк|acquisition|buyout|"
+                               r"lawsuit|суд|выставк|ces 20|concept|концепт|ии-движок|ai engine|nvidia|intel|amd|"
+                               r"review|обзор|emulat|эмулятор|special edition|limited edition|спецсери|лимитирован|"
+                               r"collab|коллаборац|discontinu|снят\w* с производств|больше не выпуска|прекращ\w*|"
+                               r"award|награ|премия|hack\w*|взлом|save \$|save \d|sale|распрод|product of the year)", re.I)
+NSK_RE = re.compile(r"(новосибирск|академгород|\bнск\b|novosibirsk)", re.I)
+NSK_EXCLUDE_RE = re.compile(r"(куда сходить|где поесть|с детьми|детям|водител|дтп|авари|матч|хоккей|футбол|баскетбол|"
+                            r"погод|температур|цен[ыа]|коммунал|тариф|скидк|акци|аптек|пробк|нашли|задерж|мошенн|"
+                            r"синоптик|морозы|оливье|прилавк|резиденц|дед мороз|шоколад|мармелад|продлятся|"
+                            r"баннер|рекламн|мусор|снт|жалоб|прокуратур|контроля качества|атмосферн)", re.I)
+KINO_RELEASE_RE = re.compile(r"(hits theaters|hit theaters|in theaters|now streaming|streaming now|opens? (in|this)|"
+                             r"opening weekend|box office|premieres? (today|now|this)|released|out now|now available|"
+                             r"stream(s|ing) (now|today)|вышел|вышла|вышли|премьера|состоялась|в прокат|стартовал|"
+                             r"в кинотеатр|на стриминг|рекорд|сборы|выход)", re.I)
+KINO_EXCLUDE_RE = re.compile(r"(confirm\w*|officially|подтвержд|statu|rumou?r|слух|deal|сделк|interview|интервью|"
+                             r"review|обзор|scandal|скандал|sues|суд|flop|провал|casting|кастинг|trailer|трейлер|"
+                             r"announc|анонс|будет|will |set to|to premiere)", re.I)
+
+
+def on_topic(cat, *texts):
+    """Новость подходит категории по типу события. Gemini выбирает лучшие среди прошедших эту проверку."""
+    text = " ".join(t for t in texts if t)
+    if cat == "Музыка":
+        if MUSIC_RETRO_RE.search(text) or not (MUSIC_RELEASE_RE.search(text) or MUSIC_WORK_RE.search(text)):
+            return False
+        fav = any(re.search(r"(?<![\w])" + re.escape(v) + r"(?![\w])", text, re.I) for v in FAV_VARIANTS)
+        star = any(name.lower() in text.lower() for name in GLOBAL_STARS)
+        return fav or star or bool(HIT_RE.search(text))
+    if cat == "Хайп":
+        strong = bool(HYPE_RE.search(text)) or (bool(HYPE_VIRAL_RE.search(text)) and bool(HYPE_WORLD_RE.search(text)))
+        return strong and not POLITICS_RE.search(text)
+    if cat == "Гаджеты":
+        return bool(GADGET_PRODUCT_RE.search(text)) and not GADGET_EXCLUDE_RE.search(text)
+    if cat == "Новосибирск":
+        return bool(NSK_RE.search(text)) and not NSK_EXCLUDE_RE.search(text)
+    if cat == "Кино":
+        return bool(KINO_RELEASE_RE.search(text)) and not KINO_EXCLUDE_RE.search(text)
+    return True
+
+
+def is_announcement(cat, *texts):
+    return cat in NO_ANNOUNCE and bool(ANNOUNCE_RE.search(" ".join(t for t in texts if t)))
+
+
 def link_key(link):
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
 
@@ -439,7 +522,9 @@ def fresh_candidates(raw, seen, published_urls, fun_quota):
         tab = CATEGORIES[cat].get("tab")
         if tab and fun_quota <= 0:
             continue
-        items = [it for it in items if it["link"] not in published_urls and (tab or link_key(it["link"]) not in seen)]
+        items = [it for it in items if it["link"] not in published_urls and (tab or link_key(it["link"]) not in seen)
+                 and not is_announcement(cat, it["title"], it.get("desc", ""))
+                 and on_topic(cat, it["title"], it.get("desc", ""))]
         if tab:
             items = sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:FUN_CANDIDATES]
         if items:
@@ -529,6 +614,13 @@ def as_list(data):
     return [x for x in data if isinstance(x, dict)] if isinstance(data, list) else []
 
 
+# Что владелец сайта считает значимым. Общее для всех категорий и для ленты месяца.
+SIGNIFICANCE = """Что для читателя значимо (обязательно для каждой новости):
+- Читатель — человек с высоким доходом и вниманием к качеству. Ему нужно лучшее, а не новости для обывателя.
+- Значимо: редкие и крупные события мирового или городского масштаба; большие стройки и знаковые объекты; открытие и закрытие заметных ресторанов; приезд важнейших людей; серьёзные происшествия; концерты и фестивали мирового уровня; красивые, эстетичные проекты; события, которые меняют город или отрасль.
+- Не значимо: бытовые советы, погода, цены, статистика застолий, рядовые матчи, мелкие ДТП и происшествия, рекламные баннеры, локальная бытовщина, мелкие обновления и слухи.
+- Новость важна, если о ней говорят за пределами узкой темы. Если «да, интересно, но кому это важно?» — не брать."""
+
 RELIABILITY = """Правила достоверности (обязательны):
 - Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
 - Пиши только то, что сообщил источник. Если это заявление, а не установленный факт, так и напиши: «заявил», «по данным».
@@ -570,6 +662,9 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
   "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или фильма, город или страна, либо общее понятие",
   "importance": число от 1 до 10 — насколько событие значимо в своей категории для взыскательного читателя: 10 — о нём узнает весь мир (или весь город для «Новосибирска»), 8 — заметное событие, 6 — интересно, но не главное, 5 и ниже — второстепенное}}
 
+Анонс — это событие, которое ещё не произошло: «состоится», «выйдет», «в январе», «ожидается», трейлер, тизер, кастинг, слухи. Такие новости в категориях «Кино», «Музыка», «Гаджеты» и «Хайп» не брать, даже если других нет.
+{SIGNIFICANCE}
+
 Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
 Для «{FUN}» отбери ровно указанное количество, если хватает подходящих.
 Для остальных категорий строгость важнее количества: лучше ни одной новости, чем незначительная. Новости с оценкой 5 и ниже не возвращай.
@@ -592,6 +687,10 @@ def validate(articles, candidates, limit=None, limits=None):
         if cat not in CATEGORIES or not it or it.get("cat", cat) != cat or not a.get("title"):
             continue
         if it["link"] in used or count.get(cat, 0) >= (limit or (limits or {}).get(cat, PER_CATEGORY)):
+            continue
+        if is_announcement(cat, it["title"], it.get("desc", ""), a.get("title", "")):
+            continue
+        if not on_topic(cat, it["title"], it.get("desc", ""), a.get("title", ""), " ".join(a.get("summary") or [])):
             continue
         try:
             importance = int(float(a.get("importance") or 5))
@@ -734,7 +833,8 @@ def curate_month(pool, today, now, use_gemini=True):
                   "title": a["title"]} for i, a in enumerate(pool)]
         briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if not c.get("tab"))
         prompt = f"""Ты главный редактор новостного сайта для взыскательного читателя. Составь ленту «Главное за {MONTHS_NOM[today.month - 1]}»: до {MONTH_TOP} самых значимых событий месяца из списка, не больше {MONTH_PER_CATEGORY} на категорию.
-Строго соблюдай правила категорий: новость, которая им не соответствует, в ленту не попадает, даже если места остаются. Каждое событие — один раз: из повторов выбери самую полную новость.
+Строго соблюдай правила категорий: новость, которая им не соответствует, в ленту не попадает, даже если места остаются.
+{SIGNIFICANCE} Каждое событие — один раз: из повторов выбери самую полную новость.
 
 Правила категорий:
 {briefs}
@@ -1503,7 +1603,9 @@ def main():
     backfill = load_backfill(today)
 
     def plain(arts):
-        return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")]
+        return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")
+                and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+                and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
 
     # Дневные ленты: без повторов событий, свежие новости первыми.
     raw_days = [(d, plain(articles if i == 0 else history.get(d, []))) for i, d in enumerate(shown_days)]
@@ -1514,7 +1616,9 @@ def main():
         arts = sorted(clean_days[d], key=lambda a: article_dt(a, d), reverse=True)
         days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(datetime.date.fromisoformat(d))}", arts))
 
-    pool = month_pool(history if not fallback else {**history}, today, backfill)
+    pool = [a for a in month_pool(history, today, backfill)
+            if not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+            and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
     if not pool:  # пустая история (локальный просмотр): показываем то, что есть
         pool = month_pool({today.isoformat(): plain(articles)}, today)
     month = curate_month(pool, today, now, use_gemini=not fallback)
