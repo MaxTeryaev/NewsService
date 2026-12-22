@@ -354,21 +354,6 @@
    "image": "https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg"
   },
   {
-   "category": "AI модели",
-   "source": "MarkTechPost",
-   "title": "Prime Intellect выпустила открытую MoE-модель INTELLECT-4 на 284 млрд параметров",
-   "summary": [
-    "INTELLECT-4 обучена в качестве рекурсивной языковой модели с открытыми весами.",
-    "Модель опережает шесть других открытых решений в тестах APEX-Agents 1.1."
-   ],
-   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
-   "image_query": "AI server",
-   "importance": 8,
-   "time": "11:24",
-   "ts": "2026-12-21T04:24:45+00:00",
-   "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-4-scaled.png"
-  },
-  {
    "category": "Гаджеты",
    "source": "DPReview",
    "title": "Sony отозвала предложение о покупке компании Tamron",
@@ -691,51 +676,6 @@
    "image_query": "SKIF Novosibirsk synchrotron"
   },
   {
-   "category": "Музыка",
-   "source": "Pitchfork",
-   "title": "Фэй Вонг выпустила первый релиз за 23 года",
-   "summary": [
-    "Известная кантопоп-певица и звезда фильма «Чунгкингский экспресс» неожиданно представила новый мини-альбом (EP).",
-    "Релиз уже доступен на музыкальных платформах."
-   ],
-   "url": "https://pitchfork.com/story/faye-wong-surprise-releases-first-record-in-23-years/",
-   "importance": 9,
-   "time": "21:30",
-   "ts": "2026-12-15T14:30:27+00:00",
-   "image": "https://media.pitchfork.com/photos/6b214dc84e5fe2f14344f19e/master/pass/faye-wong-new-music-album-ep.jpg",
-   "image_query": "Faye Wong"
-  },
-  {
-   "category": "Ютуб",
-   "source": "Exile",
-   "title": "Блогер Exile победил в номинации «Ютубер года» на премии SLAY 2026",
-   "summary": [
-    "Илья Exile завоевал главную награду в категории «Ютубер года» на церемонии SLAY 2026.",
-    "Премия собрала ведущих представителей российского видеоблогинга и стриминга."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
-   "importance": 8,
-   "time": "01:43",
-   "ts": "2026-12-16T18:43:16+00:00",
-   "image": "",
-   "image_query": "Exile streamer"
-  },
-  {
-   "category": "Ютуб",
-   "source": "Бустер",
-   "title": "В Москве стартовала премия стримеров SLAY 2026 с участием Бустера и Братишкина",
-   "summary": [
-    "В столице началось масштабное мероприятие индустрии стриминга — премия SLAY 2026.",
-    "Среди ключевых участников и номинантов заявлены популярные блогеры и контент-мейкеры, включая Славу Бустера."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ3JjQnpudVhRSlhqNTNuUXZLOEFCdXJjXzhyX3ZfZlYtZk9Pc0FESmhfNUhOOWhGMWQ0X3FPcWY2Vno3cHdBRmR4NGcxVDB1U21hVFJFS3ZtRk8tNGtiU0E4bTVYbzVHdW5xVXkzMXZ0S1ZxNHF3ZVl4UnU5VFJhM242eVc5bWk3enRFaElXNGw3M2dBTWhsMURzQkc0QkwxWE5IU0g5MVVaaTM4VGZuc0ZBOA?oc=5",
-   "importance": 8,
-   "time": "19:00",
-   "ts": "2026-12-16T12:00:04+00:00",
-   "image": "",
-   "image_query": "Buster streamer"
-  },
-  {
    "category": "Ютуб",
    "source": "Бустер",
    "title": "Стримеры массово заболели коронавирусом после вечеринки Славы Бустера",
@@ -957,6 +897,99 @@
    "image": "https://minio.nplus1.ru/app-images/media-revisions/1167291/06db5fba-e490-4d90-8b2f-5cbc679a6c02/6b2a1ea76a7c1_cover-share.png",
    "image_query": "Heraclea Sintica archaeological ring",
    "release": "2026-12-22T14:15:21.227727+00:00"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Notebookcheck",
+   "title": "Xiaomi представила в Китае смартфон Redmi Note 18 Pro Max с батареей на 10 080 мАч",
+   "summary": [
+    "Устройство оснащено аккумулятором емкостью 10 080 мАч",
+    "Экран новинки — 6,83-дюймовый AMOLED с пиковой яркостью 3500 нит и защитой Gorilla Glass Victus 2"
+   ],
+   "url": "https://www.notebookcheck.net/New-mid-range-Xiaomi-phone-launches-with-10-080mAh-battery-and-bright-6-83-inch-AMOLED-screen.1486184.0.html",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-22T12:15:00+00:00",
+   "image": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Redmi-Note-18-Pro-Max-launched-q82-w672-h.webp",
+   "image_query": "Xiaomi smartphone"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Academ.info",
+   "title": "Новосибирская область заняла 13-е место в итоговом рейтинге регионов России",
+   "summary": [
+    "Регион вошел в топ-15 общероссийского «Итогового рейтинга регионов» за 2026 год",
+    "Новосибирская область показала лучший результат среди всех субъектов Сибирского федерального округа"
+   ],
+   "url": "https://academ.info/news/economy/52022/",
+   "importance": 8,
+   "time": "16:55",
+   "ts": "2026-12-22T09:55:28+00:00",
+   "image": "https://academ.info/upload/iblock/1ad/833go2v74gvw9akk9nplopepfmi81lui.jpg",
+   "image_query": "Novosibirsk city"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Моргенштерн",
+   "title": "Суд изъял у Моргенштерна прибрежную территорию",
+   "summary": [
+    "Судебные органы приняли решение забрать у блогера прибрежную территорию",
+    "Новость вызвала широкий резонанс в медиапространстве"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQN0lCX1FZNjBNaGx2OVpCU2Q4SmV3T0tDSWY1MkFfOUhLbG16ckV4clVYSFoyMGo0VHJDbFpuOE9lcTJvek0tQzJldDBVQy1NM2FJMmNGb3BnV0hmUlBaT1BIcUdBNVh6alR0cmU3MW9BSWQ0dHdFUTVTOGwwS0tKZVhVQUdoTUt5by14X3hhUQ?oc=5",
+   "importance": 7,
+   "time": "18:56",
+   "ts": "2026-12-21T11:56:20+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Morgenstern"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "На китайской космической станции впервые испытали дистанционную лазерную резку",
+   "summary": [
+    "Инженеры в Китае выполнили точные резы на миллиметровом уровне",
+    "Испытания проводились с помощью дистанционно управляемого лазера снаружи космической станции"
+   ],
+   "url": "https://interestingengineering.com/space/china-space-station-laser-cutting-orbit",
+   "importance": 8,
+   "time": "19:02",
+   "ts": "2026-12-22T12:02:51+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/Tiangong_Space_Station_Rendering_2022.11.01.jpg",
+   "image_query": "China space station",
+   "release": "2026-12-22T14:27:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Earth.com",
+   "title": "В США нашли в мусорном контейнере более тысячи доиспанских артефактов",
+   "summary": [
+    "В Массачусетсе в мусорном контейнере обнаружили 1132 доиспанских артефакта",
+    "Старшеклассники документировали находку два года, после чего артефакты помогли вернуть в Мексику"
+   ],
+   "url": "https://www.earth.com/science/more-than-1000-pre-hispanic-artifacts-were-found-in-a-dumpster-and-teens-helped-send-them-back-to-mexico/",
+   "importance": 7,
+   "time": "19:00",
+   "ts": "2026-12-22T12:00:00+00:00",
+   "image": "https://cff2.earth.com/media-2026/2026/12/21085554/Sorting-items-during-a-house-clearout-%C2%A9-monkeybusinessimages.jpg",
+   "image_query": "ancient artifacts",
+   "release": "2026-12-22T14:39:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Space.com",
+   "title": "SpaceX попыталась вернуть верхнюю ступень в рамках шестнадцатого полета Starship",
+   "summary": [
+    "Компании предстояло завершить исторический двойной захват в ходе испытательного полета Starship",
+    "Проводилась прямая трансляция попытки возврата верхней ступени корабля"
+   ],
+   "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase",
+   "importance": 9,
+   "time": "18:00",
+   "ts": "2026-12-22T11:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/o3LMm9U3zJFcvCQ8dFvajk-1920-80.jpg",
+   "image_query": "SpaceX Starship launch",
+   "release": "2026-12-22T14:51:21.227727+00:00"
   }
  ]
 }
