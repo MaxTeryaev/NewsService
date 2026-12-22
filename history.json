@@ -1436,6 +1436,116 @@
    "image": "https://www.yankodesign.com/images/design_news/2026/12/665870/lego_winamp_1.jpeg",
    "image_query": "Winamp LEGO model",
    "release": "2026-12-22T16:51:21.227727+00:00"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "ИИ-модель OpenAI GPT-Ada самостоятельно спроектировала процессор RISC-V",
+   "summary": [
+    "Модель GPT-Ada от OpenAI вошла в новую исследовательскую программу Voyager",
+    "Нейросеть сумела самостоятельно разработать архитектуру процессора RISC-V",
+    "Компания ограничила прямой доступ к модели через стандартный API"
+   ],
+   "url": "https://habr.com/ru/companies/selectel/articles/1123590/?utm_campaign=1123590&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "22:00",
+   "ts": "2026-12-22T15:00:28+00:00",
+   "image": "https://habrastorage.org/extt/a9/1f/a7/a91fa710d220d37cb3bc83939e56d0d9.jpeg",
+   "image_query": "OpenAI processor RISC-V AI"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Блогеры: суды и скандалы",
+   "title": "Петербургский суд приговорил блогера к реальному сроку за расправу над птицей",
+   "summary": [
+    "Суд в Санкт-Петербурге вынес обвинительный приговор блогеру и его соучастнику за жесткое убийство голубя",
+    "Оба фигуранта резонансного дела получили реальные сроки лишения свободы"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB1cDlsT2N2a1VwVU1IeGNuM2pscWFUck0tY2ZiVjZTZ1U4N2FBZjVsOEpBOE1XSUhjN2NjZmdidHRMcnZZSV9JcTJieGVQcTBIZm5JZTZrSQ?oc=5",
+   "importance": 6,
+   "time": "22:12",
+   "ts": "2026-12-22T15:12:19+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Saint Petersburg court courtroom"
+  },
+  {
+   "category": "Хайп",
+   "source": "Биткоин",
+   "title": "Биткоин потерял почти половину стоимости в ходе масштабного обвала рынка",
+   "summary": [
+    "Курс главной мировой криптовалюты рухнул почти на 50%, спровоцировав панические распродажи",
+    "Падение стало одним из самых стремительных в истории цифровых активов"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVlBpT2ZTa29PaWhGUHg5WlRrdF9GUXNWa2kxQkliYWhUOHhPNnVGV2s0a1VxS2pmeHZ0TW90eExCNzAtdkl2dHZFdUlhUUZvQ21TQ1EwQTFGYWxfZEMtWFdvZm9MWE45UldjNF95bjd5SmFfZUx0REcwMG5hWm5Ub2xOMXJqZEo5WUhjVFI3UVZFZ1lGTUphV0hZQWUzZGdHYUtUdTVsRGlkNWthWHc4bERnY0pCbjJ1Y19kcVI1b29tdDcxcVZNUtIBzgFBVV95cUxPVFBoMmY2LWxWbW41S0V5RTQ3d0tuX25hVmxZNVREZU14ajYtc2xrc3I5Wk5IY284b0V2RDVJbmZzQ1k4SG5DcUlQMmREcFREWGtqeFdzczNDQ0EwcHgydENkWmtRaG9SVDQxc1A0WjBDSXlZeVFnYjJUR0Fhc0FGZk5FRXVVbU5lakEyZnh2T2JKemtpX1VxUVQtSFJ3LWk3NTFSY0NjeC1UVXZIT09jOGl2MnVxZFNiMFJqQUNyckJSUkZwWFd3VkxGTkhfZw?oc=5",
+   "importance": 9,
+   "time": "20:10",
+   "ts": "2026-12-21T13:10:01+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bitcoin_transactions_per_month.svg/960px-Bitcoin_transactions_per_month.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Bitcoin crash chart market collapse"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ZME Science",
+   "title": "Ученые научились заставлять древесину светиться в темноте с помощью грибка",
+   "summary": [
+    "Исследователи разработали метод придания дереву устойчивого естественного свечения",
+    "Для этого материал инфицируют особым видом грибницы, запускающей биолюминесценцию"
+   ],
+   "url": "https://www.zmescience.com/science/news-science/scientists-made-wood-glow-in-the-dark-by-infecting-it-with-a-fungus/",
+   "importance": 7,
+   "time": "21:39",
+   "ts": "2026-12-22T14:39:52+00:00",
+   "image": "https://cdn.zmescience.com/wp-content/uploads/2026/12/wood-that-glows-in-the-750x499.jpg",
+   "image_query": "glowing wood bioluminescent fungus",
+   "release": "2026-12-22T17:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Atlas Obscura",
+   "title": "В глуши Вьетнама среди рисовых полей сохранилась европейская готическая семинария",
+   "summary": [
+    "Семинария Лангшонг построена в XIX веке в стиле европейской готики с арками и колоннадами",
+    "Архитектурный памятник скрыт среди традиционных сельских пейзажей вьетнамской провинции"
+   ],
+   "url": "https://www.atlasobscura.com/places/lang-song-seminary",
+   "importance": 7,
+   "time": "22:00",
+   "ts": "2026-12-22T15:00:00+00:00",
+   "image": "https://img.atlasobscura.com/-lou6s0dHZozhJvLmL1posvIOHiIqTjcy_o10aHJQek/rs:fill:300:200:1/g:ce/q:81/sm:1/scp:1/ar:1/aHR0cHM6Ly9hdGxh/cy1kZXYuczMuYW1h/em9uYXdzLmNvbS91/cGxvYWRzL3BsYWNl/X2ltYWdlcy8xY2Iw/YTRkMy04YzZlLTQ2/YzYtOTFiYi1iMDMw/Zjk1MmZlNzY2MTdm/MGEzMGQyOGQ5OTNm/YTJfcGhvdG9fMjAy/Ni0wOS0yN18xNy0w/NC0yMy5qcGc.jpg",
+   "image_query": "Lang Song Seminary Vietnam gothic architecture",
+   "release": "2026-12-22T17:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Phys.org",
+   "title": "В Пиренеях нашли хвост динозавра со следами укусов древнего хищника",
+   "summary": [
+    "Палеонтологи описали редкую окаменелость хвоста травоядного динозавра со следами зубов",
+    "Находка дает представление о повадках и рационе хищных рептилий конца мезозойской эры"
+   ],
+   "url": "https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html",
+   "importance": 7,
+   "time": "22:00",
+   "ts": "2026-12-22T15:00:06+00:00",
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/researchers-describe-a.jpg",
+   "image_query": "dinosaur tail fossil bite marks",
+   "release": "2026-12-22T17:27:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Live Science",
+   "title": "Археологи обнаружили древнейшее в мире отравленное оружие возрастом 60 тысяч лет",
+   "summary": [
+    "В южноафриканской пещере найдены наконечники стрел со следами органических токсинов",
+    "Находка доказывает, что люди использовали яды на охоте значительно раньше, чем считалось"
+   ],
+   "url": "https://www.livescience.com/archaeology/are-these-the-worlds-oldest-known-poison-weapons",
+   "importance": 7,
+   "time": "22:00",
+   "ts": "2026-12-22T15:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/x82wXJ8T2euvLYFoH5XzgB-1920-80.png",
+   "image_query": "prehistoric poison arrow tips South Africa",
+   "release": "2026-12-22T17:39:21.227727+00:00"
   }
  ]
 }
