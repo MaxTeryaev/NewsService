@@ -160,6 +160,55 @@ CATEGORIES = {
             ("Google News EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Bali (hotel OR restaurant OR opens OR closes OR festival OR concert OR construction OR eruption OR flood)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
+    "Недвижимость": {
+        "per_feed": 30,
+        "brief": ("Только красивые и дорогие объекты в России, в первую очередь в Новосибирске: новые жилые комплексы "
+                  "с продуманной архитектурой, посёлки и загородные проекты, клубные дома, премиальные застройщики и "
+                  "знаковые проекты. Новость должна быть о конкретном объекте или проекте. Не брать ипотечные ставки, "
+                  "статистику рынка, цены за квадратный метр в общем виде, рекламу, мелкие ремонты и бытовые советы, "
+                  "новости о снятии с продаж и банкротствах."),
+        "feeds": [
+            ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(ЖК OR "клубный дом" OR посёлок OR "премиальный" OR застройщик) Новосибирск') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News РФ", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("клубный дом" OR "загородный посёлок" OR "элитный ЖК" OR архитектурный проект жилой) Россия') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
+    "Афиша": {
+        "per_feed": 30,
+        "brief": ("События, которые могут заинтересовать взыскательного читателя в Новосибирске, Москве и Дубае: "
+                  "концерты и фестивали, выставки и архитектурные показы, премьеры спектаклей и кинопоказы, заметные "
+                  "открытия пространств. Новость должна быть о конкретном событии с датой или местом. Не брать "
+                  "массовые развлечения для детей, распродажи, мелкие локальные мероприятия и рекламу."),
+        "feeds": [
+            ("Google News Новосибирск", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Новосибирск (концерт OR фестиваль OR выставка OR спектакль OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News Москва", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Москва (концерт OR фестиваль OR выставка OR спектакль OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News Дубай", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Дубай (концерт OR фестиваль OR выставка OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News Dubai EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Dubai (concert OR festival OR exhibition OR premiere OR opening)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+        ],
+    },
+    "Авто": {
+        "per_feed": 30,
+        "brief": ("Только новинки и крупнейшие инфоповоды в мире автомобилей: премьеры новых моделей и концептов, "
+                  "громкие анонсы электромобилей и флагманов, крупные решения брендов. Бренды: Audi, Mercedes-Benz, BMW, "
+                  "Porsche, Alfa Romeo, Aston Martin, Bentley, Nissan, Rolls-Royce, Li Auto (Li Xiang), Zeekr, Polestar, "
+                  "Volvo, Toyota, Ferrari, Lamborghini, Maserati, Geely, Tank, Voyah, Hongqi, Exeed, Chery и российские "
+                  "бренды (Aurus, Lada, Москвич). Не брать обзоры и тест-драйвы, б/у, скидки, распродажи, ДТП, штрафы, "
+                  "слухи без подтверждения и мелкие обновления."),
+        "feeds": [
+            ("Google News Авто EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Audi OR "Mercedes-Benz" OR BMW OR Porsche OR "Alfa Romeo" OR "Aston Martin" OR Bentley OR Nissan OR "Rolls-Royce" OR "Li Auto" OR Zeekr OR Polestar OR Volvo OR Toyota OR Ferrari OR Lamborghini OR Maserati OR Geely OR Tank OR Voyah OR Hongqi OR Exeed OR Chery) (new OR unveils OR launch OR reveals OR debut OR concept)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News Авто RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Aurus OR Lada OR Москвич OR Аурус) (новинка OR премьера OR представил OR анонсировал)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
+    "Игры": {
+        "per_feed": 30,
+        "brief": ("Только главные ААА-игры и крупнейшие инфоповоды в мире компьютерных игр: трейлеры и анонсы больших "
+                  "игр, даты релизов, переносы, рекордные продажи, события крупнейших студий и платформ. Не брать "
+                  "мобильные игры, инди, бесплатные проекты, распродажи и скидки, обзоры, мелкие патчи, слухи без "
+                  "подтверждения."),
+        "feeds": [
+            ("Google News Игры EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("GTA" OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft OR "Electronic Arts" OR Activision OR "Call of Duty" OR "Take-Two" OR Valve OR "Final Fantasy" OR "Elder Scrolls" OR "Resident Evil") (trailer OR release OR delay OR reveal OR announced OR sales)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News Игры RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
     "Кино": {
         "hours": 168,  # крупный фильм, вышедший на этой неделе, всё ещё «можно посмотреть сегодня»
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
@@ -293,6 +342,11 @@ CATEGORIES = {
 }
 
 # Запросы Google News для разового наполнения ленты месяца: (язык, запрос). Дата начала месяца добавляется сама.
+AUTO_BRANDS = ("Audi OR \"Mercedes-Benz\" OR BMW OR Porsche OR \"Alfa Romeo\" OR \"Aston Martin\" OR Bentley OR Nissan OR "
+               "\"Rolls-Royce\" OR \"Li Auto\" OR Zeekr OR Polestar OR Volvo OR Toyota OR Ferrari OR Lamborghini OR Maserati "
+               "OR Geely OR Tank OR Voyah OR Hongqi OR Exeed OR Chery")
+GAME_PUB = ("\"GTA\" OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft OR \"Electronic Arts\" OR Activision OR "
+            "\"Call of Duty\" OR \"Take-Two\" OR Valve OR \"Final Fantasy\" OR \"Elder Scrolls\" OR \"Resident Evil\"")
 BACKFILL_QUERIES = {
     "Искусственный интеллект": [("en", 'OpenAI OR Anthropic OR "Google DeepMind" OR Meta AI (launches OR releases OR unveils)')],
     "AI модели": [("en", '"AI model" (video OR image OR design OR music) (launches OR released OR "now available")')],
@@ -303,6 +357,12 @@ BACKFILL_QUERIES = {
     "Москва": [("ru", 'Москва (небоскрёб OR высотка OR стройка OR снос OR открытие OR фестиваль OR концерт)')],
     "Бали": [("ru", 'Бали (отель OR ресторан OR стройка OR фестиваль OR открытие OR извержение)'),
              ("en", 'Bali (hotel OR restaurant OR opens OR festival OR construction OR eruption)')],
+    "Недвижимость": [("ru", '(ЖК OR "клубный дом" OR "загородный посёлок" OR застройщик) (Новосибирск OR Россия)')],
+    "Афиша": [("ru", '(концерт OR фестиваль OR выставка OR премьера) (Новосибирск OR Москва OR Дубай)'),
+              ("en", 'Dubai (concert OR festival OR exhibition OR premiere)')],
+    "Авто": [("en", f'({AUTO_BRANDS}) (new OR unveils OR launch OR debut)'),
+             ("ru", '(Aurus OR Lada OR Москвич) (новинка OR премьера OR представил)')],
+    "Игры": [("en", f'({GAME_PUB}) (trailer OR release OR delay OR reveal)')],
     "Кино": [("en", '"box office" ("opening weekend" OR "record opening" OR "global debut")'),
              ("en", '"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)'),
              ("en", '"in theaters" ("this weekend" OR "now playing" OR premiere)'),
@@ -451,7 +511,7 @@ ANNOUNCE_RE = re.compile(
     r"трейлер\w*|тизер\w*|кастинг\w*|слух\w*|coming|upcoming|will|to premiere|set to|announc\w*|teaser|trailer|"
     r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere|premieres? (in|on) \w+ 20\d\d)\b", re.I)
 # Эти категории не публикуют анонсы и слухи: заголовок или описание с такими словами отбрасываем.
-NO_ANNOUNCE = {"Кино", "Музыка", "Гаджеты", "Хайп"}
+NO_ANNOUNCE = {"Кино", "Музыка", "Гаджеты", "Хайп", "Афиша", "Недвижимость", "Авто", "Игры"}
 
 
 # ---- проверка «по теме»: категория принимает новость, только если в тексте есть признаки нужного типа события ----
@@ -503,6 +563,22 @@ MSK_EXCLUDE_RE = re.compile(r"(погод|температур|пробк|цен
 BALI_RE = re.compile(r"(\bбали\b|\bbali\b)", re.I)
 BALI_EXCLUDE_RE = re.compile(r"(как добраться|виз[аы]|рейс|авиабилет|советы|лайфхак|лучших|топ-\d|цен[ыа]|погод|"
                              r"скидк|акци|мошенн|наркотик|задерж|нашли|дтп|авари|реклам|отзыв|\bprice|\bvisa|\bflight)", re.I)
+REALTY_RE = re.compile(r"(\bжк\b|жилой комплекс|жилого комплекса|посёлок|поселок|клубн\w* дом|апартамент|вилл|таунхаус|"
+                      r"застройщик|недвижим|новостройк|архитектор|премиальн|элитн)", re.I)
+REALTY_EXCLUDE_RE = re.compile(r"(ипотек|ставк|статистик|за квадратн|кв\.? ?м|аренд|банкрот|снят\w* с продаж|"
+                               r"реклам|мошенн|обман|дольщик|задерж|суд|иск)", re.I)
+EVENT_RE = re.compile(r"(концерт|фестивал|выставк|спектакл|премьер|открыти|показ|ярмарк|concert|festival|exhibition|premiere|opening)", re.I)
+EVENT_PLACE_RE = re.compile(r"(новосибирск|москв|moscow|дубай|дубае|дубаи|dubai)", re.I)
+EVENT_EXCLUDE_RE = re.compile(r"(распродаж|скидк|детск|для детей|утренник|реклам|отзыв|цен[ыа]|билет на сайт|мошенн)", re.I)
+CAR_BRAND_RE = re.compile(r"(audi|mercedes|бенц|bmw|порше|porsche|alfa romeo|альфа ромео|aston martin|астон мартин|bentley|бентли|"
+                         r"nissan|ниссан|rolls|роллс|li auto|li xiang|lixiang|ли сян|zeekr|зикр|polestar|поларстар|volvo|вольво|"
+                         r"toyota|тойота|ferrari|феррари|lamborghini|ламборгини|maserati|мазерати|geely|джили|\btank\b|voyah|воя[ж]|"
+                         r"hongqi|хунци|exeed|эксид|chery|черри|aurus|аурус|\blada\b|лада|москвич)", re.I)
+CAR_EVENT_RE = re.compile(r"(новинк|премьер|представ|анонс|дебют|концепт|unveil|reveal|debut|launch|concept|new model|electric|электромобил|флагман)", re.I)
+CAR_EXCLUDE_RE = re.compile(r"(обзор|тест-драйв|review|road test|скидк|распродаж|б/у|подержан|used|штраф|дтп|авари|crash|рекламн)", re.I)
+GAME_PUB_RE = re.compile(r"(\bgta\b|rockstar|playstation|\bps5\b|xbox|nintendo|switch 2|ubisoft|electronic arts|\bea\b|activision|call of duty|take-two|valve|final fantasy|elder scrolls|resident evil)", re.I)
+GAME_EVENT_RE = re.compile(r"(трейлер|релиз|перенос|анонс|продаж|trailer|release|delay|reveal|announc|sales|launch)", re.I)
+GAME_EXCLUDE_RE = re.compile(r"(мобильн|mobile|гача|бесплатн|free-to-play|инди|indie|скидк|распродаж|\\bsale\\b|обзор|review|патч|patch)", re.I)
 KINO_RELEASE_RE = re.compile(r"(hits theaters|hit theaters|in theaters|now streaming|streaming now|opens? (in|this)|"
                              r"opening weekend|box office|premieres? (today|now|this)|released|out now|now available|"
                              r"stream(s|ing) (now|today)|вышел|вышла|вышли|премьера|состоялась|в прокат|стартовал|"
@@ -529,6 +605,14 @@ def on_topic(cat, *texts):
         return bool(GADGET_PRODUCT_RE.search(text)) and not GADGET_EXCLUDE_RE.search(text)
     if cat == "Новосибирск":
         return bool(NSK_RE.search(text)) and not NSK_EXCLUDE_RE.search(text)
+    if cat == "Авто":
+        return bool(CAR_BRAND_RE.search(text) and CAR_EVENT_RE.search(text)) and not CAR_EXCLUDE_RE.search(text)
+    if cat == "Игры":
+        return bool(GAME_PUB_RE.search(text) and GAME_EVENT_RE.search(text)) and not GAME_EXCLUDE_RE.search(text)
+    if cat == "Недвижимость":
+        return bool(REALTY_RE.search(text)) and not REALTY_EXCLUDE_RE.search(text)
+    if cat == "Афиша":
+        return bool(EVENT_RE.search(text)) and bool(EVENT_PLACE_RE.search(text)) and not EVENT_EXCLUDE_RE.search(text)
     if cat == "Москва":
         return bool(MSK_RE.search(text)) and not MSK_EXCLUDE_RE.search(text)
     if cat == "Бали":
