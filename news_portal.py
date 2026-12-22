@@ -767,13 +767,13 @@ def load_feedback():
         labeled += 1
     model = (pos, neg, labeled)
     disliked = {u for u, v in net.items() if v < 0}
-    liked_titles = [info[u][1] for u, v in net.items() if v > 0][:30]
-    disliked_titles = [info[u][1] for u in disliked][:30]
+    liked_titles = [info[u][1] for u, v in net.items() if v > 0][:15]
+    disliked_titles = [info[u][1] for u in disliked][:15]
     text = ""
     if liked_titles:
-        text += "\nРеакции читателя (учитывай их при отборе): понравилось — " + "; ".join(f"«{t}»" for t in liked_titles)
+        text += "\nДля ориентира: читателю интересны такие новости — " + "; ".join(f"«{t}»" for t in liked_titles)
     if disliked_titles:
-        text += "\nНе понравилось (такие новости и похожие по теме не брать): " + "; ".join(f"«{t}»" for t in disliked_titles)
+        text += "\nЧитателю не интересны такие новости, брать их только если событие действительно значимое: " + "; ".join(f"«{t}»" for t in disliked_titles)
     return disliked, text, model
 
 
@@ -1391,7 +1391,7 @@ def render(days, month_title, month, fun, w, updated):
                   transition: opacity .8s ease; pointer-events: none; }}
   .card.fresh .unread {{ display: block; }}
   .card.fresh.read .unread {{ opacity: 0; }}
-  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #000;
                     animation: unreadPulse 2.8s ease-in-out infinite; }}
   @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
   @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
