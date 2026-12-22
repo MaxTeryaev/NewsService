@@ -106,6 +106,28 @@ CATEGORIES = {
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "ru_ua"),
         ],
     },
+    "Кино": {
+        "brief": ("Только премьеры фильмов и сериалов: вышли в кинотеатрах, на стриминге, вышел новый сезон или "
+                  "серия. Не брать анонсы, кастинг, трейлеры, тизеры, слухи, продления, интервью и кассовые сборы."),
+        "feeds": [
+            ("Deadline", "https://deadline.com/feed/", "premiere"),
+            ("IndieWire", "https://www.indiewire.com/feed/", "premiere"),
+            ("Variety", "https://variety.com/feed/", "premiere"),
+            ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
+            ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
+        ],
+    },
+    "Музыка": {
+        "brief": ("Только новые музыкальные релизы, которые уже можно послушать: альбомы, синглы, EP, вышедшие "
+                  "сегодня или недавно. Не брать анонсы, гастроли, интервью, концерты, билеты и обзоры без релиза."),
+        "feeds": [
+            ("Stereogum", "https://www.stereogum.com/feed/", "music_release"),
+            ("Pitchfork", "https://pitchfork.com/feed/feed-news/rss", "music_release"),
+            ("Consequence", "https://consequence.net/feed/", "music_release"),
+            ("Billboard", "https://www.billboard.com/feed/", "music_release"),
+            ("NME", "https://www.nme.com/news/music/feed", "music_release"),
+        ],
+    },
     "Хайп": {
         "brief": ("Самое взрывное со всей планеты: глобальные события, вирусные темы, мемы, мировые хиты музыки, "
                   "кино и сериалов."),
@@ -124,6 +146,11 @@ CATEGORIES = {
 }
 
 KEYWORDS = {
+    "premiere": r"premiere|premieres|in theaters|hits theaters|now streaming|streaming now|debuts on|arrives on|"
+                r"season premiere|new season|out now|now available|opens in theaters|\\bdebut\\b|"
+                r"премьер|в прокате|в кинотеатрах|вышел|вышла|выходит на|стриминг",
+    "music_release": r"album|\\bsingle\\b|\\bEP\\b|out now|new music|releases|released|listen|stream|"
+                     r"альбом|сингл|релиз|вышел|вышла|послушать",
     "ai": r"\bai\b|artificial intelligence|openai|anthropic|claude|gemini|deepmind|chatgpt|\bllm|нейросет|\bии\b",
     "creative_ai": r"\bai\b|generative|midjourney|runway|kling|veo|sora|flux|firefly|figma|elevenlabs|suno|"
                    r"stable diffusion|нейросет",
@@ -576,20 +603,20 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
                    opacity: .2; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
-    content: ""; position: absolute; inset: -20px; z-index: 0; pointer-events: none; opacity: .32;
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
     mix-blend-mode: overlay; border-radius: inherit;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     animation: grain var(--gdur, .5s) steps(6) infinite;
     animation-delay: calc(var(--seed, .5) * -1s);
   }}
   @keyframes grain {{
-    0%   {{ transform: translate(0, 0); }}
-    17%  {{ transform: translate(-6%, -4%); }}
-    33%  {{ transform: translate(4%, 7%); }}
-    50%  {{ transform: translate(-3%, 5%); }}
-    67%  {{ transform: translate(7%, -6%); }}
-    83%  {{ transform: translate(-5%, 3%); }}
-    100% {{ transform: translate(0, 0); }}
+    0%   {{ background-position: 0 0; }}
+    17%  {{ background-position: -22px 14px; }}
+    33%  {{ background-position: 37px -9px; }}
+    50%  {{ background-position: -11px 41px; }}
+    67%  {{ background-position: 52px 23px; }}
+    83%  {{ background-position: -30px -36px; }}
+    100% {{ background-position: 0 0; }}
   }}
   .more {{ position: relative; transition: opacity .25s ease; }}
   .more::after {{
