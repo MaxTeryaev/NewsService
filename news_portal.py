@@ -923,7 +923,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
     task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых значимых новостей из её кандидатов"
                     + (f" ({quotas})" if quotas else "") + ".")
     task = task + FEEDBACK["text"]
-    slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:250]}
+    slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:900]}
                   for it in items] for cat, items in candidates.items()}
     done = ""
     if published:
@@ -942,6 +942,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
   "id": "номер кандидата из поля id, например n12",
   "title": "заголовок на русском, до 110 символов",
   "summary": ["тезис 1: суть события", "тезис 2: цифры или почему это важно", "тезис 3, если нужен"],
+  "digest": "связный пересказ на русском в 4–6 предложениях: что произошло, кто участвует, почему это важно. Только факты из описания источника, без домыслов и без цитат",
   "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или фильма, город или страна, либо общее понятие",
   "importance": число от 1 до 10 — насколько событие значимо в своей категории для взыскательного читателя: 10 — о нём узнает весь мир (или весь город для «Новосибирска»), 8 — заметное событие, 6 — интересно, но не главное, 5 и ниже — второстепенное}}
 
@@ -1000,7 +1001,8 @@ def validate(articles, candidates, limit=None, limits=None):
         used.add(it["link"])
         count[cat] = count.get(cat, 0) + 1
         good.append({"category": cat, "source": it["source"], "title": str(a["title"])[:160],
-                     "summary": [str(x) for x in (a.get("summary") or []) if x][:3], "url": it["link"],
+                     "summary": [str(x) for x in (a.get("summary") or []) if x][:3],
+                     "digest": str(a.get("digest") or "").strip()[:1200], "url": it["link"],
                      "importance": importance, "time": it.get("time", ""), "ts": it.get("ts", ""),
                      "image": it.get("image", ""), "image_query": str(a.get("image_query") or a["title"])[:80]})
     print(f"  validate: принято {len(good)} из {len(articles)}; отброшено: " +
@@ -1306,8 +1308,29 @@ def air_level(pm25):
     return AIR_LEVELS[-1][1], AIR_LEVELS[-1][2]
 
 
+def clean_air_note(nsk):
+    """Когда воздух станет чистым: первый час прогноза с US AQI ниже порога «Хорошо» (Open-Meteo, без ключа)."""
+    r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality",
+                     params={**nsk, "hourly": "us_aqi", "forecast_days": 3}, timeout=10).json()
+    now = datetime.datetime.now(TZ)
+    floor = now.replace(minute=0, second=0, microsecond=0)
+    for t, v in zip(r["hourly"]["time"], r["hourly"]["us_aqi"]):
+        when = datetime.datetime.fromisoformat(t).replace(tzinfo=TZ)
+        if when < floor or v is None or v > AQI_LEVELS[0][0]:
+            continue
+        days = (when.date() - now.date()).days
+        if days == 0:
+            text = f"сегодня в {when:%H}:00"
+        elif days == 1:
+            text = f"завтра в {when:%H}:00"
+        else:
+            text = f"{when:%d.%m} в {when:%H}:00"
+        return f"Чистый воздух {text}"
+    return "в ближайшие 3 дня чистого воздуха не ожидается"
+
+
 def widgets():
-    w = {"pm25": "—", "pm25_level": "", "pm25_color": "#ffb300", "temp": "—", "usd": "—"}
+    w = {"pm25": "—", "pm25_level": "", "pm25_color": "#ffb300", "temp": "—", "usd": "—", "clean_html": ""}
     nsk = {"latitude": 55.03, "longitude": 82.92, "timezone": "Asia/Novosibirsk"}
     try:
         r = requests.get("https://api.open-meteo.com/v1/forecast",
@@ -1337,6 +1360,12 @@ def widgets():
             w["pm25_level"], w["pm25_color"] = air_level(value)
         except Exception as e:
             print(f"  ! PM2.5: {e}", file=sys.stderr)
+    if w["pm25_color"] != AQI_LEVELS[0][2]:  # не «Хорошо»: показываем прогноз, когда воздух станет чистым
+        try:
+            note = clean_air_note(nsk)
+            w["clean_html"] = f'<div class="widget clean"><span>{esc(note)}</span></div>'
+        except Exception as e:
+            print(f"  ! прогноз воздуха: {e}", file=sys.stderr)
     try:
         xml = requests.get("https://www.cbr.ru/scripts/XML_daily.asp", headers=HEADERS, timeout=10)
         xml.encoding = "windows-1251"
@@ -1361,6 +1390,8 @@ def card_style(url):
 
 def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
+    digest = a.get("digest", "")
+    digest_attr = f' data-digest="{esc(digest)}"' if digest else ""
     photo = ""  # картинки на карточках отключены по требованию: только текст на белом фоне
     release = ""
     if a.get("release"):
@@ -1372,7 +1403,9 @@ def card(a, i=0):
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
         <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
-        <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        <span class="more-wrap"{digest_attr}>
+          <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
       </article>"""
 
 
@@ -1444,7 +1477,7 @@ def render(days, month_title, month, fun, w, updated):
     fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
                f'<span class="badge" hidden></span></button>')
     widgets_html = f"""<div class="widgets">
-      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>
+      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>{w.get('clean_html', '')}
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
@@ -1499,6 +1532,8 @@ def render(days, month_title, month, fun, w, updated):
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
+  .widget.clean {{ align-items: center; }}
+  .widget.clean span {{ font-size: 16px; font-weight: 500; white-space: nowrap; }}
   .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
                 color: #8A8A8A; text-align: center; }}
   .chip {{ position: relative; }}
@@ -1576,6 +1611,17 @@ def render(days, month_title, month, fun, w, updated):
   .more {{ margin-top: auto; align-self: flex-end; color: #000; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
+  .more-wrap {{ margin-top: auto; align-self: flex-end; }}
+  .more-wrap .more {{ margin-top: 0; }}
+  #dpop {{ position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 24px 28px;
+          border-radius: 28px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .6);
+          backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1);
+          color: #000; font-size: 16px; line-height: 1.45; font-weight: 400; pointer-events: none;
+          max-height: 70vh; overflow: hidden; }}
+  #dpop.on {{ display: block; }}
+  #dpop b {{ display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+            color: #5A5A5A; margin-bottom: 10px; }}
+  #dpop p {{ margin: 0; }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -1596,6 +1642,7 @@ def render(days, month_title, month, fun, w, updated):
     .widget strong {{ font-size: 12px; }}
     .widget sup {{ font-size: 5px; }}
     .widget small {{ font-size: 3px; }}
+    .widget.clean span {{ font-size: 7px; }}
     .widget .dot {{ width: 5px; height: 5px; }}
     .brand {{ order: -2; margin: 40px 0 0; gap: 8px; }}
     .logo {{ font-size: 26px; gap: 8px; }}
@@ -1856,6 +1903,39 @@ def render(days, month_title, month, fun, w, updated):
   setInterval(releaseFun, 20000);
   updateBadges();
 
+  // Окно «Кратко»: отдельный слой поверх страницы, чтобы не обрезаться карточкой и накрывать соседние блоки.
+  const dpop = document.createElement('div');
+  dpop.id = 'dpop';
+  document.body.appendChild(dpop);
+  let dpopFor = null;
+  function hideDigest() {{ dpop.classList.remove('on'); dpopFor = null; }}
+  function showDigest(w) {{
+    const text = w.dataset.digest;
+    if (!text) return hideDigest();
+    if (dpopFor === w) return;
+    dpopFor = w;
+    const head = document.createElement('b');
+    head.textContent = 'Кратко';
+    const body = document.createElement('p');
+    body.textContent = text;
+    dpop.replaceChildren(head, body);
+    const width = Math.min(560, window.innerWidth - 24);
+    dpop.style.width = width + 'px';
+    dpop.classList.add('on');
+    const r = w.getBoundingClientRect();
+    const h = dpop.offsetHeight;
+    const left = Math.max(12, Math.min(r.right - width, window.innerWidth - width - 12));
+    let top = r.top - h - 14;
+    if (top < 12) top = r.bottom + 14;
+    dpop.style.left = left + 'px';
+    dpop.style.top = top + 'px';
+  }}
+  document.addEventListener('mouseover', e => {{
+    const w = e.target.closest ? e.target.closest('.more-wrap') : null;
+    if (w) showDigest(w); else hideDigest();
+  }});
+  document.addEventListener('scroll', hideDigest, true);
+  window.addEventListener('resize', hideDigest);
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 <footer class="disclaimer">
