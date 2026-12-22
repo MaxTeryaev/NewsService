@@ -1054,6 +1054,24 @@ AIR_LEVELS = [
 ]
 
 
+# Категории US AQI (IQAir) с теми же цветами, что и в AIR_LEVELS
+AQI_LEVELS = [
+    (50, "Хорошо", "#2DB36A"),
+    (100, "Умеренно", "#F5C400"),
+    (150, "Вредно для чувствительных", "#FF7E00"),
+    (200, "Вредно", "#E5312E"),
+    (300, "Очень вредно", "#8F3F97"),
+    (float("inf"), "Опасно", "#7E0023"),
+]
+
+
+def aqi_level(aqi):
+    for limit, label, color in AQI_LEVELS:
+        if aqi <= limit:
+            return label, color
+    return AQI_LEVELS[-1][1], AQI_LEVELS[-1][2]
+
+
 def air_level(pm25):
     for limit, label, color in AIR_LEVELS:
         if pm25 <= limit:
@@ -1070,14 +1088,28 @@ def widgets():
         w["temp"] = f'{round(r["current"]["temperature_2m"]):+d}'.replace("+", "+ ").replace("-", "- ")
     except Exception as e:
         print(f"  ! температура: {e}", file=sys.stderr)
-    try:
-        r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality",
-                         params={**nsk, "current": "pm2_5"}, timeout=10).json()
-        value = float(r["current"]["pm2_5"])
-        w["pm25"] = str(round(value))
-        w["pm25_level"], w["pm25_color"] = air_level(value)
-    except Exception as e:
-        print(f"  ! PM2.5: {e}", file=sys.stderr)
+    key = os.environ.get("IQAIR_API_KEY", "").strip()
+    if key:
+        # IQAir: индекс AQI (US) для Новосибирска; ключ только из переменной окружения
+        try:
+            r = requests.get("https://api.airvisual.com/v2/city",
+                             params={"city": "Novosibirsk", "state": "Novosibirsk", "country": "Russia", "key": key},
+                             timeout=10).json()
+            aqi = int(r["data"]["current"]["pollution"]["aqius"])
+            w["pm25"] = str(aqi)
+            w["pm25_level"], w["pm25_color"] = aqi_level(aqi)
+            w["aq_label"] = "AQI"
+        except Exception as e:
+            print(f"  ! IQAir: {e}", file=sys.stderr)
+    if w["pm25"] == "—":
+        try:
+            r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality",
+                             params={**nsk, "current": "pm2_5"}, timeout=10).json()
+            value = float(r["current"]["pm2_5"])
+            w["pm25"] = str(round(value))
+            w["pm25_level"], w["pm25_color"] = air_level(value)
+        except Exception as e:
+            print(f"  ! PM2.5: {e}", file=sys.stderr)
     try:
         xml = requests.get("https://www.cbr.ru/scripts/XML_daily.asp", headers=HEADERS, timeout=10)
         xml.encoding = "windows-1251"
@@ -1183,7 +1215,7 @@ def render(days, month_title, month, fun, w, updated):
     fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
                f'<span class="badge" hidden></span></button>')
     widgets_html = f"""<div class="widgets">
-      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
+      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
