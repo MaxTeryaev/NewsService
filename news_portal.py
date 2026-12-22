@@ -149,6 +149,20 @@ def fmt_time(dt):
     return dt.astimezone(TZ).strftime("%H:%M")
 
 
+def entry_image(e):
+    """Картинка статьи из RSS: enclosure-изображение, media:content/thumbnail или первый <img> в тексте."""
+    for enc in e.get("enclosures") or []:
+        if str(enc.get("type", "")).startswith("image") and enc.get("href", "").startswith("http"):
+            return enc["href"]
+    for key in ("media_content", "media_thumbnail"):
+        for m in e.get(key) or []:
+            if str(m.get("url", "")).startswith("http") and "video" not in str(m.get("type", "")):
+                return m["url"]
+    raw = (e.get("summary") or "") + " ".join(c.get("value", "") for c in e.get("content") or [])
+    m = re.search(r'<img[^>]+src="(https?://[^"]+)"', raw)
+    return html.unescape(m.group(1)) if m else ""
+
+
 def fetch_rss(source, url, kw):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -169,7 +183,8 @@ def fetch_rss(source, url, kw):
             continue
         if title and e.get("link"):
             when = fmt_time(datetime.datetime(*stamp[:6], tzinfo=datetime.timezone.utc)) if stamp else ""
-            items.append({"source": source, "title": title, "link": e.link, "desc": desc, "time": when})
+            items.append({"source": source, "title": title, "link": e.link, "desc": desc, "time": when,
+                          "image": entry_image(e)})
         if len(items) >= PER_FEED:
             break
     return items
@@ -199,7 +214,7 @@ def fetch_telegram(source, channel):
             except ValueError:
                 pass
         items.append({"source": source, "title": body[:120], "link": f"https://t.me/{post.group(1)}",
-                      "desc": body, "time": when})
+                      "desc": body, "time": when, "image": ""})
     return items[-PER_FEED:]
 
 
@@ -297,6 +312,7 @@ def validate(articles, candidates):
     """Оставляем только новости с настоящими ссылками и известными категориями."""
     links = {it["link"] for items in candidates.values() for it in items}
     times = {it["link"]: it.get("time", "") for items in candidates.values() for it in items}
+    images = {it["link"]: it.get("image", "") for items in candidates.values() for it in items}
     good, count = [], {}
     for a in articles:
         cat = a.get("category")
@@ -308,6 +324,7 @@ def validate(articles, candidates):
         a["summary"] = [str(s) for s in (a.get("summary") or [])][:3]
         a["importance"] = int(a.get("importance") or 5)
         a["time"] = times.get(a["url"], "")
+        a["image"] = images.get(a["url"], "")
         good.append(a)
     return good
 
@@ -315,7 +332,7 @@ def validate(articles, candidates):
 def demo_pick(candidates):
     return [{"category": cat, "source": it["source"], "title": it["title"],
              "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5,
-             "time": it.get("time", "")}
+             "time": it.get("time", ""), "image": it.get("image", "")}
             for cat, items in candidates.items() for it in items[:PER_CATEGORY]]
 
 
@@ -410,13 +427,16 @@ def card_style(url):
             f"--x1:{12 + r(0, 56)}%;--y1:{40 + r(6, 40)}%;"
             f"--x2:{35 + r(12, 50)}%;--y2:{55 + r(18, 35)}%;"
             f"--c1:{PALETTE[r(24, len(PALETTE))]};--c2:{PALETTE[r(27, len(PALETTE))]};"
-            f"--dur:{9 + r(4, 7)}s")
+            f"--dur:{4 + r(4, 4)}s")
 
 
 def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
+    photo = (f'<img class="photo" src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+             if a.get("image") else "")
     return f"""
       <article class="card" data-category="{esc(a['category'])}" style="--i:{i};{card_style(a['url'])}">
+        {photo}<div class="glow"></div>
         <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
@@ -477,15 +497,19 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
-    logo_svg = svg_uri("logo.svg")
-    month_svg = svg_uri("month-button.svg", viewbox="90 76 492 106")
-    month_svg_on = svg_uri("month-button.svg", viewbox="90 76 492 106", recolor=[("#FEB200", "#000000"), ("#FFD676", "#2A2A2A")])
+    logo_svg = svg_uri("logo.svg", viewbox="38 32 484 96")
+    month_svg = ""
+    if (ASSETS / "month-button.svg").exists():
+        raw = (ASSETS / "month-button.svg").read_text(encoding="utf-8")
+        raw = raw.replace('fill="#FEB200"', 'class="bg"').replace('stroke="#FFD676"', 'class="rim"')
+        raw = raw.replace('<path d="M509.705', '<path class="arrows" d="M509.705', 1)
+        raw = re.sub(r'viewBox="[^"]*"', 'viewBox="90 76 492 106"', raw, count=1)
+        raw = re.sub(r'\s(width|height)="[^"]*"', "", raw, count=2)
+        month_svg = raw
     icon_src = svg_uri("icon.svg")
     logo_block = (f'<div class="logo"><img src="{logo_svg}" alt="S.News"></div>' if logo_svg
                   else f'<div class="logo">{logo_img}S.News</div>')
-    month_btn = (f'<button class="month-btn" type="button">'
-                 f'<img class="off" src="{month_svg}" alt="Главное за месяц">'
-                 f'<img class="on" src="{month_svg_on}" alt=""></button>'
+    month_btn = (f'<button class="month-btn" type="button" aria-label="Главное за месяц">{month_svg}</button>'
                  if month_svg else
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
@@ -516,12 +540,15 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .left {{ display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
-  .month-btn img {{ height: 52px; width: auto; display: block; }}
-  .month-btn .on {{ display: none; }}
-  .month-btn.on .on {{ display: block; }}
-  .month-btn.on .off {{ display: none; }}
+  .month-btn svg {{ height: 52px; width: auto; display: block; overflow: visible; }}
+  .month-btn .bg {{ fill: #FEB200; transition: fill .3s ease; }}
+  .month-btn .rim {{ stroke: #FFD676; transition: stroke .3s ease; }}
+  .month-btn.on .bg {{ fill: #000; }}
+  .month-btn.on .rim {{ stroke: #2A2A2A; }}
+  .month-btn .arrows {{ transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
+  .month-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
-  .logo img {{ height: 110px; width: auto; display: block; }}
+  .logo img {{ height: 63px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 40px 0 96px; }}
@@ -572,9 +599,18 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     50%  {{ transform: translate(7%, 5%) rotate(9deg) scale(1.16); }}
     100% {{ transform: translate(-4%, 9%) rotate(-6deg) scale(1.05); }}
   }}
+  @property --mx {{ syntax: "<percentage>"; inherits: false; initial-value: 50%; }}
+  @property --my {{ syntax: "<percentage>"; inherits: false; initial-value: 60%; }}
+  .card {{ transition: --mx .7s ease-out, --my .7s ease-out; }}
+  /* Картинка статьи: 20 % прозрачности, под синим слоем и шумом */
+  .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+                   opacity: .2; z-index: -1; pointer-events: none; border-radius: inherit; }}
+  /* Подсветка, которая следует за курсором */
+  .card > .glow {{ position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: screen;
+                  background: radial-gradient(circle at var(--mx) var(--my), rgba(161, 173, 242, .38), transparent 42%); }}
   /* Зерно поверх фона, под текстом */
   .card::after {{
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .16;
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
     mix-blend-mode: overlay; border-radius: inherit;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }}
@@ -682,6 +718,19 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     }};
     row.addEventListener('pointerup', end);
     row.addEventListener('pointercancel', end);
+  }});
+
+  // Подсветка карточки следует за курсором (плавно, через transition у @property).
+  document.querySelectorAll('.card').forEach(card => {{
+    card.addEventListener('pointermove', e => {{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }});
+    card.addEventListener('pointerleave', () => {{
+      card.style.setProperty('--mx', '50%');
+      card.style.setProperty('--my', '60%');
+    }});
   }});
 
   // Кнопки прокрутки ленты
