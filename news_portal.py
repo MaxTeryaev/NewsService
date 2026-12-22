@@ -565,7 +565,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
-      <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>в Новосибирске</small></sup></div>
+      <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     y_title = f"Вчера, {yesterday.day} {MONTHS_RU[yesterday.month - 1]}"
