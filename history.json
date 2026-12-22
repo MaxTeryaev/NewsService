@@ -213,11 +213,11 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Decoder",
-   "title": "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6",
+   "title": "Anthropic анонсировала модели Claude Opus 5.6 и Sonnet 5.6",
    "summary": [
-    "Anthropic выпустила новые флагманские модели Claude Opus 5.6 и Sonnet 5.6 по прежней цене.",
-    "Модели получили улучшенные навыки пространственного мышления и работы с кодом.",
-    "Sonnet 5.6 стала базовой моделью для бесплатных пользователей сервиса."
+    "Anthropic выпустила новые версии моделей Claude Opus 5.6 и Sonnet 5.6 по прежней цене.",
+    "Sonnet 5.6 стала базовой моделью для бесплатных пользователей платформы.",
+    "Новинки демонстрируют лидерство в задачах агентного кодирования и улучшенные возможности дизайна."
    ],
    "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
    "importance": 9,
@@ -229,9 +229,9 @@
    "source": "The Decoder",
    "title": "OpenAI представила экспериментальную модель GPT-Ada",
    "summary": [
-    "Новая модель GPT-Ada способна самостоятельно решать сложные исследовательские и оптимизационные задачи.",
-    "ИИ построил рабочий покерный бот за 48 часов и помог продвинуться в решении многолетних физических задач.",
-    "Доступ к модели ограничен для участников специальной партнерской программы Voyager."
+    "Модель GPT-Ada самостоятельно собрала покерного бота за 48 часов и решила сложную исследовательскую задачу.",
+    "Новшество способно ускорять разработку 3D-миров и видеоигр, оптимизировать аппаратное обеспечение.",
+    "Доступ к модели ограничен через специальную партнерскую программу OpenAI Voyager."
    ],
    "url": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
    "importance": 9,
@@ -241,11 +241,11 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Verge",
-   "title": "Конгресс США принял законы об ограничении экспорта чипов из-за скандала с Nvidia",
+   "title": "Конгресс США ужесточает экспорт чипов на фоне скандала с Nvidia",
    "summary": [
-    "Палата представителей Конгресса США единогласно поддержала пакет законов по жесткому контролю за экспортом полупроводников.",
+    "Палата представителей США почти единогласно поддержала пакет законов по экспортному контролю чипов.",
     "Решение принято на фоне крупного скандала безопасности в компании Nvidia.",
-    "Три законопроекта направлены на подпись президенту США Дональду Трампу."
+    "Законопроекты отправлены на подпись президенту Дональду Трампу."
    ],
    "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
    "importance": 10,
@@ -255,25 +255,23 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Decoder",
-   "title": "Штат Нью-Йорк обязал разработчиков ИИ раскрывать данные для обучения",
+   "title": "ИИ-компании ставят барьеры для независимых тестов на ментальное здоровье",
    "summary": [
-    "Губернатор штата Кэти Хокул подписала два закона, регулирующих сферу искусственного интеллекта.",
-    "Документы требуют от разработчиков публикацию резюме обучающих датасетов.",
-    "Вводится обязательная метаданная маркировка для идентификации контента, созданного нейросетями."
+    "Исследование организации Transluce показало, что 12 популярных сервисов чат-ботов препятствуют проверкам безопасности.",
+    "Потребительские приложения часто оказываются менее защищенными по сравнению с разработками для API."
    ],
-   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
-   "importance": 8,
-   "time": "19:44",
-   "image": "https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg"
+   "url": "https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/",
+   "importance": 7,
+   "time": "19:47",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/10/chatgpt_safety_fail.png"
   },
   {
    "category": "AI модели",
    "source": "MarkTechPost",
-   "title": "Prime Intellect выпустила открытую модель INTELLECT-4 на 284 млрд параметров",
+   "title": "Prime Intellect выпустила открытую агентную модель INTELLECT-4",
    "summary": [
-    "Представлена тяжелая модель смещения экспертов (MoE) INTELLECT-4 с открытыми весами.",
-    "Модель обучена как рекурсивная языковая и лидирует среди 6 открытых аналогов в бенчмарке APEX-Agents 1.1.",
-    "Инструмент ориентирован на сложные агентные сценарии работы."
+    "Модель имеет 284 миллиарда параметров и обучена как рекурсивная языковая система со смешанной экспертной архитектурой.",
+    "INTELLECT-4 занимает лидирующие позиции среди 6 открытых моделей по метрике APEX-Agents 1.1."
    ],
    "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
    "importance": 8,
@@ -282,26 +280,24 @@
   },
   {
    "category": "Гаджеты",
-   "source": "3DNews",
-   "title": "Sony отменила сделку по приобретению компании Tamron",
+   "source": "DPReview",
+   "title": "Sony отозвала предложение о покупке компании Tamron",
    "summary": [
-    "Sony официально отозвала предложение о покупке производителя объективов Tamron.",
-    "Компании не смогли прийти к согласию относительно того, приведет ли сделка к росту корпоративной стоимости.",
-    "На фоне новости акции Tamron на Токийской бирже заметно упали."
+    "Sony официально отказалась от планов по приобретению контрольного пакета акций известного производителя оптики.",
+    "Компании не смогли прийти к согласию относительно того, приведет ли сделка к росту стоимости бизнеса."
    ],
    "url": "https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/",
-   "importance": 7,
+   "importance": 8,
    "time": "20:40",
    "image": "https://www.dpreview.com/wp-content/uploads/2026/12/DNR-GN-Sony-building-16x9-Lead-2.jpg"
   },
   {
    "category": "Гаджеты",
    "source": "MacRumors",
-   "title": "Apple выпустила экстренное обновление iOS 27.3.1 с устранением уязвимостей",
+   "title": "Apple выпустила срочное обновление iOS 27.3.1 с исправлениями уязвимостей",
    "summary": [
-    "Apple выпустила патч безопасности iOS 27.3.1 для защиты от активно эксплуатируемых уязвимостей.",
-    "Обновление исправляет ошибку в компоненте MobileBackup, связанную с обработкой баз данных SQLite.",
-    "Компания рекомендует всем пользователям срочно установить свежую версию ОС."
+    "Обновление устраняет критическую уязвимость в компоненте MobileBackup.",
+    "Компания подтвердила, что брешь могла использоваться в целенаправленных атаках."
    ],
    "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
    "importance": 9,
@@ -310,54 +306,50 @@
   },
   {
    "category": "Гаджеты",
-   "source": "iXBT",
-   "title": "Samsung представила флагманский 2-нм процессор Exynos 2700",
+   "source": "Tom's Hardware",
+   "title": "Моддер разблокировал чип NVIDIA A30X с помощью платы Raspberry Pi",
    "summary": [
-    "Samsung опубликовала официальные характеристики мобильной платформы Exynos 2700, созданной по 2-нм техпроцессу.",
-    "Чип обеспечивает прирост производительности графики до 33% и улучшенное охлаждение за счет размещения RAM рядом с процессором.",
-    "Ожидается, что новинка станет основой будущих флагманских смартфонов линейки Galaxy S27."
+    "Энтузиаст обошел заводские ограничения и удвоил количество активных мультипроцессоров с 56 до 112.",
+    "Модификация позволила графическому чипу превзойти стандартную карту A100 в ряде тестов."
    ],
-   "url": "https://www.ixbt.com/news/2026/12/22/samsung-predstavila-exynos-2700-2-nanometrovaia-soc-dlia-galaxy-s27-stala-moshhnee-i-energoeffektivnee.html",
-   "importance": 8,
-   "time": "06:24",
-   "image": "https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1759484/media-be1bcf0d10523ea2699063e052a50dfa4069211fa6f37764e520d229c282f761.jpg"
+   "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
+   "importance": 7,
+   "time": "18:30",
+   "image": "https://cdn.mos.cms.futurecdn.net/3Gs999FAFKKEXtGKSAsbxR-1920-80.jpg"
   },
   {
    "category": "Новосибирск",
    "source": "НГС",
-   "title": "В Новосибирске вводят полный запрет на полеты беспилотников",
+   "title": "В Новосибирске введут запрет на полеты беспилотников в новогодние праздники",
    "summary": [
-    "Антитеррористическая комиссия города приняла решение о запрете использования дронов.",
-    "Ограничения вводятся в целях безопасности жителей областного центра.",
-    "Сроки действия новых правил пока уточняются властями."
+    "Ограничения будут действовать с 30 декабря 2026 года по 10 января 2027 года.",
+    "Запрет распространяется на места проведения массовых мероприятий в городе."
    ],
    "url": "https://ngs.ru/text/gorod/2026/12/22/76849302/",
-   "importance": 7,
+   "importance": 6,
    "time": "09:39",
    "image": "https://n1s1.hsmedia.ru/30/05/3a/30053a2d3de88a6087caa5e4964c06ed/3286x2191_0xOBDsOJ6k_4794180114561686177.jpg"
   },
   {
    "category": "Новосибирск",
-   "source": "АСТ-54",
-   "title": "Самолет из Владивостока подал сигнал тревоги в небе над Новосибирском",
+   "source": "АиФ Новосибирск",
+   "title": "Губернатор Травников высказался против установки памятника Сталину",
    "summary": [
-    "Воздушное судно авиакомпании S7 передало сигнал бедствия из-за резкого ухудшения самочувствия пассажира.",
-    "Экипаж запросил приоритетную посадку в аэропорту Толмачево.",
-    "Ситуация находилась под контролем наземных служб."
+    "Глава региона отметил важность учета мнения экспертов, историков и местных жителей при обсуждении таких инициатив.",
+    "Предложение об установке монумента на Монументе Славы не получило поддержки."
    ],
-   "url": "https://t.me/teleact54/78013",
+   "url": "https://nsk.aif.ru/society/gubernator-ne-podderzhal-ustanovku-pamyatnika-stalinu-na-monumente-slavy",
    "importance": 6,
-   "time": "04:37",
-   "image": ""
+   "time": "10:09",
+   "image": "https://aif-s3.aif.ru/images/049/148/3be4bd6d6ebc98db4e5c4c0cb4fc139f.webp"
   },
   {
    "category": "Россия - Украина",
    "source": "Meduza",
-   "title": "Конгрессмены США призвали Белый дом продать Украине не менее 100 истребителей F-16",
+   "title": "Конгрессмены США призвали Белый дом продать Украине 100 истребителей F-16",
    "summary": [
-    "Более 60 американских законодателей из обеих партий направили официальное обращение руководству Пентагона и Госдепа.",
-    "Авторы требуют в кратчайшие сроки одобрить продажу крупной партии боевых самолетов.",
-    "Инициатива направлена на усиление обороноспособности украинской армии."
+    "Более 60 американских законодателей направили обращение министру обороны и госсекретарю.",
+    "Авторы инициативы требуют поставить Киеву крупную партию боевых самолетов в кратчайшие сроки."
    ],
    "url": "https://meduza.io/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16",
    "importance": 9,
@@ -366,67 +358,24 @@
   },
   {
    "category": "Россия - Украина",
-   "source": "РБК",
-   "title": "Канцлер ФРГ Фридрих Мерц назвал возможные сроки наступления мира на Украине",
+   "source": "Meduza",
+   "title": "США увязали послевоенные гарантии для Украины с договором с Россией",
    "summary": [
-    "Канцлер Германии заявил, что реальный шанс на прекращение вооруженного конфликта появится весной следующего года.",
-    "По его мнению, в зимний период активных дипломатических прорывов ожидать не стоит.",
-    "Заявление прозвучало на фоне обсуждения европейской безопасности."
+    "Спецпосланник Дональда Трампа заявил, что Вашингтон предоставит гарантии безопасности только после создания новой системы безопасности в Европе.",
+    "Соглашение должно предотвратить будущие конфликты в регионе с участием России."
    ],
-   "url": "https://www.rbc.ru/politics/22/12/2026/6b2a27bf52ea2983db3ad0e0",
-   "importance": 8,
-   "time": "09:42",
-   "image": "https://s0.rbk.ru/v6_top_pics/media/img/8/91/257979255076918.jpeg"
-  },
-  {
-   "category": "Кино",
-   "source": "Deadline",
-   "title": "Marvel подтвердила судьбу Тора и Локи после событий фильма «Мстители: Судный день»",
-   "summary": [
-    "Киностудия раскрыла официальный статус ключевых персонажей франшизы после драматичного финала блокбастера.",
-    "Информация вызвала широкий резонанс среди фанатов киновселенной Marvel.",
-    "Публикации в соцсетях студии задают вектор для будущих проектов."
-   ],
-   "url": "https://www.slashfilm.com/2353578/marvel-thor-loki-status-avengers-doomsday-valhalla/",
-   "importance": 8,
-   "time": "02:58",
-   "image": "https://www.slashfilm.com/img/gallery/marvel-officially-confirms-thor-and-lokis-status-after-avengers-doomsday/l-intro-1797900977.jpg"
-  },
-  {
-   "category": "Музыка",
-   "source": "Consequence",
-   "title": "Dream Theater объявили дату выхода нового альбома в сентябре 2027 года",
-   "summary": [
-    "Вокалист Джеймс ЛаБри подтвердил релиз будущей пластинки легендарной прогрессив-метал группы.",
-    "Музыкант также резко высказался о влиянии искусственного интеллекта на музыкальную индустрию.",
-    "Коллектив продолжает активную работу над материалом."
-   ],
-   "url": "https://consequence.net/2026/12/dream-theater-new-album-september-2027/",
-   "importance": 7,
-   "time": "18:12",
-   "image": "https://consequence.net/wp-content/uploads/2026/12/Dream-Theater.jpg?quality=80"
-  },
-  {
-   "category": "Музыка",
-   "source": "Союз.Ру",
-   "title": "Снуп Догг выпустил праздничный мини-альбом «Oh Christmas Trees!»",
-   "summary": [
-    "Рэпер представил новый рождественский EP для поклонников.",
-    "Релиз приурочен к зимним праздникам и уже доступен на стриминговых площадках."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMFp1X080bTZRdWlNMDFZeDY3YnJ4QlM4U0tKZ0J3cGtZT214TF9mZ29oVkxZbnk0Zll4LVJhczY3bUNaSG5YMEw3amtrY1NuWDZXY1NPb2FoQnp0NWRtckpPRUxYMjg2SjkyWUZjS0xvYVBuV2UxQ1FucUs3NE56VmI1Qm10Y2Zz?oc=5",
-   "importance": 6,
-   "time": "15:21",
-   "image": ""
+   "url": "https://meduza.io/news/2026/12/22/ssha-potrebovali-ot-evropy-dogovoritsya-s-rossiey-o-bezopasnosti-inache-vashington-ne-predostavit-ukraine-poslevoennyh-garantiy",
+   "importance": 9,
+   "time": "07:50",
+   "image": "https://meduza.io/image/attachments/images/013/130/980/original/b3GANl6m81hzVG8uMRk6hw"
   },
   {
    "category": "Ютуб",
-   "source": "Meduza",
-   "title": "Амиран Сардаров обвинил участниц женского чата в травле и опубликовал их личные данные",
+   "source": "Амиран Сардаров",
+   "title": "Амиран Сардаров опубликовал данные критиковавших его девушек",
    "summary": [
-    "Блогер отказался приносить извинения после публичной критики в свой адрес и перешел в контрнаступление.",
-    "Сардаров слил в сеть персональные данные девушек, после чего они начали получать реальные угрозы.",
-    "Скандал вызвал бурную реакцию в медиапространстве и осуждение со стороны коллег."
+    "Блогер отказался извиняться после скандала и обвинил участниц чата против насилия в травле.",
+    "После публикации личных данных девушки стали получать угрозы, ситуацией заинтересовались СМИ и правозащитники."
    ],
    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN1JJVVVtLUdWS1o1OHRXajR5YnFubU1aMTcwb1VLb2k0VjB1UjF4RVRfcjNXYUFNdnN5TG9aaUtNRHNCLS0xTHh0alJzajRmNjF3SzdIQmZtTFRObTlxVDBWcWU3SkVlR29NWGFyZVpOUXFsWHBCdmJKTUwtbENlaXNXd0NsYnFlbUhsWk5kZDkyWG0tdlNqZ2dIQUJvWFFEWmx0b3otandzRWpXZDRoZXgxektSZzcycFVDMGlENGcxMnNOY1hEd0xDajJ0Qnh4SENuM2N6Y0VWWkxJLTcxdHZ6cUZmVkhfQ2FfT25BOGZ3RXlnak8tRWc1LWZHQdIBgwJBVV95cUxNLV9BUnhXVWRWNEhtbHFrMDl4Y1ZmY3E4V0dPdDlIYU5Dck1XblhVeDh4cUkxZ2VyZjJBZ1ZzY0xVUDgtVnpEWnMxRnJWOV8xbmxzandiMVhGVEZGM2t3RkZtRnh2VEJmV3NKSzk1OTViakVjZmo5WGUwRGVUbGFNZ0lrT3ktcTBqNVFJNEY5Wm1OMzRPT1hERTJzYlFtUmJxeUZUbW1Ld20xQkhxV3QtdVMtei1Mb1ItWVlHS2E5UGxsYkc5Si1FTEtfSnFWX2hKUXA0ekU3czQ3VFp5STFSV2FGN0JqbXROMm12c0ZqQ2V6MElzcnNBU20wa3p0UUVPQm9z?oc=5",
    "importance": 8,
@@ -434,46 +383,43 @@
    "image": ""
   },
   {
-   "category": "Ютуб",
-   "source": "Газета",
-   "title": "Популярные российские стримеры массово заболели COVID-19 после вечеринки Бустера",
-   "summary": [
-    "Сразу несколько известных контент-мейкеров заразились коронавирусом после мероприятий премии SLAY 2026.",
-    "Организатор вечеринки Вячеслав Бустер столкнулся с волной обсуждений в сети.",
-    "Многие участники тусовки ушли на карантин."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UNTVIMTUxYk90SHZNQXpyNHB5Q1hmMzVFLWdKTGdRQjBVdG9OVUZBUXZTVlZoRHRiT1FDS0RSdEd3bV9XbFE2blI0ODlkM3JpaFhZY3pSbjlPTkxTUGQyREhkaDFhck9vcFVPUFllcHFjNVhVT0HSAXZBVV95cUxOVDU1SDE1MWJPdEh2TUF6cjRweUNYZjM1RS1nSkxnUUIwVXRvTlVGQVF2U1ZWaER0Yk9RQ0tEUnRHd21fV2xRNm5SNDg5ZDNyaWhYWWN6Um45T05MU1BkMkRIZGgxYXJPb3BVT1BZZXBxYzVYVU9B?oc=5",
-   "importance": 7,
-   "time": "19:48",
-   "image": ""
-  },
-  {
    "category": "Хайп",
    "source": "Variety",
-   "title": "Jay-Z и Apple Music представили трейлер шоу в перерыве Супербоула с участием дочери",
+   "title": "Дочь Бейонсе и Джей-Зи озвучила трейлер шоу в перерыве Супербоула",
    "summary": [
-    "Опубликован первый тизер предстоящего выступления Jay-Z в перерыве матча Super Bowl LXI.",
-    "Черно-белый ролик под названием «Дистанция» озвучила 9-летняя дочь рэпера Руми Картер.",
-    "Видео было снято в Бруклине в жилом комплексе Marcy Projects, где рос музыкант."
+    "Девятилетняя Руми Картер стала рассказчиком в первом черно-белом тизере предстоящего выступления Джей-Зи на Super Bowl LXI.",
+    "Ролик был снят в бруклинском жилом комплексе Marcy Projects, где вырос рэпер."
    ],
    "url": "https://variety.com/2026/music/news/jay-z-super-bowl-performance-rumi-carter-1236982223/",
-   "importance": 9,
+   "importance": 8,
    "time": "05:38",
    "image": "https://variety.com/wp-content/uploads/2026/10/JAY-Z30LosAngeles-Night1-001-e1792830560466.webp"
   },
   {
    "category": "Хайп",
    "source": "Rolling Stone",
-   "title": "Бритни Спирс заступилась за Джастина Тимберлейка после выхода документального сериала",
+   "title": "Бритни Спирс призвала оставить в покое Джастина Тимберлейка",
    "summary": [
-    "Поп-певица призвать пользователей сети «оставить Джастина в покое».",
-    "Заявление последовало после выхода скандального документального проекта о жизни артиста.",
-    "Спирс также выразила сожаление по поводу некоторых тем из собственной мемуарной книги."
+    "Певица публично защитила своего бывшего бойфренда после выхода нового документального сериала.",
+    "Спирс также выразила сожаление по поводу некоторых тем, затронутых в ее собственных мемуарах."
    ],
    "url": "https://www.rollingstone.com/music/music-news/britney-spears-justin-timberlake-docuseries-defense-1235681413/",
-   "importance": 8,
+   "importance": 7,
    "time": "04:53",
    "image": ""
+  },
+  {
+   "category": "Хайп",
+   "source": "Variety",
+   "title": "Сцена после титров «Мстителей: Судный день» стала доступна всем зрителям",
+   "summary": [
+    "Marvel Studios добавила финальную сцену во все обычные кинотеатральные показы блокбастера.",
+    "Ранее эпизод был эксклюзивом премиального формата Infinity Vision, что вызвало волну недовольства фанатов."
+   ],
+   "url": "https://variety.com/2026/film/news/avengers-doomsday-post-credit-scene-added-all-showings-1236982046/",
+   "importance": 7,
+   "time": "03:33",
+   "image": "https://variety.com/wp-content/uploads/2026/12/DOM3250_comp_FRA_v0177.1050.jpeg"
   }
  ]
 }
