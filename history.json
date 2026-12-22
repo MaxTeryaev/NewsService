@@ -1721,5 +1721,23 @@
    "image_query": "Apollo moon rocks",
    "release": "2026-12-22T19:27:21.227727+00:00"
   }
+ ],
+ "2026-12-23": [
+  {
+   "category": "Игры",
+   "source": "Kotaku",
+   "title": "В работе сервиса Xbox Live произошел масштабный сбой",
+   "summary": [
+    "Игровой сервис Xbox Live столкнулся с глобальным техническим сбоем",
+    "Пользователи по всему миру временно лишились доступа к своим аккаунтам",
+    "В Microsoft подтвердили наличие проблемы и занимаются ее устранением"
+   ],
+   "url": "https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157",
+   "importance": 7,
+   "time": "19:40",
+   "ts": "2026-12-22T12:40:13+00:00",
+   "image": "https://kotaku.com/app/uploads/2026/12/xbox-red-ring3-1280x720.jpg",
+   "image_query": "Xbox Live"
+  }
  ]
 }
