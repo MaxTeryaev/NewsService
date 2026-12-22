@@ -41,7 +41,7 @@ FUN_SHOWN = 60           # сколько вышедших карточек по
 FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
 FUN_BUFFER_MIN = 150     # запас очереди Fun-facts на случай задержки запуска
 FUN_CANDIDATES = 120     # сколько кандидатов Fun-facts показывать Gemini за раз
-MIN_IMPORTANCE = 6       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
+MIN_IMPORTANCE = 5       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
 SEEN_DAYS = 9            # сколько дней помнить уже оценённые новости
 MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает ленту месяца
 BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
@@ -950,7 +950,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
 
 Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
 Для «{FUN}» отбери ровно указанное количество, если хватает подходящих.
-Для остальных категорий строгость важнее количества: лучше ни одной новости, чем незначительная. Новости с оценкой 5 и ниже не возвращай.
+Для остальных категорий отбирай все подходящие по правилам новости до лимита категории, даже если их немного. Новости с оценкой 4 и ниже не возвращай.
 
 {RELIABILITY}
 
@@ -1423,7 +1423,8 @@ def render(days, month_title, month, fun, w, updated):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
-        f'{" <i>⚡</i>" if c == "Хайп" else ""}<span class="badge" hidden></span></button>'
+        f'{" <i>⚡</i>" if c == "Хайп" else ""}{" <i>🏁</i>" if c == "AI модели" else ""}'
+        f'<span class="badge" hidden></span></button>'
         + ('<span class="chip-break"></span>' if i == CHIPS_PER_ROW - 1 else "")
         for i, c in enumerate(c for c in CATEGORIES if not CATEGORIES[c].get("tab")))
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
