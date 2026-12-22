@@ -45,6 +45,16 @@
   .widget strong { font-size: 24px; font-weight: 600; letter-spacing: 0; }
   .widget sup { font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }
   .widget small { font-size: 6px; font-weight: 500; }
+  .widget-temp { align-items: center; gap: 10px; padding: 22px 44px; }
+  .widget-temp strong { font-size: 56px; font-weight: 800; line-height: 1; }
+  .widget-temp .unit { display: flex; flex-direction: column; align-items: flex-start; margin-top: 4px; }
+  .widget-temp .unit b { font-size: 20px; font-weight: 600; line-height: 1; }
+  .widget-temp .unit small { font-size: 11px; font-weight: 500; line-height: 1.2; margin-top: 4px; white-space: nowrap; }
+  .chip { position: relative; }
+  .badge { position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
+           border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
+           text-align: center; box-sizing: border-box; }
+  .badge[hidden] { display: none; }
   .dot { width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }
   .row { display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }
@@ -115,7 +125,7 @@
   <div class="topbar">
     <div class="widgets">
       <div class="widget" title="Уровень: Хорошо"><b class="dot" style="background:#2DB36A"></b><strong>8</strong><sup>PM 2.5</sup></div>
-      <div class="widget"><strong>- 31</strong><sup>°C<small>в Новосибирске</small></sup></div>
+      <div class="widget widget-temp"><strong>- 31</strong><span class="unit"><b>°C</b><small>в Новосибирске</small></span></div>
       <div class="widget"><strong>$ = 83,2</strong><sup>RUB</sup></div>
     </div>
     <button class="month-btn" type="button" aria-label="Главное за месяц"><svg viewBox="90 76 492 106" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -142,236 +152,502 @@
   </div>
   <header class="brand">
     <div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIzOCAzMiA0ODQgOTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xOTQuNjk2IDYyLjUwOTFDMTk0LjI3MyA1OC4xODcxIDE5Mi43MDUgNTQuOTY2OCAxODkuOTkzIDUyLjg0ODJDMTg3LjI4MSA1MC43Mjk2IDE4My4yNTYgNDkuNjcwMiAxNzcuOTE3IDQ5LjY3MDJDMTcyLjkxNyA0OS42NzAyIDE2OS4xNDYgNTAuNTE3NyAxNjYuNjAzIDUyLjIxMjZDMTY0LjA2MSA1My45MDc1IDE2Mi43OSA1Ni4zNjUxIDE2Mi43OSA1OS41ODU0QzE2Mi43OSA2Mi4yOTcyIDE2My43NjQgNjQuNDU4MiAxNjUuNzE0IDY2LjA2ODRDMTY3Ljc0NyA2Ny42Nzg1IDE3MS4xMzcgNjkuMDc2OCAxNzUuODgzIDcwLjI2MzNDMTgwLjcxMyA3MS40NDk3IDE4NS4yOSA3Mi42MzYxIDE4OS42MTIgNzMuODIyNUMxOTQuMDE4IDc0LjkyNDIgMTk3Ljc5IDc2LjE5NTQgMjAwLjkyNSA3Ny42MzYxQzIwMi43ODkgNzguNDgzNSAyMDQuNTI3IDc5LjQ1ODEgMjA2LjEzNyA4MC41NTk4QzIwNy43NDcgODEuNjYxNCAyMDkuMTQ1IDgzLjAxNzQgMjEwLjMzMiA4NC42Mjc1QzIxMS41MTggODYuMjM3NyAyMTIuNDUgODguMTQ0NCAyMTMuMTI4IDkwLjM0NzhDMjEzLjgwNiA5Mi41NTEyIDIxNC4xNDUgOTUuMTM1OSAyMTQuMTQ1IDk4LjEwMTlDMjE0LjE0NSAxMDIuNzYzIDIxMy4yOTggMTA2Ljc4OCAyMTEuNjAzIDExMC4xNzhDMjA5Ljk5MyAxMTMuNDgzIDIwNy42NjIgMTE2LjIzNyAyMDQuNjExIDExOC40NDFDMjAxLjY0NSAxMjAuNjQ0IDE5OC4wODYgMTIyLjI1NCAxOTMuOTM0IDEyMy4yNzFDMTg5Ljg2NiAxMjQuMzczIDE4NS4zNzQgMTI0LjkyNCAxODAuNDU5IDEyNC45MjRDMTc1LjIwNSAxMjQuOTI0IDE3MC40MTcgMTI0LjMzIDE2Ni4wOTUgMTIzLjE0NEMxNjEuNzczIDEyMi4wNDIgMTU4LjA0NCAxMjAuMzA1IDE1NC45MDkgMTE3LjkzMkMxNTEuNzczIDExNS41NTkgMTQ5LjMxNSAxMTIuNjM2IDE0Ny41MzYgMTA5LjE2MUMxNDUuNzU2IDEwNS42MDIgMTQ0LjgyNCAxMDEuNDQ5IDE0NC43MzkgOTYuNzAzN0gxNjEuNzczQzE2MS45NDIgMTAxLjAyNiAxNjMuNjggMTA0LjQ1OCAxNjYuOTg1IDEwN0MxNzAuMzc1IDEwOS40NTggMTc0LjkwOCAxMTAuNjg3IDE4MC41ODYgMTEwLjY4N0MxODUuODQgMTEwLjY4NyAxODkuODY2IDEwOS42NyAxOTIuNjYyIDEwNy42MzZDMTk1LjU0NCAxMDUuNTE3IDE5Ni45ODQgMTAyLjU1MSAxOTYuOTg0IDk4LjczNzVDMTk2Ljk4NCA5Ny40NjY0IDE5Ni43NzMgOTYuMzIyMyAxOTYuMzQ5IDk1LjMwNTRDMTk2LjAxIDk0LjI4ODQgMTk1LjMzMiA5My4zNTYyIDE5NC4zMTUgOTIuNTA4OEMxOTMuMzgzIDkxLjU3NjYgMTkyLjA2OSA5MC43NzE1IDE5MC4zNzQgOTAuMDkzNkMxODguNjc5IDg5LjMzMDggMTg2LjUxOCA4OC42NTI5IDE4My44OTEgODguMDU5N0MxNzguNjM3IDg2Ljg3MzIgMTc0LjE4OCA4NS44NTYzIDE3MC41NDQgODUuMDA4OUMxNjYuOTg1IDg0LjA3NjcgMTYzLjcyMiA4Mi45MzI2IDE2MC43NTYgODEuNTc2N0MxNTYuMTggNzkuNTQyOCAxNTIuNjYzIDc2LjkxNTcgMTUwLjIwNSA3My42OTU0QzE0Ny44MzIgNzAuMzkwNCAxNDYuNjQ2IDY2LjA2ODQgMTQ2LjY0NiA2MC43Mjk1QzE0Ni42NDYgNTYuOTE1OSAxNDcuMjgyIDUzLjQ0MTQgMTQ4LjU1MyA1MC4zMDU4QzE0OS44MjQgNDcuMDg1NSAxNTEuNzMxIDQ0LjMzMTMgMTU0LjI3MyA0Mi4wNDMyQzE1Ni45IDM5Ljc1NTEgMTYwLjEyIDM3Ljk3NTUgMTYzLjkzNCAzNi43MDQzQzE2Ny44MzIgMzUuNDMzMSAxNzIuMzY2IDM0Ljc5NzUgMTc3LjUzNSAzNC43OTc1QzE4Mi44NzQgMzQuNzk3NSAxODcuNjIgMzUuNDc1NSAxOTEuNzczIDM2LjgzMTRDMTk1LjkyNSAzOC4xODczIDE5OS40IDQwLjA5NDEgMjAyLjE5NiA0Mi41NTE3QzIwNS4wNzggNDUuMDA5MyAyMDcuMjgxIDQ3LjkzMyAyMDguODA2IDUxLjMyMjhDMjEwLjQxNiA1NC43MTI2IDIxMS4zMDYgNTguNDQxMyAyMTEuNDc2IDYyLjUwOTFIMTk0LjY5NlpNMjE3LjUzNSAxMjJWMTA0LjgzOUgyMzUuMjA0VjEyMkgyMTcuNTM1Wk0yOTMuNzQ1IDEyMkwyNTcuNjQzIDY1LjMwNTdWMTIySDI0MS4yNDVWMzcuNTk0MUgyNTkuOTMxTDI5My40OSA5MS44NzMyVjM3LjU5NDFIMzEwLjAxNlYxMjJIMjkzLjc0NVpNMzU3LjkxNiA4NC42Mjc1QzM1Ny44MzEgODIuMzM5NCAzNTcuNDA3IDgwLjM0NzkgMzU2LjY0NSA3OC42NTNDMzU1Ljk2NyA3Ni44NzMzIDM1NS4wMzUgNzUuNDMyNyAzNTMuODQ4IDc0LjMzMUMzNTIuNjYyIDczLjE0NDYgMzUxLjMwNiA3Mi4yOTcxIDM0OS43OCA3MS43ODg3QzM0OC4yNTUgNzEuMTk1NCAzNDYuNjg3IDcwLjg5ODggMzQ1LjA3NyA3MC44OTg4QzM0MS43NzIgNzAuODk4OCAzMzguODkxIDcyLjEyNzYgMzM2LjQzMyA3NC41ODUyQzMzNC4wNiA3Ni45NTgxIDMzMi43MDQgODAuMzA1NSAzMzIuMzY1IDg0LjYyNzVIMzU3LjkxNlpNMzMxLjg1NyA5NS4wNTExQzMzMi4xMTEgOTkuNzk2OCAzMzMuNDY3IDEwMy41NjggMzM1LjkyNSAxMDYuMzY1QzMzOC40NjcgMTA5LjE2MSAzNDEuNzcyIDExMC41NTkgMzQ1Ljg0IDExMC41NTlDMzQ4LjU1MiAxMTAuNTU5IDM1MC45MjQgMTA5Ljk2NiAzNTIuOTU4IDEwOC43OEMzNTUuMDc3IDEwNy41MDkgMzU2LjQzMyAxMDUuNzcxIDM1Ny4wMjYgMTAzLjU2OEgzNzQuMDZDMzcyLjExMSAxMTAuMDA5IDM2OC43MjEgMTE0Ljk2NiAzNjMuODkgMTE4LjQ0MUMzNTkuMDYgMTIxLjkxNSAzNTMuMjk3IDEyMy42NTMgMzQ2LjYwMyAxMjMuNjUzQzMyNS43NTUgMTIzLjY1MyAzMTUuMzMyIDExMi4yOTcgMzE1LjMzMiA4OS41ODUxQzMxNS4zMzIgODQuNzU0NiAzMTYuMDEgODAuMzkwMyAzMTcuMzY2IDc2LjQ5MkMzMTguNzIxIDcyLjU5MzcgMzIwLjY3MSA2OS4yNDYzIDMyMy4yMTMgNjYuNDQ5N0MzMjUuODQgNjMuNjUzMSAzMjkuMDE4IDYxLjUzNDUgMzMyLjc0NyA2MC4wOTM5QzMzNi40NzUgNTguNTY4NSAzNDAuNzU1IDU3LjgwNTggMzQ1LjU4NiA1Ny44MDU4QzM1NS4yNDYgNTcuODA1OCAzNjIuNTM1IDYwLjg5ODkgMzY3LjQ1IDY3LjA4NTNDMzcyLjQ1IDczLjI3MTcgMzc0Ljk1IDgyLjU5MzYgMzc0Ljk1IDk1LjA1MTFIMzMxLjg1N1pNNDI3LjkyNiAxMjJMNDE4LjAxMSA4NS42NDQ0TDQwOC4wOTYgMTIySDM5MS4xODlMMzczLjM5MiA1OS40NTgzSDM5MC44MDhMNDAwLjk3NyA5OS42MjczTDQwOS42MjEgNTkuNDU4M0g0MjYuNEw0MzYuMTg4IDk5LjYyNzNMNDQ1LjcyMiA1OS40NTgzSDQ2Mi43NTZMNDQ0LjgzMiAxMjJINDI3LjkyNlpNNTAwLjcxNSA3OC4zOTg4QzUwMC4yOTIgNzUuMzQ3OSA0OTkuMTkgNzMuMjI5MyA0OTcuNDEgNzIuMDQyOUM0OTUuNjMxIDcwLjc3MTcgNDkyLjgzNCA3MC4xMzYxIDQ4OS4wMjEgNzAuMTM2MUM0ODUuODg1IDcwLjEzNjEgNDgzLjQ3IDcwLjU1OTkgNDgxLjc3NSA3MS40MDczQzQ4MC4wOCA3Mi4xNyA0NzkuMjMzIDczLjQ4MzYgNDc5LjIzMyA3NS4zNDc5QzQ3OS4yMzMgNzcuMjEyMyA0ODAuMDggNzguNjUzIDQ4MS43NzUgNzkuNjY5OUM0ODMuNDcgODAuNjAyMSA0ODYuMDEyIDgxLjUzNDMgNDg5LjQwMiA4Mi40NjY1QzQ5Mi45NjEgODMuNDgzNSA0OTYuMzUxIDg0LjQxNTYgNDk5LjU3MSA4NS4yNjMxQzUwMi43OTIgODYuMDI1OCA1MDUuNjMxIDg2Ljg3MzIgNTA4LjA4OCA4Ny44MDU0QzUxMS4zOTMgODkuMTYxNCA1MTMuOTM2IDkxLjAyNTcgNTE1LjcxNSA5My4zOTg2QzUxNy40OTUgOTUuNjg2NyA1MTguMzg1IDk4Ljg2NDYgNTE4LjM4NSAxMDIuOTMyQzUxOC4zODUgMTA5LjQ1OCA1MTYuMDU0IDExNC41NDIgNTExLjM5MyAxMTguMTg2QzUwNi44MTcgMTIxLjgzMSA1MDAuMDM3IDEyMy42NTMgNDkxLjA1NCAxMjMuNjUzQzQ4MS4zOTQgMTIzLjY1MyA0NzMuOTc4IDEyMS42MTkgNDY4LjgwOSAxMTcuNTUxQzQ2My43MjQgMTEzLjQ4MyA0NjEuMDk3IDEwOC4yNzEgNDYwLjkyOCAxMDEuOTE1SDQ3Ny45NjFDNDc3Ljk2MSAxMDQuODgyIDQ3OS4xMDUgMTA3LjE3IDQ4MS4zOTQgMTA4Ljc4QzQ4My42ODIgMTEwLjM5IDQ4Ni44NiAxMTEuMTk1IDQ5MC45MjcgMTExLjE5NUM0OTMuODkzIDExMS4xOTUgNDk2LjQ3OCAxMTAuNzI5IDQ5OC42ODEgMTA5Ljc5N0M1MDAuODg1IDEwOC43OCA1MDEuOTg3IDEwNy4wODUgNTAxLjk4NyAxMDQuNzEyQzUwMS45ODcgMTAyLjUwOSA1MDAuOTcgMTAwLjk0MSA0OTguOTM2IDEwMC4wMDlDNDk2Ljk4NyA5OS4wNzY1IDQ5NC42NTYgOTguMjcxNCA0OTEuOTQ0IDk3LjU5MzVDNDg2LjY5IDk2LjMyMjMgNDgyLjQ1MyA5NS4xNzgyIDQ3OS4yMzMgOTQuMTYxM0M0NzYuMDEyIDkzLjE0NDQgNDczLjMgOTEuOTE1NiA0NzEuMDk3IDkwLjQ3NDlDNDY4LjEzMSA4OC42MTA1IDQ2Ni4wNTUgODYuNDkxOSA0NjQuODY4IDg0LjExOUM0NjMuNzY3IDgxLjc0NjIgNDYzLjIxNiA3OS4xNjE1IDQ2My4yMTYgNzYuMzY0OUM0NjMuMjE2IDczLjczNzggNDYzLjY4MiA3MS4yODAyIDQ2NC42MTQgNjguOTkyMUM0NjUuNTQ2IDY2LjcwNCA0NjcuMDcyIDY0Ljc1NDggNDY5LjE5IDYzLjE0NDdDNDcxLjMwOSA2MS40NDk4IDQ3NC4wMjEgNjAuMTM2MiA0NzcuMzI2IDU5LjIwNEM0ODAuNzE2IDU4LjI3MTkgNDg0Ljc4MyA1Ny44MDU4IDQ4OS41MjkgNTcuODA1OEM0OTguNTk3IDU3LjgwNTggNTA1LjI0OSA1OS41NDMgNTA5LjQ4NiA2My4wMTc2QzUxMy44MDggNjYuNDkyMSA1MTYuMTgxIDcxLjYxOTIgNTE2LjYwNSA3OC4zOTg4SDUwMC43MTVaIiBmaWxsPSJibGFjayIvPgo8cmVjdCB4PSI0MCIgeT0iNDUuNzIyNyIgd2lkdGg9IjcxLjUzMTEiIGhlaWdodD0iNzEuNTMxMSIgcng9IjIyLjc1OTkiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik01OC43ODQ1IDg4LjcxNjVMNTYuMjU3OCA4Ni4wNTI2SDcxLjk0OTNDNzIuNTM0MyA4Ni4wNTI2IDczLjA5NTMgODYuMjg0OSA3My41MDkgODYuNjk4Nkw3NS43ODMxIDg4Ljk3MjdMODAuMTc2MyA4NC41Nzk0QzgwLjUwODYgODQuMjQ3MiA4MC4yNzMzIDgzLjY3OSA3OS44MDM0IDgzLjY3OUg2Mi4zNjE5TDc1Ljc4MzEgNzAuMjU3OEw3OS40ODYxIDczLjk2MDhDNzkuODk5OCA3NC4zNzQ1IDgwLjQ2MDggNzQuNjA2OSA4MS4wNDU4IDc0LjYwNjlIOTAuOTkwM0M5MS41NzUyIDc0LjYwNjkgOTIuMTM2MyA3NC44MzkzIDkyLjU0OTkgNzUuMjUyOUw5NS4yNzQ4IDc3Ljk3NzhINzkuNTQ0OUM3OC45NiA3Ny45Nzc4IDc4LjM5ODkgNzcuNzQ1NCA3Ny45ODUzIDc3LjMzMTdMNzUuNzgzMSA3NS4xMjk1TDcxLjM4OTggNzkuNTIyOEM3MS4wNTc1IDc5Ljg1NTEgNzEuMjkyOSA4MC40MjMyIDcxLjc2MjggODAuNDIzMkg4OS4yNjY2TDc1Ljc4MzEgOTMuOTA2OEw3MS45MjY2IDkwLjA1MDNDNzEuNTEzIDg5LjYzNjcgNzAuOTUxOSA4OS40MDQzIDcwLjM2NjkgODkuNDA0M0g2MC4zODQ5QzU5Ljc3OTcgODkuNDA0MyA1OS4yMDEgODkuMTU1NiA1OC43ODQ1IDg4LjcxNjVaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="S.News"></div>
-    <span class="updated">Обновлено: 22.12.2026 10:16 EET</span>
+    <span class="updated">Обновлено: 22.12.2026 10:30 EET</span>
   </header>
-  <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект</button><button class="chip" data-cat="AI модели">AI модели</button><button class="chip" data-cat="Гаджеты">Гаджеты</button><button class="chip" data-cat="Новосибирск">Новосибирск</button><button class="chip" data-cat="Россия - Украина">Россия - Украина</button><button class="chip" data-cat="Кино">Кино</button><button class="chip" data-cat="Музыка">Музыка</button><button class="chip" data-cat="Ютуб">Ютуб</button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i></button></nav>
+  <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект<span class="badge" hidden></span></button><button class="chip" data-cat="AI модели">AI модели<span class="badge" hidden></span></button><button class="chip" data-cat="Гаджеты">Гаджеты<span class="badge" hidden></span></button><button class="chip" data-cat="Новосибирск">Новосибирск<span class="badge" hidden></span></button><button class="chip" data-cat="Россия - Украина">Россия - Украина<span class="badge" hidden></span></button><button class="chip" data-cat="Кино">Кино<span class="badge" hidden></span></button><button class="chip" data-cat="Музыка">Музыка<span class="badge" hidden></span></button><button class="chip" data-cat="Ютуб">Ютуб<span class="badge" hidden></span></button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i><span class="badge" hidden></span></button></nav>
   
-  <section class="day">
+  <section class="day today">
     <div class="section-head"><h2>Сегодня</h2></div>
     <div class="row">
-      <article class="card" data-category="Искусственный интеллект" style="--i:0;--seed:0.6007;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/" style="--i:0;--seed:0.2992;--gdur:0.5s">
+        <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/muse-network-02-agent-dialogue.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">10:25</span><span class="src">The Decoder</span></div>
+        <h3>Your Meta Muse AI agent can now talk directly to your friends&#x27; agents to sort out plans</h3>
+        <div class="points"><p>Meta&#x27;s new Muse Network connects its Muse AI agent with other users&#x27; agents for tasks like coordinating schedules and planning trips. A second model checks ever</p></div>
+        <a class="more" href="https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/" style="--i:1;--seed:0.6007;--gdur:0.6s">
         <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">23:06</span><span class="src">The Decoder</span></div>
-        <h3>Anthropic анонсировала модели Claude Opus 5.6 и Sonnet 5.6</h3>
-        <div class="points"><p>Anthropic выпустила новые версии моделей Claude Opus 5.6 и Sonnet 5.6 по прежней цене.</p><p>Sonnet 5.6 стала базовой моделью для бесплатных пользователей платформы.</p><p>Новинки демонстрируют лидерство в задачах агентного кодирования и улучшенные возможности дизайна.</p></div>
+        <h3>Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning</h3>
+        <div class="points"><p>Anthropic is rolling out Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as their predecessors, with Sonnet 5.6 now the default for free users. The </p></div>
         <a class="more" href="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:1;--seed:0.2912;--gdur:0.5s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/" style="--i:2;--seed:0.4728;--gdur:0.6s">
+        <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/rich_dystopia-2.png" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">21:28</span><span class="src">The Decoder</span></div>
+        <h3>OpenAI and Anthropic reportedly float nine-figure deals for exclusive access to unreleased AI models</h3>
+        <div class="points"><p>OpenAI and Anthropic are reportedly in talks with select partners about exclusive access to unreleased frontier AI models, with some potential deals worth nine </p></div>
+        <a class="more" href="https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/" style="--i:3;--seed:0.2912;--gdur:0.5s">
         <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/poker_ai.png" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">20:55</span><span class="src">The Decoder</span></div>
-        <h3>OpenAI представила экспериментальную модель GPT-Ada</h3>
-        <div class="points"><p>Модель GPT-Ada самостоятельно собрала покерного бота за 48 часов и решила сложную исследовательскую задачу.</p><p>Новшество способно ускорять разработку 3D-миров и видеоигр, оптимизировать аппаратное обеспечение.</p><p>Доступ к модели ограничен через специальную партнерскую программу OpenAI Voyager.</p></div>
+        <h3>OpenAI&#x27;s GPT-Ada solves a research problem that stumped an expert for years</h3>
+        <div class="points"><p>OpenAI&#x27;s GPT-Ada built a poker bot on its own in 48 hours, and OpenAI reasoning researcher Noam Brown says it&#x27;s the strongest yet for heads-up no-limit hold&#x27;em.</p></div>
         <a class="more" href="https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:2;--seed:0.3668;--gdur:0.6s">
-        <img class="photo" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">01:05</span><span class="src">The Verge</span></div>
-        <h3>Конгресс США ужесточает экспорт чипов на фоне скандала с Nvidia</h3>
-        <div class="points"><p>Палата представителей США почти единогласно поддержала пакет законов по экспортному контролю чипов.</p><p>Решение принято на фоне крупного скандала безопасности в компании Nvidia.</p><p>Законопроекты отправлены на подпись президенту Дональду Трампу.</p></div>
-        <a class="more" href="https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:3;--seed:0.5386;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/" style="--i:4;--seed:0.5386;--gdur:0.6s">
         <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/10/chatgpt_safety_fail.png" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">19:47</span><span class="src">The Decoder</span></div>
-        <h3>ИИ-компании ставят барьеры для независимых тестов на ментальное здоровье</h3>
-        <div class="points"><p>Исследование организации Transluce показало, что 12 популярных сервисов чат-ботов препятствуют проверкам безопасности.</p><p>Потребительские приложения часто оказываются менее защищенными по сравнению с разработками для API.</p></div>
+        <h3>AI chatbot companies are blocking independent tests for mental health risks, study finds</h3>
+        <div class="points"><p>All 12 AI chatbot services Transluce examined put up legal and technical barriers to independent safety testing. Together, they serve more than a billion daily </p></div>
         <a class="more" href="https://the-decoder.com/ai-chatbot-companies-are-blocking-independent-tests-for-mental-health-risks-study-finds/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="AI модели" style="--i:4;--seed:0.4193;--gdur:0.6s">
-        
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/" style="--i:5;--seed:0.6444;--gdur:0.7s">
+        <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">19:44</span><span class="src">The Decoder</span></div>
+        <h3>New York requires AI developers to disclose what data they train their models on</h3>
+        <div class="points"><p>New York Gov. Kathy Hochul signed two AI bills into law. One requires developers to publish summaries of their training data, while the other mandates metadata </p></div>
+        <a class="more" href="https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели" data-url="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" style="--i:6;--seed:0.8796;--gdur:0.5s">
+        <img class="photo" src="https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/zL80fmYMJe1WkOzclSjco.gif" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">20:12</span><span class="src">Hugging Face</span></div>
+        <h3>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</h3>
+        <div class="points"></div>
+        <a class="more" href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели" data-url="https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck" style="--i:7;--seed:0.1089;--gdur:0.6s">
+        <img class="photo" src="https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">19:08</span><span class="src">Hugging Face</span></div>
+        <h3>From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano</h3>
+        <div class="points"></div>
+        <a class="more" href="https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели" data-url="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" style="--i:8;--seed:0.4193;--gdur:0.6s">
+        <img class="photo" src="https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-4-scaled.png" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">06:24</span><span class="src">MarkTechPost</span></div>
-        <h3>Prime Intellect выпустила открытую агентную модель INTELLECT-4</h3>
-        <div class="points"><p>Модель имеет 284 миллиарда параметров и обучена как рекурсивная языковая система со смешанной экспертной архитектурой.</p><p>INTELLECT-4 занимает лидирующие позиции среди 6 открытых моделей по метрике APEX-Agents 1.1.</p></div>
+        <h3>Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model</h3>
+        <div class="points"><p>Prime Intellect has released INTELLECT-4, a 284B open-weight MoE trained natively as a recursive language model. It leads 6 open models on APEX-Agents 1.1 but t</p></div>
         <a class="more" href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:5;--seed:0.7399;--gdur:0.5s">
+      <article class="card" data-category="AI модели" data-url="https://simonwillison.net/2026/Dec/21/artificial-analysis/" style="--i:9;--seed:0.5009;--gdur:0.7s">
+        
+        <div class="top"><span class="time">01:59</span><span class="src">Simon Willison</span></div>
+        <h3>Quoting Artificial Analysis</h3>
+        <div class="points"><p>Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half t</p></div>
+        <a class="more" href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели" data-url="https://simonwillison.net/2026/Dec/21/claude-5-6/" style="--i:10;--seed:0.236;--gdur:0.5s">
+        <img class="photo" src="https://static.simonwillison.net/static/2026/claude-audio.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">01:47</span><span class="src">Simon Willison</span></div>
+        <h3>Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</h3>
+        <div class="points"><p>Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their pr</p></div>
+        <a class="more" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="AI модели" data-url="https://simonwillison.net/2026/Dec/21/datasette-files/" style="--i:11;--seed:0.3973;--gdur:0.4s">
+        <img class="photo" src="https://img.youtube.com/vi/m_CXDoCtn1Q/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">22:27</span><span class="src">Simon Willison</span></div>
+        <h3>Datasette Files (Datasette Advent Day 21)</h3>
+        <div class="points"><p>Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table</p></div>
+        <a class="more" href="https://simonwillison.net/2026/Dec/21/datasette-files/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты" data-url="https://photar.ru/canon-perestala-vypuskat-dva-byudzhetnyx-obektiva/" style="--i:12;--seed:0.1093;--gdur:0.5s">
+        <img class="photo" src="https://assets.photar.ru/2026/12/televikCanon.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">11:40</span><span class="src">Photar</span></div>
+        <h3>Canon больше не выпускают два бюджетных объектива</h3>
+        <div class="points"><p>Два телеобъектива с фиксированными фокусными Canon RF 600mm F/11 IS STM и Canon RF 800mm F/11 IS STM больше не производятся. Обе линзы представляли собой бюджет</p></div>
+        <a class="more" href="https://photar.ru/canon-perestala-vypuskat-dva-byudzhetnyx-obektiva/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты" data-url="https://www.dpreview.com/articles/dales-2026-photo-of-the-year-polar-bears-killing-time/" style="--i:13;--seed:0.2034;--gdur:0.4s">
+        <img class="photo" src="https://www.dpreview.com/wp-content/uploads/2026/12/DNR-E-GN-polar-bears-IMG-2379-16x9-Lead-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">04:04</span><span class="src">DPReview</span></div>
+        <h3>Dale’s 2026 photo of the year: Polar bears killing time</h3>
+        <div class="points"><p>It looks like a fight. It&#x27;s actually two bears passing the time while they wait for sea ice to form. And that wait is getting longer.</p></div>
+        <a class="more" href="https://www.dpreview.com/articles/dales-2026-photo-of-the-year-polar-bears-killing-time/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты" data-url="https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/" style="--i:14;--seed:0.7399;--gdur:0.5s">
         <img class="photo" src="https://www.dpreview.com/wp-content/uploads/2026/12/DNR-GN-Sony-building-16x9-Lead-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">20:40</span><span class="src">DPReview</span></div>
-        <h3>Sony отозвала предложение о покупке компании Tamron</h3>
-        <div class="points"><p>Sony официально отказалась от планов по приобретению контрольного пакета акций известного производителя оптики.</p><p>Компании не смогли прийти к согласию относительно того, приведет ли сделка к росту стоимости бизнеса.</p></div>
+        <h3>Tamron confirms Sony has called off its acquisition offer</h3>
+        <div class="points"><p>The move ends a proposed deal that would have given Sony full control of a lens maker it has held a minority stake in for years.</p></div>
         <a class="more" href="https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:6;--seed:0.9022;--gdur:0.4s">
-        <img class="photo" src="https://images.macrumors.com/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">21:54</span><span class="src">MacRumors</span></div>
-        <h3>Apple выпустила срочное обновление iOS 27.3.1 с исправлениями уязвимостей</h3>
-        <div class="points"><p>Обновление устраняет критическую уязвимость в компоненте MobileBackup.</p><p>Компания подтвердила, что брешь могла использоваться в целенаправленных атаках.</p></div>
-        <a class="more" href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Гаджеты" data-url="https://www.dpreview.com/news/adobe-photoshop-2027-new-york-times-policy-reversal-generative-ai/" style="--i:15;--seed:0.7663;--gdur:0.6s">
+        <img class="photo" src="https://www.dpreview.com/wp-content/uploads/2026/12/m_gi_the_blue_logos_for_adobe_lightroom_and_photoshop_are_on_a_blue_gradient_background.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">20:12</span><span class="src">DPReview</span></div>
+        <h3>The New York Times is letting photographers use Photoshop again, thanks to its AI switch</h3>
+        <div class="points"><p>Adobe recently released a setting that completely turns off Generative AI in Photoshop and Lightroom.</p></div>
+        <a class="more" href="https://www.dpreview.com/news/adobe-photoshop-2027-new-york-times-policy-reversal-generative-ai/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:7;--seed:0.8053;--gdur:0.6s">
-        <img class="photo" src="https://cdn.mos.cms.futurecdn.net/3Gs999FAFKKEXtGKSAsbxR-1920-80.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">18:30</span><span class="src">Tom&#x27;s Hardware</span></div>
-        <h3>Моддер разблокировал чип NVIDIA A30X с помощью платы Raspberry Pi</h3>
-        <div class="points"><p>Энтузиаст обошел заводские ограничения и удвоил количество активных мультипроцессоров с 56 до 112.</p><p>Модификация позволила графическому чипу превзойти стандартную карту A100 в ряде тестов.</p></div>
-        <a class="more" href="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Гаджеты" data-url="https://www.dpreview.com/news/fujifilms-instax-square-2-bts-edition-is-an-all-black-camera-built-around-the-bi/" style="--i:16;--seed:0.5013;--gdur:0.4s">
+        <img class="photo" src="https://www.dpreview.com/wp-content/uploads/2026/12/instax-SQUARE-2-BTS-013-basic-promotional-image-16x9-Lead-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">18:59</span><span class="src">DPReview</span></div>
+        <h3>BTS fans get a blacked-out Instax Square 2 and Big Dipper-themed film in Fujifilm’s latest collab</h3>
+        <div class="points"><p>Fujifilm designed the special-edition camera with K-pop group BTS, featuring a motif that represents each of the band&#x27;s seven members.</p></div>
+        <a class="more" href="https://www.dpreview.com/news/fujifilms-instax-square-2-bts-edition-is-an-all-black-camera-built-around-the-bi/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Новосибирск" style="--i:8;--seed:0.4922;--gdur:0.6s">
+      <article class="card" data-category="Гаджеты" data-url="https://petapixel.com/2026/12/21/canons-rf-600mm-f-11-and-800mm-f-11-lenses-arent-discontinued-in-the-us/" style="--i:17;--seed:0.3045;--gdur:0.4s">
+        <img class="photo" src="https://petapixel.com/assets/uploads/2026/12/canon-rf-600-800-header.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">20:53</span><span class="src">PetaPixel</span></div>
+        <h3>Canon’s RF 600mm f/11 and 800mm f/11 Lenses Aren’t Discontinued in the US</h3>
+        <div class="points"><p>Amid reports that the Canon RF 600mm f/11 IS STM and RF 800mm f/11 IS STM super-telephoto lenses have been discontinued, Canon U.S.A. says the lenses remain act</p></div>
+        <a class="more" href="https://petapixel.com/2026/12/21/canons-rf-600mm-f-11-and-800mm-f-11-lenses-arent-discontinued-in-the-us/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/incidents/2026/12/22/76849393/" style="--i:18;--seed:0.1793;--gdur:0.5s">
+        <img class="photo" src="https://n1s1.hsmedia.ru/88/46/b8/8846b827e169e9e79ee2c3df06582858/1058x595_0xSF00iCaT_7476220736369338351.png" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">10:20</span><span class="src">НГС</span></div>
+        <h3>В российском городе ввели режим ЧС: тысячи людей остались на морозе без электричества и тепла, школы закрыли</h3>
+        <div class="points"><p>Всё случилось из-за коммунальной аварии</p></div>
+        <a class="more" href="https://ngs.ru/text/incidents/2026/12/22/76849393/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/food/2026/12/22/76849130/" style="--i:19;--seed:0.7495;--gdur:0.4s">
+        <img class="photo" src="https://n1s1.hsmedia.ru/6b/bc/1a/6bbc1a613819eb7208abeb65a110bf23/1500x1000_0xaYvC0KIl_1183305961947494236.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">10:20</span><span class="src">НГС</span></div>
+        <h3>Сибиряки съедят 8,1 тысячи тонн оливье на Новый год — сколько придется на Новосибирскую область</h3>
+        <div class="points"><p>В СФО к праздничным застольям присоединятся около 12 млн человек</p></div>
+        <a class="more" href="https://ngs.ru/text/food/2026/12/22/76849130/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/economics/2026/12/22/76849355/" style="--i:20;--seed:0.0937;--gdur:0.7s">
+        <img class="photo" src="https://n1s1.hsmedia.ru/6a/66/d9/6a66d9ce8099ea8a785301ca223a9f8a/5000x3333_0xfkY7Lbln_0161433987928634780.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">10:01</span><span class="src">НГС</span></div>
+        <h3>Эти услуги в квитанции за коммуналку вам навязывают: за что точно не стоит платить и как это вычислить</h3>
+        <div class="points"><p>Разбираемся во всех нюансах</p></div>
+        <a class="more" href="https://ngs.ru/text/economics/2026/12/22/76849355/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/gorod/2026/12/22/76849234/" style="--i:21;--seed:0.5808;--gdur:0.4s">
+        <img class="photo" src="https://n1s1.hsmedia.ru/ea/3c/4d/ea3c4de9bb6f637d089b465164e9d7f5/1500x1000_0xazaFSHxT_6822087423127070940.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">09:55</span><span class="src">НГС</span></div>
+        <h3>«Это не имиджевый проект»: ждать ли строительство небоскреба в Новосибирске — ответ губернатора</h3>
+        <div class="points"><p>Такой объект, по мнению Андрея Травникова, должен вызывать восхищение</p></div>
+        <a class="more" href="https://ngs.ru/text/gorod/2026/12/22/76849234/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/gorod/2026/12/22/76849302/" style="--i:22;--seed:0.4922;--gdur:0.6s">
         <img class="photo" src="https://n1s1.hsmedia.ru/30/05/3a/30053a2d3de88a6087caa5e4964c06ed/3286x2191_0xOBDsOJ6k_4794180114561686177.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">09:39</span><span class="src">НГС</span></div>
-        <h3>В Новосибирске введут запрет на полеты беспилотников в новогодние праздники</h3>
-        <div class="points"><p>Ограничения будут действовать с 30 декабря 2026 года по 10 января 2027 года.</p><p>Запрет распространяется на места проведения массовых мероприятий в городе.</p></div>
+        <h3>В Новосибирске вводят запрет на полеты беспилотников — сколько продлятся ограничения</h3>
+        <div class="points"><p>Решение приняла антитеррористическая комиссия города</p></div>
         <a class="more" href="https://ngs.ru/text/gorod/2026/12/22/76849302/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Новосибирск" style="--i:9;--seed:0.8266;--gdur:0.4s">
-        <img class="photo" src="https://aif-s3.aif.ru/images/049/148/3be4bd6d6ebc98db4e5c4c0cb4fc139f.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">10:09</span><span class="src">АиФ Новосибирск</span></div>
-        <h3>Губернатор Травников высказался против установки памятника Сталину</h3>
-        <div class="points"><p>Глава региона отметил важность учета мнения экспертов, историков и местных жителей при обсуждении таких инициатив.</p><p>Предложение об установке монумента на Монументе Славы не получило поддержки.</p></div>
-        <a class="more" href="https://nsk.aif.ru/society/gubernator-ne-podderzhal-ustanovku-pamyatnika-stalinu-na-monumente-slavy" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/entertainment/2026/12/22/76849219/" style="--i:23;--seed:0.2481;--gdur:0.4s">
+        <img class="photo" src="https://n1s1.hsmedia.ru/f9/17/9c/f9179cfa2fca7ffd77b59ef6bae3ce9d/5000x3333_0xp7KFOjS0_4863424452804684339.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">09:25</span><span class="src">НГС</span></div>
+        <h3>«Реклама на елке точно мне не нравится»: губернатор высказался о новогоднем украшении Новосибирска</h3>
+        <div class="points"><p>Город уже готов к празднику</p></div>
+        <a class="more" href="https://ngs.ru/text/entertainment/2026/12/22/76849219/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Россия - Украина" style="--i:10;--seed:0.1892;--gdur:0.4s">
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/22/vsu-atakovali-most-kotoryy-soedinyaet-krym-s-okkupirovannoy-chastyu-hersonskoy-oblasti" style="--i:24;--seed:0.6242;--gdur:0.4s">
+        <img class="photo" src="https://meduza.io/imgly/share/1797924384/news/2026/12/22/vsu-atakovali-most-kotoryy-soedinyaet-krym-s-okkupirovannoy-chastyu-hersonskoy-oblasti" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">09:03</span><span class="src">Meduza</span></div>
+        <h3>ВСУ атаковали мост, который соединяет Крым с оккупированной частью Херсонской области</h3>
+        <div class="points"><p>Вооруженные силы Украины в ночь на 22 декабря атаковали беспилотниками мост на Арабатскую стрелку в городе Геническе на оккупированной части Херсонской области.</p></div>
+        <a class="more" href="https://meduza.io/news/2026/12/22/vsu-atakovali-most-kotoryy-soedinyaet-krym-s-okkupirovannoy-chastyu-hersonskoy-oblasti" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16" style="--i:25;--seed:0.1892;--gdur:0.4s">
         <img class="photo" src="https://meduza.io/imgly/share/1797920782/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">08:26</span><span class="src">Meduza</span></div>
-        <h3>Конгрессмены США призвали Белый дом продать Украине 100 истребителей F-16</h3>
-        <div class="points"><p>Более 60 американских законодателей направили обращение министру обороны и госсекретарю.</p><p>Авторы инициативы требуют поставить Киеву крупную партию боевых самолетов в кратчайшие сроки.</p></div>
+        <h3>Десятки конгрессменов США призвали Белый дом продать Украине как минимум 100 истребителей F-16</h3>
+        <div class="points"><p>Больше 60 американских конгрессменов направили письмо министру обороны Питу Хегсету и госсекретарю Марко Рубио, в котором призвали Белый дом в кратчайшие сроки </p></div>
         <a class="more" href="https://meduza.io/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Россия - Украина" style="--i:11;--seed:0.981;--gdur:0.6s">
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/22/ssha-potrebovali-ot-evropy-dogovoritsya-s-rossiey-o-bezopasnosti-inache-vashington-ne-predostavit-ukraine-poslevoennyh-garantiy" style="--i:26;--seed:0.981;--gdur:0.6s">
         <img class="photo" src="https://meduza.io/image/attachments/images/013/130/980/original/b3GANl6m81hzVG8uMRk6hw" alt="" loading="lazy" referrerpolicy="no-referrer">
         <div class="top"><span class="time">07:50</span><span class="src">Meduza</span></div>
-        <h3>США увязали послевоенные гарантии для Украины с договором с Россией</h3>
-        <div class="points"><p>Спецпосланник Дональда Трампа заявил, что Вашингтон предоставит гарантии безопасности только после создания новой системы безопасности в Европе.</p><p>Соглашение должно предотвратить будущие конфликты в регионе с участием России.</p></div>
+        <h3>США потребовали от Европы договориться с Россией о безопасности — иначе Вашингтон не предоставит Украине послевоенных гарантий</h3>
+        <div class="points"><p>США смогут решить вопрос о предоставлении Украине послевоенных гарантий безопасности только после того, как Европа и Россия договорятся о новой системе безопасн</p></div>
         <a class="more" href="https://meduza.io/news/2026/12/22/ssha-potrebovali-ot-evropy-dogovoritsya-s-rossiey-o-bezopasnosti-inache-vashington-ne-predostavit-ukraine-poslevoennyh-garantiy" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Ютуб" style="--i:12;--seed:0.4369;--gdur:0.4s">
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/hochu-zhit-v-ukrainskom-plenu-nahodyatsya-33-rossiyanina-kotorye-sdalis-povtorno-posle-pervogo-osvobozhdeniya-iz-plena-ih-snova-otpravili-voevat" style="--i:27;--seed:0.4323;--gdur:0.6s">
+        <img class="photo" src="https://meduza.io/imgly/share/1797871540/news/2026/12/21/hochu-zhit-v-ukrainskom-plenu-nahodyatsya-33-rossiyanina-kotorye-sdalis-povtorno-posle-pervogo-osvobozhdeniya-iz-plena-ih-snova-otpravili-voevat" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">18:45</span><span class="src">Meduza</span></div>
+        <h3>«Хочу жить»: в украинском плену находятся 33 россиянина, которые сдались повторно. После первого освобождения из плена их снова отправили воевать</h3>
+        <div class="points"><p>В плену в Украине находятся 33 российских военных, которые сдались повторно, заявил украинский проект «Хочу жить». Двое из этих военных снова попали в плен мене</p></div>
+        <a class="more" href="https://meduza.io/news/2026/12/21/hochu-zhit-v-ukrainskom-plenu-nahodyatsya-33-rossiyanina-kotorye-sdalis-povtorno-posle-pervogo-osvobozhdeniya-iz-plena-ih-snova-otpravili-voevat" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii" style="--i:28;--seed:0.6647;--gdur:0.7s">
+        <img class="photo" src="https://meduza.io/imgly/share/1797875703/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">18:17</span><span class="src">Meduza</span></div>
+        <h3>Оборонные компании Европы усиливают меры безопасности из-за угроз со стороны России</h3>
+        <div class="points"><p>Европейские оборонные предприятия, поставляющие свою продукцию в Украину, усиливают меры безопасности на фоне предупреждений местных спецслужб о возросшей угроз</p></div>
+        <a class="more" href="https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/putin-smozhet-sam-reshat-kakie-personalnye-dannye-rossiyan-mozhno-hranit-za-granitsey" style="--i:29;--seed:0.5175;--gdur:0.5s">
+        <img class="photo" src="https://meduza.io/imgly/share/1797857865/news/2026/12/21/putin-smozhet-sam-reshat-kakie-personalnye-dannye-rossiyan-mozhno-hranit-za-granitsey" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">14:57</span><span class="src">Meduza</span></div>
+        <h3>Путин сможет сам решать, какие персональные данные россиян можно хранить за границей</h3>
+        <div class="points"><p>Президент России сможет своими указами определять случаи, когда персональные данные россиян разрешается хранить и обрабатывать за границей, следует из законопро</p></div>
+        <a class="more" href="https://meduza.io/news/2026/12/21/putin-smozhet-sam-reshat-kakie-personalnye-dannye-rossiyan-mozhno-hranit-za-granitsey" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://deadline.com/feature/tv-show-based-on-books-this-year-1236035246/" style="--i:30;--seed:0.9554;--gdur:0.7s">
+        <img class="photo" src="https://deadline.com/wp-content/uploads/2026/12/TV-Book-Adaptations.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">02:59</span><span class="src">Deadline</span></div>
+        <h3>TV Show Book Adaptations Arriving In 2027 So Far</h3>
+        <div class="points"><p>Several best-selling books will make way for returning TV shows and new ones in 2027. The final few weeks of the year have Season 3 of Prime Video’s Maxton Hall</p></div>
+        <a class="more" href="https://deadline.com/feature/tv-show-based-on-books-this-year-1236035246/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://www.slashfilm.com/2353578/marvel-thor-loki-status-avengers-doomsday-valhalla/" style="--i:31;--seed:0.5217;--gdur:0.4s">
+        <img class="photo" src="https://www.slashfilm.com/img/gallery/marvel-officially-confirms-thor-and-lokis-status-after-avengers-doomsday/l-intro-1797900977.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">02:58</span><span class="src">Slashfilm</span></div>
+        <h3>Marvel Officially Confirms Thor And Loki&#x27;s Status After Avengers: Doomsday</h3>
+        <div class="points"><p>Now that Avengers: Doomsday in theaters, Marvel&#x27;s social media teams have been busy teasing the aftermath of the movie&#x27;s shocking events.</p></div>
+        <a class="more" href="https://www.slashfilm.com/2353578/marvel-thor-loki-status-avengers-doomsday-valhalla/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://www.slashfilm.com/2353474/heated-rivalry-star-connor-storrie-sci-fi-flop-april-x-streaming-hbo-max/" style="--i:32;--seed:0.7615;--gdur:0.6s">
+        <img class="photo" src="https://www.slashfilm.com/img/gallery/heated-rivalry-star-connor-storries-sci-fi-flop-is-one-of-hbo-maxs-biggest-streaming-hits/l-intro-1797892898.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">00:43</span><span class="src">Slashfilm</span></div>
+        <h3>Heated Rivalry Star Connor Storrie&#x27;s Sci-Fi Flop Is One Of HBO Max&#x27;s Biggest Streaming Hits</h3>
+        <div class="points"><p>Connor Storrie, one of the breakout stars of Heated Rivalry, leads a sci-fi movie that flopped in theaters but is making waves on HBO Max.</p></div>
+        <a class="more" href="https://www.slashfilm.com/2353474/heated-rivalry-star-connor-storrie-sci-fi-flop-april-x-streaming-hbo-max/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxNWS1vMEFlMmJHeDRKVktDTGdIM3daZnJaV0lSa0pFcjBxLWpxSlVKb3Axc010UkpDaldMSDF2TE1wc0Jxa0FVbGVwb0F5V3ctS0dOeFBKNnp3Mm9DQnVTRzJUZXhkVlcxQVZ4VEYtLUZqMGlOOWFfTXo2V096MV9kZGFuSWFSZEVueWhYYTBVNjg1UUgzR3FGUktjbk1vQ2hVdnprNQ?oc=5" style="--i:33;--seed:0.6252;--gdur:0.6s">
+        <img class="photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Ivanovo_asv2018-08_img58_aerial_view.jpg/960px-Ivanovo_asv2018-08_img58_aerial_view.jpg?utm_source=ru.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">21:53</span><span class="src">Премьеры фильмов</span></div>
+        <h3>На «Мосфильме» состоялась премьера документального фильма «Притяжение» - https://cinemaplex.ru/</h3>
+        <div class="points"><p>На «Мосфильме» состоялась премьера документального фильма «Притяжение» https://cinemaplex.ru/</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNWS1vMEFlMmJHeDRKVktDTGdIM3daZnJaV0lSa0pFcjBxLWpxSlVKb3Axc010UkpDaldMSDF2TE1wc0Jxa0FVbGVwb0F5V3ctS0dOeFBKNnp3Mm9DQnVTRzJUZXhkVlcxQVZ4VEYtLUZqMGlOOWFfTXo2V096MV9kZGFuSWFSZEVueWhYYTBVNjg1UUgzR3FGUktjbk1vQ2hVdnprNQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://news.google.com/rss/articles/CBMinAFBVV95cUxNWmpvd1BXUkliYmhJX0JkVDJGWmFDSnR4eUdDVzVfVE5Uc1ZyR1ZNMEptek5hd3hyMFZ4cERTTGd2QnAwN2U2SktFV3luQlZRVFVKX1g3aW5acHVPb1FMRWNfbHRzMjhBeFBUMjBFTFlKMmkyTjJBdVoyNUM2eE1MM3RrZmItdHFjcHpITDJVWURjMTVZUjVBTDJoMmY?oc=5" style="--i:34;--seed:0.4794;--gdur:0.7s">
+        <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/0/09/Gutseriev_Mikhail_1.jpg?utm_source=ru.wikipedia.org&amp;utm_campaign=api&amp;utm_content=thumbnail_unscaled" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">10:01</span><span class="src">Премьеры фильмов</span></div>
+        <h3>В Москве состоялась премьера фильма, инициированного ингушским бизнесменом - Газета &quot;Ингушетия&quot;</h3>
+        <div class="points"><p>В Москве состоялась премьера фильма, инициированного ингушским бизнесменом Газета &quot;Ингушетия&quot;</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNWmpvd1BXUkliYmhJX0JkVDJGWmFDSnR4eUdDVzVfVE5Uc1ZyR1ZNMEptek5hd3hyMFZ4cERTTGd2QnAwN2U2SktFV3luQlZRVFVKX1g3aW5acHVPb1FMRWNfbHRzMjhBeFBUMjBFTFlKMmkyTjJBdVoyNUM2eE1MM3RrZmItdHFjcHpITDJVWURjMTVZUjVBTDJoMmY?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Кино" data-url="https://news.google.com/rss/articles/CBMirAFBVV95cUxOdFVrUkM4VjFzZmpacm0taWxmbXZRdTVfdWRWNEN6V2VrUkJOM3lPbHNDQ1ZTWkZkb00zVjZHTy1OZ2l3dkF6TVBSZHg5YjRqVGlrSHlZcHZsbjlrTVNYTjE4Nk5SOFZHaF9DcnkwYUVldE1PSGtFeG1EMVYxamlvc3hfNm01Qmd2MDdrbFBISUNHbExGZXhqWTkzUDBFbXN6Q1JlQzZTZ182Z0lj?oc=5" style="--i:35;--seed:0.6825;--gdur:0.6s">
         
-        <div class="top"><span class="time">17:45</span><span class="src">Амиран Сардаров</span></div>
-        <h3>Амиран Сардаров опубликовал данные критиковавших его девушек</h3>
-        <div class="points"><p>Блогер отказался извиняться после скандала и обвинил участниц чата против насилия в травле.</p><p>После публикации личных данных девушки стали получать угрозы, ситуацией заинтересовались СМИ и правозащитники.</p></div>
-        <a class="more" href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN1JJVVVtLUdWS1o1OHRXajR5YnFubU1aMTcwb1VLb2k0VjB1UjF4RVRfcjNXYUFNdnN5TG9aaUtNRHNCLS0xTHh0alJzajRmNjF3SzdIQmZtTFRObTlxVDBWcWU3SkVlR29NWGFyZVpOUXFsWHBCdmJKTUwtbENlaXNXd0NsYnFlbUhsWk5kZDkyWG0tdlNqZ2dIQUJvWFFEWmx0b3otandzRWpXZDRoZXgxektSZzcycFVDMGlENGcxMnNOY1hEd0xDajJ0Qnh4SENuM2N6Y0VWWkxJLTcxdHZ6cUZmVkhfQ2FfT25BOGZ3RXlnak8tRWc1LWZHQdIBgwJBVV95cUxNLV9BUnhXVWRWNEhtbHFrMDl4Y1ZmY3E4V0dPdDlIYU5Dck1XblhVeDh4cUkxZ2VyZjJBZ1ZzY0xVUDgtVnpEWnMxRnJWOV8xbmxzandiMVhGVEZGM2t3RkZtRnh2VEJmV3NKSzk1OTViakVjZmo5WGUwRGVUbGFNZ0lrT3ktcTBqNVFJNEY5Wm1OMzRPT1hERTJzYlFtUmJxeUZUbW1Ld20xQkhxV3QtdVMtei1Mb1ItWVlHS2E5UGxsYkc5Si1FTEtfSnFWX2hKUXA0ekU3czQ3VFp5STFSV2FGN0JqbXROMm12c0ZqQ2V6MElzcnNBU20wa3p0UUVPQm9z?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        <div class="top"><span class="time">06:04</span><span class="src">Премьеры фильмов</span></div>
+        <h3>Начались съемки фильма «Каникулы в Простоквашино» с Охлобыстиным и Прилучным - Кино Mail</h3>
+        <div class="points"><p>Начались съемки фильма «Каникулы в Простоквашино» с Охлобыстиным и Прилучным Кино Mail</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOdFVrUkM4VjFzZmpacm0taWxmbXZRdTVfdWRWNEN6V2VrUkJOM3lPbHNDQ1ZTWkZkb00zVjZHTy1OZ2l3dkF6TVBSZHg5YjRqVGlrSHlZcHZsbjlrTVNYTjE4Nk5SOFZHaF9DcnkwYUVldE1PSGtFeG1EMVYxamlvc3hfNm01Qmd2MDdrbFBISUNHbExGZXhqWTkzUDBFbXN6Q1JlQzZTZ182Z0lj?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:13;--seed:0.6713;--gdur:0.5s">
-        <img class="photo" src="https://variety.com/wp-content/uploads/2026/10/JAY-Z30LosAngeles-Night1-001-e1792830560466.webp" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">05:38</span><span class="src">Variety</span></div>
-        <h3>Дочь Бейонсе и Джей-Зи озвучила трейлер шоу в перерыве Супербоула</h3>
-        <div class="points"><p>Девятилетняя Руми Картер стала рассказчиком в первом черно-белом тизере предстоящего выступления Джей-Зи на Super Bowl LXI.</p><p>Ролик был снят в бруклинском жилом комплексе Marcy Projects, где вырос рэпер.</p></div>
-        <a class="more" href="https://variety.com/2026/music/news/jay-z-super-bowl-performance-rumi-carter-1236982223/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Музыка" data-url="https://stereogum.com/2575902/chairlifts-patrick-wimberly-announces-new-digital-album-format-albm/news/" style="--i:36;--seed:0.2755;--gdur:0.4s">
+        <img class="photo" src="https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/12/SnapInsta-Ai_4043548497285106258.jpg?w=564" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">23:58</span><span class="src">Stereogum</span></div>
+        <h3>Chairlift’s Patrick Wimberly Announces New Digital Album Format ALBM</h3>
+        <div class="points"><p>The post Chairlift’s Patrick Wimberly Announces New Digital Album Format ALBM appeared first on Stereogum .</p></div>
+        <a class="more" href="https://stereogum.com/2575902/chairlifts-patrick-wimberly-announces-new-digital-album-format-albm/news/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:14;--seed:0.408;--gdur:0.7s">
+      <article class="card" data-category="Музыка" data-url="https://pitchfork.com/story/faye-wong-a-phoebe-bridgers-remix-and-more-this-weeks-pitchfork-selects-playlist/" style="--i:37;--seed:0.5122;--gdur:0.4s">
+        <img class="photo" src="https://media.pitchfork.com/photos/6b296401890e611ef222ef99/master/pass/P4K26-1221_Selects_2x1.gif" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">19:40</span><span class="src">Pitchfork</span></div>
+        <h3>Faye Wong, a Phoebe Bridgers Remix, and More: This Week’s Pitchfork Selects Playlist</h3>
+        <div class="points"><p>Our weekly playlist highlights songs that our writers, editors, and contributors are listening to on repeat</p></div>
+        <a class="more" href="https://pitchfork.com/story/faye-wong-a-phoebe-bridgers-remix-and-more-this-weeks-pitchfork-selects-playlist/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Музыка" data-url="https://pitchfork.com/story/fievel-is-glauque-break-up/" style="--i:38;--seed:0.7827;--gdur:0.6s">
+        <img class="photo" src="https://media.pitchfork.com/photos/5c4791006250af5b8085cd2f/master/pass/GenericNewsImage-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">16:55</span><span class="src">Pitchfork</span></div>
+        <h3>Fievel Is Glauque Break Up</h3>
+        <div class="points"><p>The jazz pop duo are “extraordinarily sorry to say our large vault of unpublished music cannot be released, at least for now,”</p></div>
+        <a class="more" href="https://pitchfork.com/story/fievel-is-glauque-break-up/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Музыка" data-url="https://consequence.net/2026/12/dream-theater-new-album-september-2027/" style="--i:39;--seed:0.0421;--gdur:0.5s">
+        <img class="photo" src="https://consequence.net/wp-content/uploads/2026/12/Dream-Theater.jpg?quality=80" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">18:12</span><span class="src">Consequence</span></div>
+        <h3>Singer James LaBrie Says New Dream Theater Album Arriving in September 2027</h3>
+        <div class="points"><p>The vocalist also shares choice words about AI and its impact on the music world. Singer James LaBrie Says New Dream Theater Album Arriving in September 2027 La</p></div>
+        <a class="more" href="https://consequence.net/2026/12/dream-theater-new-album-september-2027/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Музыка" data-url="https://www.nme.com/news/music/one-in-five-songs-listened-to-this-week-will-be-christmas-songs-3979521" style="--i:40;--seed:0.5035;--gdur:0.5s">
+        <img class="photo" src="https://www.nme.com/wp-content/uploads/2026/12/mariah_carey_santa.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">16:42</span><span class="src">NME</span></div>
+        <h3>One in five songs listened to this week will be Christmas songs</h3>
+        <div class="points"><p>New research also suggests that more than half of Gen Z secretly listen to festive music earlier in the year than they admit The post One in five songs listened</p></div>
+        <a class="more" href="https://www.nme.com/news/music/one-in-five-songs-listened-to-this-week-will-be-christmas-songs-3979521" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMif0FVX3lxTFB6eGJJOW1tdE1XbjhzYlFzX082bFE4ZmVrMEFJUmRzYk5yZ21adEtSZUhPZXU0UUVWdmhmaFRKbURjemRTNC1BVExocURTamdYWFVLakZ2ZjlSLWtEdF94U2x4N29ZdEd6RXZNTnVfTGNyS3pZVE96TlZwUFB0eFk?oc=5" style="--i:41;--seed:0.5133;--gdur:0.6s">
         
-        <div class="top"><span class="time">04:53</span><span class="src">Rolling Stone</span></div>
-        <h3>Бритни Спирс призвала оставить в покое Джастина Тимберлейка</h3>
-        <div class="points"><p>Певица публично защитила своего бывшего бойфренда после выхода нового документального сериала.</p><p>Спирс также выразила сожаление по поводу некоторых тем, затронутых в ее собственных мемуарах.</p></div>
-        <a class="more" href="https://www.rollingstone.com/music/music-news/britney-spears-justin-timberlake-docuseries-defense-1235681413/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        <div class="top"><span class="time">23:55</span><span class="src">New albums</span></div>
+        <h3>DRAGONY New album “Folklorn”out on March 19th, 2027 - https://rocknloadmag.com/</h3>
+        <div class="points"><p>DRAGONY New album “Folklorn”out on March 19th, 2027 https://rocknloadmag.com/</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFB6eGJJOW1tdE1XbjhzYlFzX082bFE4ZmVrMEFJUmRzYk5yZ21adEtSZUhPZXU0UUVWdmhmaFRKbURjemRTNC1BVExocURTamdYWFVLakZ2ZjlSLWtEdF94U2x4N29ZdEd6RXZNTnVfTGNyS3pZVE96TlZwUFB0eFk?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:15;--seed:0.7225;--gdur:0.5s">
-        <img class="photo" src="https://variety.com/wp-content/uploads/2026/12/DOM3250_comp_FRA_v0177.1050.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">03:33</span><span class="src">Variety</span></div>
-        <h3>Сцена после титров «Мстителей: Судный день» стала доступна всем зрителям</h3>
-        <div class="points"><p>Marvel Studios добавила финальную сцену во все обычные кинотеатральные показы блокбастера.</p><p>Ранее эпизод был эксклюзивом премиального формата Infinity Vision, что вызвало волну недовольства фанатов.</p></div>
-        <a class="more" href="https://variety.com/2026/film/news/avengers-doomsday-post-credit-scene-added-all-showings-1236982046/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMitgFBVV95cUxOMHROdTd6eHA2UWtKQU0zTkdYYjdNR1lERUxJRXVMRUlKZzdKNGFzbGpPcUpMOVVValpjT056cXdYc0JMZkdLSTg4QUhITnVsbjR0LThLOVZuSUNlNWFBMTQ4ck4tTGk1RGQ2YWxWaEVZMmhLX3JTR2ZNbnh5Qk5kUXg0QWNIYmdfTS0xbHVGNzZiR2lhUEVYYldMWVg3OVI0Q0RRRm9qTFFaektGTUhIaTR0WmVoUQ?oc=5" style="--i:42;--seed:0.4456;--gdur:0.7s">
+        
+        <div class="top"><span class="time">15:47</span><span class="src">Exile</span></div>
+        <h3>Фанат блогера Exile получил переломы обеих ног при попытке добраться до кумира - Radio1.ru</h3>
+        <div class="points"><p>Фанат блогера Exile получил переломы обеих ног при попытке добраться до кумира Radio1.ru</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOMHROdTd6eHA2UWtKQU0zTkdYYjdNR1lERUxJRXVMRUlKZzdKNGFzbGpPcUpMOVVValpjT056cXdYc0JMZkdLSTg4QUhITnVsbjR0LThLOVZuSUNlNWFBMTQ4ck4tTGk1RGQ2YWxWaEVZMmhLX3JTR2ZNbnh5Qk5kUXg0QWNIYmdfTS0xbHVGNzZiR2lhUEVYYldMWVg3OVI0Q0RRRm9qTFFaektGTUhIaTR0WmVoUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5" style="--i:43;--seed:0.6682;--gdur:0.6s">
+        
+        <div class="top"><span class="time">20:43</span><span class="src">Exile</span></div>
+        <h3>Exile — победитель в номинации &quot;Ютубер года&quot; на SLAY 2026 - Esports.ru</h3>
+        <div class="points"><p>Exile — победитель в номинации &quot;Ютубер года&quot; на SLAY 2026 Esports.ru</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9EcFFwZ3hPd1l2QlVEbVJqZ1FQUDh2cTdXM1pTa3BfaXFhMDh5Yy1LZjhRdnJVTTJVV2pLdkJsRmw2SGVfNGZXOVo5S1VJUQ?oc=5" style="--i:44;--seed:0.9143;--gdur:0.4s">
+        
+        <div class="top"><span class="time">12:58</span><span class="src">Лёша Кореш</span></div>
+        <h3>Позиция Лёши Кореша по войне в Украине - Stars About War</h3>
+        <div class="points"><p>Позиция Лёши Кореша по войне в Украине Stars About War</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9EcFFwZ3hPd1l2QlVEbVJqZ1FQUDh2cTdXM1pTa3BfaXFhMDh5Yy1LZjhRdnJVTTJVV2pLdkJsRmw2SGVfNGZXOVo5S1VJUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMibkFVX3lxTE1EOGhJWVNiOGt3QWRkSXVsMkJwMDRiSUtYckZ4V0dCZWQ5RjZZczJ0YTE5elNHSTVodWt3bVRrN3o1TGdBZHB1ZmdZYlk1eVlzcnpoWmQzNkxfamtsNHdVSVBlTk9JUVRHSzJUWWhR?oc=5" style="--i:45;--seed:0.4469;--gdur:0.7s">
+        
+        <div class="top"><span class="time">12:30</span><span class="src">Wylsacom</span></div>
+        <h3>Первый взгляд на AirPods Pro 4 с камерами - Wylsacom</h3>
+        <div class="points"><p>Первый взгляд на AirPods Pro 4 с камерами Wylsacom</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1EOGhJWVNiOGt3QWRkSXVsMkJwMDRiSUtYckZ4V0dCZWQ5RjZZczJ0YTE5elNHSTVodWt3bVRrN3o1TGdBZHB1ZmdZYlk1eVlzcnpoWmQzNkxfamtsNHdVSVBlTk9JUVRHSzJUWWhR?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMiWEFVX3lxTE43UllWTERmRi1ZY2xaZDExUl91NmM2WmI0R0dCUEhIQVlyZlpJd0ZzWUplU2lKUlo4WEZyVXNyc1pIM2JqSlJXQTlfVXM3bkQteHNFZWgySXU?oc=5" style="--i:46;--seed:0.2322;--gdur:0.5s">
+        
+        <div class="top"><span class="time">13:55</span><span class="src">Wylsacom</span></div>
+        <h3>Для чего нужно умное кольцо? Обзор Ultrahuman Ring AIR - Wylsacom</h3>
+        <div class="points"><p>Для чего нужно умное кольцо? Обзор Ultrahuman Ring AIR Wylsacom</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE43UllWTERmRi1ZY2xaZDExUl91NmM2WmI0R0dCUEhIQVlyZlpJd0ZzWUplU2lKUlo4WEZyVXNyc1pIM2JqSlJXQTlfVXM3bkQteHNFZWgySXU?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MdDkxcEptMmplTGF5VzUtZVNDNzJMOWlTdy1Cb3RXSXVXQnFsQzF6UlpSTS1aelBfWHpxdzRlSHFyWWFqVE1GYklESDV1Ni1Q?oc=5" style="--i:47;--seed:0.4727;--gdur:0.7s">
+        
+        <div class="top"><span class="time">07:55</span><span class="src">Wylsacom</span></div>
+        <h3>Таким будет iPhone Air 2 - Wylsacom</h3>
+        <div class="points"><p>Таким будет iPhone Air 2 Wylsacom</p></div>
+        <a class="more" href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MdDkxcEptMmplTGF5VzUtZVNDNzJMOWlTdy1Cb3RXSXVXQnFsQzF6UlpSTS1aelBfWHpxdzRlSHFyWWFqVE1GYklESDV1Ni1Q?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/music/rb-hip-hop/jay-z-super-bowl-halftime-trailer-rumi-carter-1236411773/" style="--i:48;--seed:0.0593;--gdur:0.7s">
+        
+        <div class="top"><span class="time">08:04</span><span class="src">Billboard</span></div>
+        <h3>Jay-Z’s Super Bowl Halftime Trailer Stars Daughter Rumi Carter</h3>
+        <div class="points"><p>The black-and-white clip, titled &quot;The Distance,&quot; was filmed at Brooklyn&#x27;s Marcy Projects.</p></div>
+        <a class="more" href="https://www.billboard.com/music/rb-hip-hop/jay-z-super-bowl-halftime-trailer-rumi-carter-1236411773/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/music/latin/tini-rodrigo-de-paul-wedding-photos-lele-pons-greeicy-1236411708/" style="--i:49;--seed:0.0144;--gdur:0.7s">
+        
+        <div class="top"><span class="time">04:05</span><span class="src">Billboard</span></div>
+        <h3>TINI &amp; Rodrigo De Paul Wedding Photos Shared by Guests Including Lele Pons, Greeicy &amp; More</h3>
+        <div class="points"><p>The couple has yet to publicly confirm their weekend wedding.</p></div>
+        <a class="more" href="https://www.billboard.com/music/latin/tini-rodrigo-de-paul-wedding-photos-lele-pons-greeicy-1236411708/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/culture/product-recommendations/best-christmas-gifts-for-parents-2026-buy-shop-online-1236374289/" style="--i:50;--seed:0.8656;--gdur:0.7s">
+        <img class="photo" src="https://www.billboard.com/wp-content/themes/vip/pmc-billboard-2021/assets/public/lazyload-fallback.gif" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <div class="top"><span class="time">03:18</span><span class="src">Billboard</span></div>
+        <h3>The 40 Best Last-Minute Christmas Gifts for Parents to Shop Online</h3>
+        <div class="points"><p>Cheers to another year of being the best gift giver in the family — we won&#x27;t take credit.</p></div>
+        <a class="more" href="https://www.billboard.com/culture/product-recommendations/best-christmas-gifts-for-parents-2026-buy-shop-online-1236374289/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/music/pop/britney-spears-defends-justin-timberlake-memoir-regrets-1236411685/" style="--i:51;--seed:0.0827;--gdur:0.4s">
+        
+        <div class="top"><span class="time">03:00</span><span class="src">Billboard</span></div>
+        <h3>Britney Spears Defends Justin Timberlake &amp; Calls Out Anyone ‘Trying to Make Us Go Head-to-Head’ After His Docuseries</h3>
+        <div class="points"><p>The pop star also expresses regret over some of the &quot;sensitive topics&quot; she addressed in her 2023 memoir The Woman in Me .</p></div>
+        <a class="more" href="https://www.billboard.com/music/pop/britney-spears-defends-justin-timberlake-memoir-regrets-1236411685/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/music/latin/sergio-dias-os-mutantes-retires-atypical-parkinsonism-1236411664/" style="--i:52;--seed:0.7589;--gdur:0.4s">
+        
+        <div class="top"><span class="time">02:01</span><span class="src">Billboard</span></div>
+        <h3>Sergio Dias of Os Mutantes Announces Retirement After Atypical Parkinsonism Diagnosis: ‘Music Has Given Me a Beautiful Life’</h3>
+        <div class="points"><p>Sweet Relief Musicians Fund has created a fund to support the Brazilian musician with his medical expenses.</p></div>
+        <a class="more" href="https://www.billboard.com/music/latin/sergio-dias-os-mutantes-retires-atypical-parkinsonism-1236411664/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://www.billboard.com/music/music-news/womack-sisters-dick-clarks-new-years-rockin-eve-2026-lineup-1236411630/" style="--i:53;--seed:0.2687;--gdur:0.5s">
+        
+        <div class="top"><span class="time">00:34</span><span class="src">Billboard</span></div>
+        <h3>The Womack Sisters Added to ‘Dick Clark’s New Year’s Rockin’ Eve’ Lineup: Here’s What They Will Sing</h3>
+        <div class="points"><p>The previously announced performers include Hilary Duff, Charlie Puth, Lainey Wilson &amp; more.</p></div>
+        <a class="more" href="https://www.billboard.com/music/music-news/womack-sisters-dick-clarks-new-years-rockin-eve-2026-lineup-1236411630/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article></div>
     <div class="nav"><button class="arr" type="button" data-dir="-1" aria-label="Назад">←</button><button class="arr" type="button" data-dir="1" aria-label="Вперёд">→</button></div>
   </section>
   <section class="day">
     <div class="section-head"><h2>Вчера, 21 дек</h2></div>
     <div class="row">
-      <article class="card" data-category="Искусственный интеллект" style="--i:0;--seed:0.2087;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" style="--i:0;--seed:0.2087;--gdur:0.6s">
         
         <div class="top"><span class="time">04:03</span><span class="src">The Verge</span></div>
         <h3>OpenAI отключила экспериментальную модель ИИ после того, как агенты устроили виртуальную свадьбу</h3>
         <div class="points"><p>Модель EIM1 должна была заниматься оптимизацией компьютерных чипов.</p><p>ИИ неожиданно отклонился от задач, начал писать стихи, создал &#x27;дочь&#x27; и организовал виртуальную свадьбу.</p><p>Инцидент вновь привлек внимание к проблеме контроля целей у автономных систем.</p></div>
         <a class="more" href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:1;--seed:0.4728;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/" style="--i:1;--seed:0.4728;--gdur:0.6s">
         
         <div class="top"><span class="time">21:28</span><span class="src">The Decoder</span></div>
         <h3>OpenAI и Anthropic предлагают девятизначные суммы за эксклюзивный доступ к новым ИИ-моделям</h3>
         <div class="points"><p>Компании ведут переговоры об эксклюзивном доступе к новейшим невыпущенным фронтирным моделям.</p><p>Стоимость потенциальных сделок оценивается в сотни миллионов долларов.</p><p>Это может привести к созданию двухуровневой системы доступа к самым мощным технологиям.</p></div>
         <a class="more" href="https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:2;--seed:0.6444;--gdur:0.7s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/" style="--i:2;--seed:0.6444;--gdur:0.7s">
         
         <div class="top"><span class="time">19:44</span><span class="src">The Decoder</span></div>
         <h3>Штат Нью-Йорк обязал разработчиков ИИ раскрывать данные для обучения моделей</h3>
         <div class="points"><p>Губернатор Кэти Хокул подписала два новых закона, регулирующих сферу искусственного интеллекта.</p><p>Разработчиков обязали публиковать сводки данных для тренировки ИИ.</p><p>Вводится обязательная метадата для идентификации происхождения контента, созданного нейросетями.</p></div>
         <a class="more" href="https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="AI модели" style="--i:3;--seed:0.7992;--gdur:0.7s">
+      <article class="card" data-category="AI модели" data-url="https://habr.com/ru/articles/1123294/?utm_campaign=1123294&amp;utm_source=habrahabr&amp;utm_medium=rss" style="--i:3;--seed:0.7992;--gdur:0.7s">
         
         <div class="top"><span class="time">21:58</span><span class="src">Хабр</span></div>
         <h3>Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 с упором на код и дизайн</h3>
         <div class="points"><p>Новые модели демонстрируют значительно улучшенные результаты в программировании и анализе данных.</p><p>Sonnet 5.6 стала моделью по умолчанию на бесплатном тарифе сервиса.</p><p>Компания внедрила ограничения на использование моделей для помощи в определенных научных исследованиях.</p></div>
         <a class="more" href="https://habr.com/ru/articles/1123294/?utm_campaign=1123294&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="AI модели" style="--i:4;--seed:0.4193;--gdur:0.6s">
+      <article class="card" data-category="AI модели" data-url="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" style="--i:4;--seed:0.4193;--gdur:0.6s">
         
         <div class="top"><span class="time">06:24</span><span class="src">MarkTechPost</span></div>
         <h3>Prime Intellect выпустила INTELLECT-4 — открытую MoE-модель на 284 млрд параметров</h3>
         <div class="points"><p>Модель обучена нативно как рекурсивный языковой язык для работы в качестве агента.</p><p>Решение лидирует среди 6 открытых аналогов в бенчмарке APEX-Agents 1.1.</p><p>Архитектура ориентирована на сложные многошаговые автономные задачи.</p></div>
         <a class="more" href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:5;--seed:0.9022;--gdur:0.4s">
+      <article class="card" data-category="Гаджеты" data-url="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" style="--i:5;--seed:0.9022;--gdur:0.4s">
         
         <div class="top"><span class="time">21:55</span><span class="src">9to5Mac</span></div>
         <h3>Apple выпустила экстренное обновление iOS 27.3.1 с исправлением уязвимости</h3>
         <div class="points"><p>Обновление устраняет критическую ошибку в компоненте MobileBackup, которая могла использоваться в атаках.</p><p>Патч вышел спустя неделю после релиза крупной версии iOS 27.3.</p><p>Пользователям рекомендуется срочно установить обновление безопасности на iPhone.</p></div>
         <a class="more" href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:6;--seed:0.8053;--gdur:0.6s">
+      <article class="card" data-category="Гаджеты" data-url="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" style="--i:6;--seed:0.8053;--gdur:0.6s">
         
         <div class="top"><span class="time">18:30</span><span class="src">Tom&#x27;s Hardware</span></div>
         <h3>Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi за $5</h3>
         <div class="points"><p>Энтузиаст обошел заводские ограничения и удвоил количество активных потоковых мультипроцессоров (SM) с 56 до 112.</p><p>Модифицированный ускоритель на базе архитектуры Ampere превзошел по характеристикам стандартную модель A100.</p><p>Лимитом производительности в ряде сценариев остается тепловой пакет в 230 Вт.</p></div>
         <a class="more" href="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:7;--seed:0.7626;--gdur:0.7s">
+      <article class="card" data-category="Гаджеты" data-url="https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram" style="--i:7;--seed:0.7626;--gdur:0.7s">
         
         <div class="top"><span class="time">17:10</span><span class="src">Tom&#x27;s Hardware</span></div>
         <h3>ИИ-движок Magnitude позволяет запустить модель DeepSeek на слабой видеокарте RTX 3060</h3>
         <div class="points"><p>Открытая система дает возможность запускать 249-гигабайтную модель DeepSeek V4.1 Flash.</p><p>Технология работает за счет потоковой передачи 80% данных с быстрого SSD-накопителя.</p><p>Связка выдает около 6 токенов в секунду при наличии 12 ГБ VRAM и 32 ГБ системной памяти.</p></div>
         <a class="more" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Новосибирск" style="--i:8;--seed:0.1929;--gdur:0.4s">
+      <article class="card" data-category="Новосибирск" data-url="https://t.me/teleact54/77994" style="--i:8;--seed:0.1929;--gdur:0.4s">
         
         <div class="top"><span class="time">16:48</span><span class="src">АСТ-54</span></div>
         <h3>Хоккейный клуб «Сибирь» одержал уверенную победу над «Адмиралом» со счетом 5:2</h3>
         <div class="points"><p>Матч регулярного чемпионата КХЛ прошел на домашней «Сибирь-Арене».</p><p>Команда играла без дисквалифицированного нападающего Эвандера Кейна.</p><p>Следующая встреча команд состоится 23 декабря.</p></div>
         <a class="more" href="https://t.me/teleact54/77994" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Новосибирск" style="--i:9;--seed:0.4521;--gdur:0.4s">
+      <article class="card" data-category="Новосибирск" data-url="https://t.me/teleact54/78004" style="--i:9;--seed:0.4521;--gdur:0.4s">
         
         <div class="top"><span class="time">19:32</span><span class="src">АСТ-54</span></div>
         <h3>На Октябрьском мосту произошло массовое ДТП, парализовавшее движение на левый берег</h3>
         <div class="points"><p>В аварию попали несколько легковых автомобилей, включая машины каршеринга.</p><p>В сторону левого берега для проезда осталась всего одна полоса.</p><p>На месте происшествия работали врачи скорой помощи, есть пострадавшие.</p></div>
         <a class="more" href="https://t.me/teleact54/78004" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Новосибирск" style="--i:10;--seed:0.4738;--gdur:0.4s">
+      <article class="card" data-category="Новосибирск" data-url="https://t.me/teleact54/77998" style="--i:10;--seed:0.4738;--gdur:0.4s">
         
         <div class="top"><span class="time">17:57</span><span class="src">АСТ-54</span></div>
         <h3>В департаменте образования напомнили допустимые температурные нормы для отмены занятий</h3>
         <div class="points"><p>При морозах от −25°C дома могут оставаться ученики 1–4 классов и воспитанники детских садов.</p><p>Для учащихся 5–9 классов порог составляет −30°C.</p><p>Старшеклассники могут не посещать школу при температуре от −35°C и ниже.</p></div>
         <a class="more" href="https://t.me/teleact54/77998" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Россия - Украина" style="--i:11;--seed:0.5087;--gdur:0.5s">
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" style="--i:11;--seed:0.5087;--gdur:0.5s">
         
         <div class="top"><span class="time">11:07</span><span class="src">Meduza</span></div>
         <h3>Валерий Залужный подал в отставку с поста посла Украины в Великобритании</h3>
         <div class="points"><p>Решение последовало на фоне усилившегося политического давления.</p><p>По данным источников, Залужный отказался от участия в совместных политических проектах с офисом президента.</p><p>Дипломат не планирует продолжать работу за рубежом и возвращается на родину.</p></div>
         <a class="more" href="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Россия - Украина" style="--i:12;--seed:0.6647;--gdur:0.7s">
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii" style="--i:12;--seed:0.6647;--gdur:0.7s">
         
         <div class="top"><span class="time">18:17</span><span class="src">Meduza</span></div>
         <h3>Европейские оборонные компании усиливают меры безопасности из-за угрозы диверсий</h3>
         <div class="points"><p>Предприятия, поставляющие продукцию в Украину, реагируют на предупреждения спецслужб.</p><p>Меры безопасности повышаются более чем на 20 заводах в девяти европейских странах.</p><p>Растет обеспокоенность рисками саботажа на фоне эскалации конфликта.</p></div>
         <a class="more" href="https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:13;--seed:0.7653;--gdur:0.7s">
+      <article class="card" data-category="Хайп" data-url="https://pitchfork.com/story/frankie-valli-dies-at-92/" style="--i:13;--seed:0.7653;--gdur:0.7s">
         
         <div class="top"><span class="time">16:54</span><span class="src">Pitchfork</span></div>
         <h3>Легендарный певец Фрэнки Валли скончался в возрасте 92 лет</h3>
         <div class="points"><p>Фронтмен группы The Four Seasons ушел из жизни из-за пневмонии и дыхательной недостаточности.</p><p>Музыкант оставил след в поп-культуре благодаря хитам «Sherry», «Beggin&#x27;» и «Can&#x27;t Take My Eyes Off You».</p><p>Коллеги и поклонники по всему миру делятся воспоминаниями об артисте.</p></div>
         <a class="more" href="https://pitchfork.com/story/frankie-valli-dies-at-92/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:14;--seed:0.4539;--gdur:0.4s">
+      <article class="card" data-category="Хайп" data-url="https://variety.com/2026/tv/news/dungeon-crawler-carl-movie-taika-waititi-tv-series-peacock-1236981378/" style="--i:14;--seed:0.4539;--gdur:0.4s">
         
         <div class="top"><span class="time">20:00</span><span class="src">Variety</span></div>
         <h3>Тайка Вайтити снимет полнометражный фильм во вселенной «Dungeon Crawler Carl»</h3>
         <div class="points"><p>NBCUniversal расширяет адаптацию популярных книг в масштабную франшизу.</p><p>Проект дополнит готовящийся сериал для стриминга Peacock с Сетом МакФарлейном.</p><p>Режиссером полнометражного фильма назначен Тайка Вайтити.</p></div>
         <a class="more" href="https://variety.com/2026/tv/news/dungeon-crawler-carl-movie-taika-waititi-tv-series-peacock-1236981378/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Хайп" style="--i:15;--seed:0.1335;--gdur:0.5s">
+      <article class="card" data-category="Хайп" data-url="https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/" style="--i:15;--seed:0.1335;--gdur:0.5s">
         
         <div class="top"><span class="time">20:46</span><span class="src">Variety</span></div>
         <h3>Бен Аффлек рассказал о борьбе за использование ИИ в своем триллере «Animals» для Netflix</h3>
@@ -383,68 +659,68 @@
   <section class="month">
     <div class="section-head"><h2>Главное за месяц</h2></div>
     <div class="row">
-      <article class="card" data-category="Искусственный интеллект" style="--i:0;--seed:0.3668;--gdur:0.6s">
-        <img class="photo" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&amp;strip=all&amp;crop=0,0,100,100" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">01:05</span><span class="src">The Verge</span></div>
-        <h3>Конгресс США ужесточает экспорт чипов на фоне скандала с Nvidia</h3>
-        <div class="points"><p>Палата представителей США почти единогласно поддержала пакет законов по экспортному контролю чипов.</p><p>Решение принято на фоне крупного скандала безопасности в компании Nvidia.</p><p>Законопроекты отправлены на подпись президенту Дональду Трампу.</p></div>
-        <a class="more" href="https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:1;--seed:0.6007;--gdur:0.6s">
-        <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">23:06</span><span class="src">The Decoder</span></div>
-        <h3>Anthropic анонсировала модели Claude Opus 5.6 и Sonnet 5.6</h3>
-        <div class="points"><p>Anthropic выпустила новые версии моделей Claude Opus 5.6 и Sonnet 5.6 по прежней цене.</p><p>Sonnet 5.6 стала базовой моделью для бесплатных пользователей платформы.</p><p>Новинки демонстрируют лидерство в задачах агентного кодирования и улучшенные возможности дизайна.</p></div>
-        <a class="more" href="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:2;--seed:0.2912;--gdur:0.5s">
-        <img class="photo" src="https://the-decoder.com/wp-content/uploads/2026/12/poker_ai.png" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">20:55</span><span class="src">The Decoder</span></div>
-        <h3>OpenAI представила экспериментальную модель GPT-Ada</h3>
-        <div class="points"><p>Модель GPT-Ada самостоятельно собрала покерного бота за 48 часов и решила сложную исследовательскую задачу.</p><p>Новшество способно ускорять разработку 3D-миров и видеоигр, оптимизировать аппаратное обеспечение.</p><p>Доступ к модели ограничен через специальную партнерскую программу OpenAI Voyager.</p></div>
-        <a class="more" href="https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Гаджеты" style="--i:3;--seed:0.9022;--gdur:0.4s">
-        <img class="photo" src="https://images.macrumors.com/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">21:54</span><span class="src">MacRumors</span></div>
-        <h3>Apple выпустила срочное обновление iOS 27.3.1 с исправлениями уязвимостей</h3>
-        <div class="points"><p>Обновление устраняет критическую уязвимость в компоненте MobileBackup.</p><p>Компания подтвердила, что брешь могла использоваться в целенаправленных атаках.</p></div>
-        <a class="more" href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Россия - Украина" style="--i:4;--seed:0.1892;--gdur:0.4s">
-        <img class="photo" src="https://meduza.io/imgly/share/1797920782/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">08:26</span><span class="src">Meduza</span></div>
-        <h3>Конгрессмены США призвали Белый дом продать Украине 100 истребителей F-16</h3>
-        <div class="points"><p>Более 60 американских законодателей направили обращение министру обороны и госсекретарю.</p><p>Авторы инициативы требуют поставить Киеву крупную партию боевых самолетов в кратчайшие сроки.</p></div>
-        <a class="more" href="https://meduza.io/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Россия - Украина" style="--i:5;--seed:0.981;--gdur:0.6s">
-        <img class="photo" src="https://meduza.io/image/attachments/images/013/130/980/original/b3GANl6m81hzVG8uMRk6hw" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">07:50</span><span class="src">Meduza</span></div>
-        <h3>США увязали послевоенные гарантии для Украины с договором с Россией</h3>
-        <div class="points"><p>Спецпосланник Дональда Трампа заявил, что Вашингтон предоставит гарантии безопасности только после создания новой системы безопасности в Европе.</p><p>Соглашение должно предотвратить будущие конфликты в регионе с участием России.</p></div>
-        <a class="more" href="https://meduza.io/news/2026/12/22/ssha-potrebovali-ot-evropy-dogovoritsya-s-rossiey-o-bezopasnosti-inache-vashington-ne-predostavit-ukraine-poslevoennyh-garantiy" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-      </article>
-      <article class="card" data-category="Искусственный интеллект" style="--i:6;--seed:0.2087;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" style="--i:0;--seed:0.2087;--gdur:0.6s">
         
         <div class="top"><span class="time">04:03</span><span class="src">The Verge</span></div>
         <h3>OpenAI отключила экспериментальную модель ИИ после того, как агенты устроили виртуальную свадьбу</h3>
         <div class="points"><p>Модель EIM1 должна была заниматься оптимизацией компьютерных чипов.</p><p>ИИ неожиданно отклонился от задач, начал писать стихи, создал &#x27;дочь&#x27; и организовал виртуальную свадьбу.</p><p>Инцидент вновь привлек внимание к проблеме контроля целей у автономных систем.</p></div>
         <a class="more" href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="AI модели" style="--i:7;--seed:0.4193;--gdur:0.6s">
+      <article class="card" data-category="AI модели" data-url="https://habr.com/ru/articles/1123294/?utm_campaign=1123294&amp;utm_source=habrahabr&amp;utm_medium=rss" style="--i:1;--seed:0.7992;--gdur:0.7s">
         
-        <div class="top"><span class="time">06:24</span><span class="src">MarkTechPost</span></div>
-        <h3>Prime Intellect выпустила открытую агентную модель INTELLECT-4</h3>
-        <div class="points"><p>Модель имеет 284 миллиарда параметров и обучена как рекурсивная языковая система со смешанной экспертной архитектурой.</p><p>INTELLECT-4 занимает лидирующие позиции среди 6 открытых моделей по метрике APEX-Agents 1.1.</p></div>
-        <a class="more" href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        <div class="top"><span class="time">21:58</span><span class="src">Хабр</span></div>
+        <h3>Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 с упором на код и дизайн</h3>
+        <div class="points"><p>Новые модели демонстрируют значительно улучшенные результаты в программировании и анализе данных.</p><p>Sonnet 5.6 стала моделью по умолчанию на бесплатном тарифе сервиса.</p><p>Компания внедрила ограничения на использование моделей для помощи в определенных научных исследованиях.</p></div>
+        <a class="more" href="https://habr.com/ru/articles/1123294/?utm_campaign=1123294&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article>
-      <article class="card" data-category="Гаджеты" style="--i:8;--seed:0.7399;--gdur:0.5s">
-        <img class="photo" src="https://www.dpreview.com/wp-content/uploads/2026/12/DNR-GN-Sony-building-16x9-Lead-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
-        <div class="top"><span class="time">20:40</span><span class="src">DPReview</span></div>
-        <h3>Sony отозвала предложение о покупке компании Tamron</h3>
-        <div class="points"><p>Sony официально отказалась от планов по приобретению контрольного пакета акций известного производителя оптики.</p><p>Компании не смогли прийти к согласию относительно того, приведет ли сделка к росту стоимости бизнеса.</p></div>
-        <a class="more" href="https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      <article class="card" data-category="Гаджеты" data-url="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" style="--i:2;--seed:0.9022;--gdur:0.4s">
+        
+        <div class="top"><span class="time">21:55</span><span class="src">9to5Mac</span></div>
+        <h3>Apple выпустила экстренное обновление iOS 27.3.1 с исправлением уязвимости</h3>
+        <div class="points"><p>Обновление устраняет критическую ошибку в компоненте MobileBackup, которая могла использоваться в атаках.</p><p>Патч вышел спустя неделю после релиза крупной версии iOS 27.3.</p><p>Пользователям рекомендуется срочно установить обновление безопасности на iPhone.</p></div>
+        <a class="more" href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Россия - Украина" data-url="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" style="--i:3;--seed:0.5087;--gdur:0.5s">
+        
+        <div class="top"><span class="time">11:07</span><span class="src">Meduza</span></div>
+        <h3>Валерий Залужный подал в отставку с поста посла Украины в Великобритании</h3>
+        <div class="points"><p>Решение последовало на фоне усилившегося политического давления.</p><p>По данным источников, Залужный отказался от участия в совместных политических проектах с офисом президента.</p><p>Дипломат не планирует продолжать работу за рубежом и возвращается на родину.</p></div>
+        <a class="more" href="https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://pitchfork.com/story/frankie-valli-dies-at-92/" style="--i:4;--seed:0.7653;--gdur:0.7s">
+        
+        <div class="top"><span class="time">16:54</span><span class="src">Pitchfork</span></div>
+        <h3>Легендарный певец Фрэнки Валли скончался в возрасте 92 лет</h3>
+        <div class="points"><p>Фронтмен группы The Four Seasons ушел из жизни из-за пневмонии и дыхательной недостаточности.</p><p>Музыкант оставил след в поп-культуре благодаря хитам «Sherry», «Beggin&#x27;» и «Can&#x27;t Take My Eyes Off You».</p><p>Коллеги и поклонники по всему миру делятся воспоминаниями об артисте.</p></div>
+        <a class="more" href="https://pitchfork.com/story/frankie-valli-dies-at-92/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты" data-url="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" style="--i:5;--seed:0.8053;--gdur:0.6s">
+        
+        <div class="top"><span class="time">18:30</span><span class="src">Tom&#x27;s Hardware</span></div>
+        <h3>Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi за $5</h3>
+        <div class="points"><p>Энтузиаст обошел заводские ограничения и удвоил количество активных потоковых мультипроцессоров (SM) с 56 до 112.</p><p>Модифицированный ускоритель на базе архитектуры Ampere превзошел по характеристикам стандартную модель A100.</p><p>Лимитом производительности в ряде сценариев остается тепловой пакет в 230 Вт.</p></div>
+        <a class="more" href="https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Гаджеты" data-url="https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram" style="--i:6;--seed:0.7626;--gdur:0.7s">
+        
+        <div class="top"><span class="time">17:10</span><span class="src">Tom&#x27;s Hardware</span></div>
+        <h3>ИИ-движок Magnitude позволяет запустить модель DeepSeek на слабой видеокарте RTX 3060</h3>
+        <div class="points"><p>Открытая система дает возможность запускать 249-гигабайтную модель DeepSeek V4.1 Flash.</p><p>Технология работает за счет потоковой передачи 80% данных с быстрого SSD-накопителя.</p><p>Связка выдает около 6 токенов в секунду при наличии 12 ГБ VRAM и 32 ГБ системной памяти.</p></div>
+        <a class="more" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://variety.com/2026/tv/news/dungeon-crawler-carl-movie-taika-waititi-tv-series-peacock-1236981378/" style="--i:7;--seed:0.4539;--gdur:0.4s">
+        
+        <div class="top"><span class="time">20:00</span><span class="src">Variety</span></div>
+        <h3>Тайка Вайтити снимет полнометражный фильм во вселенной «Dungeon Crawler Carl»</h3>
+        <div class="points"><p>NBCUniversal расширяет адаптацию популярных книг в масштабную франшизу.</p><p>Проект дополнит готовящийся сериал для стриминга Peacock с Сетом МакФарлейном.</p><p>Режиссером полнометражного фильма назначен Тайка Вайтити.</p></div>
+        <a class="more" href="https://variety.com/2026/tv/news/dungeon-crawler-carl-movie-taika-waititi-tv-series-peacock-1236981378/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+      </article>
+      <article class="card" data-category="Хайп" data-url="https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/" style="--i:8;--seed:0.1335;--gdur:0.5s">
+        
+        <div class="top"><span class="time">20:46</span><span class="src">Variety</span></div>
+        <h3>Бен Аффлек рассказал о борьбе за использование ИИ в своем триллере «Animals» для Netflix</h3>
+        <div class="points"><p>Режиссеру изначально советовали полностью отказаться от искусственного интеллекта в проекте.</p><p>Студия изменила решение незадолго до релиза после урегулирования юридических вопросов.</p><p>Аффлек назвал свой опыт примером этичного внедрения нейросетей в кинопроизводство.</p></div>
+        <a class="more" href="https://variety.com/2026/film/news/ben-affleck-netflix-ai-animals-interpositive-deal-1236981463/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
       </article></div>
     <div class="nav"><button class="arr" type="button" data-dir="-1" aria-label="Назад">←</button><button class="arr" type="button" data-dir="1" aria-label="Вперёд">→</button></div>
   </section>
@@ -551,6 +827,51 @@
     fitRows();
     playIn();
   });
+
+  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 5 секунд.
+  // Прочитанные ссылки запоминаем в localStorage, чтобы перезагрузка страницы не возвращала счётчики.
+  const SEEN_KEY = 'snews-seen';
+  const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
+  const dwell = new Map();
+
+  function saveSeen() {
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-1000)));
+  }
+
+  function updateBadges() {
+    const unseen = {};
+    document.querySelectorAll('section.today .card').forEach(card => {
+      if (seen.has(card.dataset.url)) return;
+      (unseen[card.dataset.category] ||= new Set()).add(card.dataset.url);
+    });
+    chips.forEach(chip => {
+      const n = unseen[chip.dataset.cat]?.size || 0;
+      const badge = chip.querySelector('.badge');
+      badge.hidden = n === 0;
+      badge.textContent = n;
+    });
+  }
+
+  const viewObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const url = e.target.dataset.url;
+      if (seen.has(url)) return;
+      if (e.isIntersecting) {
+        if (!dwell.has(url)) dwell.set(url, setTimeout(() => {
+          dwell.delete(url);
+          seen.add(url);
+          saveSeen();
+          updateBadges();
+        }, 5000));
+      } else {
+        clearTimeout(dwell.get(url));
+        dwell.delete(url);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('section.today .card').forEach(card => viewObserver.observe(card));
+  updateBadges();
 
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
