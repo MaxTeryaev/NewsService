@@ -28,6 +28,7 @@ MAX_AGE_HOURS = 36       # записи старше не берём
 PER_FEED = 8             # сколько записей брать из одной ленты
 PER_CATEGORY = 6         # сколько новостей категории оставить на день
 MONTH_TOP = 9            # сколько новостей во вкладке «Главное за месяц»
+MERGE_CAP = 12           # сколько новостей категории может накопиться на «Сегодня» за день
 HISTORY_DAYS = 31
 
 # Категории: описание для Gemini, ленты и ключевые слова.
@@ -345,6 +346,8 @@ def ask_gemini(candidates):
   "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или "
                  "фильма, город или страна, либо общее понятие, если конкретного объекта нет",
   "importance": число от 1 до 10, насколько событие важно в мировом масштабе}}
+
+Для категорий «Ютуб», «Кино» и «Музыка»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
 
 Правила достоверности (обязательны):
 - Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
@@ -978,6 +981,19 @@ def fill_images(articles):
     return articles
 
 
+def merge_today(articles, previous):
+    """Новости, уже показанные сегодня, остаются на странице; новый отбор добавляется к ним."""
+    seen, count, merged = set(), {}, []
+    for a in previous + articles:
+        cat = a.get("category")
+        if cat not in CATEGORIES or a.get("url") in seen or count.get(cat, 0) >= MERGE_CAP:
+            continue
+        seen.add(a["url"])
+        count[cat] = count.get(cat, 0) + 1
+        merged.append(a)
+    return merged
+
+
 def main():
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
@@ -1000,6 +1016,8 @@ def main():
     articles = fill_images(articles)
 
     history = load_history()
+    articles = merge_today(articles, history.get(today.isoformat(), []))
+    print(f"На сайте за сегодня: {len(articles)}")
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали во вкладку «Главное за месяц».
         history = save_history(history, today, articles)
