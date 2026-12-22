@@ -1206,6 +1206,37 @@
    "image": "https://th-thumbnailer.cdn-si-edu.com/2D0ZLYzjiE75IKnCFMdmhnvWgrQ=/420x240/filters:focal(2848x1899:2849x1900)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/df/f5/dff5cf3e-238b-404f-9442-85d25ff6fa5d/261106_detectordog-14.jpg",
    "image_query": "собака в музее",
    "release": "2026-12-22T15:51:21.227727+00:00"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "Google признала, что ИИ-поиск сокращает трафик сайтов",
+   "summary": [
+    "Google признала, что функции ИИ-поиска активно сокращают посещаемость издателей и сайтов",
+    "Информация была опубликована в блоге Google Cloud, который на данный момент удален"
+   ],
+   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+   "importance": 8,
+   "time": "20:27",
+   "ts": "2026-12-22T13:27:18+00:00",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "image_query": "Google AI search"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Earth.com",
+   "title": "Полоски зебры вдохновили ученых на новый метод опреснения воды с помощью солнечного света",
+   "summary": [
+    "Ткань с узором в виде полосок зебры позволяет получать свежую воду благодаря солнечному опреснению",
+    "Соль направляется на хлопковые полоски, где ее можно легко собрать"
+   ],
+   "url": "https://www.earth.com/science/zebra-stripes-inspired-a-new-way-to-make-fresh-water-with-sunlight/",
+   "importance": 8,
+   "time": "20:30",
+   "ts": "2026-12-22T13:30:18+00:00",
+   "image": "https://cff2.earth.com/media-2026/2026/12/22083001/solar-desalination.jpg",
+   "image_query": "zebra stripes solar desalination",
+   "release": "2026-12-22T16:03:21.227727+00:00"
   }
  ]
 }
