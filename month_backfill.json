@@ -1,6 +1,250 @@
 {
  "month": "2026-12",
+ "version": 2,
  "articles": [
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Anthropic выпустила модели Claude Opus 5.6 и Sonnet 5.6 с улучшенным пространственным мышлением",
+   "summary": [
+    "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 по прежним ценам за токен.",
+    "Новые версии получили улучшенные возможности автономного кодинга и пространственного рассуждения.",
+    "Sonnet 5.6 стала моделью по умолчанию для бесплатных пользователей."
+   ],
+   "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+   "importance": 9,
+   "time": "04:06",
+   "ts": "2026-12-21T21:06:47+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png",
+   "image_query": "Anthropic Claude AI"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "В Anthropic заявили о наступлении «программной сингулярности»",
+   "summary": [
+    "Создатель Claude Code Борис Черный заявил, что ИИ теперь пишет почти 100% кода в компании.",
+    "На фоне этого Anthropic отказалась от долгосрочных продуктовых дорожных карт.",
+    "Один инженер теперь может выполнять объем работы, который ранее требовал до 20 человек."
+   ],
+   "url": "https://the-decoder.com/claude-code-creator-boris-cherny-says-the-software-singularity-has-arrived/",
+   "importance": 8,
+   "time": "16:40",
+   "ts": "2026-12-22T09:40:04+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/cherny_anthropc_head.png",
+   "image_query": "artificial intelligence code"
+  },
+  {
+   "category": "AI модели",
+   "source": "CineD",
+   "title": "Meta выпустила мультикадровую ИИ-видеомодель Muse Video 2 со звуком",
+   "summary": [
+    "Meta представила Muse Video 2, способную создавать ролики длиной до 30 секунд по одному текстовому запросу.",
+    "Модель умеет планировать несколько планов, генерировать синхронизированный звук и редактировать готовые видео.",
+    "Инструмент возглавил независимые рейтинги текстово-видео генерации."
+   ],
+   "url": "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/",
+   "importance": 9,
+   "time": "15:27",
+   "ts": "2026-12-17T08:27:04+00:00",
+   "image": "https://www.cined.com/content/uploads/2026/12/meta-muse-video-2-featured-edit-timeline-300x169.jpg",
+   "image_query": "Meta AI video generation"
+  },
+  {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Mistral AI выпустила открытые MoE-модели Mistral 5 Flash и Nano с контекстом в 1M токенов",
+   "summary": [
+    "Mistral AI представила модели Mistral 5 Flash (422B параметров) и Nano (95B параметров) с поддержкой контекста на миллион токенов.",
+    "Модели разработаны совместно с NVIDIA и распространяются с открытыми весами."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+   "importance": 8,
+   "time": "15:24",
+   "ts": "2026-12-18T08:24:50+00:00",
+   "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-4-scaled.png",
+   "image_query": "Mistral AI models"
+  },
+  {
+   "category": "AI модели",
+   "source": "Google News",
+   "title": "Google представила быструю ИИ-модель Gemini Helium для повседневной работы и агентов",
+   "summary": [
+    "Google запустила модель Gemini Helium, ориентированную на повышение эффективности повседневных задач и работу ИИ-агентов.",
+    "По данным компании, разработка позволяет сократить расходы на написание программного кода на сумму до 30%."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObF9BX3FRZU0yV0t0cC14MGVVRlc1ei0xbXh0Uzk4Z2NHaGZfa3BRdnlOWXY1aDQzdlh5QnoxSW5mYXVpMjctRjlOTlR4VGNMTTVMaURoR3QzSGNZc1gxZnpiUXhSSDV3TVkxVk1PQ3l3WU9QdHZ5Y1ZGR19vdGwwUWVndEFIYWdYNEd2NU5Kb19GakMyM200cGt5TmJiTFY5ajBKMHJrWkEydw?oc=5",
+   "importance": 8,
+   "time": "01:34",
+   "ts": "2026-12-18T18:34:29+00:00",
+   "image": "",
+   "image_query": "Google Gemini AI"
+  },
+  {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Meta выпустила речевую модель Muse Realtime Voice по цене $0,02 за минуту",
+   "summary": [
+    "Meta запустила речевую модель Muse Realtime Voice на платформе Meta Model API.",
+    "Инструмент поддерживает двустороннюю голосовую связь в режиме реального времени и работает в фоновом режиме с другими агентами."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
+   "importance": 7,
+   "time": "08:33",
+   "ts": "2026-12-19T01:33:27+00:00",
+   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f399.png",
+   "image_query": "Meta voice AI"
+  },
+  {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Inworld AI выпустила речевой модуль Realtime STT-1.5 со скоростью распознавания 58 мс",
+   "summary": [
+    "Inworld AI представила потоковую модель распознавания речи для голосовых агентов.",
+    "Новинка сократила количество ошибок в разговорной речи на 34% и поддерживает технологию определения пауз SAVA."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/",
+   "importance": 6,
+   "time": "01:34",
+   "ts": "2026-12-19T18:34:00+00:00",
+   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/25b6.png",
+   "image_query": "Inworld AI voice"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "На месте «Универсама» в центре Новосибирска планируют построить ЖК высотой до 29 этажей",
+   "summary": [
+    "В Новосибирске обсудили проект комплексного развития территории, предполагающий снос здания универсама на улице Ленина.",
+    "Губернатор Андрей Травников прокомментировал планы по застройке центральной части города высотными домами."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTzFzb19MTkJuOXVPbUNmeVBHWkVsZmxEUWNhVXVzVWJtV0xFRHpNOUI4T0FyUU1TdmdROWZ2TUlJanlUYi1iRDN2d1JoRlhHRmdFZEZ1UWNlYTBUVXFCM3dycnN6aUVLVUI1NDFlcnNVOElwc3JCYjl4QzYteGlSR1A0c21WY3g0SnBicHFEY2pKd1BESjB6WDV3a3ZrUQ?oc=5",
+   "importance": 10,
+   "time": "15:00",
+   "ts": "2026-12-11T08:00:00+00:00",
+   "image": "",
+   "image_query": "Novosibirsk center"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Центральном парке Новосибирска открылся главный городской каток",
+   "summary": [
+    "В Центральном парке Новосибирска состоялось официальное открытие главного городского катка.",
+    "Для жителей и гостей города подготовлена зимняя инфраструктура и праздничная программа."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNY3NFQ0NWQTBkUk5uR1VDMlBjMGR5LXh0cXdLMzRMUDlOZFhCMHlRaFptbDUySndDZkpJdjY1eTVSM3NwMUFsZENINVJodW5MZ0k5Vk5GQ3FwNXd4RUdPaXFPajBIb2gtMHFlVG8wdGkzcXR1ZDU2SWFENzBHZ0NzQVkxRkxORjFydjltZHlYS1ktd0U?oc=5",
+   "importance": 8,
+   "time": "15:00",
+   "ts": "2026-12-07T08:00:00+00:00",
+   "image": "",
+   "image_query": "Novosibirsk park ice rink"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "Из Новосибирска открылся прямой авиарейс на Шри-Ланку",
+   "summary": [
+    "Из аэропорта Новосибирска запустили прямые регулярные перелеты на Шри-Ланку.",
+    "Новое направление расширило список доступных для сибиряков зарубежных туристических маршрутов."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcU9QMDRxYmdqcU1vQlZVVHhOeTBpVzVPaXNOcWlCRDhscmNJUDhQTks2T0p5ajdESGpvTWltYVI4c21rRWVFTnl5TFhJekhWd0hEYml1VWhfdEh1THVnRWRkNlZ6SVo4NUk5ZzNhd2JmMmhHQXIyYkFZZ3ZVcEY5SWVqYmIzSnF0MTN6cFJB0gGWAUFVX3lxTE9XQmNKRUZ3OEEzb0NlUDFfVHFFSDVUNHpjVnYxb3d6S0xMaWx6RG9QLVNpVVBjazVTalQ0aXRsQm9JWU9BMUJ0SjkxYkJSeHIxTFN1eTl3d01wZWhNNUVHZHh3VHNhUE9wQVhwWUVTQi1JVU5LRFFhMklxUkxuTFQtM2F0MlRNVDhIcjJyajVuX2w5RzByQQ?oc=5",
+   "importance": 7,
+   "time": "11:27",
+   "ts": "2026-12-21T04:27:00+00:00",
+   "image": "",
+   "image_query": "Tolmachevo airport Novosibirsk"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "Ушел из жизни известный новосибирский ресторатор Денис Иванов",
+   "summary": [
+    "В декабре появилась информация о смерти известного ресторатора и создателя крупных гастрономических проектов Дениса Иванова.",
+    "Его проекты внесли значительный вклад в развитие ресторанной индустрии Новосибирска."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4YkZLaC0wbEdUVEVlbmw1Z0M5akRNaUdnaFJZNFhzZUpKZ1cwRW5LcGV6eDQ5cFYtbjlVeWoycGw1SC1sanF5Y0tadlZadU91cloybDBEcEkyM3YxYmkwN0tSRXpSd1dWZGVxdFYtaXRndmM?oc=5",
+   "importance": 8,
+   "time": "15:00",
+   "ts": "2026-12-02T08:00:00+00:00",
+   "image": "",
+   "image_query": "Denis Ivanov restoran"
+  },
+  {
+   "category": "Музыка",
+   "source": "Любимые: RU",
+   "title": "Macan выпустил новый альбом «I AM 2» из 24 треков",
+   "summary": [
+    "Рэпер Macan представил масштабный альбом «I AM 2», состоящий из 24 композиций.",
+    "Релиз уже доступен на основных музыкальных стриминговых платформах."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5",
+   "importance": 8,
+   "time": "17:00",
+   "ts": "2026-12-18T10:00:00+00:00",
+   "image": "",
+   "image_query": "Macan rapper"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Exile",
+   "title": "Блогер Exile победил в номинации «Ютубер года» на премии SLAY 2026",
+   "summary": [
+    "Итоги премии SLAY 2026 подвели в декабре, назвав главных создателей контента.",
+    "Контент-мейкер Exile одержал победу в престижной номинации «Ютубер года»."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
+   "importance": 8,
+   "time": "01:43",
+   "ts": "2026-12-16T18:43:16+00:00",
+   "image": "",
+   "image_query": "Exile streamer"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Бустер",
+   "title": "Стример Бустер принял участие в прямой линии с Владимиром Путиным",
+   "summary": [
+    "Популярный стример Слава Бустер вошел в число приглашенных на мероприятие.",
+    "В рамках события блогер планировал поднять темы, связанные с развитием компьютерных игр и киберспорта."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcEVZWHcwSWUtOWp4MFowdXlmV3FiUlRPUmdUT2FLNlppYlNTWFRBSWhmWVA4VmFjS3k3bVJ4Rzl2bEh2V29rRldEajkzWENOb3R4UGc4ak9ILUZzRUdLbGROa3NEaXE2WWdjU21xdEtDZEJUb2tBYnpNeHpIRFJkYURTSkZHWTIzbXpEcnQ4bnk5LVZaVHFCV3JQMkdMZDNERmNBOFRPZ1ZfRWZvb0F4aWtoTDlkQQ?oc=5",
+   "importance": 7,
+   "time": "15:00",
+   "ts": "2026-12-10T08:00:00+00:00",
+   "image": "",
+   "image_query": "Buster streamer"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Амиран Сардаров",
+   "title": "МВД начало проверку блогеров Артемия Лебедева и Эльдара Джарахова",
+   "summary": [
+    "Правоохранительные органы инициировали проверку в отношении ряда известных медийных личностей.",
+    "Поводом стали вопросы к распространяемому контенту на фоне широкого общественного обсуждения."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWHVZN3ZDdTlOaEF0dHpWeFV5ZkwyU09WSVp2MDh6eUdhN0hQV19kTzFwN0p1QkptZVN4dEJzZHVLNTVZeUROd3FuY1VlcU1ma1ZnZEJUYkx1ZjF3Ui1mcUJJR3FvQ2poQUR3b2lJek52aUlJYlpNOE5HZTYxY0RrVkVvV3ZqZE5Sa3dDbHdtdVdyNHdIVEhiVmRPVm1naUVsOUU5cHBUdFdwSkY3dGRFRmNuMGwtX1RpVFp0djVRY3FwOXNiUG5JcGZoZw?oc=5",
+   "importance": 7,
+   "time": "18:15",
+   "ts": "2026-12-19T11:15:58+00:00",
+   "image": "",
+   "image_query": "Artemy Lebedev"
+  },
+  {
+   "category": "Хайп",
+   "source": "Биткоин",
+   "title": "Криптовалютный рынок потерял $2,5 триллиона после падения биткоина",
+   "summary": [
+    "Итоги 2026 года в криптоиндустрии отметились масштабным падением рынка.",
+    "Совокупные потери капитализации от исторических максимумов составили около $2,5 триллиона."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX081NjF6WGtFRHhqeUhuLXJhQXFkZEVERDlEMXczNmJJX2dPM0ZGNnRKWDVVRDRDVTZyVVNmdmJwaml2Q0NmRXI4R2ZUR1hwMTJhd3otSWR2eWxBXzhmc0pOTUZNeU90dHp5bTdiRXVkWTktM3JzcVVZTHdzMDgyV0hSY3N2N3ZwVDBUMTBwVmo1dnkwTHhtU3FqaVNmSGZqSnVLRWJaa3AydmRS?oc=5",
+   "importance": 10,
+   "time": "19:33",
+   "ts": "2026-12-21T12:33:41+00:00",
+   "image": "",
+   "image_query": "Bitcoin crash crypto"
+  },
   {
    "category": "Искусственный интеллект",
    "source": "OpenAI",
@@ -30,21 +274,6 @@
    "time": "02:55",
    "ts": "2026-12-21T19:55:50+00:00",
    "image": ""
-  },
-  {
-   "category": "AI модели",
-   "source": "CineD",
-   "title": "Meta выпустила видеомодель Muse Video 2",
-   "summary": [
-    "Meta представила Muse Video 2, создающую клипы длиной до 30 секунд с синхронизированным аудио из одного промпта.",
-    "Модель планирует несколько кадров и возглавила независимые лидерборды текстовых видео."
-   ],
-   "url": "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/",
-   "image_query": "Meta Muse Video 2",
-   "importance": 8,
-   "time": "15:27",
-   "ts": "2026-12-17T08:27:04+00:00",
-   "image": "https://www.cined.com/content/uploads/2026/12/meta-muse-video-2-featured-edit-timeline-300x169.jpg"
   },
   {
    "category": "AI модели",
@@ -122,36 +351,6 @@
    "image": ""
   },
   {
-   "category": "Музыка",
-   "source": "Любимые: RU",
-   "title": "Рэпер Macan выпустил новый альбом «I AM 2» после возвращения из армии",
-   "summary": [
-    "Macan представил новый масштабный альбом «I AM 2», состоящий из 24 треков.",
-    "Релиз доступен на цифровых стриминговых платформах."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5",
-   "image_query": "Macan рэпер",
-   "importance": 7,
-   "time": "17:00",
-   "ts": "2026-12-18T10:00:00+00:00",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Macan_in_June_2021.png/960px-Macan_in_June_2021.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-   "category": "Ютуб",
-   "source": "Бустер",
-   "title": "Стример Бустер принял участие в прямой линии с Владимиром Путиным",
-   "summary": [
-    "Известный стример Слава Бустер посетил пресс-конференцию и прямую линию с президентом РФ.",
-    "В ходе мероприятия блогер планировал обсудить вопросы, связанные с индустрией компьютерных игр."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcEVZWHcwSWUtOWp4MFowdXlmV3FiUlRPUmdUT2FLNlppYlNTWFRBSWhmWVA4VmFjS3k3bVJ4Rzl2bEh2V29rRldEajkzWENOb3R4UGc4ak9ILUZzRUdLbGROa3NEaXE2WWdjU21xdEtDZEJUb2tBYnpNeHpIRFJkYURTSkZHWTIzbXpEcnQ4bnk5LVZaVHFCV3JQMkdMZDNERmNBOFRPZ1ZfRWZvb0F4aWtoTDlkQQ?oc=5",
-   "image_query": "Бустер стример",
-   "importance": 7,
-   "time": "15:00",
-   "ts": "2026-12-10T08:00:00+00:00",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/Buster_%282021%29.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-  },
-  {
    "category": "Ютуб",
    "source": "Амиран Сардаров",
    "title": "Амиран Сардаров обратился в СК РФ на фоне сетевой «отмены»",
@@ -180,21 +379,6 @@
    "time": "17:04",
    "ts": "2026-12-20T10:04:00+00:00",
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80_%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_%28cropped%29.jpg/960px-%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80_%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_%28cropped%29.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-   "category": "Хайп",
-   "source": "Биткоин",
-   "title": "Криптовалютный рынок потерял 2.5 триллиона долларов в 2026 году",
-   "summary": [
-    "Аналитики подвели итоги бурного года для криптовалют, отметив масштабный обвал рынка.",
-    "Совокупная капитализация цифровых активов сократилась на рекордные 2,5 триллиона долларов от исторических максимумов."
-   ],
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX081NjF6WGtFRHhqeUhuLXJhQXFkZEVERDlEMXczNmJJX2dPM0ZGNnRKWDVVRDRDVTZyVVNmdmJwaml2Q0NmRXI4R2ZUR1hwMTJhd3otSWR2eWxBXzhmc0pOTUZNeU90dHp5bTdiRXVkWTktM3JzcVVZTHdzMDgyV0hSY3N2N3ZwVDBUMTBwVmo1dnkwTHhtU3FqaVNmSGZqSnVLRWJaa3AydmRS?oc=5",
-   "image_query": "Bitcoin crash 2026",
-   "importance": 9,
-   "time": "19:33",
-   "ts": "2026-12-21T12:33:41+00:00",
-   "image": ""
   }
  ]
 }

@@ -517,6 +517,446 @@
    "time": "04:48",
    "ts": "2026-12-21T21:48:39+00:00",
    "image": "https://cdn.mos.cms.futurecdn.net/EH3XagqSA858VsgBua2DGm-1920-80.png"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Создатель Claude Code заявил о наступлении «программной сингулярности»",
+   "summary": [
+    "ИИ в настоящее время пишет почти 100% кода в компании Anthropic.",
+    "Компания отказалась от долгосрочных планов по развитию продуктов.",
+    "Один инженер-программист теперь может выполнять объем работы, который раньше требовал от 10 до 10 сотрудников."
+   ],
+   "url": "https://the-decoder.com/claude-code-creator-boris-cherny-says-the-software-singularity-has-arrived/",
+   "importance": 9,
+   "time": "16:40",
+   "ts": "2026-12-22T09:40:04+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/cherny_anthropc_head.png",
+   "image_query": "Boris Cherny Anthropic"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "ИИ-модель от OpenAI за 48 часов самостоятельно создала покерного бота",
+   "summary": [
+    "Модель GPT-Ada создала бота для игры в безлимитный техасский холдема один на один.",
+    "По словам исследователя OpenAI Ноама Брауна, бот является сильнейшим из созданных.",
+    "ИИ решил оптимизационную задачу, которую сам исследователь не мог решить в течение долгого времени."
+   ],
+   "url": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
+   "importance": 9,
+   "time": "01:55",
+   "ts": "2026-12-21T18:55:59+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/poker_ai.png",
+   "image_query": "OpenAI GPT Ada"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "«Сбер» запустил оплату покупок через SberPay с помощью ИИ-агентов",
+   "summary": [
+    "Представлено решение для поиска товаров и оформления заказов на компьютере пользователя.",
+    "ИИ-агенты могут оплачивать покупки через SberPay.",
+    "Весь процесс от запроса до оплаты проходит в одном диалоге без переходов на сторонние сайты."
+   ],
+   "url": "https://habr.com/ru/articles/1123526/?utm_campaign=1123526&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "17:18",
+   "ts": "2026-12-22T10:18:17+00:00",
+   "image": "https://habrastorage.org/extt/80/50/9f/80509f453bffe39b3ca296ff27a6b97f.jpg",
+   "image_query": "Sberbank SberPay AI"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "В каталоге навыков для ИИ-агентов выявили масштабную кампанию по распространению малвари",
+   "summary": [
+    "В каталоге skills.sh обнаружено около 9 100 вредоносных навыков.",
+    "Злоумышленники использовали фальшивые счетчики установок для вывода вредоносного ПО в тренды.",
+    "Кампания направлена на заражение устройств пользователей, использующих ИИ-агентов."
+   ],
+   "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
+   "importance": 8,
+   "time": "15:32",
+   "ts": "2026-12-22T08:32:23+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/11/cybersecurity_data_leak.png",
+   "image_query": "AI malware security"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Meta запустила сеть Muse Network для взаимодействия ИИ-агентов между пользователями",
+   "summary": [
+    "Сеть Muse Network связывает ИИ-агент Meta Muse с агентами других пользователей.",
+    "Технология используется для координации расписания и планирования поездок.",
+    "Вторая модель проверяет каждое исходящее сообщение на предмет защиты конфиденциальных данных."
+   ],
+   "url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/",
+   "importance": 8,
+   "time": "15:25",
+   "ts": "2026-12-22T08:25:09+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/muse-network-02-agent-dialogue.jpg",
+   "image_query": "Meta Muse AI"
+  },
+  {
+   "category": "AI модели",
+   "source": "Simon Willison",
+   "title": "Anthropic выпустила флагманские модели Claude Opus 5.6 и Claude Sonnet 5.6",
+   "summary": [
+    "Модель Claude Opus 5.6 заняла первое место в индексе интеллекта Artificial Analysis.",
+    "Стоимость выполнения задач новой моделью составляет менее половины цены конкурентов.",
+    "Opus 5.6 набрала 65 баллов в рейтинге Intelligence Index при максимальной конфигурации."
+   ],
+   "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+   "importance": 9,
+   "time": "06:59",
+   "ts": "2026-12-21T23:59:32+00:00",
+   "image": "",
+   "image_query": "Anthropic Claude Opus 5.6"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Nikon Rumors",
+   "title": "В продажу поступил новый объектив SG-Image AF 18mm f/2.2 для байонета Nikon Z",
+   "summary": [
+    "Объектив с фиксированным фокусным расстоянием и автофокусом разработан для камер формата APS-C.",
+    "Стоимость новинки составляет 135 долларов.",
+    "Устройство уже доступно для заказа в специализированных магазинах и на торговых площадках."
+   ],
+   "url": "https://nikonrumors.com/2026/12/21/new-sg-image-af-18mm-f-2-2-pancake-lens-for-nikon-z-mount-now-available-for-135.aspx/",
+   "importance": 7,
+   "time": "01:28",
+   "ts": "2026-12-21T18:28:14+00:00",
+   "image": "https://nikonrumors.com/wp-content/uploads/2026/12/SG-image-AF-18mm-f2.2-pancake-lens-for-Nikon-Z-mount-4-170x170.jpeg",
+   "image_query": "Nikon Z lens"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "Аэропорт Толмачёво впервые в истории перевёз 10 миллионов пассажиров",
+   "summary": [
+    "Новосибирский аэропорт установил исторический рекорд по пассажиропотоку.",
+    "За последние девять лет общий годовой показатель вырос вдвое."
+   ],
+   "url": "https://ngs.ru/text/transport/2026/12/22/76849092/",
+   "importance": 10,
+   "time": "11:52",
+   "ts": "2026-12-22T04:52:00+00:00",
+   "image": "https://n1s1.hsmedia.ru/68/f1/30/68f130da02785e0d7ff9b006480a0a2d/5000x3333_0xoFmwCW0u_1182856080730940008.jpg",
+   "image_query": "Novosibirsk Tolmachevo Airport"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Academ.info",
+   "title": "В Новосибирске и области введут запрет на полеты беспилотников в новогодние праздники",
+   "summary": [
+    "Ограничение на использование беспилотных аппаратов будет действовать с 30 декабря 2026 года по 10 января 2027 года.",
+    "Запрет распространяется на места проведения массовых мероприятий в регионе."
+   ],
+   "url": "https://academ.info/news/society/52019/",
+   "importance": 8,
+   "time": "15:10",
+   "ts": "2026-12-22T08:10:15+00:00",
+   "image": "https://academ.info/upload/iblock/c3d/qbfrj3emhpx30cah7ypqtfkehdk7f9xj.jpg",
+   "image_query": "Novosibirsk drone ban"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "Сразу три заведения общепита в центре Новосибирска объявили о закрытии",
+   "summary": [
+    "Речь идет о заметных ресторанах и кафе, расположенных в центральной части города.",
+    "Информация о прекращении работы появилась в деловых обзорах местных СМИ."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYWRoaW1rcTAxMjU5WnVQVTJWeEJqblIxTHZXQnVRb0t5VmtidnBYT2JPWGl5YUpfUE1UMTY0Ry1oQ2hMWUtLUE5Ubk9pbHlnQW1DSURYR3ZDdjZFS1oyVnZWNHFaSElfNWdqaWV5akdMVTJ1cG1OTjYzZHRfbEtkRzJGczFxNzZkbHpLNllyYXRyQ09hY3p6ZXRDOE9LOTVCWkHSAacBQVVfeXFMTUJDOEJUUjBseFBBT3k1UDZTOFVMQnZpTFV3RDhXd0hIblowS3FfUElJV3FYYTBwaWl5bjVCeHF0UUVpTkw5em5PVExmZHViOUJBc3czMmRoLXNNRmUzN29UTGdWaUliT3o4WjZvOUZfcXRaUmdmTTVSZ19vSHNraDk4ZVVQamNIYXNDQ2UxMmd4QTRrVUVGZVl3bzBlaTRLZ2NNek56MEE?oc=5",
+   "importance": 7,
+   "time": "15:59",
+   "ts": "2026-12-21T08:59:44+00:00",
+   "image": "",
+   "image_query": "Novosibirsk restaurant closing"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Новосибирске на научном комплексе СКИФ провели первые эксперименты",
+   "summary": [
+    "На уникальном объекте мегасайенс-проекта в Новосибирской области состоялись стартовые исследовательские пуски.",
+    "Событие знаменует переход центра коллективного пользования в практическую фазу."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWGpKV0t6S2tuUEdPRXN5V1NiQzBLYmdqV3l1N3ZaaG9XbjZlUnJnNVplOTdhMzZ6U0E2Y09SMU0yWlYwLTlROGFaWkxHVTJLeTRuMGNNMG83VFVRSGRCaW5hQlV2Q19MdHE5Y2RRMERSaUdIV3VNQzRXR2JRZWdPY3JidlNhY2hhcnVaYjRkWlEzbUhack1IVQ?oc=5",
+   "importance": 10,
+   "time": "14:14",
+   "ts": "2026-12-22T07:14:43+00:00",
+   "image": "",
+   "image_query": "SKIF Novosibirsk synchrotron"
+  },
+  {
+   "category": "Музыка",
+   "source": "Pitchfork",
+   "title": "Фэй Вонг выпустила первый релиз за 23 года",
+   "summary": [
+    "Известная кантопоп-певица и звезда фильма «Чунгкингский экспресс» неожиданно представила новый мини-альбом (EP).",
+    "Релиз уже доступен на музыкальных платформах."
+   ],
+   "url": "https://pitchfork.com/story/faye-wong-surprise-releases-first-record-in-23-years/",
+   "importance": 9,
+   "time": "21:30",
+   "ts": "2026-12-15T14:30:27+00:00",
+   "image": "https://media.pitchfork.com/photos/6b214dc84e5fe2f14344f19e/master/pass/faye-wong-new-music-album-ep.jpg",
+   "image_query": "Faye Wong"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Exile",
+   "title": "Блогер Exile победил в номинации «Ютубер года» на премии SLAY 2026",
+   "summary": [
+    "Илья Exile завоевал главную награду в категории «Ютубер года» на церемонии SLAY 2026.",
+    "Премия собрала ведущих представителей российского видеоблогинга и стриминга."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
+   "importance": 8,
+   "time": "01:43",
+   "ts": "2026-12-16T18:43:16+00:00",
+   "image": "",
+   "image_query": "Exile streamer"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Бустер",
+   "title": "В Москве стартовала премия стримеров SLAY 2026 с участием Бустера и Братишкина",
+   "summary": [
+    "В столице началось масштабное мероприятие индустрии стриминга — премия SLAY 2026.",
+    "Среди ключевых участников и номинантов заявлены популярные блогеры и контент-мейкеры, включая Славу Бустера."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ3JjQnpudVhRSlhqNTNuUXZLOEFCdXJjXzhyX3ZfZlYtZk9Pc0FESmhfNUhOOWhGMWQ0X3FPcWY2Vno3cHdBRmR4NGcxVDB1U21hVFJFS3ZtRk8tNGtiU0E4bTVYbzVHdW5xVXkzMXZ0S1ZxNHF3ZVl4UnU5VFJhM242eVc5bWk3enRFaElXNGw3M2dBTWhsMURzQkc0QkwxWE5IU0g5MVVaaTM4VGZuc0ZBOA?oc=5",
+   "importance": 8,
+   "time": "19:00",
+   "ts": "2026-12-16T12:00:04+00:00",
+   "image": "",
+   "image_query": "Buster streamer"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Бустер",
+   "title": "Стримеры массово заболели коронавирусом после вечеринки Славы Бустера",
+   "summary": [
+    "Ряд известных российских интернет-креаторов сообщили о заражении COVID-19.",
+    "Заболевание было выявлено у участников закрытой вечеринки, организованной стримером Славой Бустером."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UNTVIMTUxYk90SHZNQXpyNHB5Q1hmMzVFLWdKTGdRQjBVdG9OVUZBUXZTVlZoRHRiT1FDS0RSdEd3bV9XbFE2blI0ODlkM3JpaFhZY3pSbjlPTkxTUGQyREhkaDFhck9vcFVPUFllcHFjNVhVT0HSAXZBVV95cUxOVDU1SDE1MWJPdEh2TUF6cjRweUNYZjM1RS1nSkxnUUIwVXRvTlVGQVF2U1ZWaER0Yk9RQ0tEUnRHd21fV2xRNm5SNDg5ZDNyaWhYWWN6Um45T05MU1BkMkRIZGgxYXJPb3BVT1BZZXBxYzVYVU9B?oc=5",
+   "importance": 7,
+   "time": "00:48",
+   "ts": "2026-12-21T17:48:56+00:00",
+   "image": "",
+   "image_query": "Slava Buster"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ZME Science",
+   "title": "В США впервые за 88 лет открыли новый вид наземного млекопитающего",
+   "summary": [
+    "Ученые описали крошечную колорадскую бурозубку, которая весит чуть больше одного грамма.",
+    "Открытие стало первым обнаружением нового вида наземных млекопитающих в стране за последние почти девять десятилетий."
+   ],
+   "url": "https://www.zmescience.com/science/news-science/scientists-discover-a-new-land-mammal-in-the-us-for-the-first-time-in-88-years/",
+   "importance": 9,
+   "time": "04:57",
+   "ts": "2026-12-21T21:57:27+00:00",
+   "image": "https://cdn.zmescience.com/wp-content/uploads/2026/12/4_shrews.jpg",
+   "image_query": "Colorado shrew",
+   "release": "2026-12-22T11:51:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Smithsonian",
+   "title": "В Большом Египетском музее выставили отреставрированный опахало Тутанхамона",
+   "summary": [
+    "Хрупкий артефакт из страусиных перьев, слоновой кости и золота возрастом 3,3 тысячи лет поместили в специальную герметичную витрину.",
+    "Предмет был создан лично для фараона Тутанхамона и демонстрирует детали его повседневной жизни."
+   ],
+   "url": "https://www.smithsonianmag.com/smart-news/this-fragile-3300-year-old-ostrich-feather-fan-was-crafted-for-tutankhamun-himself-to-hold-its-a-rare-look-at-the-pharaoh-everyday-life-180990095/",
+   "importance": 8,
+   "time": "04:38",
+   "ts": "2026-12-21T21:38:27+00:00",
+   "image": "https://th-thumbnailer.cdn-si-edu.com/in7A2TpHbKKVyZsqog6sOkPtQ3w=/420x240/filters:focal(640x482:641x483)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/dc/6d/dc6d7fa8-d394-410b-aead-6e8c0be4947f/tut_3.jfif",
+   "image_query": "Tutankhamun ostrich feather fan",
+   "release": "2026-12-22T12:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Designboom",
+   "title": "Ressence представила часы Type 10 с циферблатом внутри масляной камеры",
+   "summary": [
+    "Новая модель объединяет 538 компонентов и фирменный механизм в титановом корпусе весом 82 грамма.",
+    "Инновационная конструкция изоляторного типа погружает циферблат в специальную монохромную жидкость."
+   ],
+   "url": "https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/",
+   "importance": 8,
+   "time": "16:30",
+   "ts": "2026-12-22T09:30:12+00:00",
+   "image": "https://www.designboom.com/wp-content/uploads/2026/12/ressence-type-10-dn-designboom-700-500x400-22b08q85r923.jpg",
+   "image_query": "Ressence watch",
+   "release": "2026-12-22T12:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "New Atlas",
+   "title": "Ученые предложили использовать поваренную соль для создания экологичных батарей",
+   "summary": [
+    "Разработка на основе натрия, цинка и железа может лечь в основу более дешевых накопителей для электросетей.",
+    "Технология снижает зависимость сферы возобновляемой энергетики от редких и дорогих компонентов."
+   ],
+   "url": "https://newatlas.com/technology/table-salt-greener-grid/",
+   "importance": 8,
+   "time": "09:03",
+   "ts": "2026-12-22T02:03:00+00:00",
+   "image": "https://assets.newatlas.com/dims4/default/535d785/2147483647/strip/true/crop/2000x1500+0+0/resize/1280x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F7b%2Fda%2F58b9d7284400a9e9c6c7b9cc1a8d%2Fsalt-green-energy.jpg",
+   "image_query": "sodium battery salt research",
+   "release": "2026-12-22T12:27:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Dezeen",
+   "title": "На Санторини старый томатный завод переоборудовали в винодельню",
+   "summary": [
+    "Архитектурное бюро Kapsimalis Architects превратило заброшенное промышленное здание XX века в культурный центр и дегустационное пространство.",
+    "Проект реализован на греческом острове Санторини."
+   ],
+   "url": "https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/",
+   "importance": 7,
+   "time": "18:30",
+   "ts": "2026-12-22T11:30:00+00:00",
+   "image": "https://static-2026.dezeen.com/uploads/2026/12/kapsimalis-factory-conversion-winery_dezeen_2364_sq-1024x1024.jpg",
+   "image_query": "Santorini winery architecture",
+   "release": "2026-12-22T12:39:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Популярная механика",
+   "title": "В Европе спустили на воду первый в мире контейнеровоз на водородном топливе",
+   "summary": [
+    "Судно SeaShuttle будет работать на каботажных линиях, используя экологически чистый зеленый водород.",
+    "Проект направлен на снижение выбросов парниковых газов европейским торговым флотом."
+   ],
+   "url": "https://www.techinsider.ru/news/news-1752153-sudno-seashuttle-stalo-pervym-v-mire-morskim-konteinerovozom-na-vodorode/",
+   "importance": 8,
+   "time": "11:01",
+   "ts": "2026-12-22T04:01:00+00:00",
+   "image": "https://images.techinsider.ru/upload/img_cache/abb/abb3a5d64a58c5a4b20c0a5d4be9569f_ce_2362x1243x0x166_cropped_1200x630.jpg",
+   "image_query": "hydrogen container ship SeaShuttle",
+   "release": "2026-12-22T12:51:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "В США испытали квантовый датчик на алмазах для навигации без GPS",
+   "summary": [
+    "Устройство, разработанное лабораторией MIT Lincoln, ориентируется по магнитному полю Земли.",
+    "Точность разработанного датчика оказалась в два раза выше по сравнению с традиционными аналогами."
+   ],
+   "url": "https://interestingengineering.com/innovation/mit-sensor-magnetic-field-gps-backup",
+   "importance": 8,
+   "time": "16:18",
+   "ts": "2026-12-22T09:18:46+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/mit-sensor.jpg",
+   "image_query": "MIT quantum sensor diamond",
+   "release": "2026-12-22T13:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "Ученые создали сплав для хранения водорода, поглощающий топливо в 100 раз быстрее",
+   "summary": [
+    "Исследователи из KAIST разработали материал, который эффективно работает даже при наличии вредных примесей.",
+    "Достижение ускоряет развитие водородной энергетики."
+   ],
+   "url": "https://interestingengineering.com/energy/hydrogen-storage-alloy-retains-97-capacity",
+   "importance": 8,
+   "time": "15:49",
+   "ts": "2026-12-22T08:49:40+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/Representational-image-for-hydrogen-tanks.jpg",
+   "image_query": "hydrogen storage alloy KAIST",
+   "release": "2026-12-22T13:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Live Science",
+   "title": "В Португалии нашли редкий римский кинжал возрастом 1800 лет",
+   "summary": [
+    "Артефакт обнаружен на месте предполагаемой сельской римской усадьбы.",
+    "Тип найденного оружия аналогичен кинжалам, которые использовались во времена Юлия Цезаря."
+   ],
+   "url": "https://www.livescience.com/archaeology/romans/1-800-year-old-roman-dagger-found-in-portugal-was-the-same-type-used-to-kill-julius-caesar",
+   "importance": 8,
+   "time": "18:00",
+   "ts": "2026-12-22T11:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/TmrbaEMFmeskvDmbuAizCK-1920-80.png",
+   "image_query": "Roman dagger Portugal archaeology",
+   "release": "2026-12-22T13:27:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Phys.org",
+   "title": "Ученые впервые расшифровали индивидуальные ответы колбочек сетчатки на цвет",
+   "summary": [
+    "Исследователи из института ICTER смогли различить три типа цветочувствительных рецепторов человека с помощью коротких световых импульсов.",
+    "Методика использует передовые технологии оптической ретинографии."
+   ],
+   "url": "https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html",
+   "importance": 8,
+   "time": "06:20",
+   "ts": "2026-12-21T23:20:01+00:00",
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/the-anatomy-of-color-i.jpg",
+   "image_query": "retina cone photoreceptors research",
+   "release": "2026-12-22T13:39:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Earth.com",
+   "title": "Исследование показало, что сухие пояса Земли существуют уже более 3 миллиардов лет",
+   "summary": [
+    "Анализ древних пород возрастом 3,4 миллиарда лет выявил следы древних береговых линий.",
+    "Это доказывает стабильность глобальных атмосферных циркуляций типа ячеек Хадли с архейской эры."
+   ],
+   "url": "https://www.earth.com/earth-science/earths-dry-belts-may-be-more-than-3-billion-years-old/",
+   "importance": 7,
+   "time": "05:14",
+   "ts": "2026-12-21T22:14:51+00:00",
+   "image": "https://cff2.earth.com/media-2026/2026/12/21171345/Hadley-cells.jpg",
+   "image_query": "ancient rock strata geology",
+   "release": "2026-12-22T13:51:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Популярная механика",
+   "title": "Российские ветеринары запатентовали способ измерения слезной жидкости у собак",
+   "summary": [
+    "Инновационный метод разработан для точного определения объема слезных желез у животных.",
+    "Технология призвана помочь в эффективном лечении синдрома сухого глаза у питомцев."
+   ],
+   "url": "https://www.techinsider.ru/news/news-1752161-rostovskie-veterinary-zapatentovali-sposob-soschitat-sobachi-slezy/",
+   "importance": 6,
+   "time": "10:51",
+   "ts": "2026-12-22T03:51:00+00:00",
+   "image": "https://images.techinsider.ru/upload/img_cache/466/466e5757274cc7e0df26726d335a6ddb_ce_1200x631x0x176_cropped_1200x630.jpg",
+   "image_query": "veterinary dog care eyes",
+   "release": "2026-12-22T14:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "N+1",
+   "title": "В античном городе Гераклея Синтика обнаружено кольцо с символом рукопожатия",
+   "summary": [
+    "Болгарские археологи нашли драгоценное изделие во время раскопок остатков древнего греко-римского поселения.",
+    "Находка датируется периодом античности и происходит из храма Геракла."
+   ],
+   "url": "https://nplus1.ru/news/2026/12/22/ring-with-clasped-hands",
+   "importance": 7,
+   "time": "15:17",
+   "ts": "2026-12-22T08:17:00+00:00",
+   "image": "https://minio.nplus1.ru/app-images/media-revisions/1167291/06db5fba-e490-4d90-8b2f-5cbc679a6c02/6b2a1ea76a7c1_cover-share.png",
+   "image_query": "Heraclea Sintica archaeological ring",
+   "release": "2026-12-22T14:15:21.227727+00:00"
   }
  ]
 }
