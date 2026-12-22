@@ -135,6 +135,30 @@ CATEGORIES = {
             ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Новосибирск (ЖК OR высотка OR небоскрёб OR снос OR реконструкция OR ресторан OR фестиваль OR концерт OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
+    "Москва": {
+        "per_feed": 40,  # крупный город: новостей в сутки много, 8 последних — мало
+        "brief": ("Только значимые события Москвы для взыскательного читателя: большие стройки и небоскрёбы, снос и "
+                  "реконструкция знаковых мест, открытие и закрытие заметных ресторанов и концепций, приезд важнейших "
+                  "людей, концерты звёзд мирового уровня и крупные фестивали, эстетичные городские проекты, знаковые "
+                  "решения для города, резонансные серьёзные происшествия. Новость должна быть именно о Москве. Не брать "
+                  "погоду, пробки, цены и тарифы, скидки и акции, рядовые спортивные матчи, мелкие ДТП, рекламу, "
+                  "коммунальные и бытовые новости, новости для обывателя."),
+        "feeds": [
+            ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Москва (небоскрёб OR высотка OR стройка OR снос OR реконструкция OR ресторан OR фестиваль OR концерт OR открытие OR закрытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
+    "Бали": {
+        "per_feed": 40,
+        "brief": ("Только значимые события Бали для взыскательного читателя: открытие и закрытие заметных отелей, "
+                  "ресторанов и концепций, крупные стройки и проекты острова, важные решения властей Бали, мировые "
+                  "концерты и фестивали, приезд важных людей, серьёзные природные события и происшествия, эстетичные "
+                  "проекты. Новость должна быть именно о Бали. Не брать советы для туристов, визы и рейсы, цены, "
+                  "погоду, скидки и рекламу, рядовые мелкие происшествия и новости для обывателя."),
+        "feeds": [
+            ("Google News RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Бали (отель OR ресторан OR стройка OR фестиваль OR концерт OR открытие OR закрытие OR извержение OR наводнение)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Bali (hotel OR restaurant OR opens OR closes OR festival OR concert OR construction OR eruption OR flood)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+        ],
+    },
     "Кино": {
         "hours": 168,  # крупный фильм, вышедший на этой неделе, всё ещё «можно посмотреть сегодня»
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
@@ -272,6 +296,9 @@ BACKFILL_QUERIES = {
                 ("en", '(iPhone OR Galaxy OR "Canon EOS" OR "Nikon Z" OR "Sony Alpha" OR PlayStation) (launch OR "on sale")')],
     "Новосибирск": [("ru", 'Новосибирск (ЖК OR высотка OR небоскрёб OR снос OR застройка OR реконструкция)'),
                     ("ru", 'Новосибирск (ресторан OR фестиваль OR концерт OR гастроли OR открылся OR закрылся)')],
+    "Москва": [("ru", 'Москва (небоскрёб OR высотка OR стройка OR снос OR открытие OR фестиваль OR концерт)')],
+    "Бали": [("ru", 'Бали (отель OR ресторан OR стройка OR фестиваль OR открытие OR извержение)'),
+             ("en", 'Bali (hotel OR restaurant OR opens OR festival OR construction OR eruption)')],
     "Кино": [("en", '"box office" ("opening weekend" OR "record opening" OR "global debut")'),
              ("en", '"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)'),
              ("en", '"in theaters" ("this weekend" OR "now playing" OR premiere)'),
@@ -466,6 +493,12 @@ NSK_EXCLUDE_RE = re.compile(r"(куда сходить|где поесть|с д
                             r"погод|температур|цен[ыа]|коммунал|тариф|скидк|акци|аптек|пробк|нашли|задерж|мошенн|"
                             r"синоптик|морозы|оливье|прилавк|резиденц|дед мороз|шоколад|мармелад|продлятся|"
                             r"баннер|рекламн|мусор|снт|жалоб|прокуратур|контроля качества|атмосферн)", re.I)
+MSK_RE = re.compile(r"(москв|moscow)", re.I)
+MSK_EXCLUDE_RE = re.compile(r"(погод|температур|пробк|цен[ыа]|тариф|скидк|акци|мошенн|дтп|авари|матч|хоккей|футбол|"
+                            r"баскетбол|реклам|коммунал|синоптик|задерж|нашли|баннер|мусор|жалоб|прокуратур)", re.I)
+BALI_RE = re.compile(r"(\bбали\b|\bbali\b)", re.I)
+BALI_EXCLUDE_RE = re.compile(r"(как добраться|виз[аы]|рейс|авиабилет|советы|лайфхак|лучших|топ-\d|цен[ыа]|погод|"
+                             r"скидк|акци|мошенн|наркотик|задерж|нашли|дтп|авари|реклам|отзыв|\bprice|\bvisa|\bflight)", re.I)
 KINO_RELEASE_RE = re.compile(r"(hits theaters|hit theaters|in theaters|now streaming|streaming now|opens? (in|this)|"
                              r"opening weekend|box office|premieres? (today|now|this)|released|out now|now available|"
                              r"stream(s|ing) (now|today)|вышел|вышла|вышли|премьера|состоялась|в прокат|стартовал|"
@@ -492,6 +525,10 @@ def on_topic(cat, *texts):
         return bool(GADGET_PRODUCT_RE.search(text)) and not GADGET_EXCLUDE_RE.search(text)
     if cat == "Новосибирск":
         return bool(NSK_RE.search(text)) and not NSK_EXCLUDE_RE.search(text)
+    if cat == "Москва":
+        return bool(MSK_RE.search(text)) and not MSK_EXCLUDE_RE.search(text)
+    if cat == "Бали":
+        return bool(BALI_RE.search(text)) and not BALI_EXCLUDE_RE.search(text)
     if cat == "Кино":
         return bool(KINO_RELEASE_RE.search(text)) and not KINO_EXCLUDE_RE.search(text)
     return True
