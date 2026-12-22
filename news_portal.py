@@ -1309,11 +1309,37 @@ def render(days, month_title, month, fun, w, updated):
   .month .card {{ background: #F4F4F4; }}
   @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
   @media (max-width: 720px) {{
-    .wrap {{ padding: 32px 20px 64px; }}
-    .logo {{ font-size: 40px; }}
-    h2 {{ font-size: 34px; }}
-    .row {{ margin-right: -20px; }}
-    .card {{ flex-basis: 86vw; min-height: 560px; padding: 32px 28px 40px 36px; }}
+    .wrap {{ max-width: none; padding: 24px 16px 40px; zoom: 1; display: flex; flex-direction: column; }}
+    /* Порядок на телефоне: виджеты, логотип, Fun-facts под логотипом */
+    .topbar {{ display: contents; }}
+    .widgets {{ order: -3; flex-wrap: wrap; justify-content: center; gap: 6px; }}
+    .widget {{ padding: 6px 12px; gap: 3px; border-width: 1px; }}
+    .widget strong {{ font-size: 12px; }}
+    .widget sup {{ font-size: 5px; }}
+    .widget small {{ font-size: 3px; }}
+    .widget .dot {{ width: 5px; height: 5px; }}
+    .brand {{ order: -2; margin: 40px 0 0; gap: 8px; }}
+    .logo {{ font-size: 26px; gap: 8px; }}
+    .logo img {{ height: 32px; }}
+    .fun-btn {{ order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 40px; }}
+    .updated {{ font-size: 13px; }}
+    .chips {{ flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
+             padding: 12px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
+    .chips::-webkit-scrollbar {{ display: none; }}
+    .chip {{ flex: 0 0 auto; padding: 10px 16px; font-size: 14px; }}
+    h2 {{ font-size: 28px; }}
+    .section-head {{ margin-bottom: 20px; }}
+    .row {{ margin-right: -16px; padding: 16px 0 8px; gap: 12px; scroll-padding-left: 16px; }}
+    .card {{ flex: 0 0 84vw; min-height: 460px; border-radius: 28px; padding: 26px 22px 28px 24px; }}
+    .card h3 {{ font-size: 20px; margin: 36px 0 0; }}
+    .points {{ margin: 24px 16px 0 0; font-size: 14px; }}
+    .points p {{ margin: 0 0 12px; padding-left: 20px; }}
+    .points p::before {{ left: 4px; }}
+    .time, .src, .card .top .time {{ font-size: 14px; }}
+    .src {{ padding: 6px 14px; font-size: 14px; }}
+    .more {{ font-size: 15px; gap: 14px; }}
+    .nav {{ display: none; }}
+    .disclaimer {{ font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }}
   }}
 </style>
 </head>
@@ -1336,13 +1362,20 @@ def render(days, month_title, month, fun, w, updated):
 
   // Масштаб: макет рассчитан на ширину ~2200 px, меньшие окна уменьшаем пропорционально.
   function fitScale() {{
-    document.documentElement.style.setProperty('--z', Math.min(1, window.innerWidth / 2200).toFixed(3));
+    // На телефонах масштаб не нужен: макет уменьшается только для широких экранов.
+    const z = window.innerWidth <= 720 ? 1 : Math.min(1, window.innerWidth / 2200);
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
     fitRows();
   }}
   // Ленты тянутся до правого края окна, чтобы было видно все карточки.
   function fitRows() {{
     const z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;
-    const contentLeft = document.querySelector('.topbar').getBoundingClientRect().left;
+    const topbar = document.querySelector('.topbar');
+    // На телефоне топ-бар прозрачный (display: contents), поэтому отступ берём от контейнера страницы.
+    const wrap = document.querySelector('.wrap');
+    const contentLeft = getComputedStyle(topbar).display === 'contents'
+      ? wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft)
+      : topbar.getBoundingClientRect().left;
     const vw = document.documentElement.clientWidth;
     document.querySelectorAll('.row').forEach(row => {{
       row.style.marginLeft = (-contentLeft / z) + 'px';
