@@ -520,18 +520,32 @@ def save_seen(seen, candidates, today):
     SEEN_FILE.write_text(json.dumps(seen, separators=(",", ":")), encoding="utf-8")
 
 
-def is_fresh(item, cat):
-    """Новость без даты не проверяема, а старая дата выпадает из окна категории."""
-    if not item.get("ts"):
-        return False
+TZ_TOLERANCE_HOURS = 12  # допуск на разницу часовых поясов у источников
+
+
+def day_cutoff(today):
+    """Самый ранний момент, который считается «сегодня»: начало дня по Новосибирску минус допуск 12 часов."""
+    start = datetime.datetime.combine(today, datetime.time(0), tzinfo=TZ)
+    return start - datetime.timedelta(hours=TZ_TOLERANCE_HOURS)
+
+
+def parse_ts(value):
     try:
-        dt = datetime.datetime.fromisoformat(item["ts"])
-    except ValueError:
+        dt = datetime.datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return dt.replace(tzinfo=datetime.timezone.utc) if dt.tzinfo is None else dt
+
+
+def is_fresh(item, cat):
+    """«Сегодня»: новость без даты не берём, старше границы дня не берём. Fun-facts живут по своей очереди."""
+    dt = parse_ts(item.get("ts"))
+    if dt is None:
         return False
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=datetime.timezone.utc)
-    hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
-    return datetime.datetime.now(datetime.timezone.utc) - dt <= datetime.timedelta(hours=hours)
+    if CATEGORIES[cat].get("tab"):
+        hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
+        return datetime.datetime.now(datetime.timezone.utc) - dt <= datetime.timedelta(hours=hours)
+    return dt >= day_cutoff(datetime.datetime.now(TZ).date())
 
 
 def fresh_candidates(raw, seen, published_urls, fun_quota):
@@ -1563,8 +1577,19 @@ def fill_images(articles):
     return articles
 
 
-def merge_today(articles, previous):
+def is_stale_for_today(a, today):
+    """Запись из истории старше границы «сегодня» не переносим в «Сегодня»: старые важные новости живут в «Главном за месяц».
+    Записи без даты уже записаны в историю сегодня, их не трогаем. Fun-facts не трогаем."""
+    if CATEGORIES.get(a.get("category"), {}).get("tab"):
+        return False
+    dt = parse_ts(a.get("ts"))
+    return dt is not None and dt < day_cutoff(today)
+
+
+def merge_today(articles, previous, today=None):
     """Новости, уже показанные сегодня, остаются на странице; новый отбор добавляется к ним."""
+    if today is not None:
+        previous = [a for a in previous if not is_stale_for_today(a, today)]
     seen, count, merged = set(), {}, []
     for a in previous + articles:
         cat = a.get("category")
@@ -1615,7 +1640,7 @@ def main():
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
-    articles = merge_today(articles, history.get(today.isoformat(), []))
+    articles = merge_today(articles, history.get(today.isoformat(), []), today)
     print(f"На сайте за сегодня: {len(articles)}")
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
