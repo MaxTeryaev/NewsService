@@ -213,254 +213,239 @@
   {
    "category": "Искусственный интеллект",
    "source": "The Verge",
-   "title": "Конгресс США принял законы об ограничении экспорта чипов после скандала с Nvidia",
+   "title": "Конгресс США принял законы об ограничении экспорта чипов из-за скандала с Nvidia",
    "summary": [
-    "Конгресс отправил на подпись президенту Дональду Трампу пакет из трех законопроектов об экспортном контроле.",
-    "Решение принято на фоне масштабного скандала с утечкой технологий в Nvidia, объединившего законодателей."
+    "Конгресс США направил на подпись президенту Дональду Трампу три законопроекта об экспортном контроле чипов.",
+    "Решение принято на фоне масштабного скандала безопасности в компании Nvidia, объединившего законодателей в конце года.",
+    "Палата представителей поддержала инициативу единогласно, несмотря на критику со стороны Китая и Еврокомиссии."
    ],
    "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
    "importance": 9,
-   "time": "01:05"
+   "time": "01:05",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0,0,100,100"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "OpenAI представила экспериментальную модель GPT-Ada, решившую сложнейшие задачи",
+   "summary": [
+    "Модель GPT-Ada самостоятельно построила покерный бот за 48 часов и решила задачу оптимизации, над которой годами бились исследователи.",
+    "OpenAI запускает программу Voyager для предоставления раннего доступа к передовым разработкам избранным партнерам.",
+    "Модель также продемонстрировала способность ускорять создание трех миров и видеоигр."
+   ],
+   "url": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
+   "importance": 9,
+   "time": "20:55",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/poker_ai.png"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Anthropic выпустила линейку моделей Claude 5.6 с улучшенными возможностями агентов",
+   "summary": [
+    "Представлены Claude Opus 5.6 и Sonnet 5.6 по прежним ценам за токен, причем Sonnet 5.6 стала стандартной для бесплатных пользователей.",
+    "Модели демонстрируют превосходство в задачах агентного программирования и пространственного мышления.",
+    "Компания внедряет строгие ограничения, блокируя использование моделей для помощи в определенных сферах рискованных исследований."
+   ],
+   "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+   "importance": 8,
+   "time": "23:06",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Штат Нью-Йорк обязал разработчиков ИИ раскрывать данные для обучения моделей",
+   "summary": [
+    "Губернатор Кэти Хокул подписала два закона, усиливающих прозрачность в сфере искусственного интеллекта.",
+    "Один закон требует публикации свомок тренировочных данных, второй — внедрения метаданных для происхождения ИИ-контента."
+   ],
+   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
+   "importance": 7,
+   "time": "19:44",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg"
   },
   {
    "category": "AI модели",
    "source": "MarkTechPost",
-   "title": "Prime Intellect выпустила INTELLECT-4 — открытую модель на 284 миллиарда параметров",
+   "title": "Prime Intellect выпустила INTELLECT-4 — открытую MoE-модель на 284 млрд параметров",
    "summary": [
-    "Модель использует архитектуру MoE и обучена как рекурсивная языковая модель для агентных задач.",
-    "Опережает 6 других открытых моделей в бенчмарке APEX-Agents 1.1."
+    "Представлена рекурсивная языковая модель с открытыми весами INTELLECT-4 архитектуры Mixture-of-Experts.",
+    "Модель лидирует среди 6 открытых аналогов в бенчмарке APEX-Agents 1.1, показывая высокую эффективность в агентных сценариях."
    ],
    "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
    "importance": 8,
-   "time": "06:24"
+   "time": "06:24",
+   "image": ""
   },
   {
    "category": "AI модели",
-   "source": "Simon Willison",
-   "title": "Anthropic представила Claude 5.6 Sonnet и Opus с расширенными возможностями",
+   "source": "Хабр",
+   "title": "Moonshot выпустила облегченную ИИ-модель Kimi K3.2 Flash с окном в 1 млн токенов",
    "summary": [
-    "Новые флагманские модели предлагают двукратное увеличение лимитов использования при сохранении цен.",
-    "Версия Opus 5.6 возглавила индекс Artificial Analysis Intelligence Index, опережая конкурентов по соотношению цены и качества."
+    "Модель получила нативную поддержку обработки изображений и видео при высокой скорости работы.",
+    "Заявлены отличные результаты в программировании, логических рассуждениях и построении агентных сценариев."
    ],
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-   "importance": 8,
-   "time": "01:47"
-  },
-  {
-   "category": "AI модели",
-   "source": "Hugging Face",
-   "title": "Обновление LFM3 с драйверами DFlash2 ускоряет работу ИИ на ноутбуках и телефонах в 4.5 раза",
-   "summary": [
-    "Технология позволяет запускать языковые модели локально со значительно возросшей производительностью.",
-    "Оптимизирована для эффективного потребления ресурсов на мобильных устройствах и ПК."
-   ],
-   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "url": "https://habr.com/ru/companies/bothub/articles/1123382/?utm_campaign=1123382&utm_source=habrahabr&utm_medium=rss",
    "importance": 7,
-   "time": "20:12"
+   "time": "08:30",
+   "image": "https://habrastorage.org/extt/2d/10/83/2d10839b85f64e44511d4932c74e8254.webp"
   },
   {
    "category": "Гаджеты",
    "source": "3DNews",
-   "title": "MSI вернула в продажу видеокарты GeForce RTX 3070 Ti поколения Ampere",
+   "title": "Глава Nvidia Дженсен Хуанг извинился перед сотрудниками на фоне крупного скандала",
    "summary": [
-    "Компания представила модели Ventus 3X Plus 8G и Ventus 3X PLUS 8G OC на флагманских графических чипах.",
-    "Новинки получили косметические обновления и вернулись на рынок вслед за решениями от Gainward и Gigabyte."
+    "Генеральный директор Nvidia публично признал ошибки в управлении и пообещал усилить контроль за соблюдением корпоративных требований.",
+    "Заявление прозвучало после того, как вскрылись серьезные лазейки в системе экспортного контроля чипов в Китай."
    ],
-   "url": "https://3dnews.ru/1152909/msi-vernula-v-prodagu-geforce-rtx-3070-ti-plus-i-plus-oc-novinki-pereehali-na-flagmanskie-gpu-ampere",
-   "importance": 7,
-   "time": "16:20"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "3DNews",
-   "title": "MSI выпустила коллекционную видеокарту GeForce RTX 5070 Doctor Doom Edition OC",
-   "summary": [
-    "Устройство приурочено к выходу фильма «Мстители: Судный день» от Marvel Studios.",
-    "Видеокарта поставляется с коллекционной фигуркой и поступила в продажу по цене $940."
-   ],
-   "url": "https://3dnews.ru/1152922/doktor-dum-zahvatil-geforce-rtx-5070-msi-vipustila-videokartu-s-kollektsionnoy-figurkoy-za-940",
-   "importance": 6,
-   "time": "21:35"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "MacRumors",
-   "title": "Apple выпустила экстренное обновление iOS 27.3.1 для устранения уязвимости",
-   "summary": [
-    "Обновление закрывает опасную брешь в безопасности компонента MobileBackup, которая могла использоваться в атаках.",
-    "Патч также выпущен для старых версий операционных систем на Mac и iPad."
-   ],
-   "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
+   "url": "https://3dnews.ru/1152927/ya-vas-podvyol-glava-nvidia-izvinilsya-pered-sotrudnikami-posle-skandala",
    "importance": 8,
-   "time": "21:54"
+   "time": "23:07",
+   "image": "https://3dnews.ru/assets/external/illustrations/2026/12/21/1152927/Jensen_Huang_CES2026_800x600.jpg"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Newsshooter",
+   "title": "Sony официально отозвала предложение о покупке производителя оптики Tamron",
+   "summary": [
+    "Сделка по приобретению полного контроля над Tamron отменена после того, как компании не сошлись в оценке роста корпоративной стоимости.",
+    "На фоне новости акции Tamron на Токийской бирже заметно снизились в цене."
+   ],
+   "url": "https://www.newsshooter.com/2026/12/21/sony-pulls-out-of-acquiring-tamron/",
+   "importance": 7,
+   "time": "04:42",
+   "image": ""
   },
   {
    "category": "Гаджеты",
    "source": "Notebookcheck",
-   "title": "Apple добровольно открывает экосистему iPhone в Японии под давлением рынка",
+   "title": "Samsung представила флагманский 2-нанометровый чип Exynos 2700 для будущих смартфонов",
    "summary": [
-    "Корпорация внедряет изменения для эффективного подключения сторонних гаджетов и умных часов.",
-    "Шаг призван опередить возможное введение более жестких локальных регуляторных норм."
+    "Новый процессор выполнен по передовому 2-нм техпроцессу и обеспечивает до 33% прироста производительности графики.",
+    "Чип использует компоновку с размещением оперативки LPDDR5X рядом с процессором для улучшенного охлаждения."
    ],
-   "url": "https://www.notebookcheck.net/After-EU-pressure-Apple-voluntarily-opens-up-iPhone-ecosystem-in-Japan.1485414.0.html",
+   "url": "https://www.notebookcheck.net/Exynos-2700-goes-official-Samsung-claims-up-to-33-higher-GPU-performance.1485887.0.html",
    "importance": 7,
-   "time": "23:45"
+   "time": "07:06",
+   "image": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/exynos-2700-header-v2-4x3-1200x900-q82-w672-h.webp"
   },
   {
    "category": "Гаджеты",
-   "source": "Tom's Hardware",
-   "title": "Моддер разблокировал видеокарту NVIDIA A30X с помощью Raspberry Pi за $5",
+   "source": "MacRumors",
+   "title": "Apple выпустила экстренное обновление iOS 27.3.1 для устранения опасной уязвимости",
    "summary": [
-    "Энтузиаст обошел заводские ограничения и задействовал 50 дополнительных мультипроцессорных блоков.",
-    "В результате производительность чипа на базе архитектуры Ampere выросла почти вдвое."
+    "Обновление закрывает уязвимость в компоненте MobileBackup, которая могла использоваться в целевых кибератаках.",
+    "Компания рекомендует всем пользователям установить патч на поддерживаемые устройства."
    ],
-   "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
-   "importance": 7,
-   "time": "18:30"
-  },
-  {
-   "category": "Гаджеты",
-   "source": "Samsung Newsroom",
-   "title": "Samsung представила флагманский саундбар HW-Q1000J с поддержкой трехслойного звука",
-   "summary": [
-    "Устройство возглавит линейку домашнего аудио 2027 года и дебютирует на выставке CES.",
-    "Система формата 13.2.4 оснащена выделенными нижними аудиоканалами для объемного звучания."
-   ],
-   "url": "https://news.samsung.com/global/samsung-unveils-new-soundbar-lineup-ahead-of-ces-2027-led-by-flagship-hw-q1000j",
-   "importance": 6,
-   "time": "10:00"
-  },
-  {
-   "category": "Новосибирск",
-   "source": "НГС",
-   "title": "Аэропорт Толмачёво впервые в истории перевёз 10 миллионов пассажиров за год",
-   "summary": [
-    "Новосибирский авиаузел установил исторический рекорд по годовому пассажиропотоку.",
-    "Достижение стало знаковым событием для транспортной инфраструктуры региона."
-   ],
-   "url": "https://ngs.ru/text/transport/2026/12/22/76849092/",
+   "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
    "importance": 8,
-   "time": "06:52"
+   "time": "21:54",
+   "image": "https://images.macrumors.com/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "3DNews",
+   "title": "MSI выпустила видеокарту GeForce RTX 5070 Doctor Doom Edition с коллекционной фигуркой",
+   "summary": [
+    "Новинка приурочена к выходу фильма «Мстители: Судный день» от Marvel Studios.",
+    "Уникальная версия оценена в 940 долларов и уже появилась в ассортименте зарубежных ритейлеров."
+   ],
+   "url": "https://3dnews.ru/1152922/doktor-dum-zahvatil-geforce-rtx-5070-msi-vipustila-videokartu-s-kollektsionnoy-figurkoy-za-940",
+   "importance": 6,
+   "time": "21:35",
+   "image": "https://3dnews.ru/assets/external/illustrations/2026/12/21/1152922/1212d.jpg"
   },
   {
    "category": "Новосибирск",
    "source": "НГС",
-   "title": "В Новосибирскую область пришли аномальные морозы ниже -30 градусов",
+   "title": "Андрей Травников объяснил причины затяжки с вводом четвертого моста в Новосибирске",
    "summary": [
-    "Синоптики прогнозируют резкое похолодание и самые холодные ночи в регионе.",
-    "На дорогах сохраняется опасность гололедицы и изморози."
+    "Губернатор Новосибирской области признал, что реализация крупного инфраструктурного проекта очевидно затянулась.",
+    "Объект до сих пор не введен в эксплуатацию, несмотря на высокую общую готовность."
    ],
-   "url": "https://ngs.ru/text/winter/2026/12/22/76847263/",
-   "importance": 6,
-   "time": "07:05"
-  },
-  {
-   "category": "Новосибирск",
-   "source": "АСТ-54",
-   "title": "Исторический корпус «Красных казарм» в Новосибирске продан на торгах за 41 миллион рублей",
-   "summary": [
-    "Победителем аукциона стало ООО «Огни Сибири», предложившее цену выше стартовой.",
-    "Новому владельцу предстоит полностью восстановить здание площадью 1,9 тысячи кв. метров."
-   ],
-   "url": "https://t.me/teleact54/78007",
-   "importance": 6,
-   "time": "03:02"
+   "url": "https://ngs.ru/text/transport/2026/12/22/76849153/",
+   "importance": 7,
+   "time": "07:41",
+   "image": "https://n1s1.hsmedia.ru/eb/af/03/ebaf03721b9054089247d7d48b32b5fb/5000x3333_0xnsDd9amX_2184579715831530259.jpg"
   },
   {
    "category": "Россия - Украина",
-   "source": "Meduza",
-   "title": "Удары ВСУ полностью остановили движение по Крымскому мосту",
+   "source": "BBC Русская служба",
+   "title": "Украинские удары привели к полной остановке движения поездов по Крымскому мосту",
    "summary": [
-    "В результате очередной атаки украинских сил железнодорожная часть моста получила серьезные повреждения.",
-    "Минтранс РФ подтвердил временную приостановку движения поездов, ремонтные работы продолжаются."
+    "Силы обороны Украины нанесли серию успешных ударов по Крымскому мосту.",
+    "Железнодорожная часть объекта признана непригодной для перевозок, транспортное сообщение временно приостановлено."
    ],
-   "url": "https://meduza.io/feature/2026/12/21/voyna",
+   "url": "https://www.bbc.com/russian/articles/cm3rrd9d3n8qo?at_medium=RSS&at_campaign=rss",
    "importance": 10,
-   "time": "12:31"
+   "time": "23:25",
+   "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/13db/live/5e29ad90-fc7c-11f1-a601-dfcf3c550564.jpg"
   },
   {
    "category": "Россия - Украина",
    "source": "Meduza",
-   "title": "Европейские оборонные предприятия усиливают меры безопасности из-за угрозы диверсий",
+   "title": "Более 60 конгрессменов США призвали Белый дом продать Украине не менее 100 истребителей F-16",
    "summary": [
-    "Компании, поставляющие продукцию в Украину, повышают уровень защиты по предупреждению спецслужб.",
-    "Проверка затронула более 20 крупных производителей в девяти европейских странах."
+    "Законодатели от обеих партий направили письмо руководству Пентагона и Госдепартамента с требованием ускорить поставки авиации.",
+    "План предполагает прямую продажу или передачу самолетов через союзников по НАТО."
    ],
-   "url": "https://meduza.io/news/2026/12/21/oboronnye-kompanii-evropy-usilivayut-mery-bezopasnosti-iz-za-ugroz-so-storony-rossii",
-   "importance": 8,
-   "time": "18:17"
+   "url": "https://meduza.io/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16",
+   "importance": 9,
+   "time": "08:26",
+   "image": "https://meduza.io/imgly/share/1797920782/news/2026/12/22/desyatki-kongressmenov-ssha-prizvali-belyy-dom-prodat-ukraine-kak-minimum-100-istrebiteley-f-16"
   },
   {
    "category": "Россия - Украина",
    "source": "Meduza",
-   "title": "Валерий Залужный подал в отставку с поста посла Украины в Великобритании",
+   "title": "Джаред Кушнер заявил о требовании США к Европе выстроить систему безопасности с РФ",
    "summary": [
-    "Решение последовало на фоне усиления давления из-за отказа от создания политического проекта с Зеленским.",
-    "Об отставке официально сообщила советница дипломата."
+    "Спецпосланник администрации США указал, что гарантии безопасности для Украины будут зависеть от договоренностей Европы и России.",
+    "Новая архитектура безопасности должна предотвратить возможные будущие конфликты в регионе."
    ],
-   "url": "https://meduza.io/news/2026/12/21/zaluzhnyy-podal-v-otstavku-s-dolzhnosti-posla-posle-togo-kak-na-nego-usililos-davlenie-iz-za-otkaza-ot-sovmestnogo-politicheskogo-proekta-s-zelenskim",
-   "importance": 8,
-   "time": "11:07"
+   "url": "https://meduza.io/news/2026/12/22/ssha-potrebovali-ot-evropy-dogovoritsya-s-rossiey-o-bezopasnosti-inache-vashington-ne-predostavit-ukraine-poslevoennyh-garantiy",
+   "importance": 9,
+   "time": "07:50",
+   "image": "https://meduza.io/image/attachments/images/013/130/980/original/b3GANl6m81hzVG8uMRk6hw"
   },
   {
    "category": "Россия - Украина",
-   "source": "ТАСС",
-   "title": "ВС РФ нанесли ночной удар по электроподстанции ПС-330 в Тернополе",
+   "source": "Коммерсантъ",
+   "title": "Военные следователи СКР ведут дело о хищении сотен миллионов в рамках гособоронзаказа",
    "summary": [
-    "Пораженный объект инфраструктуры обеспечивал работу предприятий военной промышленности Украины.",
-    "Также российские военные поразили автожелезнодорожный мост Преображенского в Запорожье."
+    "Расследование касается масштабных хищений средств, выделенных на закупку инженерной спецтехники для нужд СВО.",
+    "Среди ключевых фигурантов дела числится руководство крупного промышленного холдинга."
    ],
-   "url": "https://tass.ru/armiya-i-opk/28441031",
+   "url": "https://www.kommersant.ru/doc/9205109",
    "importance": 8,
-   "time": "06:49"
-  },
-  {
-   "category": "Хайп",
-   "source": "Variety",
-   "title": "Apple Music выпустила тизер шоу Jay-Z в перерыве Super Bowl LXI с голосом его дочери",
-   "summary": [
-    "Ролик с участием девятилетней Руми Картер снят в нью-йоркском районе Марци Проджектс.",
-    "Видео подогревает интерес зрителей к предстоящему музыкальному выступлению на финале NFL."
-   ],
-   "url": "https://variety.com/2026/music/news/jay-z-super-bowl-performance-rumi-carter-1236982223/",
-   "importance": 8,
-   "time": "05:38"
+   "time": "18:48",
+   "image": "https://im2.kommersant.ru/Issues.photo2/DAILY/2026/237/KRD_002505_00054_1_t219_185120.jpg"
   },
   {
    "category": "Хайп",
    "source": "Pitchfork",
    "title": "Легендарный певец Фрэнки Валли скончался в возрасте 92 лет",
    "summary": [
-    "Вокалист группы The Four Seasons оставил после себя такие хиты, как Sherry и Beggin'.",
-    "Музыкант гастролировал вплоть до прошлого года, деятели искусства выражают соболезнования."
+    "Ушел из жизни фронтмен группы The Four Seasons, подаривший миру такие хиты, как «Sherry» и «Can’t Take My Eyes Off You».",
+    "Музыканты со всего мира выражают соболезнования и отдают дань уважения наследию артиста."
    ],
    "url": "https://pitchfork.com/story/frankie-valli-dies-at-92/",
    "importance": 8,
-   "time": "16:54"
-  },
-  {
-   "category": "Хайп",
-   "source": "Variety",
-   "title": "Сцена после титров фильма «Мстители: Судный день» стала доступна на всех сеансах",
-   "summary": [
-    "Marvel Studios добавила сцену во все версии показов после волны недовольства фанатов.",
-    "Ранее эпизод был эксклюзивом премиального формата Infinity Vision."
-   ],
-   "url": "https://variety.com/2026/film/news/avengers-doomsday-post-credit-scene-added-all-showings-1236982046/",
-   "importance": 7,
-   "time": "03:33"
+   "time": "16:54",
+   "image": "https://media.pitchfork.com/photos/6b2931970473aa93512921ae/master/pass/frankie-valli.jpg"
   },
   {
    "category": "Хайп",
    "source": "Mashable",
-   "title": "Песня Аврил Лавин «I'm With You» 2002 года завирусилась в TikTok",
+   "title": "Хит Аврил Лавин 2002 года «I’m With You» завирусился в TikTok",
    "summary": [
-    "Пользователи соцсети и знаменитости массово переснимают драматичное слоу-мо видео.",
-    "Трек переживает вторую волну глобальной популярности спустя десятилетия."
+    "Пользователи соцсети и знаменитости массово переснимают драматичные замедленные видео под культовую композицию.",
+    "Трек переживает вторую волну огромной популярности спустя более чем два десятилетия."
    ],
    "url": "https://mashable.com/life/avril-lavigne-im-with-you-tiktok-trend",
-   "importance": 6,
-   "time": "00:45"
+   "importance": 7,
+   "time": "00:45",
+   "image": "https://helios-i.mashable.com/imagery/articles/00BHLVmhmVaXFaKmGgdMSzQ/hero-image.png"
   }
  ]
 }
