@@ -737,6 +737,10 @@ def load_feedback():
     except Exception as e:
         print(f"  ! голоса читателя: {e}", file=sys.stderr)
         return set(), "", empty_model
+    if not isinstance(rows, list):
+        # Supabase вернул ошибку (например, неверный ключ): сайт собираем без голосов
+        print(f"  ! голоса читателя: ответ Supabase не список: {str(rows)[:200]}", file=sys.stderr)
+        return set(), "", empty_model
     now = datetime.datetime.now(datetime.timezone.utc)
     net, info = {}, {}
     for r in rows:
