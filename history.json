@@ -1022,6 +1022,22 @@
    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/lro/Fuel%20Graph%202040.png?w=1228&h=861&fit=clip",
    "image_query": "Lunar Reconnaissance Orbiter spacecraft",
    "release": "2026-12-22T15:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "Создана стабильная водная батарея на 2,2 вольта",
+   "summary": [
+    "Исследователи из Инженерной школы Йельского университета разработали батарею на водной основе",
+    "Устройство сохраняет стабильность в течение 240 часов благодаря паразитным реакциям"
+   ],
+   "url": "https://interestingengineering.com/energy/2-2-volt-water-based-battery",
+   "importance": 7,
+   "time": "19:53",
+   "ts": "2026-12-22T12:53:03+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/Aqueous-redox-flow-battery.jpg",
+   "image_query": "Yale Engineering laboratory battery research",
+   "release": "2026-12-22T15:27:21.227727+00:00"
   }
  ]
 }
