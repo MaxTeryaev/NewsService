@@ -106,6 +106,8 @@ CATEGORIES = {
             ("Nikon Rumors", "https://nikonrumors.com/feed/", None),
             ("Sony Alpha Rumors", "https://www.sonyalpharumors.com/feed/", None),
             ("Newsshooter", "https://www.newsshooter.com/feed/", "gadgets"),
+            ("Engadget", "https://www.engadget.com/rss.xml", None),
+            ("The Verge", "https://www.theverge.com/rss/tech/index.xml", None),
             ("9to5Mac", "https://9to5mac.com/feed/", None),
             ("MacRumors", "https://www.macrumors.com/macrumors.xml", None),
             ("SamMobile", "https://www.sammobile.com/feed/", None),
@@ -213,7 +215,8 @@ CATEGORIES = {
             ("PC Gamer", "https://www.pcgamer.com/rss/", None),
             ("Eurogamer", "https://www.eurogamer.net/feed", None),
             ("GameSpot", "https://www.gamespot.com/feeds/mashup/", None),
-            ("Google News Игры RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Kotaku", "https://www.kotaku.com/rss", None),
+            ("Google News Игры RU","https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
     "Кино": {
@@ -301,6 +304,7 @@ CATEGORIES = {
             ("Вирусное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"goes viral" OR "viral trend" OR "internet sensation"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("Биткоин", "https://news.google.com/rss/search?q=" + urllib.parse.quote('bitcoin (surges OR plunges OR "record high" OR crash)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
+            ("Mashable", "https://mashable.com/feeds/rss/all", None),
         ],
     },
     FUN: {
