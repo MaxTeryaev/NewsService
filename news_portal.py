@@ -43,7 +43,7 @@ MIN_IMPORTANCE = 6       # новости с оценкой ниже не пуб
 SEEN_DAYS = 9            # сколько дней помнить уже оценённые новости
 MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает ленту месяца
 BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
-BACKFILL_VERSION = 2        # версия 1 потеряла новости со ссылками Google News, версия 2 собирает заново
+BACKFILL_VERSION = 3        # версия 1 потеряла новости со ссылками Google News, версия 2 собирает заново, версия 3 сохраняет всех кандидатов месяца
 MONTH_CANDIDATES = 100      # кандидатов на категорию для разового наполнения
 MERGE_CAP = 12           # сколько новостей категории может накопиться на «Сегодня» за день
 HISTORY_DAYS = 31
@@ -983,7 +983,18 @@ def run_backfill(today):
             f"Оценку importance ставь честно: по ней новости попадут в общий рейтинг месяца.")
     found = validate(ask_gemini(candidates, task), candidates, limit=MONTH_PER_CATEGORY)
     urls = {a["url"] for a in found}
-    articles = fill_images(found) + [a for a in previous if a["url"] not in urls]
+    # Кандидаты, которые первый отбор не взял, тоже сохраняем: ленту месяца потом составит Gemini из всего пула.
+    extra = []
+    for cat, items in candidates.items():
+        for it in items[:40]:
+            if it["link"] in urls or not on_topic(cat, it["title"], it.get("desc", "")) \
+                    or is_announcement(cat, it["title"], it.get("desc", "")):
+                continue
+            urls.add(it["link"])
+            extra.append({"category": cat, "source": it["source"], "title": it["title"][:160], "summary": [],
+                          "url": it["link"], "importance": 5, "time": it.get("time", ""), "ts": it.get("ts", ""),
+                          "image": "", "image_query": it["title"][:80]})
+    articles = fill_images(found) + extra + [a for a in previous if a["url"] not in urls]
     BACKFILL_FILE.write_text(json.dumps({"month": today.strftime("%Y-%m"), "version": BACKFILL_VERSION,
                                          "articles": articles}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Разовое наполнение месяца: найдено {len(found)}, всего {len(articles)}")
@@ -1051,8 +1062,7 @@ def card_style(url):
 
 def card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
-    photo = (f'<img class="photo" src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-             if a.get("image") else "")
+    photo = ""  # картинки на карточках отключены по требованию: только текст на белом фоне
     release = ""
     if a.get("release"):
         release = f' data-release="{int(datetime.datetime.fromisoformat(a["release"]).timestamp() * 1000)}"'
@@ -1200,7 +1210,7 @@ def render(days, month_title, month, fun, w, updated):
                   transition: opacity .8s ease; pointer-events: none; }}
   .card.fresh .unread {{ display: block; }}
   .card.fresh.read .unread {{ opacity: 0; }}
-  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #000;
                     animation: unreadPulse 2.8s ease-in-out infinite; }}
   @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
   @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
@@ -1211,19 +1221,19 @@ def render(days, month_title, month, fun, w, updated):
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
   .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
-          background: linear-gradient(180deg, #000 0%, #02030c 30%, #060c3a 70%, #08135e 100%); color: #fff; position: relative;
+          background: #F4F4F4; color: #000; position: relative;
           overflow: hidden; isolation: isolate;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
           animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
-  /* Фон: статичный градиент, фото статьи 10 %, анимированное зерно поверх */
+  /* Фон: белая карточка, фото статьи 10 %, анимированный чёрный шум 35 % поверх */
   .card > * {{ position: relative; z-index: 1; }}
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
                    opacity: .1; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
-    mix-blend-mode: overlay; border-radius: inherit;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.5'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     animation: grain var(--gdur, .5s) steps(6) infinite;
     animation-delay: calc(var(--seed, .5) * -1s);
   }}
@@ -1245,12 +1255,12 @@ def render(days, month_title, month, fun, w, updated):
   .more:hover::after {{ transform: scaleX(1); transform-origin: left; }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
   .time {{ font-size: 16px; font-weight: 600; }}
-  .src {{ border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 8px 18px;
+  .src {{ border: 1px solid rgba(0, 0, 0, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }}
-  .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 56px 24px 0 0; }}
-  .points {{ margin: 48px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
+  .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 96px 24px 0 0; }}
+  .points {{ margin: 72px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
   .points p {{ margin: 0 0 18px; }}
-  .more {{ margin-top: auto; align-self: flex-end; color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
+  .more {{ margin-top: auto; align-self: flex-end; color: #000; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
   .empty {{ color: #999; font-size: 18px; }}
@@ -1261,8 +1271,8 @@ def render(days, month_title, month, fun, w, updated):
   /* Вкладка Fun-facts заменяет ленты; чипы категорий в ней не нужны */
   body.fun-mode section.day, body.fun-mode section.month, body:not(.fun-mode) section.fun {{ display: none; }}
   body.fun-mode .chips {{ visibility: hidden; }}
-  /* Лента «Главное за месяц»: красный градиент вместо синего */
-  .month .card {{ background: linear-gradient(180deg, #000 0%, #0c0203 30%, #3a060b 70%, #5e0812 100%); }}
+  /* Лента «Главное за месяц»: тот же белый фон, что и у всех карточек */
+  .month .card {{ background: #F4F4F4; }}
   @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
   @media (max-width: 720px) {{
     .wrap {{ padding: 32px 20px 64px; }}
