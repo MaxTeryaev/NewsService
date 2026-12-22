@@ -732,10 +732,10 @@ gemini_last = None  # последний разобранный ответ Gemin
 GEMINI_PAUSE = 10  # секунд между попытками
 
 
-def call_gemini(body):
+def call_gemini(body, model_order=None):
     """До GEMINI_ATTEMPTS попыток. При 503 (перегрузка) переходим к следующей модели из списка.
     Модель, которую Google вернул с 404 (снята с обслуживания), убираем из ротации на этот запуск."""
-    models = list(GEMINI_MODELS)
+    models = list(model_order or GEMINI_MODELS)
     model_idx, last_error = 0, None
     for attempt in range(1, GEMINI_ATTEMPTS + 1):
         if not models:
@@ -765,10 +765,10 @@ def call_gemini(body):
     raise RuntimeError(f"Ошибка API Gemini после {GEMINI_ATTEMPTS} попыток: {last_error}")
 
 
-def gemini_json(prompt):
+def gemini_json(prompt, model_order=None):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}
-    res = call_gemini(body)
+    res = call_gemini(body, model_order)
     text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
@@ -953,8 +953,14 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
     result = as_list(gemini_json(prompt))
     if not result:
-        print("  ! ответ Gemini без записей; начало ответа: " + json.dumps(gemini_last, ensure_ascii=False)[:300],
-              file=sys.stderr)
+        print("  ! ответ Gemini без записей; повторяю на более сильной модели " + GEMINI_MODELS[-1], file=sys.stderr)
+        try:
+            result = as_list(gemini_json(prompt, model_order=[GEMINI_MODELS[-1]]))
+        except RuntimeError as e:
+            print(f"  ! повтор не удался: {e}", file=sys.stderr)
+        if not result:
+            print("  ! и повтор пуст; начало ответа: " + json.dumps(gemini_last, ensure_ascii=False)[:300],
+                  file=sys.stderr)
     return result
 
 
