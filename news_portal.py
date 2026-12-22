@@ -5,6 +5,7 @@
 """
 import datetime
 import hashlib
+import math
 import html
 import json
 import os
@@ -702,6 +703,105 @@ RELIABILITY = """Правила достоверности (обязательн
 - Не бери сообщения из анонимных каналов, слухов и непроверенных сообщений. При сомнении не включай новость."""
 
 
+SUPABASE_URL = "https://hlmmxkczocqwfmvlpcfi.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_weGMzdKXrBK-RDNpEt2WYQ_0hWPpMRu"  # публичный ключ, он есть в странице
+FEEDBACK = {"text": ""}  # текст о реакциях читателя, добавляется в промпт Gemini
+
+
+STOP_WORDS = {"это", "как", "что", "для", "при", "над", "под", "после", "года", "году", "также", "может", "будет",
+              "которые", "который", "которая", "новый", "новая", "новые", "the", "and", "for", "with", "from", "that",
+              "this", "are", "its", "new", "has", "have", "will", "after", "over", "into", "about", "says", "say"}
+MIN_LABELED = 10          # меньше стольких оценённых новостей модель не применяем
+DROP_SCORE = -2.0         # средний логарифм отношения шансов ниже этого — новость не отправляем в Gemini (мягкий фильтр)
+HALF_LIFE_DAYS = 14       # голоса старше этого срока весят вдвое меньше
+
+
+def tokens_of(title, category):
+    words = re.findall(r"[a-zа-я0-9]{3,}", title.lower().replace("ё", "е"))
+    toks = {w for w in words if w not in STOP_WORDS}
+    toks.add("cat:" + category)
+    return toks
+
+
+def load_feedback():
+    """Голоса читателя из Supabase (секретный ключ только из SUPABASE_SERVICE_KEY).
+    Возвращает (скрытые ссылки, текст для промпта, модель предпочтений)."""
+    empty_model = ({}, {}, 0)
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not key:
+        return set(), "", empty_model
+    try:
+        rows = requests.get(f"{SUPABASE_URL}/rest/v1/votes",
+                            params={"select": "url,title,category,vote,created_at", "limit": "5000"},
+                            headers={"apikey": key, "Authorization": f"Bearer {key}"}, timeout=15).json()
+    except Exception as e:
+        print(f"  ! голоса читателя: {e}", file=sys.stderr)
+        return set(), "", empty_model
+    now = datetime.datetime.now(datetime.timezone.utc)
+    net, info = {}, {}
+    for r in rows:
+        url = r["url"]
+        net[url] = net.get(url, 0) + int(r.get("vote") or 0)
+        when = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+        age = (now - when).total_seconds() / 86400
+        prev = info.get(url)
+        info[url] = (min(age, prev[0]) if prev else age, r.get("title", ""), r.get("category", ""))
+    # модель: каждой новости — один голос, вес зависит от давности
+    pos, neg, labeled = {}, {}, 0
+    for url, v in net.items():
+        if v == 0:
+            continue
+        age, title, cat = info[url][0], info[url][1], info[url][2]
+        w = 0.5 ** (age / HALF_LIFE_DAYS)
+        target = pos if v > 0 else neg
+        for t in tokens_of(title, cat):
+            target[t] = target.get(t, 0) + w
+        labeled += 1
+    model = (pos, neg, labeled)
+    disliked = {u for u, v in net.items() if v < 0}
+    liked_titles = [info[u][1] for u, v in net.items() if v > 0][:30]
+    disliked_titles = [info[u][1] for u in disliked][:30]
+    text = ""
+    if liked_titles:
+        text += "\nРеакции читателя (учитывай их при отборе): понравилось — " + "; ".join(f"«{t}»" for t in liked_titles)
+    if disliked_titles:
+        text += "\nНе понравилось (такие новости и похожие по теме не брать): " + "; ".join(f"«{t}»" for t in disliked_titles)
+    return disliked, text, model
+
+
+def learned_score(title, category, model):
+    """Средний логарифм отношения шансов по словам и категории: >0 — нравится, <0 — не нравится."""
+    pos, neg, _ = model
+    vals = []
+    for t in tokens_of(title, category):
+        if t.startswith("cat:"):
+            continue  # категория не решает, отбрасывать ли новость: иначе один плохой голос уберёт всю категорию
+        p, q = pos.get(t, 0), neg.get(t, 0)
+        if p + q < 0.5:
+            continue  # слово почти не встречалось в голосах
+        vals.append(math.log((p + 1) / (q + 1)))
+    return sum(vals) / len(vals) if vals else 0.0
+
+
+def apply_learning(candidates, model):
+    """Отбрасываем новости, которые модель считает нежелательными, и ставим вероятно интересные первыми."""
+    if model[2] < MIN_LABELED:
+        return candidates
+    out, dropped = {}, 0
+    for cat, items in candidates.items():
+        keep = []
+        for it in items:
+            sc = learned_score(it["title"], cat, model)
+            if sc <= DROP_SCORE:
+                dropped += 1
+                continue
+            keep.append((sc, it))
+        keep.sort(key=lambda x: -x[0])
+        out[cat] = [it for _, it in keep]
+    print(f"Модель предпочтений ({model[2]} оценённых новостей): отброшено {dropped}")
+    return out
+
+
 def ask_gemini(candidates, task=None, published=None, limits=None):
     """Каждому кандидату даём короткий номер: длинные ссылки Google News модель переписывает с ошибками."""
     limits = limits or {}
@@ -714,6 +814,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
     quotas = "; ".join(f"для «{cat}» — до {k}" for cat, k in limits.items() if cat in candidates)
     task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых значимых новостей из её кандидатов"
                     + (f" ({quotas})" if quotas else "") + ".")
+    task = task + FEEDBACK["text"]
     slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:250]}
                   for it in items] for cat, items in candidates.items()}
     done = ""
@@ -1141,11 +1242,11 @@ def card(a, i=0):
     return f"""
       <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}"{release} style="--i:{i};{card_style(a['url'])}">
         {photo}
-        <div class="top"><span class="time">{esc(a.get('time', ''))}</span><span class="src">{esc(a['source'])}</span></div>
+        <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
         <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-        <span class="unread"><i></i></span>
       </article>"""
 
 
@@ -1278,7 +1379,7 @@ def render(days, month_title, month, fun, w, updated):
            text-align: center; box-sizing: border-box; }}
   .badge[hidden] {{ display: none; }}
   /* Индикатор непрочитанной новости: пульсирует, плавно гаснет, когда новость засчитана */
-  .card .unread {{ display: none; position: absolute; left: 64px; bottom: 66px; z-index: 2; width: 5px; height: 5px;
+  .card .unread {{ display: none; position: relative; z-index: 2; width: 5px; height: 5px;
                   transition: opacity .8s ease; pointer-events: none; }}
   .card.fresh .unread {{ display: block; }}
   .card.fresh.read .unread {{ opacity: 0; }}
@@ -1302,9 +1403,9 @@ def render(days, month_title, month, fun, w, updated):
   .card > * {{ position: relative; z-index: 1; }}
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
                    opacity: .1; z-index: 0; pointer-events: none; border-radius: inherit; }}
-  /* Зерно как на pora.tours: 4 кадра по 100 мс, непрозрачность 7 %, поверх содержимого, не мешает клику */
+  /* Зерно как на pora.tours: 4 кадра по 100 мс, непрозрачность 11 %, поверх содержимого, не мешает клику */
   .card::after {{
-    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .07;
+    content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .11;
     border-radius: inherit; background-size: 200px 200px;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='1;2;3;4' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }}
@@ -1312,6 +1413,22 @@ def render(days, month_title, month, fun, w, updated):
   .card:nth-child(4n+2)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='5;6;7;8' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
   .card:nth-child(4n+3)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='9;10;11;12' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
   .card:nth-child(4n+4)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='13;14;15;16' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
+  .when {{ display: flex; align-items: center; gap: 12px; }}
+  .votes {{ position: absolute; left: 64px; bottom: 40px; z-index: 3; display: inline-flex; align-items: center;
+           height: 44px; border: 1.5px solid #D7D7D7; border-radius: 999px; overflow: hidden; background: #fff;
+           transition: background .2s ease, border-color .2s ease; }}
+  .votes:hover {{ background: #EFEFEF; border-color: #C9C9C9; }}
+  .votes button {{ height: 100%; width: 58px; padding: 0; border: 0; background: transparent; cursor: pointer;
+                  display: flex; align-items: center; justify-content: center; color: #000; }}
+  .votes button:hover {{ background: rgba(0, 0, 0, .06); }}
+  .votes svg {{ width: 22px; height: 22px; }}
+  .votes svg path {{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+                    transition: fill .2s ease; }}
+  .votes button.on svg path {{ fill: currentColor; }}
+  .votes button.on svg {{ animation: votePop .35s cubic-bezier(.2, .7, .2, 1); }}
+  .votes .vdiv {{ width: 1px; height: 22px; background: #D7D7D7; }}
+  @keyframes votePop {{ 0% {{ transform: scale(1); }} 40% {{ transform: scale(1.3); }} 100% {{ transform: scale(1); }} }}
+  .card.down {{ opacity: .55; }}
   .more {{ position: relative; transition: opacity .25s ease; }}
   .more::after {{
     content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1.5px; background: currentColor;
@@ -1390,6 +1507,38 @@ def render(days, month_title, month, fun, w, updated):
   {body or '<p class="empty">Новостей пока нет.</p>'}
 </div>
 <script>
+  // Реакции читателя: голос уходит в Supabase, сборщик учитывает его при следующем запуске
+  const SB_URL = "https://hlmmxkczocqwfmvlpcfi.supabase.co";
+  const SB_KEY = "sb_publishable_weGMzdKXrBK-RDNpEt2WYQ_0hWPpMRu";
+  let clientId = localStorage.getItem('snClient');
+  if (!clientId) {{ clientId = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('snClient', clientId); }}
+  let myVotes = {{}};
+  try {{ myVotes = JSON.parse(localStorage.getItem('snVotes') || '{{}}'); }} catch (e) {{ myVotes = {{}}; }}
+  function paintVotes() {{
+    document.querySelectorAll('.card[data-url]').forEach(card => {{
+      const v = myVotes[card.dataset.url] || 0;
+      card.classList.toggle('down', v < 0);
+      card.querySelectorAll('.votes button').forEach(b => b.classList.toggle('on', parseInt(b.dataset.vote) === v));
+    }});
+  }}
+  document.addEventListener('click', e => {{
+    const btn = e.target.closest('.votes button');
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    const card = btn.closest('.card');
+    const url = card.dataset.url;
+    const want = parseInt(btn.dataset.vote);
+    const next = myVotes[url] === want ? 0 : want;
+    myVotes[url] = next;
+    localStorage.setItem('snVotes', JSON.stringify(myVotes));
+    paintVotes();
+    fetch(SB_URL + '/rest/v1/votes?on_conflict=url,client', {{
+      method: 'POST',
+      headers: {{ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }},
+      body: JSON.stringify({{ url: url, client: clientId, category: card.dataset.category, title: card.querySelector('h3').textContent, vote: next }})
+    }}).catch(() => {{}});
+  }}, true);
+  paintVotes();
   const chips = document.querySelectorAll('.chip');
   const funBtn = document.querySelector('.fun-btn');
 
@@ -1731,6 +1880,9 @@ def main():
     limits = {FUN: quota}
     seen = load_seen(today)
     candidates = fresh_candidates(collect(), seen, published_urls, quota)
+    disliked, FEEDBACK["text"], model = load_feedback()
+    candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
+    candidates = apply_learning(candidates, model)
     fallback = demo
     if demo:
         articles = demo_pick(candidates, limits)
