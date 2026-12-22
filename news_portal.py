@@ -372,15 +372,18 @@ def fetch_telegram(source, channel):
         body = clean(text.group(1), 400)
         if len(body) < 40:
             continue
-        when = ""
+        when, stamp = "", ""
         t = re.search(r'<time datetime="([^"]+)"', block)
         if t:
             try:
-                when = fmt_time(datetime.datetime.fromisoformat(t.group(1)))
+                dt = datetime.datetime.fromisoformat(t.group(1))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=datetime.timezone.utc)
+                when, stamp = fmt_time(dt), dt.isoformat()
             except ValueError:
                 pass
         items.append({"source": source, "title": body[:120], "link": f"https://t.me/{post.group(1)}",
-                      "desc": body, "time": when, "image": ""})
+                      "desc": body, "time": when, "ts": stamp, "image": ""})
     return items[-PER_FEED:]
 
 
@@ -469,7 +472,8 @@ KINO_RELEASE_RE = re.compile(r"(hits theaters|hit theaters|in theaters|now strea
                              r"в кинотеатр|на стриминг|рекорд|сборы|выход)", re.I)
 KINO_EXCLUDE_RE = re.compile(r"(confirm\w*|officially|подтвержд|statu|rumou?r|слух|deal|сделк|interview|интервью|"
                              r"review|обзор|scandal|скандал|sues|суд|flop|провал|casting|кастинг|trailer|трейлер|"
-                             r"announc|анонс|будет|will |set to|to premiere)", re.I)
+                             r"announc|анонс|будет|will |set to|to premiere|"
+                             r"как посмотреть|где смотреть|how to watch|where to watch|how to stream)", re.I)
 
 
 def on_topic(cat, *texts):
@@ -516,6 +520,20 @@ def save_seen(seen, candidates, today):
     SEEN_FILE.write_text(json.dumps(seen, separators=(",", ":")), encoding="utf-8")
 
 
+def is_fresh(item, cat):
+    """Новость без даты не проверяема, а старая дата выпадает из окна категории."""
+    if not item.get("ts"):
+        return False
+    try:
+        dt = datetime.datetime.fromisoformat(item["ts"])
+    except ValueError:
+        return False
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
+    return datetime.datetime.now(datetime.timezone.utc) - dt <= datetime.timedelta(hours=hours)
+
+
 def fresh_candidates(raw, seen, published_urls, fun_quota):
     """Отдаём Gemini только то, что он ещё не оценивал и чего ещё нет на сайте."""
     result = {}
@@ -524,6 +542,7 @@ def fresh_candidates(raw, seen, published_urls, fun_quota):
         if tab and fun_quota <= 0:
             continue
         items = [it for it in items if it["link"] not in published_urls and (tab or link_key(it["link"]) not in seen)
+                 and is_fresh(it, cat)
                  and not is_announcement(cat, it["title"], it.get("desc", ""))
                  and on_topic(cat, it["title"], it.get("desc", ""))]
         if tab:
@@ -840,7 +859,7 @@ def curate_month(pool, today, now, use_gemini=True):
 Правила категорий:
 {briefs}
 
-Верни JSON-массив номеров выбранных новостей, например ["m3", "m17"].
+Верни JSON-массив номеров выбранных новостей, например ["m3", "m17"]. Если подходящих больше {MONTH_TOP}, выбери {MONTH_TOP} самых значимых; если меньше — верни все подходящие.
 
 Новости месяца: {json.dumps(items, ensure_ascii=False)}"""
         try:
@@ -855,6 +874,13 @@ def curate_month(pool, today, now, use_gemini=True):
                     if a["url"] not in urls and count.get(a["category"], 0) < MONTH_PER_CATEGORY:
                         count[a["category"]] = count.get(a["category"], 0) + 1
                         urls.append(a["url"])
+            # Если Gemini отобрал меньше MONTH_TOP, добираем самыми важными из остатка пула (с тем же лимитом на категорию).
+            for a in sorted(pool, key=lambda a: a.get("importance", 5), reverse=True):
+                if len(urls) >= MONTH_TOP:
+                    break
+                if a["url"] not in urls and count.get(a["category"], 0) < MONTH_PER_CATEGORY:
+                    count[a["category"]] = count.get(a["category"], 0) + 1
+                    urls.append(a["url"])
             urls = urls[:MONTH_TOP]
             cache = {"month": month, "built": now.isoformat(), "urls": urls}
             MONTH_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
