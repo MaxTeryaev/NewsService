@@ -22,7 +22,7 @@ ROOT = Path(__file__).parent
 HISTORY_FILE = ROOT / "history.json"
 OUTPUT_FILE = ROOT / "index.html"
 
-TZ = datetime.timezone(datetime.timedelta(hours=2))  # EET, как в макете
+TZ = datetime.timezone(datetime.timedelta(hours=7))  # Новосибирск (UTC+7)
 HEADERS = {"User-Agent": "Mozilla/5.0 (S.News aggregator)"}
 MAX_AGE_HOURS = 36       # записи старше не берём
 PER_FEED = 8             # сколько записей брать из одной ленты
@@ -93,18 +93,6 @@ CATEGORIES = {
             ("АиФ Новосибирск", "https://nsk.aif.ru/rss/all.php", None),
             ("Academ.info", "https://academ.info/news/rss/", None),
             ("АСТ-54", "tg:teleact54", None),
-        ],
-    },
-    "Россия - Украина": {
-        "brief": ("Только главные масштабные события конфликта России и Украины: переговоры, крупные удары, "
-                  "решения лидеров, санкции. Без мелочей и локальных эпизодов. Ничего не оценивать от себя: "
-                  "указывать, кто сообщил, и не выдавать непроверенные сообщения за факт."),
-        "feeds": [
-            ("BBC Русская служба", "https://www.bbc.com/russian/index.xml", "ru_ua"),
-            ("Коммерсантъ", "https://www.kommersant.ru/RSS/main.xml", "ru_ua"),
-            ("ТАСС", "https://tass.ru/rss/v2.xml", "ru_ua"),
-            ("РБК", "https://rssexport.rbc.ru/rbcnews/news/30/full.rss", "ru_ua"),
-            ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", "ru_ua"),
         ],
     },
     "Кино": {
@@ -203,7 +191,7 @@ def clean(text, limit=300):
 
 
 def fmt_time(dt):
-    """Время публикации в EET, в формате ЧЧ:ММ как в макете."""
+    """Время публикации по Новосибирску, в формате ЧЧ:ММ как в макете."""
     return dt.astimezone(TZ).strftime("%H:%M")
 
 
@@ -424,7 +412,7 @@ def month_top(history):
     seen, pool = set(), []
     for day in sorted(history, reverse=True):
         for a in history[day]:
-            if a["url"] not in seen:
+            if a.get("category") in CATEGORIES and a["url"] not in seen:
                 seen.add(a["url"])
                 pool.append(a)
     return sorted(pool, key=lambda a: a.get("importance", 5), reverse=True)[:MONTH_TOP]
@@ -567,8 +555,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
         raw = re.sub(r'\s(width|height)="[^"]*"', "", raw, count=2)
         month_svg = raw
     icon_src = svg_uri("icon.svg")
-    logo_block = (f'<div class="logo"><img src="{logo_svg}" alt="S.News"></div>' if logo_svg
-                  else f'<div class="logo">{logo_img}S.News</div>')
+    logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="S.News"></a>' if logo_svg
+                  else f'<a class="logo" href="./">{logo_img}S.News</a>')
     month_btn = (f'<button class="month-btn" type="button" aria-label="Главное за месяц">{month_svg}</button>'
                  if month_svg else
                  '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
@@ -631,6 +619,20 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .widget small {{ font-size: 6px; font-weight: 500; }}
   .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
                 color: #8A8A8A; text-align: center; }}
+  .chip {{ position: relative; }}
+  .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
+           border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
+           text-align: center; box-sizing: border-box; }}
+  .badge[hidden] {{ display: none; }}
+  /* Индикатор непрочитанной новости: пульсирует, плавно гаснет, когда новость засчитана */
+  .card .unread {{ display: none; position: absolute; left: 64px; bottom: 66px; z-index: 2; width: 5px; height: 5px;
+                  transition: opacity .8s ease; pointer-events: none; }}
+  .card.fresh .unread {{ display: block; }}
+  .card.fresh.read .unread {{ opacity: 0; }}
+  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+                    animation: unreadPulse 2.8s ease-in-out infinite; }}
+  @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
@@ -791,6 +793,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   }}
 
   function applyFilter(cat) {{
+    document.querySelectorAll('.row').forEach(r => r.scrollLeft = 0);
     document.querySelectorAll('.card').forEach(c => c.hidden = !!cat && c.dataset.category !== cat);
     document.querySelectorAll('section').forEach(s => {{
       s.style.opacity = s.querySelector('.card:not([hidden])') ? '' : '.35';
@@ -1003,7 +1006,7 @@ def main():
     yesterday_articles = history.get(yesterday.isoformat(), [])
     month = month_top({**history, today.isoformat(): articles})
 
-    page = render(articles, yesterday_articles, yesterday, month, widgets(), now.strftime("%d.%m.%Y %H:%M EET"))
+    page = render(articles, yesterday_articles, yesterday, month, widgets(), now.strftime("%d.%m.%Y %H:%M НСК"))
     OUTPUT_FILE.write_text(page, encoding="utf-8")
     print(f"Готово: {OUTPUT_FILE}")
 
