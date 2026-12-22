@@ -227,6 +227,9 @@ CATEGORIES = {
             ("Андрей Кокошка", "https://news.google.com/rss/search?q=%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%9A%D0%BE%D0%BA%D0%BE%D1%88%D0%BA%D0%B0+when:7d&hl=ru&gl=RU&ceid=RU:ru", "кокошк"),
             ("Вдудь", "https://news.google.com/rss/search?q=%D0%92%D0%B4%D1%83%D0%B4%D1%8C+when:7d&hl=ru&gl=RU&ceid=RU:ru", "вдуд"),
             ("Моргенштерн", "https://news.google.com/rss/search?q=%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD+when:7d&hl=ru&gl=RU&ceid=RU:ru", "моргенштерн"),
+            ("Блогеры: премии и анонсы", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(блогер OR ютубер OR стример) (премия OR номинация OR анонсировал OR объявил OR церемония)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Блогеры: суды и скандалы", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(блогер OR ютубер OR стример) (суд OR иск OR скандал OR переехал OR уголовн)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Nowkie и YATZ", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Nowkie OR YATZ OR "премия YATZ"') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", "nowkie|yatz|ноуки|ятц"),
         ],
     },
     "Хайп": {
