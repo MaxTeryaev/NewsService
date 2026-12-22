@@ -1897,7 +1897,9 @@ def main():
         articles = demo_pick(candidates, limits)
     else:
         try:
-            articles = validate(ask_gemini(candidates, published=published, limits=limits), candidates, limits=limits)
+            raw_answer = ask_gemini(candidates, published=published, limits=limits)
+            print(f"Gemini вернул {len(raw_answer)} записей из {sum(len(v) for v in candidates.values())} кандидатов")
+            articles = validate(raw_answer, candidates, limits=limits)
             save_seen(seen, candidates, today)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             # Gemini недоступен: показываем сырые новости без отбора. Fun-facts без проверки не публикуем.
