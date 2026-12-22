@@ -583,7 +583,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 <link rel="icon" type="image/svg+xml" href="{icon_src}">
 <style>
   {font_face}
-  :root {{ --chip-w: 1.5px; --chip-w-hover: 2.5px; --chip-w-active: 2px; --chip-w-active-hover: 3px; }}
+  :root {{ --chip-w: 1.5px; --chip-ring-hover: 1px; --chip-ring-active: .5px; --chip-ring-active-hover: 1.5px; }}
   * {{ box-sizing: border-box; font-family: "Coolvetica", sans-serif; }}
   body {{ margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }}
@@ -606,9 +606,10 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }}
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
-  .chip:hover {{ border-color: #7D7D7D; border-width: var(--chip-w-hover); }}
-  .chip.active {{ border-color: #1C38D3; border-width: var(--chip-w-active); }}
-  .chip.active:hover {{ border-color: #A1ADF2; border-width: var(--chip-w-active-hover); }}
+  /* Толщина меняется внутренней тенью, а не border: размер чипа не прыгает */
+  .chip:hover {{ border-color: #7D7D7D; box-shadow: inset 0 0 0 var(--chip-ring-hover) #7D7D7D; }}
+  .chip.active {{ border-color: #1C38D3; box-shadow: inset 0 0 0 var(--chip-ring-active) #1C38D3; }}
+  .chip.active:hover {{ border-color: #A1ADF2; box-shadow: inset 0 0 0 var(--chip-ring-active-hover) #A1ADF2; }}
   .chip i {{ color: #ffb300; font-style: normal; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
@@ -632,10 +633,10 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
           animation-delay: calc(min(var(--i, 0), 8) * 70ms); }}
   .card[hidden] {{ display: none; }}
-  /* Фон: статичный градиент, фото статьи 20 %, анимированное зерно поверх */
+  /* Фон: статичный градиент, фото статьи 10 %, анимированное зерно поверх */
   .card > * {{ position: relative; z-index: 1; }}
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-                   opacity: .4; z-index: 0; pointer-events: none; border-radius: inherit; }}
+                   opacity: .1; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .32;
     mix-blend-mode: overlay; border-radius: inherit;
