@@ -1144,6 +1144,68 @@
    "ts": "2026-12-22T01:00:00+00:00",
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_query": "Ксения Собчак Артемий Лебедев Ксюша Дукалис"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Бустер",
+   "title": "Стримеры массово заразились коронавирусом после вечеринки",
+   "summary": [
+    "Популярные стримеры подхватили COVID-19 после мероприятия Славы Бустера",
+    "Среди заболевших оказались участники премии SLAY",
+    "Стример Булкин подтвердил предположения о возможном заражении на премии"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQejBKblBCa1B6azQ1UC1WUVpuNUN2TkFZY0J2UkhWT0N5Vk1rNVpWUmhNQ2hheGFKYlRVTEVVWC1fSEgyMERnWGQxY0F1aFByTk1HcE1oVkhKZFFzSFBleWotYk5XdWpDZFJpSVdhOHA1MWxaZEJjVldPQVhKSHF2dlJqUEd3RjVmajRHYVdaT2tfZDdBYzhCaV9GRVRpQjdLajdyS25IVlIwTHhLSWFsUg?oc=5",
+   "importance": 7,
+   "time": "19:45",
+   "ts": "2026-12-22T12:45:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "стримеры блогеры"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Блогеры: премии и анонсы",
+   "title": "В Петербурге задержали блогера из-за сбора средств для бабушки",
+   "summary": [
+    "Блогер собрал более 750 тысяч рублей на квартиру для собственной бабушки-блокадницы",
+    "Правоохранительные органы задержали организатора сбора"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQaEZDSUhkNTJRMUpkOVJJQU85NDF6X2JaZFJKR2c2WTV0UjdCQWJrLXFBYXpJQ1pSb0RvSkNQREFEc3lIamU3OEw3UkJ6N3Ric0FJVmRFZHNLZlVPNnJhWm13UjRBYUZJa2FsRWNEeHc4bld2bFAtcG1Rdlg5aGhwYk94cXItT3lfMGxkZ0FaSmUxaGt1d2NZUkY4Z3JhcGFjX0lyUFBoYTBXWWdFemtVb1JQUnlEUmo2SUNsS01qalRaem9uTXljaUIwS3ctTWlwaXZvLUhXcnRyNEVrS3NVNGUxT0NabE1aSFZOQw?oc=5",
+   "importance": 6,
+   "time": "18:01",
+   "ts": "2026-12-21T11:01:01+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Coat_of_arms_of_Saint_Petersburg_%282003%29.svg/960px-Coat_of_arms_of_Saint_Petersburg_%282003%29.svg.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Санкт-Петербург полиция"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Блогеры: суды и скандалы",
+   "title": "Блогера Илью Ремесло задержали по делу о фейках об армии",
+   "summary": [
+    "Провластный блогер был задержан после критики в адрес руководства страны",
+    "Дело возбуждено по статье о распространении фейков о вооруженных силах"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRlQyU3NEOVdKRWFsbmZJazlvSlROaC12a2VVaHFwOHdYQWprbTJNNk12aW1uQVBXSHZlbTZHWXZpZDN0Rk5nZHpDYUVMUjdlX09XOGx1OWF6RHFKcEhNSkV0NHpJWkdIX0FzOE4yYVl6ZEQ2S0UxUmNBcTl1eHU0Z1d5WDEwajF1bE80cTVRLVdKckgzZ2NFUV9yMHNUVVJPalctNzhYMVI1RUtEclpzd2w4UQ?oc=5",
+   "importance": 7,
+   "time": "00:30",
+   "ts": "2026-12-21T17:30:08+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "суд задержание"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Smithsonian",
+   "title": "Специально обученные собаки охраняют музейные экспонаты от вредителей",
+   "summary": [
+    "Собаки Тарли и Стан обучены находить феромоны личинок кожеедов и моли",
+    "Животные проверили уже более 25 тысяч предметов, включая изделия из шерсти, меха и кожи"
+   ],
+   "url": "https://www.smithsonianmag.com/smart-news/these-two-very-good-dogs-are-sniffing-out-pests-in-museum-collections-they-screened-more-than-25000-items-so-far-180990096/",
+   "importance": 8,
+   "time": "20:10",
+   "ts": "2026-12-22T13:10:00+00:00",
+   "image": "https://th-thumbnailer.cdn-si-edu.com/2D0ZLYzjiE75IKnCFMdmhnvWgrQ=/420x240/filters:focal(2848x1899:2849x1900)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/df/f5/dff5cf3e-238b-404f-9442-85d25ff6fa5d/261106_detectordog-14.jpg",
+   "image_query": "собака в музее",
+   "release": "2026-12-22T15:51:21.227727+00:00"
   }
  ]
 }
