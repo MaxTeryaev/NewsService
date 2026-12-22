@@ -321,6 +321,202 @@
    "importance": 8,
    "time": "10:38",
    "image": "https://variety.com/wp-content/uploads/2026/10/JAY-Z30LosAngeles-Night1-001-e1792830560466.webp"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Anthropic выпустила флагманские модели Claude Opus 5.6 и Sonnet 5.6",
+   "summary": [
+    "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 по прежней цене.",
+    "Новинки демонстрируют улучшенные возможности компьютерного использования и пространственного мышления.",
+    "Sonnet 5.6 стала моделью по умолчанию для бесплатных пользователей."
+   ],
+   "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+   "image_query": "Anthropic Claude",
+   "importance": 9,
+   "time": "04:06",
+   "ts": "2026-12-21T21:06:47+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "New York требует от разработчиков ИИ раскрывать данные для обучения",
+   "summary": [
+    "Губернатор штата Кэти Хокул подписала два закона, регулирующих сферы искусственного интеллекта.",
+    "Документы обязывают публиковать сводки обучающих данных и внедрять метаданные для маркировки ИИ-контента."
+   ],
+   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
+   "image_query": "New York City",
+   "importance": 8,
+   "time": "00:44",
+   "ts": "2026-12-21T17:44:41+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/ny_ai_transparency_laws.jpg"
+  },
+  {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Prime Intellect выпустила открытую MoE-модель INTELLECT-4 на 284 млрд параметров",
+   "summary": [
+    "INTELLECT-4 обучена в качестве рекурсивной языковой модели с открытыми весами.",
+    "Модель опережает шесть других открытых решений в тестах APEX-Agents 1.1."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+   "image_query": "AI server",
+   "importance": 8,
+   "time": "11:24",
+   "ts": "2026-12-21T04:24:45+00:00",
+   "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-191108-4-scaled.png"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "DPReview",
+   "title": "Sony отозвала предложение о покупке компании Tamron",
+   "summary": [
+    "Sony приняла решение отказаться от планов по полному выкупу производителя объективов Tamron.",
+    "Компании не смогли прийти к соглашению относительно того, приведет ли сделка к росту корпоративной стоимости."
+   ],
+   "url": "https://www.dpreview.com/news/sony-withdraws-its-offer-to-acquire-tamron/",
+   "image_query": "Sony camera lens",
+   "importance": 8,
+   "time": "01:40",
+   "ts": "2026-12-21T18:40:14+00:00",
+   "image": "https://www.dpreview.com/wp-content/uploads/2026/12/DNR-GN-Sony-building-16x9-Lead-2.jpg"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "MacRumors",
+   "title": "The Browser Company сегодня закрывает десктопный браузер Arc",
+   "summary": [
+    "Приложение прекращает работу на Mac и Windows для переключения команды на ИИ-преемника Dia.",
+    "Компания удалит персональные данные пользователей в течение 30 дней, при этом мобильный клиент Arc Search продолжит работу."
+   ],
+   "url": "https://www.macrumors.com/2026/12/22/arc-browser-shuts-down-today/",
+   "image_query": "MacBook",
+   "importance": 7,
+   "time": "16:00",
+   "ts": "2026-12-22T09:00:08+00:00",
+   "image": "https://images.macrumors.com/t/KFbCWGKYAs3v-cMdDfqyX2cn0KM%3D/400x0/article-new/2026/12/arc-logo-hero-2560x1440-1.jpg?lossy="
+  },
+  {
+   "category": "Гаджеты",
+   "source": "MacRumors",
+   "title": "Apple выпустила экстренное обновление iOS 27.3.1 с исправлениями уязвимостей",
+   "summary": [
+    "Обновление устраняет проблему в системе MobileBackup, которая могла использоваться в целевых атаках.",
+    "Патч безопасности вышел спустя неделю после релиза iOS 27.3."
+   ],
+   "url": "https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/",
+   "image_query": "iPhone",
+   "importance": 8,
+   "time": "02:54",
+   "ts": "2026-12-21T19:54:56+00:00",
+   "image": "https://images.macrumors.com/article-new/2026/03/apple-lock-security-bug-vulnerability-fix-privacy.jpg"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Notebookcheck",
+   "title": "Samsung представила 2-нанометровый чип Exynos 2700 с улучшенной графикой",
+   "summary": [
+    "Новый процессор для будущих флагманских смартфонов предлагает до 33% более высокую производительность графического чипа.",
+    "ОЗУ размещается рядом с процессором для оптимизации охлаждения."
+   ],
+   "url": "https://www.notebookcheck.net/Exynos-2700-goes-official-Samsung-claims-up-to-33-higher-GPU-performance.1485887.0.html",
+   "image_query": "Samsung processor chip",
+   "importance": 8,
+   "time": "12:06",
+   "ts": "2026-12-22T05:06:00+00:00",
+   "image": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/exynos-2700-header-v2-4x3-1200x900-q82-w672-h.webp"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "АиФ Новосибирск",
+   "title": "В Новосибирской области введут запрет на запуск беспилотников на праздники",
+   "summary": [
+    "Ограничение на полеты дронов будет действовать с 30 декабря 2026 года по 10 января 2027 года.",
+    "Запрет коснется мест проведения массовых мероприятий в регионе."
+   ],
+   "url": "https://nsk.aif.ru/society/v-novosibirske-na-novogodnie-prazdniki-zapretyat-zapuskat-bespilotniki",
+   "image_query": "Novosibirsk city",
+   "importance": 5,
+   "time": "16:38",
+   "ts": "2026-12-22T09:38:20+00:00",
+   "image": "https://aif-s3.aif.ru/images/049/150/51bfa1cabe78b8f56e21f95eea400604.webp"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Good News Network",
+   "title": "Житель Австралии с аутизмом переработал миллион банок и бутылок ради благотворительности",
+   "summary": [
+    "Райн Гиллиган через свой социальный проект RecycleAbilities собрал рекордное количество тары.",
+    "Инициатива позволила собрать 32 тысячи долларов в поддержку благотворительных организаций."
+   ],
+   "url": "https://www.goodnewsnetwork.org/non-verbal-autist-recycles-1-million-cans-and-bottles-raising-32k-for-charity/",
+   "image_query": "Recycling bottles",
+   "importance": 6,
+   "time": "19:00",
+   "ts": "2026-12-21T12:00:56+00:00",
+   "image": "https://www.goodnewsnetwork.org/wp-content/uploads/2026/12/supplied-to-ABC-News-by-Ryan-Gilligan.jpg"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Smithsonian",
+   "title": "В США 35-летний шимпанзе Роджер стал первой в истории особью своего вида с кардиостимулятором",
+   "summary": [
+    "Альфа-самец перенес уникальную операцию после того, как у него диагностировали полную блокаду сердца.",
+    "Инновационное медицинское вмешательство позволило животному вернуться к активной жизни в заповеднике во Флориде."
+   ],
+   "url": "https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/",
+   "image_query": "Chimpanzee",
+   "importance": 7,
+   "time": "03:11",
+   "ts": "2026-12-21T20:11:54+00:00",
+   "image": "https://th-thumbnailer.cdn-si-edu.com/vpW996ZgQnOgyKqJWy5Nx8nNg5A=/420x240/filters:focal(1024x770:1025x771)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/f6/96/f6969c77-310b-4202-b317-763026c182c0/roger-selfie.jpg"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ScienceDaily",
+   "title": "Ученые выяснили, что добавка из сока свёклы снижает риск осложнений при беременности на 70%",
+   "summary": [
+    "Первые клинические испытания показали защитный эффект напитка для женщин с хроническими заболеваниями почек.",
+    "Исследование не выявило никаких побочных эффектов или угроз для здоровья будущих матерей и детей."
+   ],
+   "url": "https://www.sciencedaily.com/releases/2026/12/261218015846.htm",
+   "image_query": "Beetroot juice",
+   "importance": 7,
+   "time": "20:24",
+   "ts": "2026-12-20T13:24:00+00:00",
+   "image": "https://www.sciencedaily.com/images/1920/woman-with-glass-of-fresh-beetroot-juice.webp"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Popular Science",
+   "title": "В зоопарке Майами вылупились 11 детенышей комодских варанов",
+   "summary": [
+    "Рептилии относятся к самым крупным и тяжелым ящерицам на планете, их вес во взрослом возрасте превышает 150 фунтов.",
+    "новорожденные детеныши ядовиты и находятся под пристальным наблюдением специалистов."
+   ],
+   "url": "https://www.popsci.com/environment/komodo-dragons-hatch-zoo-miami/",
+   "image_query": "Komodo dragon",
+   "importance": 6,
+   "time": "23:07",
+   "ts": "2026-12-21T16:07:00+00:00",
+   "image": "https://www.popsci.com/wp-content/uploads/2026/12/komodo-dragon-baby-lead.png?quality=85"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Space.com",
+   "title": "NASA успешно запустило мегаракету Starship на седьмой испытательный полет",
+   "summary": [
+    "Космический корабль отправился в новый тестовый полет с возможностью возврата обеих ступеней.",
+    "Миссия стала важным шагом в программе освоения Луны и Марса."
+   ],
+   "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites",
+   "image_query": "SpaceX Starship rocket launch",
+   "importance": 9,
+   "time": "04:48",
+   "ts": "2026-12-21T21:48:39+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/EH3XagqSA858VsgBua2DGm-1920-80.png"
   }
  ]
 }

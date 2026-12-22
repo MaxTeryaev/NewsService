@@ -1,0 +1,200 @@
+{
+ "month": "2026-12",
+ "articles": [
+  {
+   "category": "Искусственный интеллект",
+   "source": "OpenAI",
+   "title": "OpenAI запускает исследовательскую модель GPT-Ada",
+   "summary": [
+    "OpenAI представила новую исследовательскую модель GPT-Ada в рамках программы Voyager.",
+    "Модель способна оптимизировать ИИ-железо и софт, строить 3D-окружения и управлять роботами."
+   ],
+   "url": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/",
+   "image_query": "OpenAI GPT-Ada",
+   "importance": 9,
+   "time": "00:38",
+   "ts": "2026-12-21T17:38:31+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_matrix_glitch.png"
+  },
+  {
+   "category": "Искусственный интеллект",
+   "source": "Google News",
+   "title": "Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6",
+   "summary": [
+    "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 с улучшенными возможностями кодинга и пространственного мышления.",
+    "Opus 5.6 заняла первое место в индексе Artificial Analysis."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPSjlpMUR3a0pfX2QxRGpBWHFTOHN5dVhPVFBMR21ISThTSi1FM0NaTFlWTVh0RnNiYW9WV1JhdmZrbmlnQTQ1YURtZHZUUjZYYndSYjliVGF0Z3RJeU9mbnh5QlVUMEVueVZSZXk2djJ1UUdHMzdiSmFfdG5XQTR3RDdSbVhpRXJKUEF3N3VZdWpjbFJ2TUpBVWh0N2dJazk5RGVvbVJtQWRnVThjVDFpMzZLTEl6bDlId01XeksyWnJsWGFaUmRpeFVFME5fUS1VWUJjTEhYZ2V5a01qcUtweEpBcV9ENHM2ZTFCYWF2eVlpQQ?oc=5",
+   "image_query": "Anthropic Claude Opus 5.6",
+   "importance": 9,
+   "time": "02:55",
+   "ts": "2026-12-21T19:55:50+00:00",
+   "image": ""
+  },
+  {
+   "category": "AI модели",
+   "source": "CineD",
+   "title": "Meta выпустила видеомодель Muse Video 2",
+   "summary": [
+    "Meta представила Muse Video 2, создающую клипы длиной до 30 секунд с синхронизированным аудио из одного промпта.",
+    "Модель планирует несколько кадров и возглавила независимые лидерборды текстовых видео."
+   ],
+   "url": "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/",
+   "image_query": "Meta Muse Video 2",
+   "importance": 8,
+   "time": "15:27",
+   "ts": "2026-12-17T08:27:04+00:00",
+   "image": "https://www.cined.com/content/uploads/2026/12/meta-muse-video-2-featured-edit-timeline-300x169.jpg"
+  },
+  {
+   "category": "AI модели",
+   "source": "Google News",
+   "title": "Google представила модель генерации музыки Lyria 4",
+   "summary": [
+    "Google DeepMind анонсировала Lyria 4 для генерации музыки и студийного редактирования.",
+    "Модель способна превращать напевы в полноценные треки и создавать композиции продолжительностью до 5 минут."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSVdNWUlJLTJiSHB3Y0tCRDJOeU5HRUJDdVczZ3J2Sk11ZlpkZHp1LWlmTnQ3c3JyS0hIYW1DVGxhb3o3cFVjT2pqRXRGM29kbUtPQ2FTQ2RRZFRxc0JSSF9TWktaZFNta2VNQWl6TkxjdlVxZmVnMDYxQVFONkswU0VtYzByWkFIMmc?oc=5",
+   "image_query": "Google Lyria 4 AI",
+   "importance": 8,
+   "time": "02:04",
+   "ts": "2026-12-15T19:04:50+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Platform_37_-_2026-04-25_2.jpg/960px-Platform_37_-_2026-04-25_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+   "category": "Гаджеты",
+   "source": "Tom's Hardware",
+   "title": "Asus выпустила 25-дюймовый OLED-монитор ROG Strix XG259QWPG Ace на 540 Гц",
+   "summary": [
+    "Монитор построен на базе панели Tandem WOLED с разрешением FHD и частотой обновления 540 Гц.",
+    "Устройство ориентировано на киберспортсменов и хардкорных геймеров."
+   ],
+   "url": "https://www.tomshardware.com/monitors/gaming-monitors/asus-rog-strix-xg259qwpg-ace-25-inch-oled-esports-gaming-monitor-review",
+   "image_query": "Asus ROG Strix XG259QWPG Ace",
+   "importance": 7,
+   "time": "23:00",
+   "ts": "2026-12-19T16:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/vKAd96qCm5fnZudvwdKUkc-1920-80.jpg"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "АСТ-54",
+   "title": "Губернатор Андрей Травников высказался против установки памятника Сталину",
+   "summary": [
+    "Губернатор Новосибирской области Андрей Травников не поддержал идею установить памятник Сталину на Монументе Славы.",
+    "Глава региона отметил, что считает выбранное место неподходящим для увековечения памяти генералиссимуса."
+   ],
+   "url": "https://t.me/teleact54/78031",
+   "image_query": "Монумент Славы Новосибирск",
+   "importance": 6,
+   "time": "15:35",
+   "ts": "",
+   "image": "https://cdn4.telesco.pe/file/HYXnd4xWhZmA4ziC9yE8oUqf89DDUosjQ77HsoopjLfOPXJdZyo07Df90x9adUh4onV9BJ7KXIEvENJGtzCabkwlGm4N1venDhTXgzQHZElaX-xF-kp83cU0SUv_1L7mnjOohHiVioiAAWMpc1Tu3F99uTiGoV-aI8DeUV5IGElPFxMSFuRlynBBLf3YqeyQOMKhQWozCCygaxTPPqsQu-Sd4l_eDdkPPu6Kx1iTa_Lefcc6HutxaiutSh0xkMyDhNosi53290RB5ONNsb877jTbcpWDafzfaSUPIJBZUA15kxkut7YKZWty7FW1nkGvVkKXNnt5nYkn-rWL6rvLAg.jpg"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Новосибирске согласовали КРТ: улицу Ленина сделают пешеходной",
+   "summary": [
+    "Мэрия Новосибирска согласовала проект комплексного развития территории (КРТ).",
+    "В рамках проекта улицу Ленина планируют сделать пешеходной, а на месте «Универсама» построить жилье."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeUxvUUFxMEVCbEFpQjIya0ZHV1JoeHk2NE1Ka2IxOVJXbVVSY21hYzNqclZSalA4XzVZS2plblZqR3ZsaG9UZFB6UU41RHhNVFloWVpsRXJNeWFkMG51eW5YUDZVd054TEhLaTlvLU95aVMtS0Q1cXRJUTR6RjNnM1NCU2NTcURCUWxoUlExcUdnUUxQeDAxU25xaUdtMVRyU0ZPSGwyOXpaeTlKWDJjNm4tVdIBuAFBVV95cUxNZWJxMUxQcTM0X0MzaHREUTA1aHdhZzdDdmlKRGZpNGR4ZnRqWlFnU0lyZG1iRkR6SnBQc0FQTlRKd25tTTdKc3FCM2JVTWxla2hvbHlMcFo1V0N2ZHk1cVlBWXZYYmVOYU56Ql95OUotWWRyc2hVeFBoYzB3UGl0dWVTZEplQS0xMUZQTHQ2enpZV2xHVzNqMW5rTE1xbDBEVXJrZ01lS1RETTIzZHZOT3VVREVhZGRT?oc=5",
+   "image_query": "улица Ленина Новосибирск",
+   "importance": 7,
+   "time": "15:00",
+   "ts": "2026-12-10T08:00:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lenina_street.JPG/960px-Lenina_street.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+   "category": "Кино",
+   "source": "Google News",
+   "title": "Фильм «Мстители: Доктор Дум» установил мировой рекорд по сборам на старте",
+   "summary": [
+    "Состоялась премьера блокбастера «Мстители: Доктор Дум» в кинотеатрах.",
+    "Фильм собрал 975 миллионов долларов в мировом прокате за дебютный уик-энд."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUFhKSFNBamdtNkhHR1FJWnJ2dVJULXZscmgxUmpVbm1ZUEZCbFVDNlRIVUw0dXdUakNUQV91bkZwUlI1bXhHT01DOEh4RG5PTzlzcEVrT1pYcHFnNC1qSEdtZEZ6MVNsY3RRNmFBYlZJR3IzX0RPOXh3RjI1bVV6OEtrRGdlZw?oc=5",
+   "image_query": "Avengers Doomsday movie",
+   "importance": 9,
+   "time": "21:32",
+   "ts": "2026-12-21T14:32:32+00:00",
+   "image": ""
+  },
+  {
+   "category": "Музыка",
+   "source": "Любимые: RU",
+   "title": "Рэпер Macan выпустил новый альбом «I AM 2» после возвращения из армии",
+   "summary": [
+    "Macan представил новый масштабный альбом «I AM 2», состоящий из 24 треков.",
+    "Релиз доступен на цифровых стриминговых платформах."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5",
+   "image_query": "Macan рэпер",
+   "importance": 7,
+   "time": "17:00",
+   "ts": "2026-12-18T10:00:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Macan_in_June_2021.png/960px-Macan_in_June_2021.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Бустер",
+   "title": "Стример Бустер принял участие в прямой линии с Владимиром Путиным",
+   "summary": [
+    "Известный стример Слава Бустер посетил пресс-конференцию и прямую линию с президентом РФ.",
+    "В ходе мероприятия блогер планировал обсудить вопросы, связанные с индустрией компьютерных игр."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcEVZWHcwSWUtOWp4MFowdXlmV3FiUlRPUmdUT2FLNlppYlNTWFRBSWhmWVA4VmFjS3k3bVJ4Rzl2bEh2V29rRldEajkzWENOb3R4UGc4ak9ILUZzRUdLbGROa3NEaXE2WWdjU21xdEtDZEJUb2tBYnpNeHpIRFJkYURTSkZHWTIzbXpEcnQ4bnk5LVZaVHFCV3JQMkdMZDNERmNBOFRPZ1ZfRWZvb0F4aWtoTDlkQQ?oc=5",
+   "image_query": "Бустер стример",
+   "importance": 7,
+   "time": "15:00",
+   "ts": "2026-12-10T08:00:00+00:00",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/Buster_%282021%29.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Амиран Сардаров",
+   "title": "Амиран Сардаров обратился в СК РФ на фоне сетевой «отмены»",
+   "summary": [
+    "Блогер Амиран Сардаров подал заявление в Следственный комитет России из-за поступающих угроз.",
+    "Ранее в сети развернулась кампания с требованиями «отмены» ряда медийных лиц."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdU5OakhPZzM0T2tUSHlEbHV0UllkSjJTY1p0VHg1TGRReEpZVmI4ZEFhdXhtdlBGVzk3MVVvWlY4TWVuaFgzTDRobm5jajJLbnRkUllwOXBtMFpDakllUTVULVVtWU5IeDBnMDBCVzIwUXFUMEVJNUZJbV8xQ3prSlB4OS1FczluN1RDQ0JvdXNrV0Z1?oc=5",
+   "image_query": "Амиран Сардаров",
+   "importance": 6,
+   "time": "21:30",
+   "ts": "2026-12-17T14:30:00+00:00",
+   "image": ""
+  },
+  {
+   "category": "Ютуб",
+   "source": "Моргенштерн",
+   "title": "Иноагент Моргенштерн сообщил о пережитом личностном кризисе",
+   "summary": [
+    "Музыкант дал откровенное интервью, рассказав о тяжелом психологическом состоянии в прошлом.",
+    "По словам артиста, он прошел через серьезные изменения в жизни после лечения и переосмысления."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMS1LTVFJdXNSQnlUU2xLQ1pZOWFoQjFueTFkeXZkbXJ1RUtRVHpXdWpjdXNnbG5BMW1oeVdTbmJON3BialZJN1BEdTAySU8tMjhRdzlMcGtSMXp0aW90eFZPdG9EODY1cGRZOGpGdFNWWFhiSG03ZEdheWdtMEZfRzRYV3Y4OVRCZUhqbmFGdFdyRTBDR3NicG9CRDNJZHl5dzZqRUJ3WdIBrAFBVV95cUxNa1QzMnc3UFRHdllWZWFCZ3F5M25QMExoZ3ZOSEdYS3kxV3dQQXhiSGZtNEV5MzJ3M2NyQy1NN0FudHlaVkd3UWZSZDdXTjctVU5BWEZvQTB4U2Q4QmJFNEdWd1NVZzR0ZThnemhkZ2xraDBjeTdyQVpuZDRwTmhGTHUwc3M4X2ZHZUhZclhnUFFTY1FsNE9Ga240V1VsY3hGY2NsVUo1eURnMnBm?oc=5",
+   "image_query": "Моргенштерн",
+   "importance": 6,
+   "time": "17:04",
+   "ts": "2026-12-20T10:04:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80_%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_%28cropped%29.jpg/960px-%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80_%D0%9C%D0%BE%D1%80%D0%B3%D0%B5%D0%BD%D1%88%D1%82%D0%B5%D1%80%D0%BD_%28cropped%29.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
+   "category": "Хайп",
+   "source": "Биткоин",
+   "title": "Криптовалютный рынок потерял 2.5 триллиона долларов в 2026 году",
+   "summary": [
+    "Аналитики подвели итоги бурного года для криптовалют, отметив масштабный обвал рынка.",
+    "Совокупная капитализация цифровых активов сократилась на рекордные 2,5 триллиона долларов от исторических максимумов."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX081NjF6WGtFRHhqeUhuLXJhQXFkZEVERDlEMXczNmJJX2dPM0ZGNnRKWDVVRDRDVTZyVVNmdmJwaml2Q0NmRXI4R2ZUR1hwMTJhd3otSWR2eWxBXzhmc0pOTUZNeU90dHp5bTdiRXVkWTktM3JzcVVZTHdzMDgyV0hSY3N2N3ZwVDBUMTBwVmo1dnkwTHhtU3FqaVNmSGZqSnVLRWJaa3AydmRS?oc=5",
+   "image_query": "Bitcoin crash 2026",
+   "importance": 9,
+   "time": "19:33",
+   "ts": "2026-12-21T12:33:41+00:00",
+   "image": ""
+  }
+ ]
+}
