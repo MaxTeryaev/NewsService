@@ -20,6 +20,7 @@ import requests
 
 ROOT = Path(__file__).parent
 HISTORY_FILE = ROOT / "history.json"
+BACKFILL_FILE = ROOT / "month_backfill.json"   # разовое наполнение ленты месяца
 OUTPUT_FILE = ROOT / "index.html"
 
 TZ = datetime.timezone(datetime.timedelta(hours=7))  # Новосибирск (UTC+7)
@@ -27,15 +28,28 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (S.News aggregator)"}
 MAX_AGE_HOURS = 36       # записи старше не берём
 PER_FEED = 8             # сколько записей брать из одной ленты
 PER_CATEGORY = 6         # сколько новостей категории оставить на день
-MONTH_TOP = 9            # сколько новостей во вкладке «Главное за месяц»
+MONTH_TOP = 30           # сколько новостей в ленте «Главное за <месяц>»
+MONTH_PER_CATEGORY = 6   # не больше стольких новостей одной категории в ленте месяца
+DAYS_SHOWN = 3           # дневные ленты: сегодня, вчера, позавчера
+FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
+FUN_SHOWN = 40           # сколько карточек показывать во вкладке Fun-facts
 MERGE_CAP = 12           # сколько новостей категории может накопиться на «Сегодня» за день
 HISTORY_DAYS = 31
 
 # Категории: описание для Gemini, ленты и ключевые слова.
 # keywords=None — лента целиком по теме, фильтр не нужен.
+FAVORITE_ARTISTS = [
+    "ATL", "Моргенштерн", "Макан", "Years & Years", "ATNA", "Danger", "Scann-Tec", "Ape Drums", "Bob Moses",
+    "Unlike Pluto", "Gorgon City", "Stalgia", "BDY", "Rawwtekk", "MARINA", "Agnes", "Moonbootica",
+    "Tim Schaufert", "Seeb", "NEEV", "Swedish House Mafia", "ISHOME", "Андрей Кокошка", "Satyr", "Flume", "Sgarz",
+    "Mr. FijiWiji", "Keeno", "Menual", "Yan Shaim", "Plaitum",
+]
+
 CATEGORIES = {
     "Искусственный интеллект": {
-        "brief": "Ключевые новости ИИ за день, которые пугают, радуют или вызывают споры и не оставляют равнодушным.",
+        "brief": ("Только масштабные события ИИ мирового значения: выход флагманских моделей ведущих компаний, "
+                  "прорывы в науке, крупнейшие сделки и инвестиции, законы и решения, которые меняют отрасль. Не "
+                  "брать мелкие обновления, функции отдельных приложений, частные мнения и обзоры."),
         "feeds": [
             ("The Decoder", "https://the-decoder.com/feed/", None),
             ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed", None),
@@ -61,8 +75,12 @@ CATEGORIES = {
         ],
     },
     "Гаджеты": {
-        "brief": ("Только техника Apple, Samsung, Sony, RED, Canon, Nikon, Bose, Logitech, топовая игровая периферия, "
-                  "главные новости о комплектующих ПК и мониторах, велосипеды GT и Cannondale. Остальное отбрасывай."),
+        "brief": ("Только громкие новинки, которые уже можно купить: новый телефон, камера, объектив, ноутбук, "
+                  "наушники, монитор, велосипед брендов Apple, Samsung, Sony, RED, Canon, Nikon, Bose, Logitech, "
+                  "GT, Cannondale, а также топовая игровая периферия. Плюс серьёзные инфоповоды об этих брендах "
+                  "уровня мировой новости. Не брать анонсы и слухи, обновления прошивок и софта, новости о памяти "
+                  "и комплектующих, мелкие новости Nvidia, коллаборации и спецсерии, фото дня, конкурсы, скидки и "
+                  "подборки."),
         "feeds": [
             ("Photar", "https://photar.ru/feed/", "gadgets"),
             ("DPReview", "https://www.dpreview.com/feeds/news.xml", None),
@@ -88,7 +106,12 @@ CATEGORIES = {
         ],
     },
     "Новосибирск": {
-        "brief": "Главные новости Новосибирска за день: то, что важно жителю города. Без рекламы и мелких происшествий.",
+        "brief": ("Только значимые события города для взыскательного читателя: большие стройки и знаковые объекты, "
+                  "серьёзные происшествия, приезд важнейших людей, очень крупные и редкие события (концерты звёзд "
+                  "уровня Макана, большие фестивали), открытие и закрытие заметных ресторанов, красивые и "
+                  "эстетичные городские проекты, знаковые решения для города. Не брать бытовые советы, коммуналку, "
+                  "погоду, статистику застолий, рядовые спортивные матчи, мелкие происшествия, рекламу и новости "
+                  "для обывателя."),
         "feeds": [
             ("НГС", "https://ngs.ru/rss-feeds/rss.xml", None),
             ("АиФ Новосибирск", "https://nsk.aif.ru/rss/all.php", None),
@@ -98,8 +121,10 @@ CATEGORIES = {
     },
     "Кино": {
         "hours": 72,
-        "brief": ("Только премьеры фильмов и сериалов: вышли в кинотеатрах, на стриминге, вышел новый сезон или "
-                  "серия. Не брать анонсы, кастинг, трейлеры, тизеры, слухи, продления, интервью и кассовые сборы."),
+        "brief": ("Только выход крупных мировых фильмов и сериалов, которые можно посмотреть уже сегодня: вышли в "
+                  "кинотеатрах или на стриминге, вышел новый сезон. Без исключений. Не брать анонсы и даты будущих "
+                  "премьер, трейлеры, кастинг, новости о режиссёрах, актёрах, студиях, скандалах и сборах, "
+                  "ретроспективы и старые фильмы. Если таких новостей нет, не возвращай ничего."),
         "feeds": [
             ("Deadline", "https://deadline.com/feed/", "premiere"),
             ("IndieWire", "https://www.indiewire.com/feed/", "premiere"),
@@ -113,9 +138,12 @@ CATEGORIES = {
         ],
     },
     "Музыка": {
-        "hours": 72,
-        "brief": ("Только новые музыкальные релизы, которые уже можно послушать: альбомы, синглы, EP, вышедшие "
-                  "сегодня или недавно. Не брать анонсы, гастроли, интервью, концерты, билеты и обзоры без релиза."),
+        "hours": 168,
+        "brief": ("Три типа новостей. 1) Новый трек мировой звезды, который уже стал хитом: взорвал чарты, стриминги "
+                  "или соцсети. 2) Трек исполнителя без мировой известности, который разлетелся на весь мир. 3) Новый "
+                  "трек, альбом или EP любимых исполнителей: " + ", ".join(FAVORITE_ARTISTS) + ". Релиз уже должен "
+                  "быть доступен для прослушивания. Не брать анонсы, туры, концерты, интервью, личную жизнь, болезни, "
+                  "свадьбы, рождественские чарты и подборки."),
         "feeds": [
             ("Stereogum", "https://www.stereogum.com/feed/", "music_release"),
             ("Pitchfork", "https://pitchfork.com/feed/feed-news/rss", "music_release"),
@@ -124,6 +152,11 @@ CATEGORIES = {
             ("NME", "https://www.nme.com/news/music/feed", "music_release"),
             ("New albums", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new album" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("New singles", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new single" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Мировые хиты", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Billboard Hot 100" OR "viral song" OR "tops the charts" OR "Spotify Global"') + "+when:3d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Любимые: RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Моргенштерн OR Макан OR "Андрей Кокошка" OR ATL) (трек OR сингл OR альбом OR клип)') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Любимые: EN 1", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("Years & Years" OR "Bob Moses" OR "Unlike Pluto" OR "Gorgon City" OR Moonbootica OR "Swedish House Mafia" OR Flume OR Seeb) (single OR track OR album OR EP)') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Любимые: EN 2", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("Tim Schaufert" OR "Ape Drums" OR "Scann-Tec" OR "Mr. FijiWiji" OR "Yan Shaim" OR Stalgia OR Rawwtekk OR ISHOME OR Sgarz OR Plaitum OR Keeno OR Menual) (single OR track OR album OR EP)') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Любимые: EN 3", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(MARINA OR Agnes OR Danger OR Satyr OR NEEV OR BDY OR ATNA) ("new single" OR "new track" OR "new album" OR "new EP")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Ютуб": {
@@ -149,20 +182,60 @@ CATEGORIES = {
         ],
     },
     "Хайп": {
-        "brief": ("Самое взрывное со всей планеты: глобальные события, вирусные темы, мемы, мировые хиты музыки, "
-                  "кино и сериалов."),
+        "brief": ("Только события настоящего мирового масштаба, о которых говорит вся планета: вирусные явления "
+                  "уровня Ice Bucket Challenge, Harlem Shake или мема «Ждун», резкие скачки биткоина, Олимпиада и "
+                  "крупнейшие мировые турниры, пандемии, глобальные открытия и катастрофы. Не брать политику и "
+                  "войны, светскую хронику, свадьбы знаменитостей, подборки подарков, локальные и отраслевые "
+                  "новости. Если такого сегодня нет, не возвращай ничего."),
         "feeds": [
-            ("Billboard", "https://www.billboard.com/feed/", None),
-            ("Pitchfork", "https://pitchfork.com/feed/feed-news/rss", None),
-            ("Rolling Stone", "https://www.rollingstone.com/feed/", None),
-            ("Variety", "https://variety.com/feed/", None),
-            ("Deadline", "https://deadline.com/feed/", None),
-            ("IndieWire", "https://www.indiewire.com/feed/", None),
-            ("Daily Dot", "https://www.dailydot.com/feed/", None),
-            ("Mashable", "https://mashable.com/feeds/rss/all", None),
+            ("Google News", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News: мир", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en", None),
+            ("Вирусное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"goes viral" OR "viral trend" OR "internet sensation" OR challenge') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Биткоин", "https://news.google.com/rss/search?q=" + urllib.parse.quote('bitcoin (surges OR plunges OR "record high" OR crash)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
         ],
     },
+    FUN: {
+        "tab": True,     # не чип, а отдельная вкладка
+        "hours": 48,
+        "pick": 8,       # сколько новых карточек брать за один запуск
+        "cap": 40,       # сколько может накопиться за день
+        "brief": ("Лёгкие, увлекательные и поднимающие настроение новости и факты из всех сфер жизни: наука, космос, "
+                  "природа и животные, путешествия, еда, история, рекорды, изобретения, курьёзы, спорт, культура. "
+                  "Примерно 70% — то, что интересно большинству людей на Земле, 30% — темы читателя: ИИ, гаджеты и "
+                  "камеры, дизайн, архитектура и эстетика, электронная музыка, кино, велосипеды. Каждая новость "
+                  "должна удивлять или радовать. Строго не брать: смерти, болезни, трагедии, катастрофы, "
+                  "преступления, войны, политику, скандалы, рекламу и скидки. Отбирай не меньше пяти, если есть "
+                  "подходящие. В заголовке — суть факта, без кликбейта."),
+        "feeds": [
+            ("Good News Network", "https://www.goodnewsnetwork.org/feed/", None),
+            ("Atlas Obscura", "https://www.atlasobscura.com/feeds/latest", None),
+            ("Smithsonian", "https://www.smithsonianmag.com/rss/smart-news/", None),
+            ("ScienceDaily", "https://www.sciencedaily.com/rss/top.xml", None),
+            ("Mental Floss", "https://www.mentalfloss.com/rss.xml", None),
+            ("Popular Science", "https://www.popsci.com/feed/", None),
+            ("New Atlas", "https://newatlas.com/index.rss", None),
+            ("Space.com", "https://www.space.com/feeds/all", None),
+            ("Interesting Engineering", "https://interestingengineering.com/feed", None),
+            ("Naked Science", "https://naked-science.ru/feed", None),
+            ("N+1", "https://nplus1.ru/rss", None),
+            ("Kottke", "https://feeds.kottke.org/main", None),
+            ("Colossal", "https://www.thisiscolossal.com/feed/", None),
+            ("Dezeen", "https://www.dezeen.com/feed/", None),
+            ("Designboom", "https://www.designboom.com/feed/", None),
+            ("Yanko Design", "https://www.yankodesign.com/feed/", None),
+        ],
+    },
+}
+
+# Запросы Google News для разового наполнения ленты месяца: (язык, запрос). Дата начала месяца добавляется сама.
+BACKFILL_QUERIES = {
+    "Искусственный интеллект": [("en", 'OpenAI OR Anthropic OR "Google DeepMind" OR Nvidia AI (launches OR announces OR releases)')],
+    "AI модели": [("en", '"AI model" (video OR image OR design OR music) (launches OR released OR "now available")')],
+    "Гаджеты": [("en", '(Apple OR Samsung OR Sony OR Canon OR Nikon OR Bose OR Logitech) (launches OR "now available" OR "goes on sale")')],
+    "Новосибирск": [("ru", 'Новосибирск (открылся OR открытие OR строительство OR фестиваль OR концерт OR ресторан)')],
+    "Кино": [("en", '"now in theaters" OR "now streaming" OR "opening weekend"'), ("ru", '"вышел в прокат" OR "уже в кино"')],
+    "Хайп": [("en", '"took over the internet" OR "viral sensation" OR "record high" OR "world record"')],
 }
 
 KEYWORDS = {
@@ -182,6 +255,8 @@ KEYWORDS = {
 }
 
 MONTHS_RU = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
+MONTHS_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь",
+              "ноябрь", "декабрь"]
 
 
 # ---------- сбор ----------
@@ -210,7 +285,7 @@ def entry_image(e):
     return html.unescape(m.group(1)) if m else ""
 
 
-def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS):
+def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
@@ -229,10 +304,11 @@ def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS):
         if pattern and not pattern.search(f"{title} {desc}"):
             continue
         if title and e.get("link"):
-            when = fmt_time(datetime.datetime(*stamp[:6], tzinfo=datetime.timezone.utc)) if stamp else ""
-            items.append({"source": source, "title": title, "link": e.link, "desc": desc, "time": when,
+            dt = datetime.datetime(*stamp[:6], tzinfo=datetime.timezone.utc) if stamp else None
+            items.append({"source": source, "title": title, "link": e.link, "desc": desc,
+                          "time": fmt_time(dt) if dt else "", "ts": dt.isoformat() if dt else "",
                           "image": entry_image(e)})
-        if len(items) >= PER_FEED:
+        if len(items) >= per_feed:
             break
     return items
 
@@ -265,27 +341,54 @@ def fetch_telegram(source, channel):
     return items[-PER_FEED:]
 
 
-def collect():
-    jobs = [(cat, src, url, kw) for cat, c in CATEGORIES.items() for src, url, kw in c["feeds"]]
-
+def gather(jobs, limit=None):
+    """jobs: (категория, источник, url, фильтр, окно в часах, записей из ленты). Возвращает кандидатов по категориям."""
     def run(job):
-        cat, src, url, kw = job
-        hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
-        items = fetch_telegram(src, url[3:]) if url.startswith("tg:") else fetch_rss(src, url, kw, hours)
+        cat, src, url, kw, hours, per_feed = job
+        items = fetch_telegram(src, url[3:]) if url.startswith("tg:") else fetch_rss(src, url, kw, hours, per_feed)
         return cat, items
 
-    result = {cat: [] for cat in CATEGORIES}
+    result = {}
     with ThreadPoolExecutor(max_workers=12) as pool:
         for cat, items in pool.map(run, jobs):
-            result[cat].extend(items)
+            result.setdefault(cat, []).extend(items)
     for cat, items in result.items():
         seen, unique = set(), []
         for it in items:
             if it["link"] not in seen:
                 seen.add(it["link"])
                 unique.append(it)
-        result[cat] = unique
-        print(f"{cat}: {len(unique)} кандидатов")
+        result[cat] = unique[:limit] if limit else unique
+        print(f"{cat}: {len(result[cat])} кандидатов")
+    return result
+
+
+def collect():
+    return gather([(cat, src, url, kw, c.get("hours", MAX_AGE_HOURS), PER_FEED)
+                   for cat, c in CATEGORIES.items() for src, url, kw in c["feeds"]])
+
+
+def collect_month(today):
+    """Кандидаты за текущий месяц для разового наполнения ленты «Главное за <месяц>»."""
+    start = today.replace(day=1).isoformat()
+    hours = today.day * 24
+    jobs = []
+    for cat, c in CATEGORIES.items():
+        if c.get("tab"):
+            continue
+        for src, url, kw in c["feeds"]:
+            # У поисковых лент Google заменяем «за последние N дней» на «с начала месяца».
+            jobs.append((cat, src, re.sub(r"\+when:\d+d", f"+after:{start}", url), kw, hours, 20))
+        for lang, query in BACKFILL_QUERIES.get(cat, []):
+            loc = "hl=ru&gl=RU&ceid=RU:ru" if lang == "ru" else "hl=en-US&gl=US&ceid=US:en"
+            url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(f"{query} after:{start}") + "&" + loc
+            jobs.append((cat, "Google News", url, None, hours, 40))
+    result = gather(jobs)
+    for cat, items in result.items():
+        # Берём 80 кандидатов равномерно по датам, иначе весь список займут новости последних дней.
+        items.sort(key=lambda it: it.get("ts", ""))
+        step = max(1, len(items) / 80)
+        result[cat] = [items[int(i * step)] for i in range(min(80, len(items)))]
     return result
 
 
@@ -329,9 +432,14 @@ def call_gemini(body):
     raise RuntimeError(f"Ошибка API Gemini после {GEMINI_ATTEMPTS} попыток: {last_error}")
 
 
-def ask_gemini(candidates):
-    briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items())
-    prompt = f"""Ты главный редактор новостного сайта. Для каждой категории отбери до {PER_CATEGORY} самых важных новостей из её кандидатов.
+def ask_gemini(candidates, task=None):
+    briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if cat in candidates)
+    task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых важных новостей из её кандидатов "
+                    f"(для «{FUN}» — до {CATEGORIES[FUN]['pick']}).")
+    # Модели отдаём только текст: картинки и метки времени подставим сами по ссылке.
+    slim = {cat: [{k: it[k] for k in ("source", "title", "link", "desc")} for it in items]
+            for cat, items in candidates.items()}
+    prompt = f"""Ты главный редактор новостного сайта. {task}
 Если о событии пишут несколько источников, объедини их в одну новость и выбери лучший первоисточник. Если в категории нет достойных новостей, верни для неё меньше или ни одной.
 
 Категории:
@@ -347,7 +455,8 @@ def ask_gemini(candidates):
                  "фильма, город или страна, либо общее понятие, если конкретного объекта нет",
   "importance": число от 1 до 10, насколько событие важно в мировом масштабе}}
 
-Для категорий «Ютуб», «Кино» и «Музыка»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
+Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
+Для остальных категорий, кроме «Fun-facts», строгость важнее количества: лучше ни одной новости, чем незначительная.
 
 Правила достоверности (обязательны):
 - Не добавляй фактов, цифр, имён и цитат, которых нет в исходных данных. Ничего не домысливай.
@@ -355,7 +464,7 @@ def ask_gemini(candidates):
 - Новости о политике, государственных органах, армии и военных действиях: только события, подтверждённые источником из списка. Без оценок, без выводов от себя, без цифр потерь и без утверждений о действиях властей, которых нет в источнике.
 - Не бери сообщения из анонимных каналов, слухов и непроверенных сообщений. При сомнении не включай новость.
 
-Кандидаты по категориям: {json.dumps(candidates, ensure_ascii=False)}"""
+Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
 
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}
@@ -366,9 +475,10 @@ def ask_gemini(candidates):
     return json.loads(text)
 
 
-def validate(articles, candidates):
+def validate(articles, candidates, limit=None):
     """Оставляем только новости с настоящими ссылками и известными категориями."""
     links = {it["link"] for items in candidates.values() for it in items}
+    stamps = {it["link"]: it.get("ts", "") for items in candidates.values() for it in items}
     times = {it["link"]: it.get("time", "") for items in candidates.values() for it in items}
     images = {it["link"]: it.get("image", "") for items in candidates.values() for it in items}
     good, count = [], {}
@@ -376,12 +486,13 @@ def validate(articles, candidates):
         cat = a.get("category")
         if cat not in CATEGORIES or a.get("url") not in links or not a.get("title"):
             continue
-        if count.get(cat, 0) >= PER_CATEGORY:
+        if count.get(cat, 0) >= (limit or CATEGORIES[cat].get("pick", PER_CATEGORY)):
             continue
         count[cat] = count.get(cat, 0) + 1
         a["summary"] = [str(s) for s in (a.get("summary") or [])][:3]
         a["importance"] = int(a.get("importance") or 5)
         a["time"] = times.get(a["url"], "")
+        a["ts"] = stamps.get(a["url"], "")
         a["image"] = images.get(a["url"], "")
         a["image_query"] = str(a.get("image_query") or a["title"])[:80]
         good.append(a)
@@ -391,8 +502,11 @@ def validate(articles, candidates):
 def demo_pick(candidates):
     return [{"category": cat, "source": it["source"], "title": it["title"],
              "summary": [it["desc"][:160]] if it["desc"] else [], "url": it["link"], "importance": 5,
-             "time": it.get("time", ""), "image": it.get("image", ""), "image_query": it["title"][:80]}
-            for cat, items in candidates.items() for it in items[:PER_CATEGORY]]
+             "time": it.get("time", ""), "ts": it.get("ts", ""), "image": it.get("image", ""),
+             "image_query": it["title"][:80]}
+            for cat, items in candidates.items()
+            # без отбора берём самые свежие, чтобы в подборке были разные источники
+            for it in sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:CATEGORIES[cat].get("pick", PER_CATEGORY)]]
 
 
 # ---------- история и «Главное за месяц» ----------
@@ -411,14 +525,66 @@ def save_history(history, today, articles):
     return history
 
 
-def month_top(history):
+def date_label(d):
+    return f"{d.day} {MONTHS_RU[d.month - 1]}"
+
+
+def month_top(history, today, backfill=()):
+    """Самые важные новости текущего месяца из тех, что уже были в ленте. Вместо времени на карточке — дата."""
+    prefix = today.strftime("%Y-%m")
     seen, pool = set(), []
-    for day in sorted(history, reverse=True):
+    for day in sorted((d for d in history if d.startswith(prefix)), reverse=True):
         for a in history[day]:
-            if a.get("category") in CATEGORIES and a["url"] not in seen:
+            if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab") and a["url"] not in seen:
                 seen.add(a["url"])
-                pool.append(a)
-    return sorted(pool, key=lambda a: a.get("importance", 5), reverse=True)[:MONTH_TOP]
+                pool.append({**a, "time": date_label(datetime.date.fromisoformat(day))})
+    for a in backfill:
+        if a.get("category") in CATEGORIES and a["url"] not in seen:
+            seen.add(a["url"])
+            ts = a.get("ts")
+            pool.append({**a, "time": date_label(datetime.datetime.fromisoformat(ts).astimezone(TZ)) if ts else ""})
+    top, count = [], {}
+    for a in sorted(pool, key=lambda a: a.get("importance", 5), reverse=True):
+        if count.get(a["category"], 0) < MONTH_PER_CATEGORY and len(top) < MONTH_TOP:
+            count[a["category"]] = count.get(a["category"], 0) + 1
+            top.append(a)
+    return top
+
+
+def fun_feed(history, today, articles):
+    """Вкладка Fun-facts: карточки за последние дни, свежие сверху."""
+    days = [(today - datetime.timedelta(days=i)).isoformat() for i in range(1, DAYS_SHOWN)]
+    pool = [a for a in articles if a["category"] == FUN]
+    pool += [a for d in days for a in history.get(d, []) if a.get("category") == FUN]
+    seen, unique = set(), []
+    for a in sorted(pool, key=lambda a: a.get("ts", ""), reverse=True):
+        if a["url"] not in seen:
+            seen.add(a["url"])
+            unique.append(a)
+    return unique[:FUN_SHOWN]
+
+
+def load_backfill(today):
+    """Разовое наполнение действует только в том месяце, для которого его собрали."""
+    if BACKFILL_FILE.exists():
+        data = json.loads(BACKFILL_FILE.read_text(encoding="utf-8"))
+        if data.get("month") == today.strftime("%Y-%m"):
+            return data.get("articles", [])
+    return []
+
+
+def run_backfill(today):
+    """Один раз собираем главные новости с начала месяца по каждой категории. Повторно не запускается."""
+    candidates = collect_month(today)
+    month = MONTHS_NOM[today.month - 1]
+    task = (f"Это разовая подборка главных событий за {month} {today.year} года. Для каждой категории отбери до "
+            f"{MONTH_PER_CATEGORY} самых значимых событий месяца из её кандидатов, строго по правилам категории. "
+            f"Оценку importance ставь честно: по ней новости попадут в общий рейтинг месяца.")
+    articles = fill_images(validate(ask_gemini(candidates, task), candidates, limit=MONTH_PER_CATEGORY))
+    BACKFILL_FILE.write_text(json.dumps({"month": today.strftime("%Y-%m"), "articles": articles},
+                                        ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Разовое наполнение месяца: {len(articles)} новостей")
+    return articles
 
 
 # ---------- виджеты (открытые источники) ----------
@@ -538,40 +704,35 @@ def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (
     return "data:image/svg+xml;base64," + base64.b64encode(text.encode("utf-8")).decode("ascii")
 
 
-def render(today_articles, yesterday_articles, yesterday, month, w, updated):
+def render(days, month_title, month, fun, w, updated):
+    """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
         f'{" <i>⚡</i>" if c == "Хайп" else ""}<span class="badge" hidden></span></button>'
-        for i, c in enumerate(CATEGORIES))
+        for i, c in enumerate(c for c in CATEGORIES if not CATEGORIES[c].get("tab")))
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
     logo_src = asset_uri("logo-icon.png", "image/png")
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
     logo_svg = svg_uri("logo.svg", viewbox="38 32 484 96")
-    month_svg = ""
+    arrows = ""
     if (ASSETS / "month-button.svg").exists():
-        raw = (ASSETS / "month-button.svg").read_text(encoding="utf-8")
-        raw = raw.replace('fill="#FEB200"', 'class="bg"').replace('stroke="#FFD676"', 'class="rim"')
-        raw = raw.replace('<path d="M509.705', '<path class="arrows" d="M509.705', 1)
-        raw = re.sub(r'viewBox="[^"]*"', 'viewBox="90 76 492 106"', raw, count=1)
-        raw = re.sub(r'\s(width|height)="[^"]*"', "", raw, count=2)
-        month_svg = raw
+        m = re.search(r'<path d="(M509\.705[^"]*)"', (ASSETS / "month-button.svg").read_text(encoding="utf-8"))
+        if m:
+            arrows = f'<svg class="arrows" viewBox="493 113 38 30" aria-hidden="true"><path d="{m.group(1)}"/></svg>'
     icon_src = svg_uri("icon.svg")
     logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="S.News"></a>' if logo_svg
                   else f'<a class="logo" href="./">{logo_img}S.News</a>')
-    month_btn = (f'<button class="month-btn" type="button" aria-label="Главное за месяц">{month_svg}</button>'
-                 if month_svg else
-                 '<button class="month-btn" type="button">Главное за месяц ⏪</button>')
+    fun_btn = f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}</button>'
     widgets_html = f"""<div class="widgets">
       <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>PM 2.5</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
-    y_title = f"Вчера, {yesterday.day} {MONTHS_RU[yesterday.month - 1]}"
-    body = (section("Сегодня", today_articles, cls="day today")
-            + section(y_title, yesterday_articles)
-            + section("Главное за месяц", month, cls="month"))
+    body = ("".join(section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days))
+            + section(month_title, month, cls="month")
+            + section(FUN, fun, cls="fun"))
 
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -590,14 +751,12 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
   .brand {{ display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 110px 0 0; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
-  .month-btn {{ background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }}
-  .month-btn svg {{ height: 52px; width: auto; display: block; overflow: visible; }}
-  .month-btn .bg {{ fill: #FEB200; transition: fill .3s ease; }}
-  .month-btn .rim {{ stroke: #FFD676; transition: stroke .3s ease; }}
-  .month-btn.on .bg {{ fill: #000; }}
-  .month-btn.on .rim {{ stroke: #2A2A2A; }}
-  .month-btn .arrows {{ transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
-  .month-btn.on .arrows {{ transform: scaleX(-1); }}
+  .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
+              background: #FEB200; border: 2px solid #FFD676; color: #fff; cursor: pointer; font-family: inherit;
+              font-size: 21px; font-weight: 600; line-height: 1; transition: background .3s ease, border-color .3s ease; }}
+  .fun-btn.on {{ background: #000; border-color: #2A2A2A; }}
+  .fun-btn .arrows {{ height: 15px; width: auto; fill: #fff; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
+  .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 63px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
@@ -690,7 +849,11 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
          font-size: 24px; cursor: pointer; }}
   .arr:hover {{ border-color: #7D7D7D; }}
-  body.month-mode section.day, body:not(.month-mode) section.month {{ display: none; }}
+  /* Вкладка Fun-facts заменяет ленты; чипы категорий в ней не нужны */
+  body.fun-mode section.day, body.fun-mode section.month, body:not(.fun-mode) section.fun {{ display: none; }}
+  body.fun-mode .chips {{ visibility: hidden; }}
+  /* Лента «Главное за месяц»: красный градиент вместо синего */
+  .month .card {{ background: linear-gradient(180deg, #000 0%, #0c0203 30%, #3a060b 70%, #5e0812 100%); }}
   @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
   @media (max-width: 720px) {{
     .wrap {{ padding: 32px 20px 64px; }}
@@ -705,7 +868,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 <div class="wrap">
   <div class="topbar">
     {widgets_html}
-    {month_btn}
+    {fun_btn}
   </div>
   <header class="brand">
     {logo_block}
@@ -716,7 +879,7 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 </div>
 <script>
   const chips = document.querySelectorAll('.chip');
-  const monthBtn = document.querySelector('.month-btn');
+  const funBtn = document.querySelector('.fun-btn');
 
   // Масштаб: макет рассчитан на ширину ~2200 px, меньшие окна уменьшаем пропорционально.
   function fitScale() {{
@@ -797,8 +960,8 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
 
   function applyFilter(cat) {{
     document.querySelectorAll('.row').forEach(r => r.scrollLeft = 0);
-    document.querySelectorAll('.card').forEach(c => c.hidden = !!cat && c.dataset.category !== cat);
-    document.querySelectorAll('section').forEach(s => {{
+    document.querySelectorAll('section:not(.fun) .card').forEach(c => c.hidden = !!cat && c.dataset.category !== cat);
+    document.querySelectorAll('section:not(.fun)').forEach(s => {{
       s.style.opacity = s.querySelector('.card:not([hidden])') ? '' : '.35';
     }});
     playIn();
@@ -811,9 +974,10 @@ def render(today_articles, yesterday_articles, yesterday, month, w, updated):
     applyFilter(wasActive ? null : chip.dataset.cat);
   }}));
 
-  monthBtn.addEventListener('click', () => {{
-    const on = document.body.classList.toggle('month-mode');
-    monthBtn.classList.toggle('on', on);
+  funBtn.addEventListener('click', () => {{
+    const on = document.body.classList.toggle('fun-mode');
+    funBtn.classList.toggle('on', on);
+    document.querySelectorAll('.row').forEach(r => r.scrollLeft = 0);
     fitRows();
     playIn();
   }});
@@ -986,7 +1150,7 @@ def merge_today(articles, previous):
     seen, count, merged = set(), {}, []
     for a in previous + articles:
         cat = a.get("category")
-        if cat not in CATEGORIES or a.get("url") in seen or count.get(cat, 0) >= MERGE_CAP:
+        if cat not in CATEGORIES or a.get("url") in seen or count.get(cat, 0) >= CATEGORIES[cat].get("cap", MERGE_CAP):
             continue
         seen.add(a["url"])
         count[cat] = count.get(cat, 0) + 1
@@ -997,7 +1161,7 @@ def merge_today(articles, previous):
 def main():
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
-    today, yesterday = now.date(), now.date() - datetime.timedelta(days=1)
+    today = now.date()
 
     candidates = collect()
     fallback = demo
@@ -1019,12 +1183,35 @@ def main():
     articles = merge_today(articles, history.get(today.isoformat(), []))
     print(f"На сайте за сегодня: {len(articles)}")
     if not fallback:
-        # В резервном режиме историю не пишем, чтобы сырые новости не попали во вкладку «Главное за месяц».
+        # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
         history = save_history(history, today, articles)
-    yesterday_articles = history.get(yesterday.isoformat(), [])
-    month = month_top({**history, today.isoformat(): articles})
 
-    page = render(articles, yesterday_articles, yesterday, month, widgets(), now.strftime("%d.%m.%Y %H:%M НСК"))
+    # Разовое наполнение ленты месяца: только с Gemini и только пока нет файла month_backfill.json.
+    backfill = load_backfill(today)
+    if not fallback and not BACKFILL_FILE.exists():
+        try:
+            backfill = run_backfill(today)
+        except (RuntimeError, ValueError, KeyError) as e:
+            print(f"! Разовое наполнение месяца не удалось, повторим в следующий запуск: {e}", file=sys.stderr)
+
+    def plain(arts):
+        return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")]
+
+    titles = ["Сегодня", "Вчера", "Позавчера"]
+    days = []
+    for i in range(DAYS_SHOWN):
+        d = today - datetime.timedelta(days=i)
+        arts = plain(articles if i == 0 else history.get(d.isoformat(), []))
+        days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(d)}", arts))
+
+    # В резервном режиме сырые новости в рейтинг месяца не идут, кроме пустой истории (локальный просмотр).
+    month = month_top(history, today, backfill)
+    if fallback and not month:
+        month = month_top({today.isoformat(): articles}, today)
+    month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
+
+    page = render(days, month_title, month, fun_feed(history, today, articles), widgets(),
+                  now.strftime("%d.%m.%Y %H:%M НСК"))
     OUTPUT_FILE.write_text(page, encoding="utf-8")
     print(f"Готово: {OUTPUT_FILE}")
 
