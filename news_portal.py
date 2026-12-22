@@ -726,7 +726,9 @@ def collect_month(today):
 # ---------- отбор через Gemini ----------
 
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+CHIPS_PER_ROW = 8  # на десктопе категории делятся на два ряда: первый ряд этой длины
 GEMINI_ATTEMPTS = 4
+gemini_last = None  # последний разобранный ответ Gemini, для диагностики пустых ответов
 GEMINI_PAUSE = 10  # секунд между попытками
 
 
@@ -770,7 +772,10 @@ def gemini_json(prompt):
     text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
-    return json.loads(text)
+    data = json.loads(text)
+    global gemini_last
+    gemini_last = data
+    return data
 
 
 def as_list(data):
@@ -946,7 +951,11 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
 {RELIABILITY}
 
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
-    return as_list(gemini_json(prompt))
+    result = as_list(gemini_json(prompt))
+    if not result:
+        print("  ! ответ Gemini без записей; начало ответа: " + json.dumps(gemini_last, ensure_ascii=False)[:300],
+              file=sys.stderr)
+    return result
 
 
 def validate(articles, candidates, limit=None, limits=None):
@@ -1405,6 +1414,7 @@ def render(days, month_title, month, fun, w, updated):
     chips = "".join(
         f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
         f'{" <i>⚡</i>" if c == "Хайп" else ""}<span class="badge" hidden></span></button>'
+        + ('<span class="chip-break"></span>' if i == CHIPS_PER_ROW - 1 else "")
         for i, c in enumerate(c for c in CATEGORIES if not CATEGORIES[c].get("tab")))
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
     logo_src = asset_uri("logo-icon.png", "image/png")
@@ -1481,6 +1491,7 @@ def render(days, month_title, month, fun, w, updated):
   .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
                 color: #8A8A8A; text-align: center; }}
   .chip {{ position: relative; }}
+  .chip-break {{ flex-basis: 100%; height: 0; margin: -12px 0; }}
   .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
            border-radius: 999px; background: #000; color: #fff; font-size: 15px; font-weight: 700; line-height: 28px;
            text-align: center; box-sizing: border-box; }}
@@ -1584,6 +1595,7 @@ def render(days, month_title, month, fun, w, updated):
              padding: 12px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
     .chips::-webkit-scrollbar {{ display: none; }}
     .chip {{ flex: 0 0 auto; padding: 10px 16px; font-size: 14px; }}
+    .chip-break {{ display: none; }}
     h2 {{ font-size: 28px; }}
     .section-head {{ margin-bottom: 20px; }}
     .row {{ margin-right: -16px; padding: 16px 0 8px; gap: 12px; scroll-padding-left: 16px; }}
@@ -2003,7 +2015,11 @@ def main():
             per_cat = Counter(a.get("category") for a in raw_answer)
             print("  по категориям в ответе: " + (", ".join(f"{k}: {v}" for k, v in per_cat.items()) or "нет"))
             articles = validate(raw_answer, candidates, limits=limits)
-            save_seen(seen, candidates, today)
+            # Пустой ответ не помечаем: иначе кандидаты навсегда уходят из очереди Gemini.
+            if raw_answer:
+                save_seen(seen, candidates, today)
+            else:
+                print("  ! кандидаты не помечены как просмотренные: Gemini ничего не вернул", file=sys.stderr)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             # Gemini недоступен: показываем сырые новости без отбора. Fun-facts без проверки не публикуем.
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
