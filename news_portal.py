@@ -728,11 +728,13 @@ def load_feedback():
     Возвращает (скрытые ссылки, текст для промпта, модель предпочтений)."""
     empty_model = ({}, {}, 0)
     key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
-    if not key:
+    owners = {x.strip() for x in os.environ.get("OWNER_CLIENT_IDS", "").split(",") if x.strip()}
+    if not key or not owners:
+        # без владельцев голоса никому не учитываются: все могут нажимать, но на выдачу это не влияет
         return set(), "", empty_model
     try:
         rows = requests.get(f"{SUPABASE_URL}/rest/v1/votes",
-                            params={"select": "url,title,category,vote,created_at", "limit": "5000"},
+                            params={"select": "url,title,category,vote,created_at,client", "limit": "5000"},
                             headers={"apikey": key, "Authorization": f"Bearer {key}"}, timeout=15).json()
     except Exception as e:
         print(f"  ! голоса читателя: {e}", file=sys.stderr)
@@ -744,6 +746,8 @@ def load_feedback():
     now = datetime.datetime.now(datetime.timezone.utc)
     net, info = {}, {}
     for r in rows:
+        if r.get("client") not in owners:
+            continue  # голоса посетителей видны, но на отбор не влияют
         url = r["url"]
         net[url] = net.get(url, 0) + int(r.get("vote") or 0)
         when = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
@@ -1543,6 +1547,7 @@ def render(days, month_title, month, fun, w, updated):
     }}).catch(() => {{}});
   }}, true);
   paintVotes();
+  if (location.hash === '#myid') {{ alert('Ваш идентификатор для OWNER_CLIENT_IDS: ' + clientId); }}
   const chips = document.querySelectorAll('.chip');
   const funBtn = document.querySelector('.fun-btn');
 
