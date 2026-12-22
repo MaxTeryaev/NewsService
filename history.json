@@ -1609,6 +1609,117 @@
    "ts": "2026-12-22T15:24:20+00:00",
    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Bsv-icon-small.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_query": "Bitcoin cryptocurrency crash"
+  },
+  {
+   "category": "Ютуб",
+   "source": "Блогеры: премии и анонсы",
+   "title": "Бывший муж Лерчек Артём Чекалин полностью погасил штраф в 194,5 млн рублей",
+   "summary": [
+    "Артём Чекалин полностью выплатил крупный штраф",
+    "Сумма погашенной задолженности составила 194,5 млн рублей"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9yaEY4RXVkeDQ3UXNlYWpCU1hudmhQWEhRS1o4SUxJd01qaEw5MkJ4YUk1RlEtUTllWldBLVNzVENJa3YtWVh4SEN0cHkyUk5QN0FSU01oSnhneHd4QjRrVy1hT21KTWFQUGc?oc=5",
+   "importance": 7,
+   "time": "15:37",
+   "ts": "2026-12-22T08:37:10+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png/960px-Youtube_interface%2C_showing_search_results_of_Burger_Recipe.png?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Артем Чекалин"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Naked Science",
+   "title": "Шестнадцатый полет Starship: первое возвращение всех ступеней ракеты",
+   "summary": [
+    "В ходе 16-го испытательного полета Starship процесс возвращения ступеней идет по плану",
+    "Это может стать первым случаем в истории, когда удастся вернуть обе ступени ракеты"
+   ],
+   "url": "https://naked-science.ru/article/cosmonautics/shestnadtsatyj-polet-starship",
+   "importance": 9,
+   "time": "15:10",
+   "ts": "2026-12-22T08:10:01+00:00",
+   "image": "https://naked-science.ru/wp-content/uploads/2026/12/photo_2026-12-22_03-32-47_11zon-scaled.jpg",
+   "image_query": "SpaceX Starship launch",
+   "release": "2026-12-22T18:27:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Popular Science",
+   "title": "Трехногий полярный медведь успешно выживает в дикой природе Канады",
+   "summary": [
+    "Восьмилетняя самка белого медведя по кличке Трипод лишилась лапы из-за арктического льда",
+    "Животное адаптировалось к условиям дикой природы и успешно добывает пищу"
+   ],
+   "url": "https://www.popsci.com/environment/three-legged-polar-bear-tripod-canada/",
+   "importance": 8,
+   "time": "23:10",
+   "ts": "2026-12-22T16:10:00+00:00",
+   "image": "https://www.popsci.com/wp-content/uploads/2026/12/tripod-polar-bear-lead.png?quality=85",
+   "image_query": "polar bear in arctic",
+   "release": "2026-12-22T18:39:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Phys.org",
+   "title": "Флуоресцентный краситель превратил клетки рыб в биосовместимые лазеры",
+   "summary": [
+    "Ученые провели эксперимент с клетками аквариумных рыбок неон-тетр",
+    "Использование специального красителя позволило трансформировать биологические клетки в излучатели света"
+   ],
+   "url": "https://phys.org/news/2026-12-fluorescent-dye-fish-cells-biocompatible.html",
+   "importance": 8,
+   "time": "23:00",
+   "ts": "2026-12-22T16:00:08+00:00",
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/scientists-turned-fish.jpg",
+   "image_query": "neon tetra fish",
+   "release": "2026-12-22T18:51:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "N+1",
+   "title": "В костях возрастом 300 тысяч лет из Германии сохранилась древняя ДНК",
+   "summary": [
+    "Палеогенетики секвенировали митохондриальную ДНК четырех видов ископаемых млекопитающих",
+    "Останки были обнаружены в известном местонахождении Шёнинген"
+   ],
+   "url": "https://nplus1.ru/news/2026/12/22/middle-pleistocene-mammalian-dna",
+   "importance": 8,
+   "time": "23:00",
+   "ts": "2026-12-22T16:00:00+00:00",
+   "image": "https://minio.nplus1.ru/app-images/media-revisions/1167169/6acd4451-3fe1-449b-82a9-b42328ff722d/6b29554a87bcb_cover-share.png",
+   "image_query": "ancient bones archaeology",
+   "release": "2026-12-22T19:03:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Live Science",
+   "title": "Физики перевели самый тяжелый объект в истории в околоквантовое состояние",
+   "summary": [
+    "Исследователи отследили движения крошечного зеркала быстрее, чем размывались его вибрации",
+    "Колебания объекта удалось приблизить к фундаментальному квантовому лимиту"
+   ],
+   "url": "https://www.livescience.com/physics-mathematics/quantum-physics/in-record-breaking-experiment-physicists-put-the-heaviest-object-yet-into-a-near-quantum-state",
+   "importance": 9,
+   "time": "21:00",
+   "ts": "2026-12-22T14:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/F8djEnTuV4QUNGK3FkinC5-1920-80.jpg",
+   "image_query": "quantum physics laboratory",
+   "release": "2026-12-22T19:15:21.227727+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ScienceDaily",
+   "title": "Лунные камни миссии «Аполлон-17» раскрыли уникальную серную подпись",
+   "summary": [
+    "Ученые проанализировали образцы, запечатанные с 1972 года",
+    "Обнаруженный химический состав серы отличается от любых земных аналогов"
+   ],
+   "url": "https://www.sciencedaily.com/releases/2026/12/261222065140.htm",
+   "importance": 9,
+   "time": "20:59",
+   "ts": "2026-12-22T13:59:40+00:00",
+   "image": "https://www.sciencedaily.com/images/1920/apollo-17-harrison-schmitt-on-moon.webp",
+   "image_query": "Apollo moon rocks",
+   "release": "2026-12-22T19:27:21.227727+00:00"
   }
  ]
 }
