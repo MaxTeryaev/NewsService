@@ -1210,7 +1210,7 @@ def render(days, month_title, month, fun, w, updated):
                   transition: opacity .8s ease; pointer-events: none; }}
   .card.fresh .unread {{ display: block; }}
   .card.fresh.read .unread {{ opacity: 0; }}
-  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #000;
+  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff;
                     animation: unreadPulse 2.8s ease-in-out infinite; }}
   @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
   @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
@@ -1231,21 +1231,14 @@ def render(days, month_title, month, fun, w, updated):
   .card > .photo {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
                    opacity: .1; z-index: 0; pointer-events: none; border-radius: inherit; }}
   .card::after {{
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .25;
     border-radius: inherit;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3 -1.5'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation: grain var(--gdur, .5s) steps(6) infinite;
-    animation-delay: calc(var(--seed, .5) * -1s);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }}
-  @keyframes grain {{
-    0%   {{ background-position: 0 0; }}
-    17%  {{ background-position: -22px 14px; }}
-    33%  {{ background-position: 37px -9px; }}
-    50%  {{ background-position: -11px 41px; }}
-    67%  {{ background-position: 52px 23px; }}
-    83%  {{ background-position: -30px -36px; }}
-    100% {{ background-position: 0 0; }}
-  }}
+  .card:nth-child(4n+1)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='1' stitchTiles='stitch' seed='1'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
+  .card:nth-child(4n+2)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='1' stitchTiles='stitch' seed='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
+  .card:nth-child(4n+3)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='1' stitchTiles='stitch' seed='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
+  .card:nth-child(4n+4)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='3.5' numOctaves='1' stitchTiles='stitch' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
   .more {{ position: relative; transition: opacity .25s ease; }}
   .more::after {{
     content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1.5px; background: currentColor;
@@ -1259,7 +1252,8 @@ def render(days, month_title, month, fun, w, updated):
          font-size: 16px; font-weight: 600; }}
   .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 96px 24px 0 0; }}
   .points {{ margin: 72px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
-  .points p {{ margin: 0 0 18px; }}
+  .points p {{ margin: 0 0 18px; position: relative; padding-left: 26px; }}
+  .points p::before {{ content: "•"; position: absolute; left: 6px; top: 0; }}
   .more {{ margin-top: auto; align-self: flex-end; color: #000; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
   .more span {{ font-weight: 300; }}
