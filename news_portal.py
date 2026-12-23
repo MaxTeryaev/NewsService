@@ -823,7 +823,7 @@ def within_pace(share=1.0):
     """Бюджет делится поровну на оставшиеся дни месяца, а внутри дня по часам (первые 3 часа доступны сразу).
     Так сайт не тратит всё в начале и не замирает в конце месяца."""
     if FREE_MODE:
-        return calls_today() < FREE_CALLS_PER_DAY
+        return calls_today() < FREE_CALLS_PER_DAY or or_available()
     now = datetime.datetime.now(TZ)
     month_total, day_total = spent_usd()
     next_month = (now.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
@@ -941,7 +941,7 @@ def openrouter_text(parts):
 
 
 def llm_text(parts, prefer="gemini", model_order=None):
-    """Текст ответа: сначала предпочтительный провайдер, при сбое — Gemini."""
+    """Текст ответа: сначала предпочтительный провайдер, при сбое или исчерпанном лимите — второй."""
     if prefer == "openrouter" and or_available():
         try:
             return openrouter_text(parts)
@@ -949,7 +949,15 @@ def llm_text(parts, prefer="gemini", model_order=None):
             print(f"  ! {e}; переходим на Gemini", file=sys.stderr)
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
-    res = call_gemini(body, model_order)
+    try:
+        if FREE_MODE and calls_today() >= FREE_CALLS_PER_DAY:
+            raise RuntimeError("дневной лимит запросов Gemini израсходован")
+        res = call_gemini(body, model_order)
+    except RuntimeError as e:
+        if prefer == "openrouter" or not or_available():
+            raise
+        print(f"  ! {e}; переходим на OpenRouter", file=sys.stderr)
+        return openrouter_text(parts)
     return res["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 
@@ -2824,9 +2832,18 @@ def main():
     for a in memes:
         if a["url"] in known_ts:  # мем уже был в накопителе: его время появления не меняем
             a["ts"], a["time"], a["site_ts"] = known_ts[a["url"]]["ts"], known_ts[a["url"]]["time"], known_ts[a["url"]].get("site_ts", "")
+    for a in memes:
+        if a["url"] not in known_ts:
+            stamp_site_time(a, now)
     fetched = {a["url"] for a in memes}
     memes += [a for a in stored if a.get("score") and a["url"] not in fetched and a["url"] not in disliked]
     memes = sorted(memes, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)[:MEMES_SHOW]
+    for a in memes:
+        a["site_ts"] = a.get("site_ts") or a["ts"]  # старые мемы не поднимаем наверх заново
+    # накопитель сохраняем и здесь: иначе следующая сборка сочтёт эти мемы новыми и сменит им время
+    kept = {a["url"] for a in memes}
+    MEMES_FILE.write_text(json.dumps((memes + [a for a in stored if a["url"] not in kept and a["url"] not in disliked])[:MEMES_KEEP],
+                                     ensure_ascii=False, indent=1), encoding="utf-8")
     # страница каждую минуту сверяет мемы с memes.html: он должен совпадать с тем, что вошло в сводку
     MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(memes)), encoding="utf-8")
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
