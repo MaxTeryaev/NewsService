@@ -877,11 +877,83 @@ def call_gemini(body, model_order=None):
     raise RuntimeError(f"Ошибка API Gemini после {GEMINI_ATTEMPTS} попыток: {last_error}")
 
 
-def gemini_json(prompt, model_order=None):
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}
+OR_MODELS = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-26b-a4b-it:free"]
+OR_DAILY_CAP = 45   # бесплатный лимит OpenRouter без покупки кредитов: 50 запросов в сутки, оставляем запас
+
+
+def or_calls_today():
+    """Запросы OpenRouter за сутки по всем сборкам (каждая пишет свой usage_*.json)."""
+    day = datetime.datetime.now(TZ).strftime("%Y-%m-%d")
+    total = 0
+    for path in ROOT.glob("usage_*.json"):
+        total += json.loads(path.read_text(encoding="utf-8")).get("or_calls", {}).get(day, 0)
+    return total
+
+
+def or_record():
+    day = datetime.datetime.now(TZ).strftime("%Y-%m-%d")
+    path = usage_path()
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    counts = data.setdefault("or_calls", {})
+    counts[day] = counts.get(day, 0) + 1
+    path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+
+
+def or_available():
+    return bool(os.environ.get("OPENROUTER_API_KEY", "").strip()) and or_calls_today() < OR_DAILY_CAP
+
+
+def to_openai_parts(parts):
+    out = []
+    for part in parts:
+        if "text" in part:
+            out.append({"type": "text", "text": part["text"]})
+        else:
+            d = part["inline_data"]
+            out.append({"type": "image_url", "image_url": {"url": f"data:{d['mime_type']};base64,{d['data']}"}})
+    return out
+
+
+def openrouter_text(parts):
+    """Ответ бесплатной модели OpenRouter. Перебираем запасные модели; при 429/404/5xx переходим к следующей."""
+    key = os.environ["OPENROUTER_API_KEY"].strip()
+    messages = [{"role": "user", "content": to_openai_parts(parts)}]
+    for model in OR_MODELS:
+        try:
+            resp = requests.post("https://openrouter.ai/api/v1/chat/completions",
+                                 headers={"Authorization": f"Bearer {key}"},
+                                 json={"model": model, "messages": messages, "temperature": 0.2}, timeout=180)
+        except requests.RequestException as e:
+            print(f"  ! OpenRouter {model}: {e}", file=sys.stderr)
+            continue
+        or_record()
+        if resp.status_code == 200:
+            try:
+                return resp.json()["choices"][0]["message"]["content"]
+            except (KeyError, IndexError, TypeError, ValueError) as e:
+                print(f"  ! OpenRouter {model}: неожиданный ответ: {e}", file=sys.stderr)
+                continue
+        print(f"  ! OpenRouter {model}: {resp.status_code} {resp.text[:150]}", file=sys.stderr)
+        if resp.status_code not in (400, 404, 408, 429, 500, 502, 503):
+            break
+    raise RuntimeError("бесплатные модели OpenRouter недоступны")
+
+
+def llm_text(parts, prefer="gemini", model_order=None):
+    """Текст ответа: сначала предпочтительный провайдер, при сбое — Gemini."""
+    if prefer == "openrouter" and or_available():
+        try:
+            return openrouter_text(parts)
+        except RuntimeError as e:
+            print(f"  ! {e}; переходим на Gemini", file=sys.stderr)
+    body = {"contents": [{"parts": parts}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
     res = call_gemini(body, model_order)
-    text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+    return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+
+def gemini_json(prompt, model_order=None, prefer="gemini"):
+    text = llm_text([{"text": prompt}], prefer=prefer, model_order=model_order).strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0]
     data = json.loads(text)
@@ -1070,7 +1142,8 @@ def ask_by_category(candidates, published=None, limits=None):
             continue
         try:
             rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
-                              limits=limits, prefix=f"c{i}_")
+                              limits=limits, prefix=f"c{i}_",
+                              prefer="openrouter" if all(CATEGORIES[c].get("tab") for c in part) else "gemini")
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             errors.append(e)
             print(f"  ! {', '.join(part)}: {e}", file=sys.stderr)
@@ -1084,7 +1157,7 @@ def ask_by_category(candidates, published=None, limits=None):
     return result, answered
 
 
-def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
+def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", prefer="gemini"):
     """Каждому кандидату даём короткий номер: длинные ссылки Google News модель переписывает с ошибками."""
     limits = limits or {}
     n = 0
@@ -1130,7 +1203,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
 {RELIABILITY}
 
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
-    result = as_list(gemini_json(prompt))
+    result = as_list(gemini_json(prompt, prefer=prefer))
     if not result and not FREE_MODE and sum(len(v) for v in candidates.values()) >= 5:
         print("  ! ответ Gemini без записей; повторяю на более сильной модели " + GEMINI_MODELS[-1], file=sys.stderr)
         try:
@@ -1376,10 +1449,8 @@ def rate_memes_batch(posts, scores, hint=""):
         if not sent:
             continue
         try:
-            res = call_gemini({"contents": [{"parts": parts}],
-                               "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}},
-                              model_order=GEMINI_MODELS)
-            for row in as_list(json.loads(res["candidates"][0]["content"]["parts"][0]["text"])):
+            text = llm_text(parts, prefer="openrouter", model_order=GEMINI_MODELS)
+            for row in as_list(json.loads(text)):
                 i = int(row["n"]) - 1
                 if 0 <= i < len(sent):
                     scores[sent[i]["link"]] = {"score": int(row["score"]), "about": str(row.get("about", ""))[:120],
