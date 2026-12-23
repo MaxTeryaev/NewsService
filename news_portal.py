@@ -1615,13 +1615,13 @@ def render(days, month_title, month, fun, w, updated):
   .more-wrap {{ margin-top: auto; align-self: flex-end; }}
   .more-wrap .more {{ margin-top: 0; }}
   #dpop {{ position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 24px 28px;
-          border-radius: 28px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .6);
+          border-radius: 28px; background: rgba(0, 0, 0, .8); border: 1px solid rgba(255, 255, 255, .12);
           backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1);
-          color: #000; font-size: 16px; line-height: 1.45; font-weight: 400; pointer-events: none;
+          color: #fff; font-size: 16px; line-height: 1.45; font-weight: 400; pointer-events: none;
           max-height: 70vh; overflow: hidden; }}
   #dpop.on {{ display: block; }}
   #dpop b {{ display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-            color: #5A5A5A; margin-bottom: 10px; }}
+            color: #B5B5B5; margin-bottom: 10px; }}
   #dpop p {{ margin: 0; }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }}
@@ -1862,30 +1862,39 @@ def render(days, month_title, month, fun, w, updated):
 
   // Прочитанной считается карточка, центр которой стоит в средней полосе экрана (30–70% ширины),
   // и которая держится там 2,5 секунды. Карточки справа, которые просто попали в окно, не засчитываются.
-  function inReadBand(card) {{
-    const r = card.getBoundingClientRect();
-    const cx = (r.left + r.right) / 2;
-    return cx > window.innerWidth * 0.3 && cx < window.innerWidth * 0.7 && r.top >= 0 && r.bottom <= window.innerHeight;
+  // В каждом ряду считается только первая полностью видимая непрочитанная карточка слева:
+  // её и читают первой. Карточки справа, которые просто попали в окно, не засчитываются.
+  function readTarget(row) {{
+    const rr = row.getBoundingClientRect();
+    const visible = [...row.querySelectorAll('.card:not(.pending)')].filter(c => {{
+      const r = c.getBoundingClientRect();
+      return !seen.has(c.dataset.url) && r.left >= rr.left - 4 && r.right <= rr.right + 4
+        && r.top >= 0 && r.bottom <= window.innerHeight;
+    }});
+    visible.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    return visible[0] || null;
   }}
   function scanRead() {{
-    document.querySelectorAll('section.today .card, section.fun .card').forEach(card => {{
-      const url = card.dataset.url;
-      if (seen.has(url) || card.classList.contains('pending')) return;
-      if (inReadBand(card)) {{
-        if (!dwell.has(url)) dwell.set(url, setTimeout(() => {{
+    document.querySelectorAll('.row').forEach(row => {{
+      const target = readTarget(row);
+      row.querySelectorAll('.card').forEach(card => {{
+        const url = card.dataset.url;
+        if (card === target) {{
+          if (!dwell.has(url)) dwell.set(url, setTimeout(() => {{
+            dwell.delete(url);
+            if (readTarget(row) !== card) return;
+            seen.add(url);
+            saveSeen();
+            document.querySelectorAll('.card').forEach(c => {{
+              if (c.dataset.url === url) c.classList.add('read');
+            }});
+            updateBadges();
+          }}, 2500));
+        }} else if (dwell.has(url)) {{
+          clearTimeout(dwell.get(url));
           dwell.delete(url);
-          if (!inReadBand(card)) return;
-          seen.add(url);
-          saveSeen();
-          document.querySelectorAll('.card').forEach(c => {{
-            if (c.dataset.url === url) c.classList.add('read');
-          }});
-          updateBadges();
-        }}, 2500));
-      }} else if (dwell.has(url)) {{
-        clearTimeout(dwell.get(url));
-        dwell.delete(url);
-      }}
+        }}
+      }});
     }});
   }}
 
