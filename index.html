@@ -126,15 +126,14 @@
   .more span { font-weight: 300; }
   .more-wrap { margin-top: auto; align-self: flex-end; }
   .more-wrap .more { margin-top: 0; }
-  #dpop { position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 24px 28px;
-          border-radius: 28px; background: rgba(0, 0, 0, .8); border: 1px solid rgba(255, 255, 255, .12);
-          backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1);
-          color: #fff; font-size: 16px; line-height: 1.45; font-weight: 400; pointer-events: none;
-          max-height: 70vh; overflow: hidden; }
+  #dpop { position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 26px 30px;
+          border-radius: 28px; background: #000; color: #fff; font-size: 17px; line-height: 1.6; font-weight: 400;
+          pointer-events: none; max-height: 70vh; overflow: hidden; }
   #dpop.on { display: block; }
   #dpop b { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-            color: #B5B5B5; margin-bottom: 10px; }
-  #dpop p { margin: 0; }
+            color: #A8A8A8; margin-bottom: 12px; }
+  #dpop p { margin: 0 0 14px; }
+  #dpop p:last-child { margin-bottom: 0; }
   .empty { color: #999; font-size: 18px; }
   .nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
   .arr { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -195,14 +194,34 @@
   </div>
   <header class="brand">
     <a class="logo" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIzOCAzMiA0ODQgOTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xOTQuNjk2IDYyLjUwOTFDMTk0LjI3MyA1OC4xODcxIDE5Mi43MDUgNTQuOTY2OCAxODkuOTkzIDUyLjg0ODJDMTg3LjI4MSA1MC43Mjk2IDE4My4yNTYgNDkuNjcwMiAxNzcuOTE3IDQ5LjY3MDJDMTcyLjkxNyA0OS42NzAyIDE2OS4xNDYgNTAuNTE3NyAxNjYuNjAzIDUyLjIxMjZDMTY0LjA2MSA1My45MDc1IDE2Mi43OSA1Ni4zNjUxIDE2Mi43OSA1OS41ODU0QzE2Mi43OSA2Mi4yOTcyIDE2My43NjQgNjQuNDU4MiAxNjUuNzE0IDY2LjA2ODRDMTY3Ljc0NyA2Ny42Nzg1IDE3MS4xMzcgNjkuMDc2OCAxNzUuODgzIDcwLjI2MzNDMTgwLjcxMyA3MS40NDk3IDE4NS4yOSA3Mi42MzYxIDE4OS42MTIgNzMuODIyNUMxOTQuMDE4IDc0LjkyNDIgMTk3Ljc5IDc2LjE5NTQgMjAwLjkyNSA3Ny42MzYxQzIwMi43ODkgNzguNDgzNSAyMDQuNTI3IDc5LjQ1ODEgMjA2LjEzNyA4MC41NTk4QzIwNy43NDcgODEuNjYxNCAyMDkuMTQ1IDgzLjAxNzQgMjEwLjMzMiA4NC42Mjc1QzIxMS41MTggODYuMjM3NyAyMTIuNDUgODguMTQ0NCAyMTMuMTI4IDkwLjM0NzhDMjEzLjgwNiA5Mi41NTEyIDIxNC4xNDUgOTUuMTM1OSAyMTQuMTQ1IDk4LjEwMTlDMjE0LjE0NSAxMDIuNzYzIDIxMy4yOTggMTA2Ljc4OCAyMTEuNjAzIDExMC4xNzhDMjA5Ljk5MyAxMTMuNDgzIDIwNy42NjIgMTE2LjIzNyAyMDQuNjExIDExOC40NDFDMjAxLjY0NSAxMjAuNjQ0IDE5OC4wODYgMTIyLjI1NCAxOTMuOTM0IDEyMy4yNzFDMTg5Ljg2NiAxMjQuMzczIDE4NS4zNzQgMTI0LjkyNCAxODAuNDU5IDEyNC45MjRDMTc1LjIwNSAxMjQuOTI0IDE3MC40MTcgMTI0LjMzIDE2Ni4wOTUgMTIzLjE0NEMxNjEuNzczIDEyMi4wNDIgMTU4LjA0NCAxMjAuMzA1IDE1NC45MDkgMTE3LjkzMkMxNTEuNzczIDExNS41NTkgMTQ5LjMxNSAxMTIuNjM2IDE0Ny41MzYgMTA5LjE2MUMxNDUuNzU2IDEwNS42MDIgMTQ0LjgyNCAxMDEuNDQ5IDE0NC43MzkgOTYuNzAzN0gxNjEuNzczQzE2MS45NDIgMTAxLjAyNiAxNjMuNjggMTA0LjQ1OCAxNjYuOTg1IDEwN0MxNzAuMzc1IDEwOS40NTggMTc0LjkwOCAxMTAuNjg3IDE4MC41ODYgMTEwLjY4N0MxODUuODQgMTEwLjY4NyAxODkuODY2IDEwOS42NyAxOTIuNjYyIDEwNy42MzZDMTk1LjU0NCAxMDUuNTE3IDE5Ni45ODQgMTAyLjU1MSAxOTYuOTg0IDk4LjczNzVDMTk2Ljk4NCA5Ny40NjY0IDE5Ni43NzMgOTYuMzIyMyAxOTYuMzQ5IDk1LjMwNTRDMTk2LjAxIDk0LjI4ODQgMTk1LjMzMiA5My4zNTYyIDE5NC4zMTUgOTIuNTA4OEMxOTMuMzgzIDkxLjU3NjYgMTkyLjA2OSA5MC43NzE1IDE5MC4zNzQgOTAuMDkzNkMxODguNjc5IDg5LjMzMDggMTg2LjUxOCA4OC42NTI5IDE4My44OTEgODguMDU5N0MxNzguNjM3IDg2Ljg3MzIgMTc0LjE4OCA4NS44NTYzIDE3MC41NDQgODUuMDA4OUMxNjYuOTg1IDg0LjA3NjcgMTYzLjcyMiA4Mi45MzI2IDE2MC43NTYgODEuNTc2N0MxNTYuMTggNzkuNTQyOCAxNTIuNjYzIDc2LjkxNTcgMTUwLjIwNSA3My42OTU0QzE0Ny44MzIgNzAuMzkwNCAxNDYuNjQ2IDY2LjA2ODQgMTQ2LjY0NiA2MC43Mjk1QzE0Ni42NDYgNTYuOTE1OSAxNDcuMjgyIDUzLjQ0MTQgMTQ4LjU1MyA1MC4zMDU4QzE0OS44MjQgNDcuMDg1NSAxNTEuNzMxIDQ0LjMzMTMgMTU0LjI3MyA0Mi4wNDMyQzE1Ni45IDM5Ljc1NTEgMTYwLjEyIDM3Ljk3NTUgMTYzLjkzNCAzNi43MDQzQzE2Ny44MzIgMzUuNDMzMSAxNzIuMzY2IDM0Ljc5NzUgMTc3LjUzNSAzNC43OTc1QzE4Mi44NzQgMzQuNzk3NSAxODcuNjIgMzUuNDc1NSAxOTEuNzczIDM2LjgzMTRDMTk1LjkyNSAzOC4xODczIDE5OS40IDQwLjA5NDEgMjAyLjE5NiA0Mi41NTE3QzIwNS4wNzggNDUuMDA5MyAyMDcuMjgxIDQ3LjkzMyAyMDguODA2IDUxLjMyMjhDMjEwLjQxNiA1NC43MTI2IDIxMS4zMDYgNTguNDQxMyAyMTEuNDc2IDYyLjUwOTFIMTk0LjY5NlpNMjE3LjUzNSAxMjJWMTA0LjgzOUgyMzUuMjA0VjEyMkgyMTcuNTM1Wk0yOTMuNzQ1IDEyMkwyNTcuNjQzIDY1LjMwNTdWMTIySDI0MS4yNDVWMzcuNTk0MUgyNTkuOTMxTDI5My40OSA5MS44NzMyVjM3LjU5NDFIMzEwLjAxNlYxMjJIMjkzLjc0NVpNMzU3LjkxNiA4NC42Mjc1QzM1Ny44MzEgODIuMzM5NCAzNTcuNDA3IDgwLjM0NzkgMzU2LjY0NSA3OC42NTNDMzU1Ljk2NyA3Ni44NzMzIDM1NS4wMzUgNzUuNDMyNyAzNTMuODQ4IDc0LjMzMUMzNTIuNjYyIDczLjE0NDYgMzUxLjMwNiA3Mi4yOTcxIDM0OS43OCA3MS43ODg3QzM0OC4yNTUgNzEuMTk1NCAzNDYuNjg3IDcwLjg5ODggMzQ1LjA3NyA3MC44OTg4QzM0MS43NzIgNzAuODk4OCAzMzguODkxIDcyLjEyNzYgMzM2LjQzMyA3NC41ODUyQzMzNC4wNiA3Ni45NTgxIDMzMi43MDQgODAuMzA1NSAzMzIuMzY1IDg0LjYyNzVIMzU3LjkxNlpNMzMxLjg1NyA5NS4wNTExQzMzMi4xMTEgOTkuNzk2OCAzMzMuNDY3IDEwMy41NjggMzM1LjkyNSAxMDYuMzY1QzMzOC40NjcgMTA5LjE2MSAzNDEuNzcyIDExMC41NTkgMzQ1Ljg0IDExMC41NTlDMzQ4LjU1MiAxMTAuNTU5IDM1MC45MjQgMTA5Ljk2NiAzNTIuOTU4IDEwOC43OEMzNTUuMDc3IDEwNy41MDkgMzU2LjQzMyAxMDUuNzcxIDM1Ny4wMjYgMTAzLjU2OEgzNzQuMDZDMzcyLjExMSAxMTAuMDA5IDM2OC43MjEgMTE0Ljk2NiAzNjMuODkgMTE4LjQ0MUMzNTkuMDYgMTIxLjkxNSAzNTMuMjk3IDEyMy42NTMgMzQ2LjYwMyAxMjMuNjUzQzMyNS43NTUgMTIzLjY1MyAzMTUuMzMyIDExMi4yOTcgMzE1LjMzMiA4OS41ODUxQzMxNS4zMzIgODQuNzU0NiAzMTYuMDEgODAuMzkwMyAzMTcuMzY2IDc2LjQ5MkMzMTguNzIxIDcyLjU5MzcgMzIwLjY3MSA2OS4yNDYzIDMyMy4yMTMgNjYuNDQ5N0MzMjUuODQgNjMuNjUzMSAzMjkuMDE4IDYxLjUzNDUgMzMyLjc0NyA2MC4wOTM5QzMzNi40NzUgNTguNTY4NSAzNDAuNzU1IDU3LjgwNTggMzQ1LjU4NiA1Ny44MDU4QzM1NS4yNDYgNTcuODA1OCAzNjIuNTM1IDYwLjg5ODkgMzY3LjQ1IDY3LjA4NTNDMzcyLjQ1IDczLjI3MTcgMzc0Ljk1IDgyLjU5MzYgMzc0Ljk1IDk1LjA1MTFIMzMxLjg1N1pNNDI3LjkyNiAxMjJMNDE4LjAxMSA4NS42NDQ0TDQwOC4wOTYgMTIySDM5MS4xODlMMzczLjM5MiA1OS40NTgzSDM5MC44MDhMNDAwLjk3NyA5OS42MjczTDQwOS42MjEgNTkuNDU4M0g0MjYuNEw0MzYuMTg4IDk5LjYyNzNMNDQ1LjcyMiA1OS40NTgzSDQ2Mi43NTZMNDQ0LjgzMiAxMjJINDI3LjkyNlpNNTAwLjcxNSA3OC4zOTg4QzUwMC4yOTIgNzUuMzQ3OSA0OTkuMTkgNzMuMjI5MyA0OTcuNDEgNzIuMDQyOUM0OTUuNjMxIDcwLjc3MTcgNDkyLjgzNCA3MC4xMzYxIDQ4OS4wMjEgNzAuMTM2MUM0ODUuODg1IDcwLjEzNjEgNDgzLjQ3IDcwLjU1OTkgNDgxLjc3NSA3MS40MDczQzQ4MC4wOCA3Mi4xNyA0NzkuMjMzIDczLjQ4MzYgNDc5LjIzMyA3NS4zNDc5QzQ3OS4yMzMgNzcuMjEyMyA0ODAuMDggNzguNjUzIDQ4MS43NzUgNzkuNjY5OUM0ODMuNDcgODAuNjAyMSA0ODYuMDEyIDgxLjUzNDMgNDg5LjQwMiA4Mi40NjY1QzQ5Mi45NjEgODMuNDgzNSA0OTYuMzUxIDg0LjQxNTYgNDk5LjU3MSA4NS4yNjMxQzUwMi43OTIgODYuMDI1OCA1MDUuNjMxIDg2Ljg3MzIgNTA4LjA4OCA4Ny44MDU0QzUxMS4zOTMgODkuMTYxNCA1MTMuOTM2IDkxLjAyNTcgNTE1LjcxNSA5My4zOTg2QzUxNy40OTUgOTUuNjg2NyA1MTguMzg1IDk4Ljg2NDYgNTE4LjM4NSAxMDIuOTMyQzUxOC4zODUgMTA5LjQ1OCA1MTYuMDU0IDExNC41NDIgNTExLjM5MyAxMTguMTg2QzUwNi44MTcgMTIxLjgzMSA1MDAuMDM3IDEyMy42NTMgNDkxLjA1NCAxMjMuNjUzQzQ4MS4zOTQgMTIzLjY1MyA0NzMuOTc4IDEyMS42MTkgNDY4LjgwOSAxMTcuNTUxQzQ2My43MjQgMTEzLjQ4MyA0NjEuMDk3IDEwOC4yNzEgNDYwLjkyOCAxMDEuOTE1SDQ3Ny45NjFDNDc3Ljk2MSAxMDQuODgyIDQ3OS4xMDUgMTA3LjE3IDQ4MS4zOTQgMTA4Ljc4QzQ4My42ODIgMTEwLjM5IDQ4Ni44NiAxMTEuMTk1IDQ5MC45MjcgMTExLjE5NUM0OTMuODkzIDExMS4xOTUgNDk2LjQ3OCAxMTAuNzI5IDQ5OC42ODEgMTA5Ljc5N0M1MDAuODg1IDEwOC43OCA1MDEuOTg3IDEwNy4wODUgNTAxLjk4NyAxMDQuNzEyQzUwMS45ODcgMTAyLjUwOSA1MDAuOTcgMTAwLjk0MSA0OTguOTM2IDEwMC4wMDlDNDk2Ljk4NyA5OS4wNzY1IDQ5NC42NTYgOTguMjcxNCA0OTEuOTQ0IDk3LjU5MzVDNDg2LjY5IDk2LjMyMjMgNDgyLjQ1MyA5NS4xNzgyIDQ3OS4yMzMgOTQuMTYxM0M0NzYuMDEyIDkzLjE0NDQgNDczLjMgOTEuOTE1NiA0NzEuMDk3IDkwLjQ3NDlDNDY4LjEzMSA4OC42MTA1IDQ2Ni4wNTUgODYuNDkxOSA0NjQuODY4IDg0LjExOUM0NjMuNzY3IDgxLjc0NjIgNDYzLjIxNiA3OS4xNjE1IDQ2My4yMTYgNzYuMzY0OUM0NjMuMjE2IDczLjczNzggNDYzLjY4MiA3MS4yODAyIDQ2NC42MTQgNjguOTkyMUM0NjUuNTQ2IDY2LjcwNCA0NjcuMDcyIDY0Ljc1NDggNDY5LjE5IDYzLjE0NDdDNDcxLjMwOSA2MS40NDk4IDQ3NC4wMjEgNjAuMTM2MiA0NzcuMzI2IDU5LjIwNEM0ODAuNzE2IDU4LjI3MTkgNDg0Ljc4MyA1Ny44MDU4IDQ4OS41MjkgNTcuODA1OEM0OTguNTk3IDU3LjgwNTggNTA1LjI0OSA1OS41NDMgNTA5LjQ4NiA2My4wMTc2QzUxMy44MDggNjYuNDkyMSA1MTYuMTgxIDcxLjYxOTIgNTE2LjYwNSA3OC4zOTg4SDUwMC43MTVaIiBmaWxsPSJibGFjayIvPgo8cmVjdCB4PSI0MCIgeT0iNDUuNzIyNyIgd2lkdGg9IjcxLjUzMTEiIGhlaWdodD0iNzEuNTMxMSIgcng9IjIyLjc1OTkiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik01OC43ODQ1IDg4LjcxNjVMNTYuMjU3OCA4Ni4wNTI2SDcxLjk0OTNDNzIuNTM0MyA4Ni4wNTI2IDczLjA5NTMgODYuMjg0OSA3My41MDkgODYuNjk4Nkw3NS43ODMxIDg4Ljk3MjdMODAuMTc2MyA4NC41Nzk0QzgwLjUwODYgODQuMjQ3MiA4MC4yNzMzIDgzLjY3OSA3OS44MDM0IDgzLjY3OUg2Mi4zNjE5TDc1Ljc4MzEgNzAuMjU3OEw3OS40ODYxIDczLjk2MDhDNzkuODk5OCA3NC4zNzQ1IDgwLjQ2MDggNzQuNjA2OSA4MS4wNDU4IDc0LjYwNjlIOTAuOTkwM0M5MS41NzUyIDc0LjYwNjkgOTIuMTM2MyA3NC44MzkzIDkyLjU0OTkgNzUuMjUyOUw5NS4yNzQ4IDc3Ljk3NzhINzkuNTQ0OUM3OC45NiA3Ny45Nzc4IDc4LjM5ODkgNzcuNzQ1NCA3Ny45ODUzIDc3LjMzMTdMNzUuNzgzMSA3NS4xMjk1TDcxLjM4OTggNzkuNTIyOEM3MS4wNTc1IDc5Ljg1NTEgNzEuMjkyOSA4MC40MjMyIDcxLjc2MjggODAuNDIzMkg4OS4yNjY2TDc1Ljc4MzEgOTMuOTA2OEw3MS45MjY2IDkwLjA1MDNDNzEuNTEzIDg5LjYzNjcgNzAuOTUxOSA4OS40MDQzIDcwLjM2NjkgODkuNDA0M0g2MC4zODQ5QzU5Ljc3OTcgODkuNDA0MyA1OS4yMDEgODkuMTU1NiA1OC43ODQ1IDg4LjcxNjVaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="S.News"></a>
-    <span class="updated">Обновлено: 23.12.2026 11:44 НСК</span>
+    <span class="updated">Обновлено: 23.12.2026 12:02 НСК</span>
   </header>
   <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект<span class="badge" hidden></span></button><button class="chip" data-cat="AI модели">AI модели <i>🏁</i><span class="badge" hidden></span></button><button class="chip" data-cat="Гаджеты">Гаджеты<span class="badge" hidden></span></button><button class="chip" data-cat="Новосибирск">Новосибирск<span class="badge" hidden></span></button><button class="chip" data-cat="Москва">Москва<span class="badge" hidden></span></button><button class="chip" data-cat="Бали">Бали<span class="badge" hidden></span></button><button class="chip" data-cat="Недвижимость">Недвижимость<span class="badge" hidden></span></button><button class="chip" data-cat="Афиша">Афиша<span class="badge" hidden></span></button><span class="chip-break"></span><button class="chip" data-cat="Авто">Авто<span class="badge" hidden></span></button><button class="chip" data-cat="Игры">Игры<span class="badge" hidden></span></button><button class="chip" data-cat="Кино">Кино<span class="badge" hidden></span></button><button class="chip" data-cat="Музыка">Музыка<span class="badge" hidden></span></button><button class="chip" data-cat="Ютуб">Ютуб<span class="badge" hidden></span></button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i><span class="badge" hidden></span></button></nav>
   
   <section class="day today">
     <div class="section-head"><h2>Сегодня</h2></div>
     <div class="row">
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" style="--i:0;--seed:0.8473;--gdur:0.5s">
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/health/2026/12/23/76851737/" style="--i:0;--seed:0.2351;--gdur:0.6s">
+        
+        <div class="top"><span class="when"><span class="time">11:50</span><span class="unread"><i></i></span></span><span class="src">НГС</span></div>
+        <h3>В Новосибирске успешно пересадили донорское сердце 66-летней пациентке</h3>
+        <div class="points"><p>Операцию провели в Новосибирске 66-летней жительнице Купинского района</p><p>Пациентка провела в больнице значительное время до вмешательства</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
+        <span class="more-wrap" data-digest="В Новосибирске провели сложную операцию по пересадке сердца 66-летней пациентке. Жительнице Купинского района пришлось провести много времени в медицинском учреждении под наблюдением врачей из-за тяжелого состояния. Проведенное вмешательство позволило спасти жизнь пациентке старшего возраста.">
+          <a class="more" href="https://ngs.ru/text/health/2026/12/23/76851737/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Искусственный интеллект" data-url="https://habr.com/ru/articles/1123920/?utm_campaign=1123920&amp;utm_source=habrahabr&amp;utm_medium=rss" style="--i:1;--seed:0.2693;--gdur:0.5s">
+        
+        <div class="top"><span class="when"><span class="time">11:49</span><span class="unread"><i></i></span></span><span class="src">Хабр</span></div>
+        <h3>Anthropic представила инструмент Claude 3D Builds для создания 3D-моделей</h3>
+        <div class="points"><p>Anthropic выпустила инструмент Claude 3D Builds для чата</p><p>Система генерирует 3D-модели по текстовому описанию, фото или эскизу</p><p>Инструмент проверяет конструкцию и готовит её к изготовлению</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
+        <span class="more-wrap" data-digest="Компания Anthropic объявила о выпуске нового инструмента Claude 3D Builds, предназначенного для создания и редактирования трехмерных моделей прямо в интерфейсе чата с языковой моделью. Система способна строить объекты на основе текстового описания, фотографий, эскизов или CAD-файлов. Кроме того, функционал включает проверку конструкции и подготовку модели к дальнейшему производству. Новинка расширяет возможности применения искусственного интеллекта в проектировании и дизайне.">
+          <a class="more" href="https://habr.com/ru/articles/1123920/?utm_campaign=1123920&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" style="--i:2;--seed:0.8473;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">07:00</span><span class="unread"><i></i></span></span><span class="src">Google News Игры EN</span></div>
         <h3>Capcom открыла предзаказы на Resident Evil Requiem и раскрыла подробности сюжетного режима</h3>
@@ -212,7 +231,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3N1WTMtRE1ta3MzaEpFWUpWVnpnaTB0OGwzaTVRVHpBdG04Tk1iMmZnYTUyNTNNb2xFUHFRdWFGVXdtXzdpcWpLenBRMGhNLVJfUXUtdFhsMUZJR2ZVekQxZVlTdjVXaEZRWmFOcWdVbG9EcjNkbjlPaVpWR3VrQVRuaHNGbC1vN0V6dEhQbVlZRUxIc1lwaUR6cjlGelRZQjg4ag?oc=5" style="--i:1;--seed:0.0465;--gdur:0.6s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3N1WTMtRE1ta3MzaEpFWUpWVnpnaTB0OGwzaTVRVHpBdG04Tk1iMmZnYTUyNTNNb2xFUHFRdWFGVXdtXzdpcWpLenBRMGhNLVJfUXUtdFhsMUZJR2ZVekQxZVlTdjVXaEZRWmFOcWdVbG9EcjNkbjlPaVpWR3VrQVRuaHNGbC1vN0V6dEhQbVlZRUxIc1lwaUR6cjlGelRZQjg4ag?oc=5" style="--i:3;--seed:0.0465;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">05:31</span><span class="unread"><i></i></span></span><span class="src">Блогеры: премии и анонсы</span></div>
         <h3>Автомобильный блогер Булкин заподозрил у себя коронавирус после посещения премии в Москве</h3>
@@ -222,7 +241,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3N1WTMtRE1ta3MzaEpFWUpWVnpnaTB0OGwzaTVRVHpBdG04Tk1iMmZnYTUyNTNNb2xFUHFRdWFGVXdtXzdpcWpLenBRMGhNLVJfUXUtdFhsMUZJR2ZVekQxZVlTdjVXaEZRWmFOcWdVbG9EcjNkbjlPaVpWR3VrQVRuaHNGbC1vN0V6dEhQbVlZRUxIc1lwaUR6cjlGelRZQjg4ag?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5" style="--i:2;--seed:0.6085;--gdur:0.4s">
+      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5" style="--i:4;--seed:0.6085;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">05:11</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
         <h3>Совокупный тираж видеоигр GTA V и Red Dead Redemption 2 превысил 150 миллионов копий</h3>
@@ -232,7 +251,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/" style="--i:3;--seed:0.2483;--gdur:0.5s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/" style="--i:5;--seed:0.2483;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">02:28</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>ИИ-агенты компании Anthropic уже выполняют около половины ее собственных научных исследований</h3>
@@ -242,7 +261,7 @@
           <a class="more" href="https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://habr.com/ru/articles/1123830/?utm_campaign=1123830&amp;utm_source=habrahabr&amp;utm_medium=rss" style="--i:4;--seed:0.9502;--gdur:0.4s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://habr.com/ru/articles/1123830/?utm_campaign=1123830&amp;utm_source=habrahabr&amp;utm_medium=rss" style="--i:6;--seed:0.9502;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">02:27</span><span class="unread"><i></i></span></span><span class="src">Хабр</span></div>
         <h3>На платформе skills.sh обнаружено более 8 тысяч вредоносных навыков для ИИ-агентов</h3>
@@ -252,7 +271,7 @@
           <a class="more" href="https://habr.com/ru/articles/1123830/?utm_campaign=1123830&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/" style="--i:5;--seed:0.028;--gdur:0.4s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/" style="--i:7;--seed:0.028;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">02:11</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>Новая модель GPT-6.2 Cyber от OpenAI смогла автономно взломать прошивку маршрутизатора</h3>
@@ -262,7 +281,7 @@
           <a class="more" href="https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxOQzd0cm9HNm1oZEhReDVIZEwtSnFRYTJPZ09sR042RXJadnoyWUJqeGFBNklLSk5vZ2VveFRjX0NnTjByNWVkcFRmUWd2WVNXcE82ZkxlYm94c190UGJPTURzbmY5dDBhaVNCeG5QaW5yY1dBWWctZ1ZMcnFxSkRSOW1Sc2xiQWszSml4YVl4cEJ4ZXFuSXUyTHFZdWJZRTl6dm5MbQ?oc=5" style="--i:6;--seed:0.689;--gdur:0.7s">
+      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxOQzd0cm9HNm1oZEhReDVIZEwtSnFRYTJPZ09sR042RXJadnoyWUJqeGFBNklLSk5vZ2VveFRjX0NnTjByNWVkcFRmUWd2WVNXcE82ZkxlYm94c190UGJPTURzbmY5dDBhaVNCeG5QaW5yY1dBWWctZ1ZMcnFxSkRSOW1Sc2xiQWszSml4YVl4cEJ4ZXFuSXUyTHFZdWJZRTl6dm5MbQ?oc=5" style="--i:8;--seed:0.689;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">00:10</span><span class="unread"><i></i></span></span><span class="src">Google News EN</span></div>
         <h3>Аэропорт Бали готовится принять 1,38 миллиона пассажиров в праздничный сезон</h3>
@@ -272,7 +291,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOQzd0cm9HNm1oZEhReDVIZEwtSnFRYTJPZ09sR042RXJadnoyWUJqeGFBNklLSk5vZ2VveFRjX0NnTjByNWVkcFRmUWd2WVNXcE82ZkxlYm94c190UGJPTURzbmY5dDBhaVNCeG5QaW5yY1dBWWctZ1ZMcnFxSkRSOW1Sc2xiQWszSml4YVl4cEJ4ZXFuSXUyTHFZdWJZRTl6dm5MbQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMitgFBVV95cUxOSG9jN2FiQl9oUnVsWS1rRDVZbGFkRGNNVzg3bGU1SWhPRjdVOW02eTYtblA1LU51V0s5SWt5dmwwMEl5d2dmc0FqTnBTYWRVMTB5SktwZHlDeVFENkN3R3RBSV9vMEFaLU9oYlkyMEhURGRTeVFQeFJldVdwM3A0YkhfTHYzNWVGSWFHMnlUbjBhMWNqRFU2OGRQclE4amV1QXk3RUZGMHBPWVJlZm1xc0pvR2RxUQ?oc=5" style="--i:7;--seed:0.0985;--gdur:0.6s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMitgFBVV95cUxOSG9jN2FiQl9oUnVsWS1rRDVZbGFkRGNNVzg3bGU1SWhPRjdVOW02eTYtblA1LU51V0s5SWt5dmwwMEl5d2dmc0FqTnBTYWRVMTB5SktwZHlDeVFENkN3R3RBSV9vMEFaLU9oYlkyMEhURGRTeVFQeFJldVdwM3A0YkhfTHYzNWVGSWFHMnlUbjBhMWNqRFU2OGRQclE4amV1QXk3RUZGMHBPWVJlZm1xc0pvR2RxUQ?oc=5" style="--i:9;--seed:0.0985;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">20:04</span><span class="unread"><i></i></span></span><span class="src">Блогеры: суды и скандалы</span></div>
         <h3>Арбитражный суд Санкт-Петербурга официально признал банкротом люкс-блогера Victoria Portfolio</h3>
@@ -282,7 +301,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOSG9jN2FiQl9oUnVsWS1rRDVZbGFkRGNNVzg3bGU1SWhPRjdVOW02eTYtblA1LU51V0s5SWt5dmwwMEl5d2dmc0FqTnBTYWRVMTB5SktwZHlDeVFENkN3R3RBSV9vMEFaLU9oYlkyMEhURGRTeVFQeFJldVdwM3A0YkhfTHYzNWVGSWFHMnlUbjBhMWNqRFU2OGRQclE4amV1QXk3RUZGMHBPWVJlZm1xc0pvR2RxUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157" style="--i:8;--seed:0.8459;--gdur:0.4s">
+      <article class="card" data-category="Игры" data-url="https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157" style="--i:10;--seed:0.8459;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">19:40</span><span class="unread"><i></i></span></span><span class="src">Kotaku</span></div>
         <h3>В работе сервиса Xbox Live произошел масштабный сбой</h3>
@@ -292,7 +311,7 @@
           <a class="more" href="https://kotaku.com/xbox-live-is-down-along-with-most-of-microsoft-services-360-2001012157" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxNOVlmWFhiOUFIQWdJM1pUWXR2TkpDbUdrNDZYbzNuT09icDVTdDVmcnpHZW44bVZzT0hvQWJyQ1lMRDFEY2pSbHVweTF1SWZiZzNGMVB1d2Q3cjRwejhkTkNic3FRM0Vzcl9UM1BhUGdqa3FtSkI0VHNRYVU5MW9iSGFIOF9uRmZsSTRaMkNPZFZvM0d2MzJ0S2p0eEhSNlRhMjBWTlZCX01TWF9vOXRob1YtQ1c?oc=5" style="--i:9;--seed:0.4083;--gdur:0.7s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxNOVlmWFhiOUFIQWdJM1pUWXR2TkpDbUdrNDZYbzNuT09icDVTdDVmcnpHZW44bVZzT0hvQWJyQ1lMRDFEY2pSbHVweTF1SWZiZzNGMVB1d2Q3cjRwejhkTkNic3FRM0Vzcl9UM1BhUGdqa3FtSkI0VHNRYVU5MW9iSGFIOF9uRmZsSTRaMkNPZFZvM0d2MzJ0S2p0eEhSNlRhMjBWTlZCX01TWF9vOXRob1YtQ1c?oc=5" style="--i:11;--seed:0.4083;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">16:15</span><span class="unread"><i></i></span></span><span class="src">Моргенштерн</span></div>
         <h3>На концерте Моргенштерна в Ереване зрители развернули флаги России и Украины</h3>
@@ -302,7 +321,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNOVlmWFhiOUFIQWdJM1pUWXR2TkpDbUdrNDZYbzNuT09icDVTdDVmcnpHZW44bVZzT0hvQWJyQ1lMRDFEY2pSbHVweTF1SWZiZzNGMVB1d2Q3cjRwejhkTkNic3FRM0Vzcl9UM1BhUGdqa3FtSkI0VHNRYVU5MW9iSGFIOF9uRmZsSTRaMkNPZFZvM0d2MzJ0S2p0eEhSNlRhMjBWTlZCX01TWF9vOXRob1YtQ1c?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5" style="--i:10;--seed:0.1761;--gdur:0.6s">
+      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5" style="--i:12;--seed:0.1761;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">16:11</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве открылась масштабная выставка к 80-летию отечественного хоккея</h3>
@@ -312,7 +331,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Новосибирск" data-url="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5oSXRSY08tejFrcFgtQVB1TjVTMzZwVEREOTE5Tm90OXdsZTk5akhhQUx5VzNySDk1NU11V3hXS2tGTjloTk8xWUpLdUkwekZzRlNFVFFRVW9Hdw?oc=5" style="--i:11;--seed:0.9322;--gdur:0.6s">
+      <article class="card" data-category="Новосибирск" data-url="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5oSXRSY08tejFrcFgtQVB1TjVTMzZwVEREOTE5Tm90OXdsZTk5akhhQUx5VzNySDk1NU11V3hXS2tGTjloTk8xWUpLdUkwekZzRlNFVFFRVW9Hdw?oc=5" style="--i:13;--seed:0.9322;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">14:55</span><span class="unread"><i></i></span></span><span class="src">Google News</span></div>
         <h3>Губернатор Новосибирской области прокомментировал перспективы строительства небоскреба</h3>
@@ -322,7 +341,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5oSXRSY08tejFrcFgtQVB1TjVTMzZwVEREOTE5Tm90OXdsZTk5akhhQUx5VzNySDk1NU11V3hXS2tGTjloTk8xWUpLdUkwekZzRlNFVFFRVW9Hdw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Новосибирск" data-url="https://news.google.com/rss/articles/CBMisgFBVV95cUxNM0I3RVlKVS1xZkw4S2NtY09tcXB5cktTTFB2RXlSc0d3UEFSbjNMSlh2MmQ4R1lROXNjd1JJY3lKaFZ5emJ0aUt2dkZmU3kyODQ5a0dlM2xHNFhqQjFYMjA4UWxiUkYxb2JxYi0wOVk2d0VEZk9BUVdsM3ZvaElYM2VERDI3dllSZndoYXBIeEsxWURRTXFvVFF4S004MGE1clQycnVyREl4TUEyUWNlTV93?oc=5" style="--i:12;--seed:0.8888;--gdur:0.7s">
+      <article class="card" data-category="Новосибирск" data-url="https://news.google.com/rss/articles/CBMisgFBVV95cUxNM0I3RVlKVS1xZkw4S2NtY09tcXB5cktTTFB2RXlSc0d3UEFSbjNMSlh2MmQ4R1lROXNjd1JJY3lKaFZ5emJ0aUt2dkZmU3kyODQ5a0dlM2xHNFhqQjFYMjA4UWxiUkYxb2JxYi0wOVk2d0VEZk9BUVdsM3ZvaElYM2VERDI3dllSZndoYXBIeEsxWURRTXFvVFF4S004MGE1clQycnVyREl4TUEyUWNlTV93?oc=5" style="--i:14;--seed:0.8888;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">13:58</span><span class="unread"><i></i></span></span><span class="src">Google News</span></div>
         <h3>Губернатор прокомментировал планы застройки территории возле «Универсама» в центре Новосибирска</h3>
@@ -1072,7 +1091,17 @@
   <section class="fun">
     <div class="section-head"><h2>Fun-facts</h2></div>
     <div class="row">
-      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/22/this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries" data-release="1798009747504" style="--i:0;--seed:0.5825;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/space/south-korea-12-gram-space-camera-earth-picture" data-release="1798010467504" style="--i:0;--seed:0.2411;--gdur:0.5s">
+        
+        <div class="top"><span class="when"><span class="time">14:21</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
+        <h3>Южная Корея создала миниатюрную космическую камеру для съемок Земли</h3>
+        <div class="points"><p>Компания LG Innotek разработала миниатюрную космическую камеру</p><p>Устройство размером 1.46 дюйма получило разрешение 5 мегапикселей</p><p>Камера успешно запечатлела первые изображения Земли с орбиты</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
+        <span class="more-wrap" data-digest="Компания LG Innotek вывела свои миниатюрные технологии на космический уровень, создав крошечную камеру размером всего 1,46 дюйма. Устройство оснащено 5-мегапиксельным сенсором и было установлено на борту аппарата в космосе. Камера успешно справилась с задачей и передала на Землю первые снимки нашей планеты из орбитального полета, демонстрируя потенциал компактной оптики.">
+          <a class="more" href="https://interestingengineering.com/space/south-korea-12-gram-space-camera-earth-picture" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/22/this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries" data-release="1798009747504" style="--i:1;--seed:0.5825;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">14:09</span><span class="unread"><i></i></span></span><span class="src">Yanko Design</span></div>
         <h3>Дизайнеры создали термосумку в стиле оригами, которая держит форму при укладке продуктов</h3>
@@ -1082,7 +1111,7 @@
           <a class="more" href="https://www.yankodesign.com/2026/12/22/this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=this-origami-inspired-cooler-bag-stands-open-while-you-pack-your-groceries" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/" data-release="1798009027504" style="--i:1;--seed:0.0251;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/" data-release="1798009027504" style="--i:2;--seed:0.0251;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">13:57</span><span class="unread"><i></i></span></span><span class="src">New Atlas</span></div>
         <h3>Создан вездеход-амфибия Monsterdog на гигантских шинах для преодоления болот</h3>
@@ -1092,7 +1121,7 @@
           <a class="more" href="https://newatlas.com/automotive/snowdog-monsterdog-amphibious-4x4-wetlands/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/animals/early-birds-lost-their-leg-feathers-but-evolution-kept-bringing-them-back/" data-release="1798008307504" style="--i:2;--seed:0.4846;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/animals/early-birds-lost-their-leg-feathers-but-evolution-kept-bringing-them-back/" data-release="1798008307504" style="--i:3;--seed:0.4846;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">13:45</span><span class="unread"><i></i></span></span><span class="src">Earth.com</span></div>
         <h3>Предки птиц теряли и снова обретали оперение на лапах около 29 раз за историю эволюции</h3>
@@ -1102,7 +1131,7 @@
           <a class="more" href="https://www.earth.com/animals/early-birds-lost-their-leg-feathers-but-evolution-kept-bringing-them-back/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/wealthy-dutch-people-loved-pointy-shoes-but-their-feet-paid-the-price-with-arthritis/" data-release="1798007587504" style="--i:3;--seed:0.7107;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/wealthy-dutch-people-loved-pointy-shoes-but-their-feet-paid-the-price-with-arthritis/" data-release="1798007587504" style="--i:4;--seed:0.7107;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">13:33</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>Мода средневековой знати на остроносую обувь приводила к тяжелым заболеваниям стоп</h3>
@@ -1112,7 +1141,7 @@
           <a class="more" href="https://www.zmescience.com/science/news-science/wealthy-dutch-people-loved-pointy-shoes-but-their-feet-paid-the-price-with-arthritis/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/" data-release="1798006867504" style="--i:4;--seed:0.8846;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/" data-release="1798006867504" style="--i:5;--seed:0.8846;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">13:21</span><span class="unread"><i></i></span></span><span class="src">Designboom</span></div>
         <h3>К 30-летию покемонов в Японии создали гигантские ковры ручной работы с Пикачу и Снорлаксом</h3>
@@ -1122,7 +1151,7 @@
           <a class="more" href="https://www.designboom.com/design/pikachu-snorlax-pokemon-rugs-miyoshi-30th-anniversary/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-crystals-chip-rhythm.html" data-release="1798006147504" style="--i:5;--seed:0.404;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-crystals-chip-rhythm.html" data-release="1798006147504" style="--i:6;--seed:0.404;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">13:09</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Физики впервые синхронизировали три кристалла времени на одном микрочипе</h3>
@@ -1132,7 +1161,7 @@
           <a class="more" href="https://phys.org/news/2026-12-crystals-chip-rhythm.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/animals/mollusks/we-cant-show-that-oh-were-gonna-show-that-ryan-reynolds-narrates-sea-slug-decapitation-in-upcoming-animal-oddballs-series" data-release="1798005427504" style="--i:6;--seed:0.8543;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/animals/mollusks/we-cant-show-that-oh-were-gonna-show-that-ryan-reynolds-narrates-sea-slug-decapitation-in-upcoming-animal-oddballs-series" data-release="1798005427504" style="--i:7;--seed:0.8543;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">12:57</span><span class="unread"><i></i></span></span><span class="src">Live Science</span></div>
         <h3>Морской слизень отбрасывает собственную голову и полностью регенерирует тело</h3>
@@ -1142,7 +1171,7 @@
           <a class="more" href="https://www.livescience.com/animals/mollusks/we-cant-show-that-oh-were-gonna-show-that-ryan-reynolds-narrates-sea-slug-decapitation-in-upcoming-animal-oddballs-series" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.upworthy.com/in-1963-the-beatles-gave-30000-fans-a-surprise-christmas-gift-it-was-never-sold-in-stores/" data-release="1798004707504" style="--i:7;--seed:0.83;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.upworthy.com/in-1963-the-beatles-gave-30000-fans-a-surprise-christmas-gift-it-was-never-sold-in-stores/" data-release="1798004707504" style="--i:8;--seed:0.83;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">12:45</span><span class="unread"><i></i></span></span><span class="src">Upworthy</span></div>
         <h3>В 1963 году группа The Beatles выпустила эксклюзивную пластинку в подарок фанатам</h3>
@@ -1152,7 +1181,7 @@
           <a class="more" href="https://www.upworthy.com/in-1963-the-beatles-gave-30000-fans-a-surprise-christmas-gift-it-was-never-sold-in-stores/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/ai-robotics/figure-ai-the-loop-400-humanoid-robots" data-release="1798003987504" style="--i:8;--seed:0.2064;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/ai-robotics/figure-ai-the-loop-400-humanoid-robots" data-release="1798003987504" style="--i:9;--seed:0.2064;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">12:33</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>Компания Figure AI собрала 400 гуманоидных роботов для совместного обучения бытовым делам</h3>
@@ -1162,7 +1191,7 @@
           <a class="more" href="https://interestingengineering.com/ai-robotics/figure-ai-the-loop-400-humanoid-robots" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/science/china-10621-laser-elements-world-first" data-release="1798003267504" style="--i:9;--seed:0.1232;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/science/china-10621-laser-elements-world-first" data-release="1798003267504" style="--i:10;--seed:0.1232;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">12:21</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>В Китае впервые в мире синхронизировали 10 621 лазерный элемент и усилили свет в 365 раз</h3>
@@ -1172,7 +1201,7 @@
           <a class="more" href="https://interestingengineering.com/science/china-10621-laser-elements-world-first" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html" data-release="1798002547504" style="--i:10;--seed:0.4836;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html" data-release="1798002547504" style="--i:11;--seed:0.4836;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">12:09</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Астрономы установили, что гигантские галактики растут резкими вспышками, подобно попкорну</h3>
@@ -1182,7 +1211,7 @@
           <a class="more" href="https://phys.org/news/2026-12-giant-galaxies-popcorn-radio-images.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/ecology/animals-ecology/this-tiny-worm-deletes-61-of-its-own-dna-before-it-even-hatches-but-why/" data-release="1798001827504" style="--i:11;--seed:0.9683;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/ecology/animals-ecology/this-tiny-worm-deletes-61-of-its-own-dna-before-it-even-hatches-but-why/" data-release="1798001827504" style="--i:12;--seed:0.9683;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">11:57</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>Микроскопический червь удаляет 61% собственного ДНК еще до появления на свет</h3>
@@ -1192,7 +1221,7 @@
           <a class="more" href="https://www.zmescience.com/ecology/animals-ecology/this-tiny-worm-deletes-61-of-its-own-dna-before-it-even-hatches-but-why/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.goodnewsnetwork.org/ancient-forests-swallowed-by-the-ocean-have-become-peat-reefs-teeming-with-marine-life/" data-release="1798001107504" style="--i:12;--seed:0.193;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.goodnewsnetwork.org/ancient-forests-swallowed-by-the-ocean-have-become-peat-reefs-teeming-with-marine-life/" data-release="1798001107504" style="--i:13;--seed:0.193;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">11:45</span><span class="unread"><i></i></span></span><span class="src">Good News Network</span></div>
         <h3>Древние затопленные леса у берегов Мозамбика превратились в населенные жизнью «торфяные рифы»</h3>
@@ -1202,7 +1231,7 @@
           <a class="more" href="https://www.goodnewsnetwork.org/ancient-forests-swallowed-by-the-ocean-have-become-peat-reefs-teeming-with-marine-life/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://naked-science.ru/article/cosmonautics/zemlyane-vpervye-smogli-vernut-vse" data-release="1798000387504" style="--i:13;--seed:0.4562;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://naked-science.ru/article/cosmonautics/zemlyane-vpervye-smogli-vernut-vse" data-release="1798000387504" style="--i:14;--seed:0.4562;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">11:33</span><span class="unread"><i></i></span></span><span class="src">Naked Science</span></div>
         <h3>SpaceX впервые вернула обе ступени Starship на стартовую площадку</h3>
@@ -1212,7 +1241,7 @@
           <a class="more" href="https://naked-science.ru/article/cosmonautics/zemlyane-vpervye-smogli-vernut-vse" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/on-this-day-in-space-december-22-2026" data-release="1797996063331" style="--i:14;--seed:0.2363;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/on-this-day-in-space-december-22-2026" data-release="1797996063331" style="--i:15;--seed:0.2363;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">10:21</span><span class="unread"><i></i></span></span><span class="src">Space.com</span></div>
         <h3>В этот день в 1966 году состоялся первый полет экспериментального летательного аппарата NASA HL-10</h3>
@@ -1222,7 +1251,7 @@
           <a class="more" href="https://www.space.com/space-exploration/on-this-day-in-space-december-22-2026" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://kottke.org/26/12/dj-shadow-performs-entroducing-with-the-bbc-symphony-orchestra" data-release="1797995343331" style="--i:15;--seed:0.283;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://kottke.org/26/12/dj-shadow-performs-entroducing-with-the-bbc-symphony-orchestra" data-release="1797995343331" style="--i:16;--seed:0.283;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">10:09</span><span class="unread"><i></i></span></span><span class="src">Kottke</span></div>
         <h3>Легендарный DJ Shadow исполнил свой культовый альбом «Entroducing...» совместно с оркестром BBC</h3>
@@ -1232,7 +1261,7 @@
           <a class="more" href="https://kottke.org/26/12/dj-shadow-performs-entroducing-with-the-bbc-symphony-orchestra" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/carol-of-the-bells-triple-neck-harp-guitar/" data-release="1797994623331" style="--i:16;--seed:0.0678;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/carol-of-the-bells-triple-neck-harp-guitar/" data-release="1797994623331" style="--i:17;--seed:0.0678;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">09:57</span><span class="unread"><i></i></span></span><span class="src">Laughing Squid</span></div>
         <h3>Музыкант виртуозно исполнил «Carol of the Bells» на 23-струнной гитаре-арфе посреди заснеженного поля</h3>
@@ -1242,7 +1271,7 @@
           <a class="more" href="https://laughingsquid.com/carol-of-the-bells-triple-neck-harp-guitar/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/environment/voyageurs-national-park-dark-sky-place-of-the-year-2026/" data-release="1797993903331" style="--i:17;--seed:0.4947;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/environment/voyageurs-national-park-dark-sky-place-of-the-year-2026/" data-release="1797993903331" style="--i:18;--seed:0.4947;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">09:45</span><span class="unread"><i></i></span></span><span class="src">Earth.com</span></div>
         <h3>Национальный парк Вояджерс признан лучшим местом на планете для наблюдения за звездным небом 2026 года</h3>
@@ -1252,7 +1281,7 @@
           <a class="more" href="https://www.earth.com/environment/voyageurs-national-park-dark-sky-place-of-the-year-2026/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/archaeologists-in-egypt-unearthed-a-3200-year-old-burial-shaft-and-three-sarcophagi-linked-to-the-royal-family-of-ramses-ii-180990106/" data-release="1797993183331" style="--i:18;--seed:0.121;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/archaeologists-in-egypt-unearthed-a-3200-year-old-burial-shaft-and-three-sarcophagi-linked-to-the-royal-family-of-ramses-ii-180990106/" data-release="1797993183331" style="--i:19;--seed:0.121;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">09:33</span><span class="unread"><i></i></span></span><span class="src">Smithsonian</span></div>
         <h3>Археологи обнаружили в Египте 3200-летнюю гробницу жены и сына Рамсеса II</h3>
@@ -1262,7 +1291,7 @@
           <a class="more" href="https://www.smithsonianmag.com/smart-news/archaeologists-in-egypt-unearthed-a-3200-year-old-burial-shaft-and-three-sarcophagi-linked-to-the-royal-family-of-ramses-ii-180990106/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-carboniferous-arthropods-arisen-lack.html" data-release="1797992463331" style="--i:19;--seed:0.0745;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-carboniferous-arthropods-arisen-lack.html" data-release="1797992463331" style="--i:20;--seed:0.0745;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">09:21</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Гигантские древние многоножки размером с крокодила возникли из-за отсутствия хищников</h3>
@@ -1272,7 +1301,7 @@
           <a class="more" href="https://phys.org/news/2026-12-giant-carboniferous-arthropods-arisen-lack.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.upworthy.com/male-bowerbirds-create-color-coded-bachelor-pads-using-human-trash-theyre-surprisingly-beautiful/" data-release="1797991743331" style="--i:20;--seed:0.1705;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.upworthy.com/male-bowerbirds-create-color-coded-bachelor-pads-using-human-trash-theyre-surprisingly-beautiful/" data-release="1797991743331" style="--i:21;--seed:0.1705;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">09:09</span><span class="unread"><i></i></span></span><span class="src">Upworthy</span></div>
         <h3>Птицы-шалашники научились строить стильные гнезда из цветного пластикового мусора</h3>
@@ -1282,7 +1311,7 @@
           <a class="more" href="https://www.upworthy.com/male-bowerbirds-create-color-coded-bachelor-pads-using-human-trash-theyre-surprisingly-beautiful/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://mymodernmet.com/kunstpalast-gym-fit-with-art/?adt_ei={{ subscriber.email_address }}" data-release="1797991023331" style="--i:21;--seed:0.1613;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://mymodernmet.com/kunstpalast-gym-fit-with-art/?adt_ei={{ subscriber.email_address }}" data-release="1797991023331" style="--i:22;--seed:0.1613;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">08:57</span><span class="unread"><i></i></span></span><span class="src">My Modern Met</span></div>
         <h3>Художественный музей в Дюссельдорфе установил спортивные тренажеры прямо в выставочных залах</h3>
@@ -1292,7 +1321,7 @@
           <a class="more" href="https://mymodernmet.com/kunstpalast-gym-fit-with-art/?adt_ei={{ subscriber.email_address }}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/materials/microwave-plasma-cement-production-process/" data-release="1797990303331" style="--i:22;--seed:0.4014;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/materials/microwave-plasma-cement-production-process/" data-release="1797990303331" style="--i:23;--seed:0.4014;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">08:45</span><span class="unread"><i></i></span></span><span class="src">New Atlas</span></div>
         <h3>Ученые научились делать ключевой компонент цемента за 20 секунд с помощью микроволн</h3>
@@ -1302,7 +1331,7 @@
           <a class="more" href="https://newatlas.com/materials/microwave-plasma-cement-production-process/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/scientists-invent-a-technique-that-pull-planet-warming-carbon-dioxide-out-of-the-air-and-repurposes-it-into-make-recyclable-plastic-180990099/" data-release="1797989583331" style="--i:23;--seed:0.1695;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/scientists-invent-a-technique-that-pull-planet-warming-carbon-dioxide-out-of-the-air-and-repurposes-it-into-make-recyclable-plastic-180990099/" data-release="1797989583331" style="--i:24;--seed:0.1695;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:33</span><span class="unread"><i></i></span></span><span class="src">Smithsonian</span></div>
         <h3>Химики создали вещество, превращающее углекислый газ из воздуха в перерабатываемый пластик</h3>
@@ -1312,7 +1341,7 @@
           <a class="more" href="https://www.smithsonianmag.com/smart-news/scientists-invent-a-technique-that-pull-planet-warming-carbon-dioxide-out-of-the-air-and-repurposes-it-into-make-recyclable-plastic-180990099/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-cat-purring-math.html" data-release="1797988863331" style="--i:24;--seed:0.5925;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-cat-purring-math.html" data-release="1797988863331" style="--i:25;--seed:0.5925;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:21</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Математики объяснили, почему кошки продолжают мурлыкать после того, как их перестают гладить</h3>
@@ -1322,7 +1351,7 @@
           <a class="more" href="https://phys.org/news/2026-12-cat-purring-math.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html" data-release="1797988143331" style="--i:25;--seed:0.5907;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html" data-release="1797988143331" style="--i:26;--seed:0.5907;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">08:09</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Ученые впервые официально подтвердили способность моллюсков наутилусов создавать жемчуг</h3>
@@ -1332,7 +1361,7 @@
           <a class="more" href="https://phys.org/news/2026-12-centuries-unverified-scientists-nautiluses-pearls.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/the-biggest-underground-construction-built-by-animals-termites-dug-200-million-mounds-in-brazil/" data-release="1797987423331" style="--i:26;--seed:0.733;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/the-biggest-underground-construction-built-by-animals-termites-dug-200-million-mounds-in-brazil/" data-release="1797987423331" style="--i:27;--seed:0.733;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">07:57</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>В Бразилии обнаружена древняя подземная сеть термитов размером с Великобританию</h3>
@@ -1342,7 +1371,7 @@
           <a class="more" href="https://www.zmescience.com/science/news-science/the-biggest-underground-construction-built-by-animals-termites-dug-200-million-mounds-in-brazil/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/22/bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black" data-release="1797970521227" style="--i:27;--seed:0.1074;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/22/bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black" data-release="1797970521227" style="--i:28;--seed:0.1074;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">03:15</span><span class="unread"><i></i></span></span><span class="src">Yanko Design</span></div>
         <h3>Выпустили особую камеру Instax Square в честь возвращения группы BTS</h3>
@@ -1352,7 +1381,7 @@
           <a class="more" href="https://www.yankodesign.com/2026/12/22/bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=bts-instax-square-2-camera-honors-all-seven-members-in-quiet-black" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026" data-release="1797969801227" style="--i:28;--seed:0.6929;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026" data-release="1797969801227" style="--i:29;--seed:0.6929;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">03:03</span><span class="unread"><i></i></span></span><span class="src">Space.com</span></div>
         <h3>Спутник NASA Terra сделал свой финальный снимок Земли перед отключением</h3>
@@ -1362,7 +1391,7 @@
           <a class="more" href="https://www.space.com/astronomy/earth/goodbye-terra-nasa-satellite-takes-final-look-at-earth-before-powering-off-forever-space-photo-of-the-day-for-dec-22-2026" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/talking-raven-fools-neighbors/" data-release="1797969081227" style="--i:29;--seed:0.3121;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/talking-raven-fools-neighbors/" data-release="1797969081227" style="--i:30;--seed:0.3121;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">02:51</span><span class="unread"><i></i></span></span><span class="src">Laughing Squid</span></div>
         <h3>В США живущий у людей ворон научился идеально имитировать голос хозяйки</h3>
@@ -1372,7 +1401,7 @@
           <a class="more" href="https://laughingsquid.com/talking-raven-fools-neighbors/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261218221246.htm" data-release="1797968361227" style="--i:30;--seed:0.2615;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261218221246.htm" data-release="1797968361227" style="--i:31;--seed:0.2615;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">02:39</span><span class="unread"><i></i></span></span><span class="src">ScienceDaily</span></div>
         <h3>Ученые создали живой компьютер на бактериях, мощность которого растет по мере их размножения</h3>
@@ -1382,7 +1411,7 @@
           <a class="more" href="https://www.sciencedaily.com/releases/2026/12/261218221246.htm" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261222065140.htm" data-release="1797967641227" style="--i:31;--seed:0.3461;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261222065140.htm" data-release="1797967641227" style="--i:32;--seed:0.3461;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">02:27</span><span class="unread"><i></i></span></span><span class="src">ScienceDaily</span></div>
         <h3>Лунные камни миссии «Аполлон-17» раскрыли уникальную серную подпись</h3>
@@ -1392,7 +1421,7 @@
           <a class="more" href="https://www.sciencedaily.com/releases/2026/12/261222065140.htm" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/physics-mathematics/quantum-physics/in-record-breaking-experiment-physicists-put-the-heaviest-object-yet-into-a-near-quantum-state" data-release="1797966921227" style="--i:32;--seed:0.3331;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/physics-mathematics/quantum-physics/in-record-breaking-experiment-physicists-put-the-heaviest-object-yet-into-a-near-quantum-state" data-release="1797966921227" style="--i:33;--seed:0.3331;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">02:15</span><span class="unread"><i></i></span></span><span class="src">Live Science</span></div>
         <h3>Физики перевели самый тяжелый объект в истории в околоквантовое состояние</h3>
@@ -1402,7 +1431,7 @@
           <a class="more" href="https://www.livescience.com/physics-mathematics/quantum-physics/in-record-breaking-experiment-physicists-put-the-heaviest-object-yet-into-a-near-quantum-state" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://nplus1.ru/news/2026/12/22/middle-pleistocene-mammalian-dna" data-release="1797966201227" style="--i:33;--seed:0.5102;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://nplus1.ru/news/2026/12/22/middle-pleistocene-mammalian-dna" data-release="1797966201227" style="--i:34;--seed:0.5102;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">02:03</span><span class="unread"><i></i></span></span><span class="src">N+1</span></div>
         <h3>В костях возрастом 300 тысяч лет из Германии сохранилась древняя ДНК</h3>
@@ -1412,7 +1441,7 @@
           <a class="more" href="https://nplus1.ru/news/2026/12/22/middle-pleistocene-mammalian-dna" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-fluorescent-dye-fish-cells-biocompatible.html" data-release="1797965481227" style="--i:34;--seed:0.6939;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-fluorescent-dye-fish-cells-biocompatible.html" data-release="1797965481227" style="--i:35;--seed:0.6939;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">01:51</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Флуоресцентный краситель превратил клетки рыб в биосовместимые лазеры</h3>
@@ -1422,7 +1451,7 @@
           <a class="more" href="https://phys.org/news/2026-12-fluorescent-dye-fish-cells-biocompatible.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.popsci.com/environment/three-legged-polar-bear-tripod-canada/" data-release="1797964761227" style="--i:35;--seed:0.7984;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.popsci.com/environment/three-legged-polar-bear-tripod-canada/" data-release="1797964761227" style="--i:36;--seed:0.7984;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">01:39</span><span class="unread"><i></i></span></span><span class="src">Popular Science</span></div>
         <h3>Трехногий полярный медведь успешно выживает в дикой природе Канады</h3>
@@ -1432,7 +1461,7 @@
           <a class="more" href="https://www.popsci.com/environment/three-legged-polar-bear-tripod-canada/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://naked-science.ru/article/cosmonautics/shestnadtsatyj-polet-starship" data-release="1797964041227" style="--i:36;--seed:0.2111;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://naked-science.ru/article/cosmonautics/shestnadtsatyj-polet-starship" data-release="1797964041227" style="--i:37;--seed:0.2111;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">01:27</span><span class="unread"><i></i></span></span><span class="src">Naked Science</span></div>
         <h3>Шестнадцатый полет Starship: первое возвращение всех ступеней ракеты</h3>
@@ -1442,7 +1471,7 @@
           <a class="more" href="https://naked-science.ru/article/cosmonautics/shestnadtsatyj-polet-starship" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261221061308.htm" data-release="1797963321227" style="--i:37;--seed:0.4608;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.sciencedaily.com/releases/2026/12/261221061308.htm" data-release="1797963321227" style="--i:38;--seed:0.4608;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">01:15</span><span class="unread"><i></i></span></span><span class="src">ScienceDaily</span></div>
         <h3>Ученые нашли в морских асцидиях соединения, улучшающие память и борющиеся со старением</h3>
@@ -1452,7 +1481,7 @@
           <a class="more" href="https://www.sciencedaily.com/releases/2026/12/261221061308.htm" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-nasa-flies-moon-spacecraft-decades.html" data-release="1797962601227" style="--i:38;--seed:0.9961;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-nasa-flies-moon-spacecraft-decades.html" data-release="1797962601227" style="--i:39;--seed:0.9961;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">01:03</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Лунный зонд NASA LRO сможет работать до 2040 года благодаря остаткам топлива</h3>
@@ -1462,7 +1491,7 @@
           <a class="more" href="https://phys.org/news/2026-12-nasa-flies-moon-spacecraft-decades.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://mymodernmet.com/refik-anadol-machine-memoirs-space/?adt_ei={{ subscriber.email_address }}" data-release="1797961881227" style="--i:39;--seed:0.9781;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://mymodernmet.com/refik-anadol-machine-memoirs-space/?adt_ei={{ subscriber.email_address }}" data-release="1797961881227" style="--i:40;--seed:0.9781;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">00:51</span><span class="unread"><i></i></span></span><span class="src">My Modern Met</span></div>
         <h3>Медиахудожник Рефик Анадол создал иммерсивное искусство из 60 лет космических архивов NASA</h3>
@@ -1472,7 +1501,7 @@
           <a class="more" href="https://mymodernmet.com/refik-anadol-machine-memoirs-space/?adt_ei={{ subscriber.email_address }}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/archaeology/are-these-the-worlds-oldest-known-poison-weapons" data-release="1797961161227" style="--i:40;--seed:0.6731;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/archaeology/are-these-the-worlds-oldest-known-poison-weapons" data-release="1797961161227" style="--i:41;--seed:0.6731;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">00:39</span><span class="unread"><i></i></span></span><span class="src">Live Science</span></div>
         <h3>Археологи обнаружили древнейшее в мире отравленное оружие возрастом 60 тысяч лет</h3>
@@ -1482,7 +1511,7 @@
           <a class="more" href="https://www.livescience.com/archaeology/are-these-the-worlds-oldest-known-poison-weapons" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html" data-release="1797960441227" style="--i:41;--seed:0.7422;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html" data-release="1797960441227" style="--i:42;--seed:0.7422;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">00:27</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>В Пиренеях нашли хвост динозавра со следами укусов древнего хищника</h3>
@@ -1492,7 +1521,7 @@
           <a class="more" href="https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.atlasobscura.com/places/lang-song-seminary" data-release="1797959721227" style="--i:42;--seed:0.4405;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.atlasobscura.com/places/lang-song-seminary" data-release="1797959721227" style="--i:43;--seed:0.4405;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">00:15</span><span class="unread"><i></i></span></span><span class="src">Atlas Obscura</span></div>
         <h3>В глуши Вьетнама среди рисовых полей сохранилась европейская готическая семинария</h3>
@@ -1502,7 +1531,7 @@
           <a class="more" href="https://www.atlasobscura.com/places/lang-song-seminary" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/scientists-made-wood-glow-in-the-dark-by-infecting-it-with-a-fungus/" data-release="1797959001227" style="--i:43;--seed:0.9654;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/scientists-made-wood-glow-in-the-dark-by-infecting-it-with-a-fungus/" data-release="1797959001227" style="--i:44;--seed:0.9654;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">00:03</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>Ученые научились заставлять древесину светиться в темноте с помощью грибка</h3>
@@ -1512,7 +1541,7 @@
           <a class="more" href="https://www.zmescience.com/science/news-science/scientists-made-wood-glow-in-the-dark-by-infecting-it-with-a-fungus/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/21/someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music" data-release="1797958281227" style="--i:44;--seed:0.895;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.yankodesign.com/2026/12/21/someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music" data-release="1797958281227" style="--i:45;--seed:0.895;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">23:51</span><span class="unread"><i></i></span></span><span class="src">Yanko Design</span></div>
         <h3>Энтузиаст воссоздал интерфейс культового плеера Winamp из деталей LEGO</h3>
@@ -1522,7 +1551,7 @@
           <a class="more" href="https://www.yankodesign.com/2026/12/21/someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=someone-built-winamp-out-of-lego-and-now-i-miss-owning-my-music" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/da-vinci-mona-lisa-advanced-imaging/" data-release="1797957561227" style="--i:45;--seed:0.5939;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://laughingsquid.com/da-vinci-mona-lisa-advanced-imaging/" data-release="1797957561227" style="--i:46;--seed:0.5939;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23:39</span><span class="unread"><i></i></span></span><span class="src">Laughing Squid</span></div>
         <h3>Рентген и инфракрасное сканирование раскрыли скрытые детали «Моны Лизы»</h3>
@@ -1532,7 +1561,7 @@
           <a class="more" href="https://laughingsquid.com/da-vinci-mona-lisa-advanced-imaging/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers" data-release="1797956841227" style="--i:46;--seed:0.966;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers" data-release="1797956841227" style="--i:47;--seed:0.966;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">23:27</span><span class="unread"><i></i></span></span><span class="src">Space.com</span></div>
         <h3>Астрономы открыли таинственную древнюю звезду</h3>
@@ -1542,7 +1571,7 @@
           <a class="more" href="https://www.space.com/astronomy/stars/this-newly-discovered-ancient-star-is-a-mysterious-christmas-present-for-astronomers" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/archaeology/babylonian-epic-lost-lines-marduk/" data-release="1797956121227" style="--i:47;--seed:0.1517;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/archaeology/babylonian-epic-lost-lines-marduk/" data-release="1797956121227" style="--i:48;--seed:0.1517;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23:15</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>Ученые восстановили 100 потерянных строк трехтысячелетнего эпоса</h3>
@@ -1552,7 +1581,7 @@
           <a class="more" href="https://www.zmescience.com/science/archaeology/babylonian-epic-lost-lines-marduk/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/science/zebra-stripes-inspired-a-new-way-to-make-fresh-water-with-sunlight/" data-release="1797955401227" style="--i:48;--seed:0.8248;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/science/zebra-stripes-inspired-a-new-way-to-make-fresh-water-with-sunlight/" data-release="1797955401227" style="--i:49;--seed:0.8248;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">23:03</span><span class="unread"><i></i></span></span><span class="src">Earth.com</span></div>
         <h3>Полоски зебры вдохновили ученых на новый метод опреснения воды с помощью солнечного света</h3>
@@ -1562,7 +1591,7 @@
           <a class="more" href="https://www.earth.com/science/zebra-stripes-inspired-a-new-way-to-make-fresh-water-with-sunlight/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/these-two-very-good-dogs-are-sniffing-out-pests-in-museum-collections-they-screened-more-than-25000-items-so-far-180990096/" data-release="1797954681227" style="--i:49;--seed:0.2703;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/these-two-very-good-dogs-are-sniffing-out-pests-in-museum-collections-they-screened-more-than-25000-items-so-far-180990096/" data-release="1797954681227" style="--i:50;--seed:0.2703;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">22:51</span><span class="unread"><i></i></span></span><span class="src">Smithsonian</span></div>
         <h3>Специально обученные собаки охраняют музейные экспонаты от вредителей</h3>
@@ -1572,7 +1601,7 @@
           <a class="more" href="https://www.smithsonianmag.com/smart-news/these-two-very-good-dogs-are-sniffing-out-pests-in-museum-collections-they-screened-more-than-25000-items-so-far-180990096/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-triceratops-skeleton-reveals-healthy.html" data-release="1797953961227" style="--i:50;--seed:0.3476;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-giant-triceratops-skeleton-reveals-healthy.html" data-release="1797953961227" style="--i:51;--seed:0.3476;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">22:39</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Гигантский скелет трицератопса показал, что взрослые особи были опасной добычей для тираннозавра</h3>
@@ -1582,7 +1611,7 @@
           <a class="more" href="https://phys.org/news/2026-12-giant-triceratops-skeleton-reveals-healthy.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/energy/2-2-volt-water-based-battery" data-release="1797953241227" style="--i:51;--seed:0.7608;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/energy/2-2-volt-water-based-battery" data-release="1797953241227" style="--i:52;--seed:0.7608;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">22:27</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>Создана стабильная водная батарея на 2,2 вольта</h3>
@@ -1592,7 +1621,7 @@
           <a class="more" href="https://interestingengineering.com/energy/2-2-volt-water-based-battery" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" data-release="1797952521227" style="--i:52;--seed:0.4081;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" data-release="1797952521227" style="--i:53;--seed:0.4081;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">22:15</span><span class="unread"><i></i></span></span><span class="src">NASA</span></div>
         <h3>NASA научила лунный зонд LRO летать десятилетиями на одном баке топлива</h3>
@@ -1602,7 +1631,7 @@
           <a class="more" href="https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/planet-earth/arctic/14-mile-long-siberian-snowman-stands-out-along-russian-coastline-earth-from-space" data-release="1797951801227" style="--i:53;--seed:0.6088;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/planet-earth/arctic/14-mile-long-siberian-snowman-stands-out-along-russian-coastline-earth-from-space" data-release="1797951801227" style="--i:54;--seed:0.6088;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">22:03</span><span class="unread"><i></i></span></span><span class="src">Live Science</span></div>
         <h3>На побережье Чукотки спутник зафиксировал замерзшие лагуны в форме 22-километрового снеговика</h3>
@@ -1612,7 +1641,7 @@
           <a class="more" href="https://www.livescience.com/planet-earth/arctic/14-mile-long-siberian-snowman-stands-out-along-russian-coastline-earth-from-space" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase" data-release="1797951081227" style="--i:54;--seed:0.2007;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase" data-release="1797951081227" style="--i:55;--seed:0.2007;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">21:51</span><span class="unread"><i></i></span></span><span class="src">Space.com</span></div>
         <h3>SpaceX попыталась вернуть верхнюю ступень в рамках шестнадцатого полета Starship</h3>
@@ -1622,7 +1651,7 @@
           <a class="more" href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/science/more-than-1000-pre-hispanic-artifacts-were-found-in-a-dumpster-and-teens-helped-send-them-back-to-mexico/" data-release="1797950361227" style="--i:55;--seed:0.5297;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/science/more-than-1000-pre-hispanic-artifacts-were-found-in-a-dumpster-and-teens-helped-send-them-back-to-mexico/" data-release="1797950361227" style="--i:56;--seed:0.5297;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">21:39</span><span class="unread"><i></i></span></span><span class="src">Earth.com</span></div>
         <h3>В США нашли в мусорном контейнере более тысячи доиспанских артефактов</h3>
@@ -1632,7 +1661,7 @@
           <a class="more" href="https://www.earth.com/science/more-than-1000-pre-hispanic-artifacts-were-found-in-a-dumpster-and-teens-helped-send-them-back-to-mexico/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/space/china-space-station-laser-cutting-orbit" data-release="1797949641227" style="--i:56;--seed:0.7923;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/space/china-space-station-laser-cutting-orbit" data-release="1797949641227" style="--i:57;--seed:0.7923;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">21:27</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>На китайской космической станции впервые испытали дистанционную лазерную резку</h3>
@@ -1642,7 +1671,7 @@
           <a class="more" href="https://interestingengineering.com/space/china-space-station-laser-cutting-orbit" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://nplus1.ru/news/2026/12/22/ring-with-clasped-hands" data-release="1797948921227" style="--i:57;--seed:0.9481;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://nplus1.ru/news/2026/12/22/ring-with-clasped-hands" data-release="1797948921227" style="--i:58;--seed:0.9481;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">21:15</span><span class="unread"><i></i></span></span><span class="src">N+1</span></div>
         <h3>В античном городе Гераклея Синтика обнаружено кольцо с символом рукопожатия</h3>
@@ -1652,7 +1681,7 @@
           <a class="more" href="https://nplus1.ru/news/2026/12/22/ring-with-clasped-hands" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.techinsider.ru/news/news-1752161-rostovskie-veterinary-zapatentovali-sposob-soschitat-sobachi-slezy/" data-release="1797948201227" style="--i:58;--seed:0.2171;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.techinsider.ru/news/news-1752161-rostovskie-veterinary-zapatentovali-sposob-soschitat-sobachi-slezy/" data-release="1797948201227" style="--i:59;--seed:0.2171;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">21:03</span><span class="unread"><i></i></span></span><span class="src">Популярная механика</span></div>
         <h3>Российские ветеринары запатентовали способ измерения слезной жидкости у собак</h3>
@@ -1662,7 +1691,7 @@
           <a class="more" href="https://www.techinsider.ru/news/news-1752161-rostovskie-veterinary-zapatentovali-sposob-soschitat-sobachi-slezy/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/earth-science/earths-dry-belts-may-be-more-than-3-billion-years-old/" data-release="1797947481227" style="--i:59;--seed:0.8686;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.earth.com/earth-science/earths-dry-belts-may-be-more-than-3-billion-years-old/" data-release="1797947481227" style="--i:60;--seed:0.8686;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">20:51</span><span class="unread"><i></i></span></span><span class="src">Earth.com</span></div>
         <h3>Исследование показало, что сухие пояса Земли существуют уже более 3 миллиардов лет</h3>
@@ -1672,7 +1701,7 @@
           <a class="more" href="https://www.earth.com/earth-science/earths-dry-belts-may-be-more-than-3-billion-years-old/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html" data-release="1797946761227" style="--i:60;--seed:0.5978;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html" data-release="1797946761227" style="--i:61;--seed:0.5978;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">20:39</span><span class="unread"><i></i></span></span><span class="src">Phys.org</span></div>
         <h3>Ученые впервые расшифровали индивидуальные ответы колбочек сетчатки на цвет</h3>
@@ -1682,7 +1711,7 @@
           <a class="more" href="https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/archaeology/romans/1-800-year-old-roman-dagger-found-in-portugal-was-the-same-type-used-to-kill-julius-caesar" data-release="1797946041227" style="--i:61;--seed:0.9443;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.livescience.com/archaeology/romans/1-800-year-old-roman-dagger-found-in-portugal-was-the-same-type-used-to-kill-julius-caesar" data-release="1797946041227" style="--i:62;--seed:0.9443;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">20:27</span><span class="unread"><i></i></span></span><span class="src">Live Science</span></div>
         <h3>В Португалии нашли редкий римский кинжал возрастом 1800 лет</h3>
@@ -1692,7 +1721,7 @@
           <a class="more" href="https://www.livescience.com/archaeology/romans/1-800-year-old-roman-dagger-found-in-portugal-was-the-same-type-used-to-kill-julius-caesar" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/energy/hydrogen-storage-alloy-retains-97-capacity" data-release="1797945321227" style="--i:62;--seed:0.8537;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/energy/hydrogen-storage-alloy-retains-97-capacity" data-release="1797945321227" style="--i:63;--seed:0.8537;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">20:15</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>Ученые создали сплав для хранения водорода, поглощающий топливо в 100 раз быстрее</h3>
@@ -1702,7 +1731,7 @@
           <a class="more" href="https://interestingengineering.com/energy/hydrogen-storage-alloy-retains-97-capacity" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/innovation/mit-sensor-magnetic-field-gps-backup" data-release="1797944601227" style="--i:63;--seed:0.0686;--gdur:0.5s">
+      <article class="card" data-category="Fun-facts" data-url="https://interestingengineering.com/innovation/mit-sensor-magnetic-field-gps-backup" data-release="1797944601227" style="--i:64;--seed:0.0686;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">20:03</span><span class="unread"><i></i></span></span><span class="src">Interesting Engineering</span></div>
         <h3>В США испытали квантовый датчик на алмазах для навигации без GPS</h3>
@@ -1712,7 +1741,7 @@
           <a class="more" href="https://interestingengineering.com/innovation/mit-sensor-magnetic-field-gps-backup" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.techinsider.ru/news/news-1752153-sudno-seashuttle-stalo-pervym-v-mire-morskim-konteinerovozom-na-vodorode/" data-release="1797943881227" style="--i:64;--seed:0.8463;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.techinsider.ru/news/news-1752153-sudno-seashuttle-stalo-pervym-v-mire-morskim-konteinerovozom-na-vodorode/" data-release="1797943881227" style="--i:65;--seed:0.8463;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">19:51</span><span class="unread"><i></i></span></span><span class="src">Популярная механика</span></div>
         <h3>В Европе спустили на воду первый в мире контейнеровоз на водородном топливе</h3>
@@ -1722,7 +1751,7 @@
           <a class="more" href="https://www.techinsider.ru/news/news-1752153-sudno-seashuttle-stalo-pervym-v-mire-morskim-konteinerovozom-na-vodorode/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/" data-release="1797943161227" style="--i:65;--seed:0.9784;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/" data-release="1797943161227" style="--i:66;--seed:0.9784;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">19:39</span><span class="unread"><i></i></span></span><span class="src">Dezeen</span></div>
         <h3>На Санторини старый томатный завод переоборудовали в винодельню</h3>
@@ -1732,7 +1761,7 @@
           <a class="more" href="https://www.dezeen.com/2026/12/22/kapsimalis-architects-santo-1911/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/technology/table-salt-greener-grid/" data-release="1797942441227" style="--i:66;--seed:0.5045;--gdur:0.7s">
+      <article class="card" data-category="Fun-facts" data-url="https://newatlas.com/technology/table-salt-greener-grid/" data-release="1797942441227" style="--i:67;--seed:0.5045;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">19:27</span><span class="unread"><i></i></span></span><span class="src">New Atlas</span></div>
         <h3>Ученые предложили использовать поваренную соль для создания экологичных батарей</h3>
@@ -1742,7 +1771,7 @@
           <a class="more" href="https://newatlas.com/technology/table-salt-greener-grid/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/" data-release="1797941721227" style="--i:67;--seed:0.4273;--gdur:0.6s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/" data-release="1797941721227" style="--i:68;--seed:0.4273;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">19:15</span><span class="unread"><i></i></span></span><span class="src">Designboom</span></div>
         <h3>Ressence представила часы Type 10 с циферблатом внутри масляной камеры</h3>
@@ -1752,7 +1781,7 @@
           <a class="more" href="https://www.designboom.com/design/ressence-type-10-watch-monochromatic-oil-chamber/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/this-fragile-3300-year-old-ostrich-feather-fan-was-crafted-for-tutankhamun-himself-to-hold-its-a-rare-look-at-the-pharaoh-everyday-life-180990095/" data-release="1797941001227" style="--i:68;--seed:0.7616;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/this-fragile-3300-year-old-ostrich-feather-fan-was-crafted-for-tutankhamun-himself-to-hold-its-a-rare-look-at-the-pharaoh-everyday-life-180990095/" data-release="1797941001227" style="--i:69;--seed:0.7616;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">19:03</span><span class="unread"><i></i></span></span><span class="src">Smithsonian</span></div>
         <h3>В Большом Египетском музее выставили отреставрированный опахало Тутанхамона</h3>
@@ -1762,7 +1791,7 @@
           <a class="more" href="https://www.smithsonianmag.com/smart-news/this-fragile-3300-year-old-ostrich-feather-fan-was-crafted-for-tutankhamun-himself-to-hold-its-a-rare-look-at-the-pharaoh-everyday-life-180990095/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/scientists-discover-a-new-land-mammal-in-the-us-for-the-first-time-in-88-years/" data-release="1797940281227" style="--i:69;--seed:0.8257;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.zmescience.com/science/news-science/scientists-discover-a-new-land-mammal-in-the-us-for-the-first-time-in-88-years/" data-release="1797940281227" style="--i:70;--seed:0.8257;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">18:51</span><span class="unread"><i></i></span></span><span class="src">ZME Science</span></div>
         <h3>В США впервые за 88 лет открыли новый вид наземного млекопитающего</h3>
@@ -1772,7 +1801,7 @@
           <a class="more" href="https://www.zmescience.com/science/news-science/scientists-discover-a-new-land-mammal-in-the-us-for-the-first-time-in-88-years/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites" style="--i:70;--seed:0.8374;--gdur:0.4s">
+      <article class="card" data-category="Fun-facts" data-url="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites" style="--i:71;--seed:0.8374;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">04:48</span><span class="unread"><i></i></span></span><span class="src">Space.com</span></div>
         <h3>NASA успешно запустило мегаракету Starship на седьмой испытательный полет</h3>
@@ -1780,26 +1809,6 @@
         <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
         <span class="more-wrap">
           <a class="more" href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-        </span>
-      </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/" style="--i:71;--seed:0.8502;--gdur:0.5s">
-        
-        <div class="top"><span class="when"><span class="time">03:11</span><span class="unread"><i></i></span></span><span class="src">Smithsonian</span></div>
-        <h3>В США 35-летний шимпанзе Роджер стал первой в истории особью своего вида с кардиостимулятором</h3>
-        <div class="points"><p>Альфа-самец перенес уникальную операцию после того, как у него диагностировали полную блокаду сердца.</p><p>Инновационное медицинское вмешательство позволило животному вернуться к активной жизни в заповеднике во Флориде.</p></div>
-        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
-        <span class="more-wrap">
-          <a class="more" href="https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-        </span>
-      </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.popsci.com/environment/komodo-dragons-hatch-zoo-miami/" style="--i:72;--seed:0.0988;--gdur:0.5s">
-        
-        <div class="top"><span class="when"><span class="time">23:07</span><span class="unread"><i></i></span></span><span class="src">Popular Science</span></div>
-        <h3>В зоопарке Майами вылупились 11 детенышей комодских варанов</h3>
-        <div class="points"><p>Рептилии относятся к самым крупным и тяжелым ящерицам на планете, их вес во взрослом возрасте превышает 150 фунтов.</p><p>новорожденные детеныши ядовиты и находятся под пристальным наблюдением специалистов.</p></div>
-        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
-        <span class="more-wrap">
-          <a class="more" href="https://www.popsci.com/environment/komodo-dragons-hatch-zoo-miami/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article></div>
     <div class="nav"><button class="arr" type="button" data-dir="-1" aria-label="Назад">←</button><button class="arr" type="button" data-dir="1" aria-label="Вперёд">→</button></div>
@@ -2057,10 +2066,17 @@
     dpopFor = w;
     const head = document.createElement('b');
     head.textContent = 'Кратко';
-    const body = document.createElement('p');
-    body.textContent = text;
-    dpop.replaceChildren(head, body);
-    const width = Math.min(560, window.innerWidth - 24);
+    // Абзацы по два предложения: длинный текст без разрывов читается тяжело
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    const paras = [];
+    for (let i = 0; i < sentences.length; i += 2) paras.push(sentences.slice(i, i + 2).join(' '));
+    const nodes = paras.map(t => {
+      const p = document.createElement('p');
+      p.textContent = t;
+      return p;
+    });
+    dpop.replaceChildren(head, ...nodes);
+    const width = Math.min(440, window.innerWidth - 24);
     dpop.style.width = width + 'px';
     dpop.classList.add('on');
     const r = w.getBoundingClientRect();
