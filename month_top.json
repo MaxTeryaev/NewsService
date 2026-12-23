@@ -1,36 +1,486 @@
 {
  "month": "2026-12",
- "built": "2026-12-23T11:33:07.504942+07:00",
- "urls": [
-  "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss",
-  "https://nikonrumors.com/2026/12/21/new-sg-image-af-18mm-f-2-2-pancake-lens-for-nikon-z-mount-now-available-for-135.aspx/",
-  "https://ngs.ru/text/transport/2026/12/22/76849092/",
-  "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWGpKV0t6S2tuUEdPRXN5V1NiQzBLYmdqV3l1N3ZaaG9XbjZlUnJnNVplOTdhMzZ6U0E2Y09SMU0yWlYwLTlROGFaWkxHVTJLeTRuMGNNMG83VFVRSGRCaW5hQlV2Q19MdHE5Y2RRMERSaUdIV3VNQzRXR2JRZWdPY3JidlNhY2hhcnVaYjRkWlEzbUhack1IVQ?oc=5",
-  "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1SNFg3TWdaOUVJa3J2NWZ2T3Utd09oWWpVYmdNVFQ4U1JkMXZrd0t0WUNKeDBpUFp1VVRWQVk5dm82Qno5aWxUZWdfNnc2c28xbU10MWRqWQ?oc=5",
-  "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBCN3JoUGxYZVZ1dDRnZUtnQ2dBMVU0eWt5NFpRcXR6UG5IbDkxUE1ZelJCakhNTzdTVXRXX0V3bm9IcTM5NEw3N0QzRHZSSGt5WU13?oc=5",
-  "https://news.google.com/rss/articles/CBMiTkFVX3lxTE94UEttMmdFdkwyaFZhMUl2SEZoQkt0RHZqSEZ1WTdVTURfOUdhemdKamdQRWxUdURMVlFsREtQS2EwM01IR1VDNWk3bFRpZw?oc=5",
-  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaS1CWl9WNUgtSDBIQlA0dm42TnVhTURYY0tWMTU3SThrNHJLWlJzSnJ1ZUt4OUgtUW9fN095ZDhxVGxRSUxNUHRYMHI5Uzg5WXhhUkMwdVpyaTBaMDRVZmQzWDlRaXhtR1dZamlTdUp5RXFwSmppR3VMWF82UEV0TXpsU2NBLTBST1RpODdINA?oc=5",
-  "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbGNva0FpVFBuSE1KYzRtbkVjM3RZZlFhVDl3N3hTN1EwMzdIenl3SmtURDdOYzhZLTlsczEwaXJxMEowZTM0TnBjSWJzYXdlWVVsVnVFMGdhb3hMVHFiX0Z1Y2NEOE1HYl85cXRvUXQzak1QOGpDM3RtREVENkpoUTJ1RVRUWWFzcWVGaUxaNHpUaUnSAZMBQVVfeXFMT2E5VWF0VUV0cUNvYkNqNnhvQUhrRnVNNnNqVXh0VzJKRGU1ZkJFam9FRVljUlZDemJkdmVoZWFTYVJxYURoUUlQVVlCaDRwLXdxTVpwLVNjTzc4cW5WZDlYRnlCb0VUeF9vMHlFbnhkRFg0NHotRllCamlHeVlVTVFTNzQwb1RFbWdVNVhnLWJQak5j?oc=5",
-  "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZC1aZ1JRQUU2WnZRMWJGRzVSM2c2Y3M5M0dySnlpODFGckxVeEcwX25VWHJHNFNzRWd2N0lOY21nVkdrWWF3UjZJdXJMbHpkaGlyTXUzR2lfZXI5bDlieDlfZndqMkZ1U2NIVFp2WGZ4Z3lpYzd1Wm9kWTNHNzZNYUdaRTdrNms?oc=5",
-  "https://www.cined.com/bytedance-seed-audio-1-5-video-referenced-sound-separate-tracks-six-minute-generations/",
-  "https://nsk.aif.ru/society/na-tretiy-etap-vostochnogo-obhoda-novosibirska-napravyat-19-mlrd-rubley",
-  "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVlBpT2ZTa29PaWhGUHg5WlRrdF9GUXNWa2kxQkliYWhUOHhPNnVGV2s0a1VxS2pmeHZ0TW90eExCNzAtdkl2dHZFdUlhUUZvQ21TQ1EwQTFGYWxfZEMtWFdvZm9MWE45UldjNF95bjd5SmFfZUx0REcwMG5hWm5Ub2xOMXJqZEo5WUhjVFI3UVZFZ1lGTUphV0hZQWUzZGdHYUtUdTVsRGlkNWthWHc4bERnY0pCbjJ1Y19kcVI1b29tdDcxcVZNUtIBzgFBVV95cUxPVFBoMmY2LWxWbW41S0V5RTQ3d0tuX25hVmxZNVREZU14ajYtc2xrc3I5Wk5IY284b0V2RDVJbmZzQ1k4SG5DcUlQMmREcFREWGtqeFdzczNDQ0EwcHgydENkWmtRaG9SVDQxc1A0WjBDSXlZeVFnYjJUR0Fhc0FGZk5FRXVVbU5lakEyZnh2T2JKemtpX1VxUVQtSFJ3LWk3NTFSY0NjeC1UVXZIT09jOGl2MnVxZFNiMFJqQUNyckJSUkZwWFd3VkxGTkhfZw?oc=5",
-  "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5",
-  "https://openai.com/index/voyager",
-  "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcGt0Q1NFYi0xeXVNTjdpY2VMWkRtcjZwZ0JtRnpvVHRha0hIaTVWbU44dUNUb3Fxd2JaY2hQWktmNVhiR1JvbnQwRTZIWVY1Tm45RGdsSDQxbExIZDJCWFV3LXNiOUVzV1JIT1lSc3VaZjBiZ0hwd0lNckQ5TUowaExELTRWY3N6VkZjOWpmRlNMZWVRdk1JQ2xNcFBPdURpem5zMGJRZ3ZfbjFFXzBUMmNxZUxfb2Q3R1NiM2l4dHFwLWphcjZEYVhYU0xYRUJ5OVZ5WDczN3BkQlp4Y1dLYV9EeU1aTVZGcVowaUl5MFB2eVE?oc=5",
-  "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQlBOU3lpLThjeW04TmJ3dG52M282ODZLYjBrQUR6dzBMVHhvWFlkcW9iemQydEhOZ2RPbmxDM3JBQTltX0VsSkdvbndITjdnR3l0MEgxMWEtc193czdkdW4wYnBMRDJjNzBhZUFRLUtwSHBZdTZ6Q2k4SnVZNVhaeHQ3eVBCQ1dZcF9pOFNWenZxVW5ZWEFCMm1WVjd6cmYt?oc=5",
-  "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5",
-  "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUzh6UWNuUDZ6bHZuTDg1NWJlWGNqeVROQzdMXzJveVNKVkI1Q0t6ai1rOUdzX3RBMi1RXzM5U2lJNzR0RERMVTRiTkVIeUVVRkthMWVKeWl6UHBieTdGQy1vbGp1R3BKVGw1SW9LV0hRTURaR2w3VmJIMkpZcjFhQzNMb1JwVGIyQkwyWE5oRnVHZmpXZm9WdjlBX0lKX3VRX285OVIxOWRSekVSUlFkYndoREpuZ3NvMnZnTUVnVWwtcjk0aXVZdXZzTFdnWE5iclYxWXdoMWFBVWZjZ3ZlQWh2LUU1M2lITUHSAe8BQVVfeXFMTmMxNmNaMkttYm1sRlVxRk5zNDcwV2hQN1lMUlh5VExnU0NNbmRpUFNheUdBd1lUanducFVrRHhaU2dySkdzajlfc19DR2ZJb3ZQajNwQjBUVG9EMi1qWVFCSUlIdVU1b1BjOGs3TU9BbzZqUmNuOFVxOC1uX2ZsYUh6Q0tZNHkxdjI5dUcwSG45UGdkZF9DbUJmT3NuTTFLRmNuX0p2dkppWlFDZjhuY0REdjNiY2EzanRrNEg5cjNGNEFIR1oybXZzZ29RM1dKd2VIOENMS19nWGlmNHNWMU5EMEw4bDlmbGVwZmZveWM?oc=5",
-  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5",
-  "https://news.google.com/rss/articles/CBMifkFVX3lxTE5tUHVCeVJXZ1FpMlM2S0NhajVBdTNBYVlBTE9ldW4xbWlOeWpGRTlETkxlUERZXzAtWnVMaUFfak93elZkY2lpaFdhWFFFcU82enVvb3Vka1pYS1BrRWJDck05YlZzOGh1bnBoaXUteXBZQy1MT3hXX3BhYU5ZQQ?oc=5",
-  "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
-  "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQ3hodTNFaXF4TTRzVXJsOVR4NXN4WGUzMHhMQ19WZm9MenRXMXBvdGJjelo2cU1SNnZ1djVfYk1mdU01SngxMk5hTEFpdlpLZ3R1Z3FPQmJuU0hUN1BWQ2hxX0Rka0xobElpZG5jejJZSUhSUkEtckhjZXhnZTQwc0dja1BYb19ZbEdBNGl1ZzV4RTNPcWRGTG9VZkZnQmRuMGVNQktXRTFGVDBFNFl6ZzRQMXlHODJGbkp2M29qOHNHYTMwcmJfZDREaw?oc=5",
-  "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
-  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObF9BX3FRZU0yV0t0cC14MGVVRlc1ei0xbXh0Uzk4Z2NHaGZfa3BRdnlOWXY1aDQzdlh5QnoxSW5mYXVpMjctRjlOTlR4VGNMTTVMaURoR3QzSGNZc1gxZnpiUXhSSDV3TVkxVk1PQ3l3WU9QdHZ5Y1ZGR19vdGwwUWVndEFIYWdYNEd2NU5Kb19GakMyM200cGt5TmJiTFY5ajBKMHJrWkEydw?oc=5",
-  "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
-  "https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/",
-  "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcU9QMDRxYmdqcU1vQlZVVHhOeTBpVzVPaXNOcWlCRDhscmNJUDhQTks2T0p5ajdESGpvTWltYVI4c21rRWVFTnl5TFhJekhWd0hEYml1VWhfdEh1THVnRWRkNlZ6SVo4NUk5ZzNhd2JmMmhHQXIyYkFZZ3ZVcEY5SWVqYmIzSnF0MTN6cFJB0gGWAUFVX3lxTE9XQmNKRUZ3OEEzb0NlUDFfVHFFSDVUNHpjVnYxb3d6S0xMaWx6RG9QLVNpVVBjazVTalQ0aXRsQm9JWU9BMUJ0SjkxYkJSeHIxTFN1eTl3d01wZWhNNUVHZHh3VHNhUE9wQVhwWUVTQi1JVU5LRFFhMklxUkxuTFQtM2F0MlRNVDhIcjJyajVuX2w5RzByQQ?oc=5",
-  "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWHVZN3ZDdTlOaEF0dHpWeFV5ZkwyU09WSVp2MDh6eUdhN0hQV19kTzFwN0p1QkptZVN4dEJzZHVLNTVZeUROd3FuY1VlcU1ma1ZnZEJUYkx1ZjF3Ui1mcUJJR3FvQ2poQUR3b2lJek52aUlJYlpNOE5HZTYxY0RrVkVvV3ZqZE5Sa3dDbHdtdVdyNHdIVEhiVmRPVm1naUVsOUU5cHBUdFdwSkY3dGRFRmNuMGwtX1RpVFp0djVRY3FwOXNiUG5JcGZoZw?oc=5",
-  "https://t.me/teleact54/78031"
- ]
+ "built": "2026-12-23T14:53:01.180886+07:00",
+ "items": {
+  "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
+   "category": "AI модели",
+   "source": "Хабр",
+   "title": "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 с упором на код и дизайн",
+   "summary": [
+    "Новые модели демонстрируют значительно улучшенные результаты в программировании и анализе данных.",
+    "Sonnet 5.6 стала моделью по умолчанию на бесплатном тарифе сервиса.",
+    "Компания внедрила ограничения на использование моделей для помощи в определенных научных исследованиях."
+   ],
+   "url": "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "21:58",
+   "day": "2026-12-21"
+  },
+  "https://nikonrumors.com/2026/12/21/new-sg-image-af-18mm-f-2-2-pancake-lens-for-nikon-z-mount-now-available-for-135.aspx/": {
+   "category": "Гаджеты",
+   "source": "Nikon Rumors",
+   "title": "В продажу поступил новый объектив SG-Image AF 18mm f/2.2 для байонета Nikon Z",
+   "summary": [
+    "Объектив с фиксированным фокусным расстоянием и автофокусом разработан для камер формата APS-C.",
+    "Стоимость новинки составляет 135 долларов.",
+    "Устройство уже доступно для заказа в специализированных магазинах и на торговых площадках."
+   ],
+   "url": "https://nikonrumors.com/2026/12/21/new-sg-image-af-18mm-f-2-2-pancake-lens-for-nikon-z-mount-now-available-for-135.aspx/",
+   "importance": 7,
+   "time": "01:28",
+   "ts": "2026-12-21T18:28:14+00:00",
+   "image": "https://nikonrumors.com/wp-content/uploads/2026/12/SG-image-AF-18mm-f2.2-pancake-lens-for-Nikon-Z-mount-4-170x170.jpeg",
+   "image_query": "Nikon Z lens",
+   "day": "2026-12-22"
+  },
+  "https://ngs.ru/text/transport/2026/12/22/76849092/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "Аэропорт Толмачёво впервые в истории перевёз 10 миллионов пассажиров",
+   "summary": [
+    "Новосибирский аэропорт установил исторический рекорд по пассажиропотоку.",
+    "За последние девять лет общий годовой показатель вырос вдвое."
+   ],
+   "url": "https://ngs.ru/text/transport/2026/12/22/76849092/",
+   "importance": 10,
+   "time": "11:52",
+   "ts": "2026-12-22T04:52:00+00:00",
+   "image": "https://n1s1.hsmedia.ru/68/f1/30/68f130da02785e0d7ff9b006480a0a2d/5000x3333_0xoFmwCW0u_1182856080730940008.jpg",
+   "image_query": "Novosibirsk Tolmachevo Airport",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWGpKV0t6S2tuUEdPRXN5V1NiQzBLYmdqV3l1N3ZaaG9XbjZlUnJnNVplOTdhMzZ6U0E2Y09SMU0yWlYwLTlROGFaWkxHVTJLeTRuMGNNMG83VFVRSGRCaW5hQlV2Q19MdHE5Y2RRMERSaUdIV3VNQzRXR2JRZWdPY3JidlNhY2hhcnVaYjRkWlEzbUhack1IVQ?oc=5": {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Новосибирске на научном комплексе СКИФ провели первые эксперименты",
+   "summary": [
+    "На уникальном объекте мегасайенс-проекта в Новосибирской области состоялись стартовые исследовательские пуски.",
+    "Событие знаменует переход центра коллективного пользования в практическую фазу."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWGpKV0t6S2tuUEdPRXN5V1NiQzBLYmdqV3l1N3ZaaG9XbjZlUnJnNVplOTdhMzZ6U0E2Y09SMU0yWlYwLTlROGFaWkxHVTJLeTRuMGNNMG83VFVRSGRCaW5hQlV2Q19MdHE5Y2RRMERSaUdIV3VNQzRXR2JRZWdPY3JidlNhY2hhcnVaYjRkWlEzbUhack1IVQ?oc=5",
+   "importance": 10,
+   "time": "14:14",
+   "ts": "2026-12-22T07:14:43+00:00",
+   "image": "",
+   "image_query": "SKIF Novosibirsk synchrotron",
+   "day": "2026-12-22"
+  },
+  "https://www.notebookcheck.net/New-mid-range-Xiaomi-phone-launches-with-10-080mAh-battery-and-bright-6-83-inch-AMOLED-screen.1486184.0.html": {
+   "category": "Гаджеты",
+   "source": "Notebookcheck",
+   "title": "Xiaomi представила в Китае смартфон Redmi Note 18 Pro Max с батареей на 10 080 мАч",
+   "summary": [
+    "Устройство оснащено аккумулятором емкостью 10 080 мАч",
+    "Экран новинки — 6,83-дюймовый AMOLED с пиковой яркостью 3500 нит и защитой Gorilla Glass Victus 2"
+   ],
+   "url": "https://www.notebookcheck.net/New-mid-range-Xiaomi-phone-launches-with-10-080mAh-battery-and-bright-6-83-inch-AMOLED-screen.1486184.0.html",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-22T12:15:00+00:00",
+   "image": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Redmi-Note-18-Pro-Max-launched-q82-w672-h.webp",
+   "image_query": "Xiaomi smartphone",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1SNFg3TWdaOUVJa3J2NWZ2T3Utd09oWWpVYmdNVFQ4U1JkMXZrd0t0WUNKeDBpUFp1VVRWQVk5dm82Qno5aWxUZWdfNnc2c28xbU10MWRqWQ?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "«Завтрак бурлака» за 88 тысяч рублей побил рекорд продаж в ресторанах Москвы",
+   "summary": [
+    "Блюдо включает килограмм черной икры и литр водки.",
+    "Набор установил рекорд продаж в столичных ресторанах."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1SNFg3TWdaOUVJa3J2NWZ2T3Utd09oWWpVYmdNVFQ4U1JkMXZrd0t0WUNKeDBpUFp1VVRWQVk5dm82Qno5aWxUZWdfNnc2c28xbU10MWRqWQ?oc=5",
+   "importance": 7,
+   "time": "01:05",
+   "ts": "2026-12-21T18:05:10+00:00",
+   "image": "",
+   "image_query": "Moscow restaurant caviar",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBCN3JoUGxYZVZ1dDRnZUtnQ2dBMVU0eWt5NFpRcXR6UG5IbDkxUE1ZelJCakhNTzdTVXRXX0V3bm9IcTM5NEw3N0QzRHZSSGt5WU13?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Собянин: Новый съезд со Звенигородского шоссе на ТТК сократит путь на 1,5 км",
+   "summary": [
+    "Мэр Москвы сообщил об открытии нового съезда.",
+    "Инфракраструктурное решение сократит путь водителей на 1,5 километра."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBCN3JoUGxYZVZ1dDRnZUtnQ2dBMVU0eWt5NFpRcXR6UG5IbDkxUE1ZelJCakhNTzdTVXRXX0V3bm9IcTM5NEw3N0QzRHZSSGt5WU13?oc=5",
+   "importance": 7,
+   "time": "14:03",
+   "ts": "2026-12-21T07:03:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5%2C_%D0%BE%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%2805.09.2026%29.jpg/960px-%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%97%D0%B2%D0%B5%D0%BD%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5%2C_%D0%BE%D0%B1%D1%89%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%2805.09.2026%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Moscow Zvenigorodskoye highway",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMiTkFVX3lxTE94UEttMmdFdkwyaFZhMUl2SEZoQkt0RHZqSEZ1WTdVTURfOUdhemdKamdQRWxUdURMVlFsREtQS2EwM01IR1VDNWk3bFRpZw?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "В Москве пройдет VIII Зимний международный фестиваль искусств Юрия Башмета",
+   "summary": [
+    "В столице состоится масштабный культурный форум под руководством Юрия Башмета.",
+    "Фестиваль объединит ведущих артистов и музыкантов."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE94UEttMmdFdkwyaFZhMUl2SEZoQkt0RHZqSEZ1WTdVTURfOUdhemdKamdQRWxUdURMVlFsREtQS2EwM01IR1VDNWk3bFRpZw?oc=5",
+   "importance": 8,
+   "time": "07:07",
+   "ts": "2026-12-22T00:07:29+00:00",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Bashmet_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image_query": "Yuri Bashmet Moscow festival",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaS1CWl9WNUgtSDBIQlA0dm42TnVhTURYY0tWMTU3SThrNHJLWlJzSnJ1ZUt4OUgtUW9fN095ZDhxVGxRSUxNUHRYMHI5Uzg5WXhhUkMwdVpyaTBaMDRVZmQzWDlRaXhtR1dZamlTdUp5RXFwSmppR3VMWF82UEV0TXpsU2NBLTBST1RpODdINA?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "На Бали планируют запустить работающий на батареях трамвай в аэропорту к 2030 году",
+   "summary": [
+    "Проект направлен на развитие экологичного транспорта на острове.",
+    "Запуск инфраструктурного объекта намечен на 2030 год."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaS1CWl9WNUgtSDBIQlA0dm42TnVhTURYY0tWMTU3SThrNHJLWlJzSnJ1ZUt4OUgtUW9fN095ZDhxVGxRSUxNUHRYMHI5Uzg5WXhhUkMwdVpyaTBaMDRVZmQzWDlRaXhtR1dZamlTdUp5RXFwSmppR3VMWF82UEV0TXpsU2NBLTBST1RpODdINA?oc=5",
+   "importance": 7,
+   "time": "03:11",
+   "ts": "2026-12-21T20:11:00+00:00",
+   "image": "",
+   "image_query": "Bali airport tram",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbGNva0FpVFBuSE1KYzRtbkVjM3RZZlFhVDl3N3hTN1EwMzdIenl3SmtURDdOYzhZLTlsczEwaXJxMEowZTM0TnBjSWJzYXdlWVVsVnVFMGdhb3hMVHFiX0Z1Y2NEOE1HYl85cXRvUXQzak1QOGpDM3RtREVENkpoUTJ1RVRUWWFzcWVGaUxaNHpUaUnSAZMBQVVfeXFMT2E5VWF0VUV0cUNvYkNqNnhvQUhrRnVNNnNqVXh0VzJKRGU1ZkJFam9FRVljUlZDemJkdmVoZWFTYVJxYURoUUlQVVlCaDRwLXdxTVpwLVNjTzc4cW5WZDlYRnlCb0VUeF9vMHlFbnhkRFg0NHotRllCamlHeVlVTVFTNzQwb1RFbWdVNVhnLWJQak5j?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "Турист из Швейцарии получил тюремный срок на Бали за оскорбление индуистского праздника",
+   "summary": [
+    "Суд вынес приговор гражданину Швейцарии за неуважение к местным религиозным традициям.",
+    "Инцидент произошел во время празднования священного индуистского дня."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbGNva0FpVFBuSE1KYzRtbkVjM3RZZlFhVDl3N3hTN1EwMzdIenl3SmtURDdOYzhZLTlsczEwaXJxMEowZTM0TnBjSWJzYXdlWVVsVnVFMGdhb3hMVHFiX0Z1Y2NEOE1HYl85cXRvUXQzak1QOGpDM3RtREVENkpoUTJ1RVRUWWFzcWVGaUxaNHpUaUnSAZMBQVVfeXFMT2E5VWF0VUV0cUNvYkNqNnhvQUhrRnVNNnNqVXh0VzJKRGU1ZkJFam9FRVljUlZDemJkdmVoZWFTYVJxYURoUUlQVVlCaDRwLXdxTVpwLVNjTzc4cW5WZDlYRnlCb0VUeF9vMHlFbnhkRFg0NHotRllCamlHeVlVTVFTNzQwb1RFbWdVNVhnLWJQak5j?oc=5",
+   "importance": 7,
+   "time": "06:42",
+   "ts": "2026-12-21T23:42:41+00:00",
+   "image": "",
+   "image_query": "Bali court temple",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZC1aZ1JRQUU2WnZRMWJGRzVSM2c2Y3M5M0dySnlpODFGckxVeEcwX25VWHJHNFNzRWd2N0lOY21nVkdrWWF3UjZJdXJMbHpkaGlyTXUzR2lfZXI5bDlieDlfZndqMkZ1U2NIVFp2WGZ4Z3lpYzd1Wm9kWTNHNzZNYUdaRTdrNms?oc=5": {
+   "category": "Кино",
+   "source": "Box office",
+   "title": "В прокат вышли «Мстители» и «Дюна», установив рекорд кассовых сборов",
+   "summary": [
+    "Релизы франшиз 'Avengers' и 'Dune' обеспечили рекордный уикенд для мирового бокс-офиса.",
+    "Фильмы можно посмотреть в кинотеатрах."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZC1aZ1JRQUU2WnZRMWJGRzVSM2c2Y3M5M0dySnlpODFGckxVeEcwX25VWHJHNFNzRWd2N0lOY21nVkdrWWF3UjZJdXJMbHpkaGlyTXUzR2lfZXI5bDlieDlfZndqMkZ1U2NIVFp2WGZ4Z3lpYzd1Wm9kWTNHNzZNYUdaRTdrNms?oc=5",
+   "importance": 9,
+   "time": "20:37",
+   "ts": "2026-12-22T13:37:23+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Billy_Bitzer_NYWTS.jpg/960px-Billy_Bitzer_NYWTS.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Dune and Avengers movie posters",
+   "day": "2026-12-22"
+  },
+  "https://www.cined.com/bytedance-seed-audio-1-5-video-referenced-sound-separate-tracks-six-minute-generations/": {
+   "category": "AI модели",
+   "source": "CineD",
+   "title": "ByteDance представила AI-модель Seed Audio 1.5 для генерации аудио по видео",
+   "summary": [
+    "Модель использует видеоряд в качестве ориентира для создания синхронных диалогов, эффектов и музыки",
+    "Seed Audio 1.5 умеет разделять элементы на отдельные дорожки и генерировать аудио длительностью до 6 минут"
+   ],
+   "url": "https://www.cined.com/bytedance-seed-audio-1-5-video-referenced-sound-separate-tracks-six-minute-generations/",
+   "importance": 8,
+   "time": "21:03",
+   "ts": "2026-12-22T14:03:32+00:00",
+   "image": "https://www.cined.com/content/uploads/2026/12/bytedance-seed-audio-1-5-featured-video-reference-dining-room-300x169.jpg",
+   "image_query": "ByteDance Seed Audio AI",
+   "day": "2026-12-22"
+  },
+  "https://nsk.aif.ru/society/na-tretiy-etap-vostochnogo-obhoda-novosibirska-napravyat-19-mlrd-rubley": {
+   "category": "Новосибирск",
+   "source": "АиФ Новосибирск",
+   "title": "На третий этап Восточного обхода Новосибирска направят 19 миллиардов рублей",
+   "summary": [
+    "В Новосибирской области открыли поиск подрядчика для строительства очередного участка объездной трассы",
+    "На проектирование и строительно-монтажные работы третьего этапа выделяется 19 млрд рублей из бюджета"
+   ],
+   "url": "https://nsk.aif.ru/society/na-tretiy-etap-vostochnogo-obhoda-novosibirska-napravyat-19-mlrd-rubley",
+   "importance": 8,
+   "time": "20:57",
+   "ts": "2026-12-22T13:57:28+00:00",
+   "image": "https://aif-s3.aif.ru/images/049/155/f767f5f4eb58e1128578cde445fbcce1.webp",
+   "image_query": "Восточный обход Новосибирск строительство",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVlBpT2ZTa29PaWhGUHg5WlRrdF9GUXNWa2kxQkliYWhUOHhPNnVGV2s0a1VxS2pmeHZ0TW90eExCNzAtdkl2dHZFdUlhUUZvQ21TQ1EwQTFGYWxfZEMtWFdvZm9MWE45UldjNF95bjd5SmFfZUx0REcwMG5hWm5Ub2xOMXJqZEo5WUhjVFI3UVZFZ1lGTUphV0hZQWUzZGdHYUtUdTVsRGlkNWthWHc4bERnY0pCbjJ1Y19kcVI1b29tdDcxcVZNUtIBzgFBVV95cUxPVFBoMmY2LWxWbW41S0V5RTQ3d0tuX25hVmxZNVREZU14ajYtc2xrc3I5Wk5IY284b0V2RDVJbmZzQ1k4SG5DcUlQMmREcFREWGtqeFdzczNDQ0EwcHgydENkWmtRaG9SVDQxc1A0WjBDSXlZeVFnYjJUR0Fhc0FGZk5FRXVVbU5lakEyZnh2T2JKemtpX1VxUVQtSFJ3LWk3NTFSY0NjeC1UVXZIT09jOGl2MnVxZFNiMFJqQUNyckJSUkZwWFd3VkxGTkhfZw?oc=5": {
+   "category": "Хайп",
+   "source": "Биткоин",
+   "title": "Биткоин потерял почти половину стоимости в ходе масштабного обвала рынка",
+   "summary": [
+    "Курс главной мировой криптовалюты рухнул почти на 50%, спровоцировав панические распродажи",
+    "Падение стало одним из самых стремительных в истории цифровых активов"
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVlBpT2ZTa29PaWhGUHg5WlRrdF9GUXNWa2kxQkliYWhUOHhPNnVGV2s0a1VxS2pmeHZ0TW90eExCNzAtdkl2dHZFdUlhUUZvQ21TQ1EwQTFGYWxfZEMtWFdvZm9MWE45UldjNF95bjd5SmFfZUx0REcwMG5hWm5Ub2xOMXJqZEo5WUhjVFI3UVZFZ1lGTUphV0hZQWUzZGdHYUtUdTVsRGlkNWthWHc4bERnY0pCbjJ1Y19kcVI1b29tdDcxcVZNUtIBzgFBVV95cUxPVFBoMmY2LWxWbW41S0V5RTQ3d0tuX25hVmxZNVREZU14ajYtc2xrc3I5Wk5IY284b0V2RDVJbmZzQ1k4SG5DcUlQMmREcFREWGtqeFdzczNDQ0EwcHgydENkWmtRaG9SVDQxc1A0WjBDSXlZeVFnYjJUR0Fhc0FGZk5FRXVVbU5lakEyZnh2T2JKemtpX1VxUVQtSFJ3LWk3NTFSY0NjeC1UVXZIT09jOGl2MnVxZFNiMFJqQUNyckJSUkZwWFd3VkxGTkhfZw?oc=5",
+   "importance": 9,
+   "time": "20:10",
+   "ts": "2026-12-21T13:10:01+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bitcoin_transactions_per_month.svg/960px-Bitcoin_transactions_per_month.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Bitcoin crash chart market collapse",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Москва",
+   "title": "В Москве открылась масштабная выставка к 80-летию отечественного хоккея",
+   "summary": [
+    "Экспозиция приурочена к 80-летнему юбилею истории российского и советского хоккея",
+    "На выставке представлены редкие архивные экспонаты, трофеи и экипировка легендарных игроков",
+    "Мероприятие проходит на одной из крупных московских выставочных площадок"
+   ],
+   "digest": "В Москве состоялась официальная премьера выставки, посвященной 80-летней истории отечественного хоккея. Экспозиция охватывает ключевые вехи развития вида спорта — от первых советских чемпионатов до главных международных побед. Посетители выставки могут увидеть уникальные исторические артефакты, включая раритетную экипировку, архивные фотографии и оригиналы знаменитых трофеев. Проект рассчитан на широкий круг любителей спорта и культуры.",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5",
+   "importance": 7,
+   "time": "16:11",
+   "ts": "2026-12-22T09:11:07+00:00",
+   "image": "",
+   "image_query": "Moscow hockey exhibition 80th anniversary",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5": {
+   "category": "Игры",
+   "source": "Google News Игры EN",
+   "title": "Capcom открыла предзаказы на Resident Evil Requiem и раскрыла подробности сюжетного режима",
+   "summary": [
+    "Продюсер игры поделился новыми деталями главы Echoes of Spencer",
+    "На консолях PlayStation официально стартовал прием предзаказов",
+    "Проект является следующим крупным релизом культовой хоррор-франшизы"
+   ],
+   "digest": "Компания Capcom официально запустила прием предзаказов на хоррор Resident Evil Requiem в цифровом магазине PlayStation Store. Продюсер проекта раскрыл детали сюжетной составляющей Echoes of Spencer, проливающей свет на предысторию ключевых событий. Игра разрабатывается как полноценное продолжение флагманской серии survival horror. Разработчики обещают обновленную механику взаимодействия с окружением и глубокую атмосферу.",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5",
+   "importance": 8,
+   "time": "07:00",
+   "ts": "2026-12-23T00:00:00+00:00",
+   "image": "",
+   "image_query": "Resident Evil Requiem Capcom",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5": {
+   "category": "Игры",
+   "source": "Google News Игры RU",
+   "title": "Совокупный тираж видеоигр GTA V и Red Dead Redemption 2 превысил 150 миллионов копий",
+   "summary": [
+    "Издатель Take-Two отчитался о новых рекордных показателях продаж двух главных блокбастеров",
+    "Игры от студии Rockstar Games продолжают демонстрировать стабильный спрос спустя годы после релиза",
+    "Продажи подтверждают статус проектов как самых успешных медиапродуктов в истории"
+   ],
+   "digest": "Совокупные мировые продажи видеоигр Grand Theft Auto V и Red Dead Redemption 2 превысили отметку в 150 миллионов экземпляров. Об этом свидетельствуют обновленные данные финансового отчета компании Take-Two Interactive. Освещаемые проекты студии Rockstar Games продолжают сохранять высокие позиции в чартах продаж по всему миру. Продажи подчеркивают исключительную коммерческую успешность обеих франшиз на нескольких поколениях игровых консолей.",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5",
+   "importance": 8,
+   "time": "05:11",
+   "ts": "2026-12-22T22:11:32+00:00",
+   "image": "",
+   "image_query": "Grand Theft Auto V Red Dead Redemption 2 Rockstar",
+   "day": "2026-12-23"
+  },
+  "https://ngs.ru/text/health/2026/12/23/76851737/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В Новосибирске успешно пересадили донорское сердце 66-летней пациентке",
+   "summary": [
+    "Операцию провели в Новосибирске 66-летней жительнице Купинского района",
+    "Пациентка провела в больнице значительное время до вмешательства"
+   ],
+   "digest": "В Новосибирске провели сложную операцию по пересадке сердца 66-летней пациентке. Жительнице Купинского района пришлось провести много времени в медицинском учреждении под наблюдением врачей из-за тяжелого состояния. Проведенное вмешательство позволило спасти жизнь пациентке старшего возраста.",
+   "url": "https://ngs.ru/text/health/2026/12/23/76851737/",
+   "importance": 7,
+   "time": "11:50",
+   "ts": "2026-12-23T04:50:00+00:00",
+   "image": "https://n1s1.hsmedia.ru/7c/58/17/7c5817d211319298d2f408d7f674d67b/2500x1667_0xZYkQJFQ2_1404522420634626129.jpg",
+   "image_query": "Novosibirsk hospital medical surgery",
+   "day": "2026-12-23"
+  },
+  "https://ngs.ru/text/economics/2026/12/23/76851909/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В Новосибирске приняли бюджет города на 2027 год с дефицитом 400 миллионов рублей",
+   "summary": [
+    "Принятие бюджета: Депутаты утвердили финансовый план Новосибирска на 2027 год",
+    "Дефицит средств: Расходы города превысят доходы на 400 миллионов рублей",
+    "Федеральная поддержка: В январе город ожидательно получит еще 6,4 миллиарда рублей межбюджетных трансфертов"
+   ],
+   "digest": "В Новосибирске официально приняли городской бюджет на 2027 год, охарактеризованный властями как напряженный и непростой. Финансовый документ утвержден с дефицитом в размере 400 миллионов рублей. При этом уже в январе муниципалитет рассчитывает на поступление дополнительных 6,4 миллиарда рублей из областного и федерального бюджетов. Эти трансферты должны существенно восполнить доходную часть и обеспечить финансирование ключевых городских программ.",
+   "url": "https://ngs.ru/text/economics/2026/12/23/76851909/",
+   "importance": 7,
+   "time": "12:23",
+   "ts": "2026-12-23T05:23:00+00:00",
+   "image": "https://n1s1.hsmedia.ru/d5/38/e3/d538e34cfb02232ffac87b221315d929/5000x3330_0x7u7XwGXe_2561665161294563942.jpg",
+   "image_query": "Новосибирск бюджет здание мэрии",
+   "day": "2026-12-23"
+  },
+  "https://ngs.ru/text/realty/2026/12/23/76852212/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В Новосибирске закрыли историю последнего проблемного долгостроя «Сибирячка»",
+   "summary": [
+    "Объект официально исключили из реестра проблемных объектов региона.",
+    "Изначально застройщик планировал сдать многоквартирный дом еще в первом квартале 2018 года."
+   ],
+   "digest": "В Новосибирске официально разрешили ситуацию с последним долгостроем города — жилым комплексом «Сибирячка». Объект был исключен из регионального реестра проблемных объектов. Изначально сдать проблемный дом застройщик обещал еще в первом квартале 2018 года, однако завершение строительства затянулось на долгие годы.",
+   "url": "https://ngs.ru/text/realty/2026/12/23/76852212/",
+   "importance": 8,
+   "time": "13:35",
+   "ts": "2026-12-23T06:35:00+00:00",
+   "image": "https://n1s1.hsmedia.ru/a6/91/5d/a6915dc6d2c560f980db68ce0e96a70a/1024x576_0xukO8J9f2_5057641686352149286.jpg",
+   "image_query": "Novosibirsk cityscape",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZmlVY0JPUGc4ZmdrSjFSdkhMRHJvdm9oOTFIcy02SFpTazJSdlJ6TGphSnJEWFpqb21CRVI1aTR6QjFzakRvNjdBMmVEbXd2VEMxQV93dG52NjJKNVFnTlBqYTBERzBFX1phRkpiV3NZWi13OXQwVmZoV0JURXFLLTFqMFhoaktNRXFMX0tkVQ?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Dubai EN",
+   "title": "В Дубае на пляже Кайт-Бич стартовал новый фестиваль Beach World Series",
+   "summary": [
+    "Масштабное спортивно-развлекательное событие проходит на побережье Дубая.",
+    "Фестиваль открылся на популярной площадке Kite Beach."
+   ],
+   "digest": "В Дубае состоялось открытие нового крупного фестиваля Beach World Series. Площадкой для проведения масштабного мероприятия стал знаменитый пляж Кайт-Бич. Событие объединяет спортивные состязания и развлекательную программу на побережье.",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZmlVY0JPUGc4ZmdrSjFSdkhMRHJvdm9oOTFIcy02SFpTazJSdlJ6TGphSnJEWFpqb21CRVI1aTR6QjFzakRvNjdBMmVEbXd2VEMxQV93dG52NjJKNVFnTlBqYTBERzBFX1phRkpiV3NZWi13OXQwVmZoV0JURXFLLTFqMFhoaktNRXFMX0tkVQ?oc=5",
+   "importance": 7,
+   "time": "12:32",
+   "ts": "2026-12-23T05:32:51+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Burj_Khalifa_2021.jpg/960px-Burj_Khalifa_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Dubai Kite Beach",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQlBOU3lpLThjeW04TmJ3dG52M282ODZLYjBrQUR6dzBMVHhvWFlkcW9iemQydEhOZ2RPbmxDM3JBQTltX0VsSkdvbndITjdnR3l0MEgxMWEtc193czdkdW4wYnBMRDJjNzBhZUFRLUtwSHBZdTZ6Q2k4SnVZNVhaeHQ3eVBCQ1dZcF9pOFNWenZxVW5ZWEFCMm1WVjd6cmYt?oc=5": {
+   "category": "Кино",
+   "source": "Now streaming",
+   "title": "На Netflix состоялся релиз анимационного фильма Брэда Бёрда «Рэй Ганн»",
+   "summary": [
+    "Тезис 1: Новый проект режиссера «Стального гиганта» и «Суперсемейки» доступен для просмотра на стриминге.",
+    "Тези스 2: Мультфильм выполнен в жанре нуарного ретрофутуризма.",
+    "Тезис 3: Проект стал одним из самых высокооцениваемых оригинальных релизов платформы в сезоне."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQlBOU3lpLThjeW04TmJ3dG52M282ODZLYjBrQUR6dzBMVHhvWFlkcW9iemQydEhOZ2RPbmxDM3JBQTltX0VsSkdvbndITjdnR3l0MEgxMWEtc193czdkdW4wYnBMRDJjNzBhZUFRLUtwSHBZdTZ6Q2k4SnVZNVhaeHQ3eVBCQ1dZcF9pOFNWenZxVW5ZWEFCMm1WVjd6cmYt?oc=5",
+   "importance": 8,
+   "time": "15:06",
+   "ts": "2026-12-21T08:06:49+00:00",
+   "image": "",
+   "image_query": "Ray Gunn Brad Bird Netflix",
+   "day": "2026-12-21"
+  },
+  "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5": {
+   "category": "Музыка",
+   "source": "Любимые: RU",
+   "title": "MACAN выпустил 24-трековый альбом «I AM 2» после службы в армии",
+   "summary": [
+    "Тезис 1: Рэпер отметил демобилизацию релизом масштабной второй части альбома «I AM».",
+    "Тезис 2: В пластинку вошел вирусный сингл про мессенджер MAX и трек «Корабли».",
+    "Тезис 3: Альбом мгновенно возглавил чарты стриминговых сервисов."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5",
+   "importance": 8,
+   "time": "17:00",
+   "ts": "2026-12-18T10:00:00+00:00",
+   "image": "",
+   "image_query": "MACAN I AM 2 album",
+   "day": "2026-12-18"
+  },
+  "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUzh6UWNuUDZ6bHZuTDg1NWJlWGNqeVROQzdMXzJveVNKVkI1Q0t6ai1rOUdzX3RBMi1RXzM5U2lJNzR0RERMVTRiTkVIeUVVRkthMWVKeWl6UHBieTdGQy1vbGp1R3BKVGw1SW9LV0hRTURaR2w3VmJIMkpZcjFhQzNMb1JwVGIyQkwyWE5oRnVHZmpXZm9WdjlBX0lKX3VRX285OVIxOWRSekVSUlFkYndoREpuZ3NvMnZnTUVnVWwtcjk0aXVZdXZzTFdnWE5iclYxWXdoMWFBVWZjZ3ZlQWh2LUU1M2lITUHSAe8BQVVfeXFMTmMxNmNaMkttYm1sRlVxRk5zNDcwV2hQN1lMUlh5VExnU0NNbmRpUFNheUdBd1lUanducFVrRHhaU2dySkdzajlfc19DR2ZJb3ZQajNwQjBUVG9EMi1qWVFCSUlIdVU1b1BjOGs3TU9BbzZqUmNuOFVxOC1uX2ZsYUh6Q0tZNHkxdjI5dUcwSG45UGdkZF9DbUJmT3NuTTFLRmNuX0p2dkppWlFDZjhuY0REdjNiY2EzanRrNEg5cjNGNEFIR1oybXZzZ29RM1dKd2VIOENMS19nWGlmNHNWMU5EMEw4bDlmbGVwZmZveWM?oc=5": {
+   "category": "Музыка",
+   "source": "Google News",
+   "title": "The Weeknd и Justice выпустили совместный сингл «My Only Vice»",
+   "summary": [
+    "Тезис 1: Коллаборация вошла в официальный саундтрек видеоигры Grand Theft Auto VI.",
+    "Тезис 2: Трек был отдельно выпущен на цифровых площадках и взорвал мировые стриминги.",
+    "Тезис 3: Релиз сочетает фирменный вокал The Weeknd и электронный продакшн французского дуэта."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUzh6UWNuUDZ6bHZuTDg1NWJlWGNqeVROQzdMXzJveVNKVkI1Q0t6ai1rOUdzX3RBMi1RXzM5U2lJNzR0RERMVTRiTkVIeUVVRkthMWVKeWl6UHBieTdGQy1vbGp1R3BKVGw1SW9LV0hRTURaR2w3VmJIMkpZcjFhQzNMb1JwVGIyQkwyWE5oRnVHZmpXZm9WdjlBX0lKX3VRX285OVIxOWRSekVSUlFkYndoREpuZ3NvMnZnTUVnVWwtcjk0aXVZdXZzTFdnWE5iclYxWXdoMWFBVWZjZ3ZlQWh2LUU1M2lITUHSAe8BQVVfeXFMTmMxNmNaMkttYm1sRlVxRk5zNDcwV2hQN1lMUlh5VExnU0NNbmRpUFNheUdBd1lUanducFVrRHhaU2dySkdzajlfc19DR2ZJb3ZQajNwQjBUVG9EMi1qWVFCSUlIdVU1b1BjOGs3TU9BbzZqUmNuOFVxOC1uX2ZsYUh6Q0tZNHkxdjI5dUcwSG45UGdkZF9DbUJmT3NuTTFLRmNuX0p2dkppWlFDZjhuY0REdjNiY2EzanRrNEg5cjNGNEFIR1oybXZzZ29RM1dKd2VIOENMS19nWGlmNHNWMU5EMEw4bDlmbGVwZmZveWM?oc=5",
+   "importance": 9,
+   "time": "15:00",
+   "ts": "2026-12-11T08:00:00+00:00",
+   "image": "",
+   "image_query": "The Weeknd Justice My Only Vice",
+   "day": "2026-12-11"
+  },
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5": {
+   "category": "Музыка",
+   "source": "Google News",
+   "title": "Альбом Тейлор Свифт «Life of a Showgirl» продан тиражом 4 млн копий",
+   "summary": [
+    "Тезис 1: Новая пластинка суперзвезды зафиксировала рекордные продажи и возглавила чарты.",
+    "Тезис 2: Певица выразила благодарность фанатам за исторический успех релиза.",
+    "Тезис 3: Альбом продолжает удерживать первые строчки в стримингах по всему миру."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5",
+   "importance": 9,
+   "time": "15:00",
+   "ts": "2026-12-13T08:00:00+00:00",
+   "image": "",
+   "image_query": "Taylor Swift Life of a Showgirl",
+   "day": "2026-12-13"
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5": {
+   "category": "Ютуб",
+   "source": "Exile",
+   "title": "Блогер Илья Exile победил в номинации «Ютубер года» на премии SLAY 2026",
+   "summary": [
+    "Тезис 1: Создатель шоу получил главную награду на ежегодной премии инфлюенсеров.",
+    "Тезис 2: Награду присудили за масштабные видеопроекты и рост аудитории в течение года.",
+    "Тезис 3: Exile также объявил о запуске собственного виртуального оператора «Добросвязь»."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpnWmQ2R3NENTZLLVFjWWNqczV3X202Y1dBeTQzU0hKN0ZZNlJDVXNRTG95eUpfdWFSN0VuN2xqcVA0SVN1MmtHZjJDYWZiVXlKWXJnMFhWYXN4Q0M1NG94YldzM2t0djdCYkQ5OUl2X09fV0lMYmxPRmk0LXFFYWRwWF8?oc=5",
+   "importance": 8,
+   "time": "01:43",
+   "ts": "2026-12-16T18:43:16+00:00",
+   "image": "",
+   "image_query": "Exile ютубер года SLAY",
+   "day": "2026-12-17"
+  },
+  "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQ3hodTNFaXF4TTRzVXJsOVR4NXN4WGUzMHhMQ19WZm9MenRXMXBvdGJjelo2cU1SNnZ1djVfYk1mdU01SngxMk5hTEFpdlpLZ3R1Z3FPQmJuU0hUN1BWQ2hxX0Rka0xobElpZG5jejJZSUhSUkEtckhjZXhnZTQwc0dja1BYb19ZbEdBNGl1ZzV4RTNPcWRGTG9VZkZnQmRuMGVNQktXRTFGVDBFNFl6ZzRQMXlHODJGbkp2M29qOHNHYTMwcmJfZDREaw?oc=5": {
+   "category": "Ютуб",
+   "source": "Моргенштерн",
+   "title": "Моргенштерн сыграл свадьбу с Габриэлой Нирель и дал первое шоу после рехаба",
+   "summary": [
+    "Тезис 1: Музыкант женился на дочери раввина, воспользовавшись услугами свахи.",
+    "Тезис 2: Артист публично откровенно рассказал о кризисе, лечении и принятии иудаизма.",
+    "Тезис 3: Видео с его первого живого выступления после паузы активно обсуждают в сети."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQ3hodTNFaXF4TTRzVXJsOVR4NXN4WGUzMHhMQ19WZm9MenRXMXBvdGJjelo2cU1SNnZ1djVfYk1mdU01SngxMk5hTEFpdlpLZ3R1Z3FPQmJuU0hUN1BWQ2hxX0Rka0xobElpZG5jejJZSUhSUkEtckhjZXhnZTQwc0dja1BYb19ZbEdBNGl1ZzV4RTNPcWRGTG9VZkZnQmRuMGVNQktXRTFGVDBFNFl6ZzRQMXlHODJGbkp2M29qOHNHYTMwcmJfZDREaw?oc=5",
+   "importance": 8,
+   "time": "13:00",
+   "ts": "2026-12-17T06:00:00+00:00",
+   "image": "",
+   "image_query": "Моргенштерн Габриэла Нирель свадьба",
+   "day": "2026-12-17"
+  },
+  "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/": {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Mistral AI выпустила открытые MoE-модели Mistral 5 Flash и Nano с контекстом в 1M токенов",
+   "summary": [
+    "Mistral AI представила модели Mistral 5 Flash (422B параметров) и Nano (95B параметров) с поддержкой контекста на миллион токенов.",
+    "Модели разработаны совместно с NVIDIA и распространяются с открытыми весами."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+   "importance": 8,
+   "time": "15:24",
+   "ts": "2026-12-18T08:24:50+00:00",
+   "image": "https://www.marktechpost.com/wp-content/uploads/2026/12/WP-BLOG-BANNER-1908-1-4-scaled.png",
+   "image_query": "Mistral AI models",
+   "day": "2026-12-18"
+  },
+  "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/": {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Meta выпустила речевую модель Muse Realtime Voice по цене $0,02 за минуту",
+   "summary": [
+    "Meta запустила речевую модель Muse Realtime Voice на платформе Meta Model API.",
+    "Инструмент поддерживает двустороннюю голосовую связь в режиме реального времени и работает в фоновом режиме с другими агентами."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
+   "importance": 7,
+   "time": "08:33",
+   "ts": "2026-12-19T01:33:27+00:00",
+   "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f399.png",
+   "image_query": "Meta voice AI",
+   "day": "2026-12-19"
+  }
+ }
 }
