@@ -1002,7 +1002,8 @@ def validate(articles, candidates, limit=None, limits=None):
         count[cat] = count.get(cat, 0) + 1
         good.append({"category": cat, "source": it["source"], "title": str(a["title"])[:160],
                      "summary": [str(x) for x in (a.get("summary") or []) if x][:3],
-                     "digest": str(a.get("digest") or "").strip()[:1200], "url": it["link"],
+                     "digest": (str(a.get("digest") or "").strip() or " ".join(
+                         str(x) for x in (a.get("summary") or []) if x))[:1200], "url": it["link"],
                      "importance": importance, "time": it.get("time", ""), "ts": it.get("ts", ""),
                      "image": it.get("image", ""), "image_query": str(a.get("image_query") or a["title"])[:80]})
     print(f"  validate: принято {len(good)} из {len(articles)}; отброшено: " +
@@ -1629,7 +1630,7 @@ def render(days, month_title, month, fun, w, updated):
   .arr:hover {{ border-color: #7D7D7D; }}
   /* Вкладка Fun-facts заменяет ленты; чипы категорий в ней не нужны */
   body.fun-mode section.day, body.fun-mode section.month, body:not(.fun-mode) section.fun {{ display: none; }}
-  body.fun-mode .chips {{ visibility: hidden; }}
+  body.fun-mode .chips {{ display: none; }}
   /* Лента «Главное за месяц»: тот же белый фон, что и у всех карточек */
   .month .card {{ background: #F4F4F4; }}
   @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
@@ -1859,13 +1860,21 @@ def render(days, month_title, month, fun, w, updated):
     funBadge.textContent = funUnseen.size;
   }}
 
-  const viewObserver = new IntersectionObserver(entries => {{
-    entries.forEach(e => {{
-      const url = e.target.dataset.url;
-      if (seen.has(url)) return;
-      if (e.isIntersecting) {{
+  // Прочитанной считается карточка, центр которой стоит в средней полосе экрана (30–70% ширины),
+  // и которая держится там 2,5 секунды. Карточки справа, которые просто попали в окно, не засчитываются.
+  function inReadBand(card) {{
+    const r = card.getBoundingClientRect();
+    const cx = (r.left + r.right) / 2;
+    return cx > window.innerWidth * 0.3 && cx < window.innerWidth * 0.7 && r.top >= 0 && r.bottom <= window.innerHeight;
+  }}
+  function scanRead() {{
+    document.querySelectorAll('section.today .card, section.fun .card').forEach(card => {{
+      const url = card.dataset.url;
+      if (seen.has(url) || card.classList.contains('pending')) return;
+      if (inReadBand(card)) {{
         if (!dwell.has(url)) dwell.set(url, setTimeout(() => {{
           dwell.delete(url);
+          if (!inReadBand(card)) return;
           seen.add(url);
           saveSeen();
           document.querySelectorAll('.card').forEach(c => {{
@@ -1873,18 +1882,20 @@ def render(days, month_title, month, fun, w, updated):
           }});
           updateBadges();
         }}, 2500));
-      }} else {{
+      }} else if (dwell.has(url)) {{
         clearTimeout(dwell.get(url));
         dwell.delete(url);
       }}
     }});
-  }}, {{ threshold: 0.5 }});
+  }}
 
   document.querySelectorAll('section.today .card, section.fun .card').forEach(card => {{
     card.classList.add('fresh');
     if (seen.has(card.dataset.url)) card.classList.add('read');
-    viewObserver.observe(card);
   }});
+  document.addEventListener('scroll', () => requestAnimationFrame(scanRead), true);
+  window.addEventListener('resize', scanRead);
+  setInterval(scanRead, 500);
 
   // Fun-facts выходят по расписанию: карточка с будущим временем выхода скрыта, пока это время не наступит.
   function releaseFun() {{
