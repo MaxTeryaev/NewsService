@@ -2598,6 +2598,24 @@
    "image": "https://www.upworthy.com/wp-content/uploads/sites/2/2026/12/sister-janet-mead-the-lords-prayer-song.jpg?w=1200&quality=82",
    "image_query": "Sister Janet Mead Billboard 1974",
    "release": "2026-12-23T07:33:07.504942+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "Создан двухтонный гуманоидный робот с грузоподъемностью до 600 килограммов",
+   "summary": [
+    "Разработан реальный аналог гигантского робота из японского мультфильма 1970-х годов",
+    "Машина весит около двух тонн",
+    "Робот способен поднимать грузы весом до 1323 фунтов"
+   ],
+   "digest": "Инженеры создали реальный аналог гигантского робота из японского мультфильма 1970-х годов. Машина весит около двух тонн и обладает впечатляющей грузоподъемностью, достигающей 1323 фунтов. Этот проект переносит фантастические концепции прошлого в реальный мир современной робототехники.",
+   "url": "https://interestingengineering.com/ai-robotics/knr-systems-super-humanoid-industrial-robot",
+   "importance": 8,
+   "time": "12:04",
+   "ts": "2026-12-23T05:04:09+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/SUPER-HUMANOID-ROBOT.jpg",
+   "image_query": "giant humanoid robot",
+   "release": "2026-12-23T07:45:07.504942+00:00"
   }
  ]
 }
