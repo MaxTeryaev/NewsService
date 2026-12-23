@@ -22,10 +22,10 @@ jobs:
       - name: Generate HTML
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python news_portal.py
       - name: Save changes
         run: |
