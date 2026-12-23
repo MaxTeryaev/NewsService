@@ -4241,6 +4241,81 @@
    "site_ts": "2026-12-23T20:37:12.803673+07:00"
   },
   {
+   "category": "AI модели",
+   "source": "CGEvent",
+   "title": "Мета выпустила открытую 4D-модель ActionMeshV2 для анимации по видео",
+   "summary": [
+    "Мета Reality Labs вместе с SpAItial и UCL выпустила открытую модель ActionMeshV2",
+    "Модель переносит движение с видео на 3D-меши и Gaussian Splats в 11 раз быстрее предыдущей версии",
+    "В открытый доступ выложены код, веса, демо и препринт"
+   ],
+   "digest": "Мета Reality Labs совместно с исследователями из SpAItial и UCL представила открытую 4D-модель ActionMeshV2. Она предназначена для переноса движения с видео произвольной длины на полигональные меши и 3D Gaussian Splats. По данным разработчиков, новая модель работает в 11 раз быстрее предыдущей версии ActionMesh. В публичный доступ выложены код, веса модели, Space-демо и препринт исследования. Технология относится к инструментам для работы с видео, анимацией и цифровым искусством. Авторы отмечают, что под капотом используется не модель, обучённая с нуля, но подробности в описании не раскрываются.",
+   "url": "https://t.me/cgevent/17900",
+   "importance": 8,
+   "time": "21:03",
+   "ts": "2026-12-23T21:03:52.242991+07:00",
+   "image": "https://cdn4.telesco.pe/file/t1qxTGPpH6B-d8mbT1SgZODiw0RuDH0C73sroEYt3elEjEx9tV-bKzcl2q5PHutPsByLZ_WPEexJsxb4KDZpLNf115T16Ll7kHPbv0z_LFZcm9CRA6PMh19wBpdOHoUEGtL5t4PRRfz3nj-CpKvDL9oHYQMebPQAbl0YzuLHyWezCAlIiqtJuAv_y7qDlXWokWWW08PLCDauiKWCHR6no7NkTNuklvlkHPmUMqDl0o7cUT5oAD65J9JIBg_onSr8Sj74yDRep1XYbalXNPlr3musLB0yX6zac9HkQCk96XUp-OtvE_zrRIunuf2arIOzmIpwquUB4AThIOJL8s39TA",
+   "image_query": "ActionMeshV2 Meta 4D animation Gaussian Splats",
+   "source_ts": "2026-12-22T14:01:15+00:00",
+   "site_ts": "2026-12-23T21:03:52.242991+07:00"
+  },
+  {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Новосибирске впервые пройдет международный фестиваль «Хоровой Олимп»",
+   "summary": [
+    "В Новосибирске впервые пройдет международный конкурс-фестиваль «Хоровой Олимп»",
+    "Событие имеет международный статус и крупный масштаб для города",
+    "Дата и место проведения в источнике не указаны"
+   ],
+   "digest": "В Новосибирске впервые пройдет международный конкурс-фестиваль «Хоровой Олимп». Это крупное культурное событие с международным статусом. Точная дата и место проведения в описании источника не приводятся. Информация основана на данных Google News. Фестиваль относится к редким и значимым городским мероприятиям. Дополнительные подробности о программе и участниках отсутствуют.",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBJTjltTGZ4eWdmMGV0RFRkZ2k0Z2VoQm4xU200LXk1UDQ0STVYNmtfb01HN0lPVWttTGhxdEdsV3pUQjZiZGtzZUlIX2h4UFp1bmdLN1RBX1JyRzhPcW4w?oc=5",
+   "importance": 7,
+   "time": "21:03",
+   "ts": "2026-12-23T21:03:52.242991+07:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Opera-and-Ballet-theatre-Novosibirsk.jpg/960px-Opera-and-Ballet-theatre-Novosibirsk.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "международный хоровой фестиваль Новосибирск",
+   "source_ts": "2026-12-23T08:08:41+00:00",
+   "site_ts": "2026-12-23T21:03:52.242991+07:00"
+  },
+  {
+   "category": "Кино",
+   "source": "Variety",
+   "title": "Трейлер ужасной комедии «Anything but Ghosts» от режиссера «Obsession»",
+   "summary": [
+    "Режиссер Керри Баркер представил трейлер своего второго фильма «Anything but Ghosts»",
+    "Жанр — ужасная комедия, студия — Focus Features",
+    "Премьера в прокат запланирована на 7 мая"
+   ],
+   "digest": "Режиссер Керри Баркер, автор фильма «Obsession», раскрыл первый трейлер своего второго полнометражного фильма «Anything but Ghosts». Лента позиционируется как ужасная комедия и выходит под брендом Focus Features. Премьера в прокат запланирована на 7 мая. Согласно синопсису, группа начинающих охотников за приведениями, охотящихся за славу, попадает в ситуацию, которая выходит из-под контроля. Это первый опубликованный ролик к картине.",
+   "url": "https://variety.com/2026/film/news/anything-but-ghosts-trailer-curry-barker-obsession-director-1236981495/",
+   "importance": 6,
+   "time": "21:03",
+   "ts": "2026-12-23T21:03:52.242991+07:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/horror.png",
+   "image_query": "Anything but Ghosts фильм",
+   "source_ts": "2026-12-23T13:30:36+00:00",
+   "site_ts": "2026-12-23T21:03:52.242991+07:00"
+  },
+  {
+   "category": "Мемы",
+   "source": "@picturenochki",
+   "title": "Мем @picturenochki",
+   "summary": [],
+   "url": "https://t.me/picturenochki/22487",
+   "importance": 9,
+   "time": "20:53",
+   "ts": "2026-12-23T20:53:04.452009+07:00",
+   "image": "https://cdn4.telesco.pe/file/t4vME10VwksH9i5EsYAfzSrlVPG0bJM9mg8sMEI2Rx_xDIiOor9rDXpDVksONePuOAF-N4zCjMinX0VJuzc4Uo_UsTwRtC-VhNeYeCg7bhWYFXzAaAmSM_YMj5sdGOGtG4-NzQBd786-1_iZHhF7zcruT_Yo4kpp14hyIJjua4iRKKytC78_PQ-uJd_T3J_TmisZSA2qVTvqTNi-PRfU60qz9AmvWwLtW7RbWl0itN0ceoATTlS2lccjBz1poY6VdnvImJ89Ds-LZ8jyezLG4znyJ6VhC1LFiQLkR9w4jB5Bo1vUDB-NySKWIBg6-pv44OSj0PkWjMZvm6nXAHNz0Q.jpg",
+   "image_query": "",
+   "author": "picturenochki",
+   "digest": "",
+   "meme": true,
+   "score": 9,
+   "source_ts": "2026-12-23T04:54:08+07:00",
+   "site_ts": "2026-12-23T20:53:04.452009+07:00"
+  },
+  {
    "category": "Мемы",
    "source": "@s4vepic",
    "title": "Мем @s4vepic",
