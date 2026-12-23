@@ -1622,7 +1622,7 @@ def fun_quota(history, now):
     """Сколько карточек Fun-facts нужно, чтобы очередь была расписана на FUN_BUFFER_MIN минут вперёд."""
     start = fun_queue_start(history, now)
     left = (now + datetime.timedelta(minutes=FUN_BUFFER_MIN) - start).total_seconds() / 60
-    return 0 if left < 0 else min(25, int(left // FUN_INTERVAL_MIN) + 1)
+    return 0 if left < 0 else min(25, max(2, int(left // FUN_INTERVAL_MIN) + 2))  # не меньше двух за часовой запуск
 
 
 def schedule_fun(items, history, now):
@@ -2752,14 +2752,17 @@ def main():
     if FUN in published:
         published[FUN] = published[FUN][-60:]
 
+    fun_only = "--fun" in sys.argv  # часовой запуск: только фан-факты, без новостей и мемов
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
     raw = collect()
-    if not demo and os.environ.get("GEMINI_API_KEY") and optional_allowed():
+    if not demo and not fun_only and os.environ.get("GEMINI_API_KEY") and optional_allowed():
         gaps = audit_gaps(raw, published, now)
         raw = add_gap_sources(raw, gaps, now)
     candidates = fresh_candidates(raw, seen, published_urls, quota)
+    if fun_only:
+        candidates = {cat: items for cat, items in candidates.items() if cat == FUN}
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
     candidates = apply_learning(candidates, model)
@@ -2797,7 +2800,7 @@ def main():
     articles = fill_images(articles)
 
     scores = load_scores()
-    memes = fetch_memes(scores, disliked)
+    memes = [] if fun_only else fetch_memes(scores, disliked)
     save_scores(scores)
     stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
     fetched = {a["url"] for a in memes}
@@ -2813,7 +2816,7 @@ def main():
         history = save_history(history, today, articles)
 
     # Разовое наполнение ленты месяца (только декабрь 2026): только с Gemini и только пока не собрана версия 2.
-    if not fallback and backfill_needed(today):
+    if not fallback and not fun_only and backfill_needed(today):
         try:
             run_backfill(today)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
