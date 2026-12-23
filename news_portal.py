@@ -104,6 +104,8 @@ CATEGORIES = {
             ("OpenAI", "https://openai.com/news/rss.xml", None),
             ("Google AI", "https://blog.google/technology/ai/rss/", None),
             ("Хабр", "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/", None),
+            ("Сиолошная", "tg:seeallochnaya", None),
+            ("CGEvent", "tg:cgevent", None),
         ],
     },
     "AI модели": {
@@ -118,6 +120,8 @@ CATEGORIES = {
             ("No Film School", "https://nofilmschool.com/rss.xml", "creative_ai"),
             ("CineD", "https://www.cined.com/feed/", "creative_ai"),
             ("Creative Boom", "https://www.creativeboom.com/feed/", "creative_ai"),
+            ("Сиолошная", "tg:seeallochnaya", None),
+            ("CGEvent", "tg:cgevent", None),
         ],
     },
     "Гаджеты": {
