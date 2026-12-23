@@ -855,9 +855,13 @@ def load_feedback():
         if r.get("client") not in owners:
             continue  # голоса посетителей видны, но на отбор не влияют
         url = r["url"]
-        if int(r.get("vote") or 0) == PIN_VOTE:
+        raw = int(r.get("vote") or 0)
+        fav = raw == PIN_VOTE or raw >= 9  # избранное: 10 + голос (старый закреп = 2)
+        vote = 0 if raw == PIN_VOTE else (raw - 10 if raw >= 9 else raw)
+        if fav:
             PINNED_URLS.add(url)
-        net[url] = net.get(url, 0) + int(r.get("vote") or 0)
+            vote = vote or 1  # избранное без лайка тоже сильный положительный сигнал
+        net[url] = net.get(url, 0) + vote
         when = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
         age = (now - when).total_seconds() / 86400
         prev = info.get(url)
@@ -878,6 +882,9 @@ def load_feedback():
     liked_titles = [info[u][1] for u, v in net.items() if v > 0][:15]
     disliked_titles = [info[u][1] for u in disliked][:15]
     text = ""
+    fav_titles = [info[u][1] for u in PINNED_URLS if u in info][:10]
+    if fav_titles:
+        text += "\nЧитатель особенно ценит такие новости, их тематика важна: " + "; ".join(f"«{t}»" for t in fav_titles)
     if liked_titles:
         text += "\nДля ориентира: читателю интересны такие новости — " + "; ".join(f"«{t}»" for t in liked_titles)
     if disliked_titles:
@@ -1183,11 +1190,7 @@ def curate_month(pool, today, now, use_gemini=True):
         top = [by_url[u] for u in cache["urls"] if u in by_url]
     else:
         top = rank_by_importance(pool)
-    # Закреплённые владельцем новости попадают в ленту месяца в первую очередь, мимо лимитов категорий.
-    pinned = [a for a in pool if a["url"] in PINNED_URLS]
-    if pinned:
-        rest = [a for a in top if a["url"] not in PINNED_URLS]
-        top = (pinned + rest)[:max(MONTH_TOP, len(pinned))]
+
     # Показываем по датам: свежие первыми. На карточке вместо времени — дата.
     top = sorted(top, key=lambda a: (a["day"], article_dt(a, a["day"])), reverse=True)
     return [{**a, "time": date_label(datetime.date.fromisoformat(a["day"]))} for a in top]
@@ -1416,7 +1419,7 @@ def card(a, i=0):
         <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
-        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="2" aria-label="Важно: закрепить в главном за месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg></button></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
         <span class="more-wrap"{digest_attr}>
           <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
@@ -1605,6 +1608,14 @@ def render(days, month_title, month, fun, w, updated):
   .votes button.on svg path {{ fill: currentColor; }}
   .votes button.on svg {{ animation: votePop .35s cubic-bezier(.2, .7, .2, 1); }}
   .votes .vdiv {{ width: 1px; height: 22px; background: #D7D7D7; }}
+  .fav {{ position: absolute; left: 200px; bottom: 40px; z-index: 3; width: 44px; height: 44px; padding: 0; box-sizing: border-box;
+         border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer;
+         display: flex; align-items: center; justify-content: center; transition: background .2s ease; }}
+  .fav:hover {{ background: #EFEFEF; }}
+  .fav svg {{ width: 20px; height: 20px; }}
+  .fav svg path {{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }}
+  .fav.on {{ background: #000; border-color: #000; color: #FFD400; }}
+  .fav.on svg path {{ fill: currentColor; }}
   @keyframes votePop {{ 0% {{ transform: scale(1); }} 40% {{ transform: scale(1.3); }} 100% {{ transform: scale(1); }} }}
   .card.down {{ opacity: .55; }}
   .more {{ position: relative; transition: opacity .25s ease; }}
@@ -1704,21 +1715,37 @@ def render(days, month_title, month, fun, w, updated):
   if (!clientId) {{ clientId = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('snClient', clientId); }}
   let myVotes = {{}};
   try {{ myVotes = JSON.parse(localStorage.getItem('snVotes') || '{{}}'); }} catch (e) {{ myVotes = {{}}; }}
+  // Значение голоса: лайк/дизлайк (-1, 0, 1) + 10, если карточка в избранном. Голос 2 — старый закреп.
+  function decodeVote(v) {{
+    if (v === 2) return {{ s: 0, f: 1 }};
+    const f = v >= 9 ? 1 : 0;
+    return {{ s: v - 10 * f, f: f }};
+  }}
+  function encodeVote(s, f) {{ return s + 10 * f; }}
   function paintVotes() {{
     document.querySelectorAll('.card[data-url]').forEach(card => {{
-      const v = myVotes[card.dataset.url] || 0;
-      card.classList.toggle('down', v < 0);
-      card.querySelectorAll('.votes button').forEach(b => b.classList.toggle('on', parseInt(b.dataset.vote) === v));
+      const st = decodeVote(myVotes[card.dataset.url] || 0);
+      card.classList.toggle('down', st.s < 0);
+      card.querySelectorAll('.votes button').forEach(b => b.classList.toggle('on', parseInt(b.dataset.vote) === st.s));
+      const fav = card.querySelector('.fav');
+      if (fav) fav.classList.toggle('on', st.f === 1);
     }});
   }}
   document.addEventListener('click', e => {{
-    const btn = e.target.closest('.votes button');
+    const btn = e.target.closest('.votes button, .fav');
     if (!btn) return;
     e.preventDefault(); e.stopPropagation();
     const card = btn.closest('.card');
     const url = card.dataset.url;
-    const want = parseInt(btn.dataset.vote);
-    const next = myVotes[url] === want ? 0 : want;
+    const st = decodeVote(myVotes[url] || 0);
+    let s = st.s, f = st.f;
+    if (btn.classList.contains('fav')) {{
+      f = f ? 0 : 1;
+    }} else {{
+      const want = parseInt(btn.dataset.vote);
+      s = st.s === want ? 0 : want;
+    }}
+    const next = encodeVote(s, f);
     myVotes[url] = next;
     localStorage.setItem('snVotes', JSON.stringify(myVotes));
     paintVotes();
