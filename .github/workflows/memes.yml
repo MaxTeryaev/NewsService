@@ -25,11 +25,15 @@ jobs:
       - run: pip install feedparser requests
       - name: Fetch memes
         run: python news_portal.py --memes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
       - name: Save changes
         run: |
           git config user.name "News Bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add memes.json memes.html
+          git add memes.json memes.html meme_scores.json
           git commit -m "Update memes" || exit 0
           git pull --rebase
           git push
