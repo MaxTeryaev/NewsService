@@ -43,6 +43,7 @@ MEME_EN_CHANNELS = ["rugag"]                                         # англ�
 MEME_EN_SUBS = ["memes", "dankmemes", "me_irl", "ProgrammerHumor", "wholesomememes"]  # Reddit без ключа
 MEME_PER_LANG = 12
 MEME_POOL = 30            # сколько самых популярных постов на язык смотрим, прежде чем выбрать остроумные
+MEME_MAX_RATE_PER_RUN = 24  # новых оценок картинок за один запуск
 MEME_MIN_SCORE = 5        # оценка остроумия от 0 до 10, ниже — мем не показываем
 MEME_MAX_AGE_DAYS = 3
 MEME_SCORES_FILE = ROOT / "meme_scores.json"  # оценки уже виденных мемов, чтобы не платить Gemini дважды
@@ -67,12 +68,12 @@ MEME_PROMPT = (
 )
 FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
 FUN_SHOWN = 60           # сколько вышедших карточек показывать во вкладке Fun-facts
-FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
-FUN_BUFFER_MIN = 150     # запас очереди Fun-facts на случай задержки запуска
+FUN_INTERVAL_MIN = 30    # новая карточка Fun-facts выходит каждые 12 минут
+FUN_BUFFER_MIN = 720     # запас очереди Fun-facts на случай задержки запуска
 FUN_CANDIDATES = 120     # сколько кандидатов Fun-facts показывать Gemini за раз
 MIN_IMPORTANCE = 4       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
 SEEN_DAYS = 9            # сколько дней помнить уже оценённые новости
-MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает ленту месяца
+MONTH_REBUILD_HOURS = 20 # как часто Gemini пересобирает ленту месяца
 BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
 BACKFILL_VERSION = 3        # версия 1 потеряла новости со ссылками Google News, версия 2 собирает заново, версия 3 сохраняет всех кандидатов месяца
 MONTH_CANDIDATES = 100      # кандидатов на категорию для разового наполнения
@@ -759,17 +760,86 @@ def collect_month(today):
 
 # ---------- отбор через Gemini ----------
 
-GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]  # в бесплатном режиме порядок обратный
 CHIPS_PER_ROW = 8  # на десктопе категории делятся на два ряда: первый ряд этой длины
-GEMINI_ATTEMPTS = 4
+GEMINI_ATTEMPTS = 3
+# Бесплатный режим: оплата Gemini не подключена, сводка выходит 2–3 раза в день (расписание в run.yml).
+FREE_MODE = True
+FREE_CALLS_PER_DAY = 30     # потолок запросов в сутки на обе модели (у flash на бесплатном тарифе 20)
+# Бюджет Gemini для платного режима. Цены за миллион токенов (вход, выход с «размышлениями»), прайс от 23.12.2026.
+PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.5-flash": (0.75, 3.75)}
+MONTH_BUDGET_USD = 12.0     # жёсткий потолок на месяц с запасом до 15 долларов
+OPTIONAL_SHARE = 0.7        # дополнительные запросы (пропуски, оценка мемов) отключаются после этой доли бюджета
 gemini_last = None  # последний разобранный ответ Gemini, для диагностики пустых ответов
-GEMINI_PAUSE = 10  # секунд между попытками
+GEMINI_PAUSE = 30  # секунд между попытками
+
+
+def usage_path(job=None):
+    return ROOT / f"usage_{job or ('memes' if '--memes' in sys.argv else 'news')}.json"
+
+
+def record_usage(res, model):
+    """Считаем расход по токенам из ответа Gemini. Файл на каждую сборку, чтобы они не конфликтовали в git."""
+    meta = res.get("usageMetadata") or {}
+    tin = int(meta.get("promptTokenCount") or 0)
+    tout = int(meta.get("candidatesTokenCount") or 0) + int(meta.get("thoughtsTokenCount") or 0)
+    price_in, price_out = PRICES.get(model, max(PRICES.values()))
+    cost = tin / 1e6 * price_in + tout / 1e6 * price_out
+    now = datetime.datetime.now(TZ)
+    month, day = now.strftime("%Y-%m"), now.strftime("%d")
+    path = usage_path()
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    rec = data.setdefault(month, {"usd": 0.0, "calls": 0, "tokens_in": 0, "tokens_out": 0})
+    rec["usd"] = round(rec["usd"] + cost, 6)
+    days = rec.setdefault("days", {})
+    days[day] = round(days.get(day, 0.0) + cost, 6)
+    count = rec.setdefault("day_calls", {})
+    count[day] = count.get(day, 0) + 1
+    rec["calls"] += 1
+    rec["tokens_in"] += tin
+    rec["tokens_out"] += tout
+    path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+
+
+def spent_usd():
+    """(расход за месяц, расход за сегодня) по всем сборкам."""
+    now = datetime.datetime.now(TZ)
+    month_total = day_total = 0.0
+    for path in ROOT.glob("usage_*.json"):
+        rec = json.loads(path.read_text(encoding="utf-8")).get(now.strftime("%Y-%m"), {})
+        month_total += rec.get("usd", 0.0)
+        day_total += rec.get("days", {}).get(now.strftime("%d"), 0.0)
+    return month_total, day_total
+
+
+def calls_today():
+    now = datetime.datetime.now(TZ)
+    return sum(json.loads(p.read_text(encoding="utf-8")).get(now.strftime("%Y-%m"), {})
+               .get("day_calls", {}).get(now.strftime("%d"), 0) for p in ROOT.glob("usage_*.json"))
+
+
+def within_pace(share=1.0):
+    """Бюджет делится поровну на оставшиеся дни месяца, а внутри дня по часам (первые 3 часа доступны сразу).
+    Так сайт не тратит всё в начале и не замирает в конце месяца."""
+    if FREE_MODE:
+        return calls_today() < FREE_CALLS_PER_DAY
+    now = datetime.datetime.now(TZ)
+    month_total, day_total = spent_usd()
+    next_month = (now.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+    days_left = (next_month.date() - now.date()).days
+    daily = max(0.0, MONTH_BUDGET_USD - (month_total - day_total)) / days_left
+    return month_total < MONTH_BUDGET_USD and day_total < daily * share * min(1.0, (now.hour + 3) / 24)
+
+
+def optional_allowed():
+    """Дополнительные запросы (проверка пропусков, оценка мемов) уступают место новостям."""
+    return not FREE_MODE and within_pace(OPTIONAL_SHARE)
 
 
 def call_gemini(body, model_order=None):
-    """До GEMINI_ATTEMPTS попыток. При 503 (перегрузка) переходим к следующей модели из списка.
-    Модель, которую Google вернул с 404 (снята с обслуживания), убираем из ротации на этот запуск."""
-    models = list(model_order or GEMINI_MODELS)
+    """До GEMINI_ATTEMPTS попыток. При 503 переходим к следующей модели. При исчерпанной дневной квоте
+    сразу останавливаемся: повторы ничего не дадут и только тратят запросы."""
+    models = list(model_order or (GEMINI_MODELS[::-1] if FREE_MODE else GEMINI_MODELS))
     model_idx, last_error = 0, None
     for attempt in range(1, GEMINI_ATTEMPTS + 1):
         if not models:
@@ -783,15 +853,23 @@ def call_gemini(body, model_order=None):
             last_error = f"{model}: сетевая ошибка {e}"
         else:
             if "candidates" in res:
+                record_usage(res, model)
                 print(f"Gemini ({model}), попытка {attempt}")
                 return res
             code = res.get("error", {}).get("code")
             last_error = f"{model}: {res}"
+            if code == 429 and ("PerDay" in json.dumps(res) or "per day" in json.dumps(res).lower()):
+                print(f"  ! дневная квота исчерпана: {model}", file=sys.stderr)
+                models.pop(model_idx)
+                if not models:
+                    raise RuntimeError("дневная квота исчерпана у всех моделей")
+                model_idx %= len(models)
+                continue
             if code == 404:
                 models.pop(model_idx)
                 model_idx = model_idx % len(models) if models else 0
                 print(f"  ! {model} недоступна (404), исключена из ротации", file=sys.stderr)
-            elif code == 503:
+            elif code in (503, 429):
                 model_idx = (model_idx + 1) % len(models)
         print(f"  ! попытка {attempt}/{GEMINI_ATTEMPTS} не удалась: {last_error}", file=sys.stderr)
         if attempt < GEMINI_ATTEMPTS and models:
@@ -964,31 +1042,43 @@ def apply_learning(candidates, model):
     return out
 
 
-GEMINI_BATCH = 80   # не больше стольких свежих кандидатов категории в одном запросе
+GEMINI_BATCH = 40   # не больше стольких свежих кандидатов категории в одном запросе
+FUN_BATCH = 25      # для Fun-facts: столько кандидатов на один запрос
+
+
+NEWS_GROUPS = [["Искусственный интеллект", "AI модели", "Гаджеты", "Игры", "Авто"],
+               ["Новосибирск", "Москва", "Бали", "Недвижимость", "Афиша"],
+               ["Кино", "Музыка", "Ютуб", "Хайп"],
+               ["Fun-facts"]]
 
 
 def ask_by_category(candidates, published=None, limits=None):
     """Отдельный запрос на каждую категорию: в общем запросе на сотни кандидатов модель отдаёт единицы.
     Возвращает (записи, кандидаты категорий, по которым получен ответ)."""
     result, answered, errors = [], {}, []
-    for i, (cat, items) in enumerate(candidates.items()):
-        batch = items if CATEGORIES[cat].get("tab") else sorted(
-            items, key=lambda it: it.get("ts", ""), reverse=True)[:GEMINI_BATCH]
-        if not batch:
+    groups = NEWS_GROUPS if FREE_MODE else [[c] for c in candidates]
+    rest = [c for c in candidates if not any(c in g for g in groups)]
+    for i, group in enumerate(groups + [[c] for c in rest]):
+        part = {}
+        for cat in group:
+            items = candidates.get(cat) or []
+            batch = items[:FUN_BATCH] if CATEGORIES[cat].get("tab") else sorted(
+                items, key=lambda it: it.get("ts", ""), reverse=True)[:GEMINI_BATCH]
+            if batch:
+                part[cat] = batch
+        if not part:
             continue
         try:
-            rows = ask_gemini({cat: batch}, published={cat: (published or {}).get(cat, [])},
+            rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
                               limits=limits, prefix=f"c{i}_")
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             errors.append(e)
-            print(f"  ! {cat}: {e}", file=sys.stderr)
-            if len(errors) >= 3 and not answered:
-                break  # Gemini недоступен целиком, дальше не пытаемся
+            print(f"  ! {', '.join(part)}: {e}", file=sys.stderr)
             continue
-        print(f"  {cat}: Gemini отобрал {len(rows)} из {len(batch)}")
+        print(f"  {', '.join(part)}: Gemini отобрал {len(rows)} из {sum(map(len, part.values()))}")
         if rows:
             result += rows
-            answered[cat] = batch
+            answered.update(part)
     if errors and not answered:
         raise RuntimeError(f"Gemini не ответил ни по одной категории: {errors[-1]}")
     return result, answered
@@ -1007,7 +1097,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
     task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых значимых новостей из её кандидатов"
                     + (f" ({quotas})" if quotas else "") + ".")
     task = task + FEEDBACK["text"]
-    slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:900]}
+    slim = {cat: [{"id": it["id"], "source": it["source"], "title": it["title"], "desc": it["desc"][:400]}
                   for it in items] for cat, items in candidates.items()}
     done = ""
     if published:
@@ -1026,7 +1116,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
   "id": "номер кандидата из поля id, например n12",
   "title": "заголовок на русском, до 110 символов",
   "summary": ["тезис 1: суть события", "тезис 2: цифры или почему это важно", "тезис 3, если нужен"],
-  "digest": "связный пересказ на русском в 4–6 предложениях: что произошло, кто участвует, почему это важно. Только факты из описания источника, без домыслов и без цитат",
+  "digest": "связный пересказ на русском в 2–3 предложениях: что произошло, кто участвует, почему это важно. Только факты из описания источника, без домыслов и без цитат",
   "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или фильма, город или страна, либо общее понятие",
   "importance": число от 1 до 10 — насколько событие значимо в своей категории для взыскательного читателя: 10 — о нём узнает весь мир (или весь город для «Новосибирска»), 8 — заметное событие, 6 — интересно, но не главное, 5 и ниже — второстепенное}}
 
@@ -1041,7 +1131,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
 
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
     result = as_list(gemini_json(prompt))
-    if not result and sum(len(v) for v in candidates.values()) >= 5:
+    if not result and not FREE_MODE and sum(len(v) for v in candidates.values()) >= 5:
         print("  ! ответ Gemini без записей; повторяю на более сильной модели " + GEMINI_MODELS[-1], file=sys.stderr)
         try:
             result = as_list(gemini_json(prompt, model_order=[GEMINI_MODELS[-1]]))
@@ -1266,6 +1356,39 @@ def rate_meme(url, image, source, scores, hint=""):
     return scores[url]
 
 
+def rate_memes_batch(posts, scores, hint=""):
+    """Оцениваем до 12 картинок одним запросом: на бесплатном тарифе ограничено число запросов, а не картинок."""
+    for start in range(0, len(posts), 12):
+        parts, sent = [{"text": MEME_PROMPT + hint + " Мемов несколько, перед каждым его номер. Верни JSON-массив "
+                        'объектов {"n": номер, "score": число, "about": "..."} по всем мемам.'}], []
+        for p in posts[start:start + 12]:
+            try:
+                img = requests.get(p["image"], headers=HEADERS, timeout=20)
+            except requests.RequestException as e:
+                print(f"  ! мем {p['link']}: {e}", file=sys.stderr)
+                continue
+            mime = img.headers.get("Content-Type", "").split(";")[0].strip()
+            if mime not in ("image/jpeg", "image/png", "image/webp") or len(img.content) > 1_500_000:
+                continue
+            sent.append(p)
+            parts += [{"text": f"Мем {len(sent)}:"},
+                      {"inline_data": {"mime_type": mime, "data": base64.b64encode(img.content).decode()}}]
+        if not sent:
+            continue
+        try:
+            res = call_gemini({"contents": [{"parts": parts}],
+                               "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}},
+                              model_order=GEMINI_MODELS)
+            for row in as_list(json.loads(res["candidates"][0]["content"]["parts"][0]["text"])):
+                i = int(row["n"]) - 1
+                if 0 <= i < len(sent):
+                    scores[sent[i]["link"]] = {"score": int(row["score"]), "about": str(row.get("about", ""))[:120],
+                                               "source": sent[i]["source"]}
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            print(f"  ! оценка мемов: {e}", file=sys.stderr)
+            return
+
+
 def fetch_memes(scores, disliked=frozenset()):
     """Популярные свежие мемы, отобранные по остроумию (Gemini). Половина русских, половина английских.
     Мемы, которые владелец отметил дизлайком, не показываем."""
@@ -1296,21 +1419,19 @@ def fetch_memes(scores, disliked=frozenset()):
     en_pool = en_pool + reddit[:max(0, MEME_POOL - len(en_pool))]
 
     hint, bonus = meme_taste(scores)
-    failed = 0  # после трёх неудач подряд больше не дёргаем Gemini в этом запуске
+
+    if within_pace():
+        # поровну русских и английских
+        new = [[p for p in pool if p["link"] not in scores and p["link"] not in disliked][:MEME_MAX_RATE_PER_RUN // 2]
+               for pool in (ru_pool, en_pool)]
+        rate_memes_batch(new[0] + new[1], scores, hint)
 
     def best(pool):
-        nonlocal failed
         rated = []
         for p in pool:
-            if p["link"] in disliked:
+            if p["link"] in disliked or p["link"] not in scores:
                 continue
-            if failed >= 3 and p["link"] not in scores:
-                continue
-            info = rate_meme(p["link"], p["image"], p["source"], scores, hint)
-            if info is None:
-                failed += 1
-                continue
-            failed = 0
+            info = scores[p["link"]]
             score = info["score"]
             if score < MEME_MIN_SCORE:
                 continue
@@ -1430,7 +1551,7 @@ def fun_quota(history, now):
     """Сколько карточек Fun-facts нужно, чтобы очередь была расписана на FUN_BUFFER_MIN минут вперёд."""
     start = fun_queue_start(history, now)
     left = (now + datetime.timedelta(minutes=FUN_BUFFER_MIN) - start).total_seconds() / 60
-    return 0 if left < 0 else min(15, int(left // FUN_INTERVAL_MIN) + 1)
+    return 0 if left < 0 else min(25, int(left // FUN_INTERVAL_MIN) + 1)
 
 
 def schedule_fun(items, history, now):
@@ -2457,7 +2578,7 @@ def memes_update():
     print(f"Мемы: новых {len(new)}, всего {len(items)}")
 
 
-AUDIT_HOURS = 2                 # как часто проверять, не упускаем ли важное (новости, Fun-facts)
+AUDIT_HOURS = 4                 # как часто проверять, не упускаем ли важное (новости, Fun-facts)
 AUDIT_MIN_IMPORTANCE = 7        # событие из проверки считаем пропуском, если его важность не ниже этой
 AUDIT_FILE = ROOT / "audit_state.json"
 AUDIT_PROMPT = ("Ты редактор новостного сайта. Используя поиск Google, найди главные новости за последние сутки "
@@ -2564,13 +2685,20 @@ def main():
     limits = {FUN: quota}
     seen = load_seen(today)
     raw = collect()
-    if not demo and os.environ.get("GEMINI_API_KEY"):
+    if not demo and os.environ.get("GEMINI_API_KEY") and optional_allowed():
         gaps = audit_gaps(raw, published, now)
         raw = add_gap_sources(raw, gaps, now)
     candidates = fresh_candidates(raw, seen, published_urls, quota)
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
     candidates = apply_learning(candidates, model)
+    month_total, day_total = spent_usd()
+    print(f"Запросов Gemini сегодня: {calls_today()}")
+    print(f"Расход по платному прайсу: за месяц ${month_total:.2f} из ${MONTH_BUDGET_USD:.0f}, за сегодня ${day_total:.2f}")
+    if not demo and not within_pace():
+        # кандидаты не помечаются просмотренными и дождутся следующей сборки
+        print("Дневная доля бюджета израсходована: в этот запуск новых новостей не запрашиваем")
+        candidates = {}
     fallback = demo
     if demo:
         articles = demo_pick(candidates, limits)
@@ -2588,7 +2716,7 @@ def main():
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             # Gemini недоступен: показываем сырые новости без отбора. Fun-facts без проверки не публикуем.
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
-            articles = [a for a in demo_pick(candidates, limits) if a["category"] != FUN]
+            articles = [] if FREE_MODE else [a for a in demo_pick(candidates, limits) if a["category"] != FUN]
             fallback = True
     print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}, Fun-facts в очередь: "
           f"{sum(a['category'] == FUN for a in articles)} из {quota}")
