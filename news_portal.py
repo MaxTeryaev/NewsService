@@ -1614,15 +1614,14 @@ def render(days, month_title, month, fun, w, updated):
   .more span {{ font-weight: 300; }}
   .more-wrap {{ margin-top: auto; align-self: flex-end; }}
   .more-wrap .more {{ margin-top: 0; }}
-  #dpop {{ position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 24px 28px;
-          border-radius: 28px; background: rgba(0, 0, 0, .8); border: 1px solid rgba(255, 255, 255, .12);
-          backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1);
-          color: #fff; font-size: 16px; line-height: 1.45; font-weight: 400; pointer-events: none;
-          max-height: 70vh; overflow: hidden; }}
+  #dpop {{ position: fixed; z-index: 9999; display: none; box-sizing: border-box; padding: 26px 30px;
+          border-radius: 28px; background: #000; color: #fff; font-size: 17px; line-height: 1.6; font-weight: 400;
+          pointer-events: none; max-height: 70vh; overflow: hidden; }}
   #dpop.on {{ display: block; }}
   #dpop b {{ display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-            color: #B5B5B5; margin-bottom: 10px; }}
-  #dpop p {{ margin: 0; }}
+            color: #A8A8A8; margin-bottom: 12px; }}
+  #dpop p {{ margin: 0 0 14px; }}
+  #dpop p:last-child {{ margin-bottom: 0; }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -1936,10 +1935,17 @@ def render(days, month_title, month, fun, w, updated):
     dpopFor = w;
     const head = document.createElement('b');
     head.textContent = 'Кратко';
-    const body = document.createElement('p');
-    body.textContent = text;
-    dpop.replaceChildren(head, body);
-    const width = Math.min(560, window.innerWidth - 24);
+    // Абзацы по два предложения: длинный текст без разрывов читается тяжело
+    const sentences = text.split(/(?<=[.!?])\\s+/);
+    const paras = [];
+    for (let i = 0; i < sentences.length; i += 2) paras.push(sentences.slice(i, i + 2).join(' '));
+    const nodes = paras.map(t => {{
+      const p = document.createElement('p');
+      p.textContent = t;
+      return p;
+    }});
+    dpop.replaceChildren(head, ...nodes);
+    const width = Math.min(440, window.innerWidth - 24);
     dpop.style.width = width + 'px';
     dpop.classList.add('on');
     const r = w.getBoundingClientRect();
