@@ -36,6 +36,12 @@ PER_CATEGORY = 6         # сколько новостей категории о
 MONTH_TOP = 30           # сколько новостей в ленте «Главное за <месяц>»
 MONTH_PER_CATEGORY = 6   # не больше стольких новостей одной категории в ленте месяца
 DAYS_SHOWN = 3           # дневные ленты: сегодня, вчера, позавчера
+MEME = "Мемы"           # категория картинок: без Gemini, с источником и голосами
+MEME_RU_CHANNELS = ["s4vepic", "picturenochki", "miupic", "justp1c_tg"]  # русские мемы (Telegram, публичный просмотр)
+MEME_EN_CHANNELS = ["rugag"]                                         # английские мемы (9GAG)
+MEME_EN_FALLBACK = "memes"                                           # добор английских, если свежих постов мало
+MEME_PER_LANG = 6
+MEME_MAX_AGE_DAYS = 3
 FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
 FUN_SHOWN = 60           # сколько вышедших карточек показывать во вкладке Fun-facts
 FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
@@ -306,6 +312,12 @@ CATEGORIES = {
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
             ("Mashable", "https://mashable.com/feeds/rss/all", None),
         ],
+    },
+    MEME: {
+        "brief": "",
+        "feeds": [],
+        "cap": 12,
+        "meme": True,
     },
     FUN: {
         "tab": True,     # не чип, а отдельная вкладка
@@ -1112,6 +1124,74 @@ def date_label(d):
     return f"{d.day} {MONTHS_RU[d.month - 1]}"
 
 
+def parse_views(text):
+    """«1.79K» → 1790, «2.5M» → 2500000."""
+    m = re.match(r"([\d.]+)\s*([KkMm]?)", (text or "").strip())
+    if not m:
+        return 0
+    mult = {"k": 1000, "m": 1000000}.get(m.group(2).lower(), 1)
+    return int(float(m.group(1)) * mult)
+
+
+def tg_photo_posts(channel):
+    """Посты с фото из публичной веб-версии канала t.me/s/<канал>, без ключей."""
+    try:
+        page = requests.get(f"https://t.me/s/{channel}", headers=HEADERS, timeout=20).text
+    except requests.RequestException as e:
+        print(f"  ! мемы @{channel}: {e}", file=sys.stderr)
+        return []
+    out = []
+    for block in re.split(r'<div class="tgme_widget_message_wrap', page)[1:]:
+        ph = re.search(r'<a class="tgme_widget_message_photo_wrap[^"]*" href="(https://t\.me/[^"]+)"'
+                       r'[^>]*background-image:url\(\'([^\']+)\'\)', block)
+        t = re.search(r'<time datetime="([^"]+)"', block)
+        if not ph or not t:
+            continue
+        v = re.search(r'tgme_widget_message_views">([^<]+)<', block)
+        cap = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', block, re.S)
+        caption = html.unescape(re.sub(r"<[^>]+>", " ", cap.group(1))).strip() if cap else ""
+        out.append({"link": ph.group(1), "image": html.unescape(ph.group(2)),
+                    "dt": datetime.datetime.fromisoformat(t.group(1)),
+                    "views": parse_views(v.group(1)) if v else 0, "caption": caption, "source": f"@{channel}"})
+    return out
+
+
+def fetch_memes():
+    """Популярные мемы за последние дни: по просмотрам. Половина русских из Telegram, половина английских."""
+    now = datetime.datetime.now(TZ)
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=MEME_MAX_AGE_DAYS)
+
+    def recent(channels):
+        posts = [p for ch in channels for p in tg_photo_posts(ch) if p["dt"] >= cutoff]
+        return sorted(posts, key=lambda p: p["views"], reverse=True)
+
+    ru = recent(MEME_RU_CHANNELS)[:MEME_PER_LANG]
+    en = recent(MEME_EN_CHANNELS)[:MEME_PER_LANG]
+    if len(en) < MEME_PER_LANG:  # свежих английских постов мало: добираем популярными мемами Reddit без ключа
+        try:
+            r = requests.get(f"https://meme-api.com/gimme/{MEME_EN_FALLBACK}/50", headers=HEADERS, timeout=20).json()
+            extra = sorted([m for m in r.get("memes", []) if not m.get("nsfw") and m.get("url")],
+                           key=lambda m: m.get("ups") or 0, reverse=True)
+            have = {p["link"] for p in en}
+            for m in extra:
+                if len(en) >= MEME_PER_LANG:
+                    break
+                if m["postLink"] not in have:
+                    en.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
+                               "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
+        except Exception as e:
+            print(f"  ! мемы (добор): {e}", file=sys.stderr)
+    out = []
+    for p in ru + en:
+        dt = p["dt"].astimezone(TZ) if p["dt"].tzinfo else p["dt"]
+        title = p["caption"][:120] or f"Мем {p['source']}"
+        out.append({"category": MEME, "source": p["source"], "title": title, "summary": [], "url": p["link"],
+                    "importance": 5, "time": dt.strftime("%H:%M"), "ts": dt.isoformat(), "image": p["image"],
+                    "image_query": "", "author": p["source"].lstrip("@"), "digest": "", "meme": True})
+    print(f"Мемы: {len(ru)} русских, {len(en)} английских")
+    return out
+
+
 def month_pool(history, today, backfill=()):
     """Все новости текущего месяца, которые уже были в лентах, плюс разовое наполнение. Без Fun-facts."""
     prefix = today.strftime("%Y-%m")
@@ -1406,7 +1486,27 @@ def card_style(url):
     return f"--seed:{round((h % 10000) / 10000, 4)};--gdur:{0.4 + ((h >> 8) % 4) * 0.1:.1f}s"
 
 
+def meme_card(a, i=0):
+    """Карточка мема: картинка вместо текста, автор ведёт на первоисточник, без «Читать полностью»."""
+    base = news_card(a, i)
+    base = base.replace('<article class="card" ', '<article class="card meme" ', 1)
+    base = re.sub(r"<h3>(.*?)</h3>", r"<h3 hidden>\1</h3>", base, count=1, flags=re.S)  # заголовок нужен голосам
+    pic = f'<div class="meme-pic"><img src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>'
+    base = re.sub(r'<div class="points">.*?</div>', pic, base, count=1, flags=re.S)
+    base = re.sub(r'<span class="more-wrap"[^>]*>\s*<a class="more".*?</a>\s*</span>', "", base, count=1, flags=re.S)
+    base = re.sub(r'<span class="src">.*?</span>',
+                  f'<a class="src" href="{esc(a["url"])}" target="_blank" rel="noopener">u/{esc(a.get("author", ""))}</a>',
+                  base, count=1, flags=re.S)
+    return base
+
+
 def card(a, i=0):
+    if a.get("meme"):
+        return meme_card(a, i)
+    return news_card(a, i)
+
+
+def news_card(a, i=0):
     points = "".join(f"<p>{esc(p)}</p>" for p in a.get("summary", []))
     digest = a.get("digest", "")
     digest_attr = f' data-digest="{esc(digest)}"' if digest else ""
@@ -1540,6 +1640,13 @@ def render(days, month_title, month, fun, w, updated):
   .chip.active {{ border-color: #1C38D3; box-shadow: inset 0 0 0 var(--chip-ring-active) #1C38D3; }}
   .chip.active:hover {{ border-color: #A1ADF2; box-shadow: inset 0 0 0 var(--chip-ring-active-hover) #A1ADF2; }}
   .chip i {{ color: #ffb300; font-style: normal; }}
+  .chip[data-cat="Мемы"] {{ border-color: #FEB200; }}
+  .chip[data-cat="Мемы"].active {{ border-color: #FEB200; box-shadow: inset 0 0 0 var(--chip-ring-active) #FEB200; }}
+  .card.meme {{ padding-left: 40px; padding-bottom: 130px; }}
+  .card.meme .votes {{ left: 40px; }}
+  .card.meme .fav {{ left: 176px; }}
+  .card.meme .meme-pic {{ margin: 72px 0 0; display: flex; justify-content: center; }}
+  .card.meme .meme-pic img {{ max-width: 100%; max-height: 480px; object-fit: contain; border-radius: 20px; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
@@ -2010,6 +2117,32 @@ def render(days, month_title, month, fun, w, updated):
   }});
   document.addEventListener('scroll', hideDigest, true);
   window.addEventListener('resize', hideDigest);
+  // Мемы обновляются отдельно (memes.html каждые 5 минут на сервере), страница проверяет их раз в минуту.
+  async function refreshMemes() {{
+    try {{
+      const r = await fetch('memes.html?t=' + Date.now(), {{ cache: 'no-store' }});
+      if (!r.ok) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = await r.text();
+      const next = [...tmp.querySelectorAll('.card')];
+      const row = document.querySelector('section.today .row');
+      if (!row || !next.length) return;
+      const current = [...row.querySelectorAll('.card[data-category="Мемы"]')].map(c => c.dataset.url).join();
+      if (current === next.map(c => c.dataset.url).join()) return;
+      row.querySelectorAll('.card[data-category="Мемы"]').forEach(c => c.remove());
+      next.forEach(c => {{
+        c.classList.add('fresh');
+        if (seen.has(c.dataset.url)) c.classList.add('read');
+      }});
+      row.prepend(...next);
+      paintVotes();
+      updateBadges();
+      const cur = document.querySelector('.chip.active')?.dataset.cat;
+      if (cur) applyFilter(cur);
+    }} catch (e) {{}}
+  }}
+  refreshMemes();
+  setInterval(refreshMemes, 60000);
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 <footer class="disclaimer">
@@ -2145,7 +2278,30 @@ def merge_today(articles, previous, today=None):
     return merged
 
 
+MEMES_FILE = ROOT / "memes.json"      # накопленные мемы (последние MEMES_KEEP)
+MEMES_HTML = ROOT / "memes.html"      # готовые карточки для страницы, страница подтягивает их раз в минуту
+MEMES_KEEP = 60
+MEMES_SHOW = 24
+
+
+def memes_update():
+    """Режим --memes: запускается каждые 5 минут. Добавляет свежие мемы к накопленным и пишет memes.html."""
+    now = datetime.datetime.now(TZ)
+    stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
+    known = {a["url"] for a in stored}
+    new = [a for a in fetch_memes() if a["url"] not in known]
+    items = sorted(new + stored, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)
+    items = [a for a in items if datetime.datetime.fromisoformat(a["ts"]) > now - datetime.timedelta(days=MEME_MAX_AGE_DAYS + 1)]
+    items = items[:MEMES_KEEP]
+    MEMES_FILE.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(items[:MEMES_SHOW])), encoding="utf-8")
+    print(f"Мемы: новых {len(new)}, всего {len(items)}")
+
+
 def main():
+    if "--memes" in sys.argv:
+        memes_update()
+        return
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
     today = now.date()
@@ -2197,7 +2353,9 @@ def main():
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
-    articles = merge_today(articles, history.get(today.isoformat(), []), today)
+    memes = fetch_memes()
+    previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
+    articles = merge_today(articles + memes, previous, today)
     print(f"На сайте за сегодня: {len(articles)}")
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
@@ -2226,7 +2384,7 @@ def main():
         days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(datetime.date.fromisoformat(d))}", arts))
 
     pool = [a for a in month_pool(history, today, backfill)
-            if not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+            if a["category"] != MEME and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
             and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
     if not pool:  # пустая история (локальный просмотр): показываем то, что есть
         pool = month_pool({today.isoformat(): plain(articles)}, today)
