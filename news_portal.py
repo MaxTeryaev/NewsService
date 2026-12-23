@@ -823,6 +823,11 @@ def tokens_of(title, category):
     return toks
 
 
+PIN_VOTE = 2        # закреп «важно» хранится как голос 2 в таблице votes
+PIN_WEIGHT = 2      # закреп сильнее обычного лайка при обучении
+PINNED_URLS = set()  # ссылки, которые владелец закрепил; заполняет load_feedback()
+
+
 def load_feedback():
     """Голоса читателя из Supabase (секретный ключ только из SUPABASE_SERVICE_KEY).
     Возвращает (скрытые ссылки, текст для промпта, модель предпочтений)."""
@@ -845,10 +850,13 @@ def load_feedback():
         return set(), "", empty_model
     now = datetime.datetime.now(datetime.timezone.utc)
     net, info = {}, {}
+    PINNED_URLS.clear()
     for r in rows:
         if r.get("client") not in owners:
             continue  # голоса посетителей видны, но на отбор не влияют
         url = r["url"]
+        if int(r.get("vote") or 0) == PIN_VOTE:
+            PINNED_URLS.add(url)
         net[url] = net.get(url, 0) + int(r.get("vote") or 0)
         when = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
         age = (now - when).total_seconds() / 86400
@@ -860,7 +868,7 @@ def load_feedback():
         if v == 0:
             continue
         age, title, cat = info[url][0], info[url][1], info[url][2]
-        w = 0.5 ** (age / HALF_LIFE_DAYS)
+        w = 0.5 ** (age / HALF_LIFE_DAYS) * (PIN_WEIGHT if url in PINNED_URLS else 1)
         target = pos if v > 0 else neg
         for t in tokens_of(title, cat):
             target[t] = target.get(t, 0) + w
@@ -1175,6 +1183,11 @@ def curate_month(pool, today, now, use_gemini=True):
         top = [by_url[u] for u in cache["urls"] if u in by_url]
     else:
         top = rank_by_importance(pool)
+    # Закреплённые владельцем новости попадают в ленту месяца в первую очередь, мимо лимитов категорий.
+    pinned = [a for a in pool if a["url"] in PINNED_URLS]
+    if pinned:
+        rest = [a for a in top if a["url"] not in PINNED_URLS]
+        top = (pinned + rest)[:max(MONTH_TOP, len(pinned))]
     # Показываем по датам: свежие первыми. На карточке вместо времени — дата.
     top = sorted(top, key=lambda a: (a["day"], article_dt(a, a["day"])), reverse=True)
     return [{**a, "time": date_label(datetime.date.fromisoformat(a["day"]))} for a in top]
@@ -1403,7 +1416,7 @@ def card(a, i=0):
         <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
         <div class="points">{points}</div>
-        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="2" aria-label="Важно: закрепить в главном за месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg></button></div>
         <span class="more-wrap"{digest_attr}>
           <a class="more" href="{esc(a['url'])}" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
@@ -1867,7 +1880,8 @@ def render(days, month_title, month, fun, w, updated):
     const rr = row.getBoundingClientRect();
     const visible = [...row.querySelectorAll('.card:not(.pending)')].filter(c => {{
       const r = c.getBoundingClientRect();
-      return !seen.has(c.dataset.url) && r.left >= rr.left - 4 && r.right <= rr.right + 4
+      return !c.hidden && c.getClientRects().length > 0 && rr.width > 0 && !seen.has(c.dataset.url)
+        && r.left >= rr.left - 4 && r.right <= rr.right + 4
         && r.top >= 0 && r.bottom <= window.innerHeight;
     }});
     visible.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
