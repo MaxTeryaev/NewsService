@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="300"><title>S.News: состояние системы</title>
+<style>
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#111;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.bar{height:8px;background:#eee}.bar i{display:block;height:100%}
+#alert{display:none;background:#c62828;color:#fff;padding:12px}
+</style></head><body>
+<p><a href="./">← на сайт</a></p><h1>Состояние системы</h1>
+<div id="alert"></div>
+<p>Последний запуск: <b>23.12 21:10</b> НСК (фан-факты). Обновления идут каждые 30 минут, новости в 08:00, 13:00 и 19:00.</p>
+<h2>Лимиты нейросетей сегодня</h2>
+<p>Gemini, запросов (наш потолок): <b>30</b> из 30</p><div class="bar"><i style="width:100%;background:#c62828"></i></div>
+<p>OpenRouter, запросов (наш потолок): <b>42</b> из 45</p><div class="bar"><i style="width:93%;background:#e08a00"></i></div>
+<p>Исчерпана дневная квота у моделей: <b>нет</b>. Google обновляет квоты около 15:00 НСК, наши счётчики — в полночь.</p>
+<p>Расход по платному прайсу (оценка): сегодня $0.11, за месяц $0.11.</p>
+<h2>Последний сбор новостей</h2><p>Новостных сборов в журнале пока нет.</p>
+<h2>Ошибки за сегодня</h2><table><tr><th>Раз</th><th>Сообщение</th></tr><tr><td>1</td><td>SamMobile: 403 Client Error: Forbidden for url: https://www.sammobile.com/feed/</td></tr><tr><td>1</td><td>OpenRouter google/gemma-4-31b-it:free: 429 {&quot;error&quot;:{&quot;message&quot;:&quot;Provider returned error&quot;,&quot;code&quot;:429,&quot;metadata&quot;:{&quot;raw&quot;:&quot;google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please re</td></tr></table>
+<h2>Запуски</h2><table><tr><th>Время</th><th>Тип</th><th>Отобрано</th><th>Gemini</th><th>OpenRouter</th><th>Ошибок</th><th>Итог</th></tr><tr><td>23.12 21:10</td><td>фан-факты</td><td>2</td><td>30</td><td>42</td><td>2</td><td>ок</td></tr></table>
+<script>
+const age = Math.round((Date.now() - new Date("2026-12-23T21:10:09.263531+07:00")) / 60000);
+if (age > 75) { const a = document.getElementById('alert'); a.style.display = 'block';
+  a.textContent = 'Обновлений не было ' + age + ' мин. Проверьте запуск «Update fun facts» в GitHub Actions.'; }
+</script>
+</body></html>
