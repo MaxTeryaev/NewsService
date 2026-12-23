@@ -2522,6 +2522,7 @@ def render(days, month_title, month, fun, w, updated):
 <footer class="disclaimer">
   Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат их
   правообладателям. Новости ведут на первоисточники. По запросу правообладателя материал будет удалён.
+  <a href="status.html" style="color:inherit">Для разработчика</a>
 </footer>
 </body>
 </html>"""
@@ -2808,6 +2809,7 @@ def main():
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
     candidates = apply_learning(candidates, model)
+    RUN["candidates"] = {cat: len(items) for cat, items in candidates.items()}
     month_total, day_total = spent_usd()
     print(f"Запросов Gemini сегодня: {calls_today()}")
     print(f"Расход по платному прайсу: за месяц ${month_total:.2f} из ${MONTH_BUDGET_USD:.0f}, за сегодня ${day_total:.2f}")
@@ -2838,6 +2840,7 @@ def main():
           f"{sum(a['category'] == FUN for a in articles)} из {quota}")
     if fallback:
         articles = translate_articles(articles)
+    RUN["selected"] = dict(Counter(a["category"] for a in articles))
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
@@ -2866,6 +2869,7 @@ def main():
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
     articles = merge_today(articles + memes, previous, today)
     print(f"На сайте за сегодня: {len(articles)}")
+    RUN["on_site"] = len(articles)
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
         history = save_history(history, today, articles)
@@ -2906,5 +2910,133 @@ def main():
     print(f"Готово: {OUTPUT_FILE}")
 
 
+# ---------- Страница для разработчика: status.html ----------
+
+STATUS_FILE = ROOT / "status.json"    # журнал последних запусков
+STATUS_HTML = ROOT / "status.html"
+STATUS_KEEP = 100
+WARNINGS = []   # строки «! ...» из этого запуска
+RUN = {}        # что сделал этот запуск
+SECRET_ENVS = ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "IQAIR_API_KEY", "SUPABASE_SERVICE_KEY", "OWNER_CLIENT_IDS")
+
+
+def redact(text):
+    """Страница публичная: убираем ключи, идентификаторы и параметры ссылок."""
+    for name in SECRET_ENVS:
+        for value in os.environ.get(name, "").split(","):
+            if len(value.strip()) >= 6:
+                text = text.replace(value.strip(), "***")
+    text = re.sub(r"\?[^\s'\"]*=[^\s'\"]*", "?…", text)
+    text = re.sub(r"(AIza|sk-or-|sb_secret_|eyJ)[A-Za-z0-9_\-.]+", "***", text)
+    return text[:300]
+
+
+class Collector:
+    """Пишет в обычный stderr и запоминает строки с предупреждениями."""
+    def __init__(self, stream):
+        self.stream = stream
+
+    def write(self, text):
+        for line in text.splitlines():
+            if line.lstrip().startswith("!"):
+                WARNINGS.append(redact(line.strip().lstrip("! ")))
+        return self.stream.write(text)
+
+    def flush(self):
+        self.stream.flush()
+
+
+def write_status(mode, started, error=""):
+    try:
+        runs = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        runs = []
+    month_total, day_total = spent_usd()
+    runs = (runs + [{
+        "at": started.isoformat(), "mode": mode, "seconds": int((datetime.datetime.now(TZ) - started).total_seconds()),
+        "error": redact(error), "warnings": list(Counter(WARNINGS).items())[:30],
+        "gemini": calls_today(), "openrouter": or_calls_today(), "usd_day": day_total, "usd_month": month_total,
+        **RUN,
+    }])[-STATUS_KEEP:]
+    STATUS_FILE.write_text(json.dumps(runs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    STATUS_HTML.write_text(render_status(runs), encoding="utf-8")
+
+
+def render_status(runs):
+    last = runs[-1]
+    today = last["at"][:10]
+    day_runs = [r for r in runs if r["at"][:10] == today]
+    when = lambda r: f'{r["at"][8:10]}.{r["at"][5:7]} {r["at"][11:16]}'
+    e = lambda x: html.escape(str(x))
+    exhausted = sorted({w.split(": ", 1)[1] for r in day_runs for w, _ in r["warnings"] if w.startswith("дневная квота исчерпана: ")})
+    news = next((r for r in reversed(runs) if r["mode"] == "новости" and "candidates" in r), None)
+
+    def bar(label, used, cap):
+        color = "#c62828" if used >= cap else "#e08a00" if used >= cap * 0.8 else "#2e7d32"
+        return (f'<p>{e(label)}: <b>{used}</b> из {cap}</p><div class="bar"><i style="width:{min(100, used * 100 // cap)}%;'
+                f'background:{color}"></i></div>')
+
+    errors = Counter()
+    for r in day_runs:
+        for w, n in r["warnings"]:
+            errors[w] += n
+        if r["error"]:
+            errors["ЗАПУСК УПАЛ: " + r["error"]] += 1
+    error_rows = "".join(f"<tr><td>{n}</td><td>{e(w)}</td></tr>" for w, n in errors.most_common(60)) \
+        or "<tr><td></td><td>Ошибок сегодня нет</td></tr>"
+
+    detail = "<p>Новостных сборов в журнале пока нет.</p>"
+    if news:
+        cats = "".join(f"<tr><td>{e(c)}</td><td>{n}</td><td>{news.get('selected', {}).get(c, 0)}</td></tr>"
+                       for c, n in news.get("candidates", {}).items())
+        detail = (f"<p>{when(news)} · занял {news['seconds']} с · на сайте за день: {news.get('on_site', '—')}</p>"
+                  f"<table><tr><th>Категория</th><th>Кандидатов</th><th>Отобрано</th></tr>{cats}</table>")
+
+    history = "".join(
+        f"<tr><td>{when(r)}</td><td>{e(r['mode'])}</td><td>{sum(r.get('selected', {}).values())}</td>"
+        f"<td>{r['gemini']}</td><td>{r['openrouter']}</td><td>{sum(n for _, n in r['warnings'])}</td>"
+        f"<td>{'сбой' if r['error'] else 'ок'}</td></tr>" for r in reversed(runs[-40:]))
+
+    return f"""<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="300"><title>S.News: состояние системы</title>
+<style>
+body{{font:15px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#111;background:#fff}}
+table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border-bottom:1px solid #eee;padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}}
+.bar{{height:8px;background:#eee}}.bar i{{display:block;height:100%}}
+#alert{{display:none;background:#c62828;color:#fff;padding:12px}}
+</style></head><body>
+<p><a href="./">← на сайт</a></p><h1>Состояние системы</h1>
+<div id="alert"></div>
+<p>Последний запуск: <b>{when(last)}</b> НСК ({e(last['mode'])}). Обновления идут каждые 30 минут, новости в 08:00, 13:00 и 19:00.</p>
+<h2>Лимиты нейросетей сегодня</h2>
+{bar("Gemini, запросов (наш потолок)", last["gemini"], FREE_CALLS_PER_DAY)}
+{bar("OpenRouter, запросов (наш потолок)", last["openrouter"], OR_DAILY_CAP)}
+<p>Исчерпана дневная квота у моделей: <b>{e(", ".join(exhausted) or "нет")}</b>. Google обновляет квоты около 15:00 НСК, наши счётчики — в полночь.</p>
+<p>Расход по платному прайсу (оценка): сегодня ${last["usd_day"]:.2f}, за месяц ${last["usd_month"]:.2f}.</p>
+<h2>Последний сбор новостей</h2>{detail}
+<h2>Ошибки за сегодня</h2><table><tr><th>Раз</th><th>Сообщение</th></tr>{error_rows}</table>
+<h2>Запуски</h2><table><tr><th>Время</th><th>Тип</th><th>Отобрано</th><th>Gemini</th><th>OpenRouter</th><th>Ошибок</th><th>Итог</th></tr>{history}</table>
+<script>
+const age = Math.round((Date.now() - new Date("{last['at']}")) / 60000);
+if (age > 75) {{ const a = document.getElementById('alert'); a.style.display = 'block';
+  a.textContent = 'Обновлений не было ' + age + ' мин. Проверьте запуск «Update fun facts» в GitHub Actions.'; }}
+</script>
+</body></html>"""
+
+
+def run():
+    sys.stderr = Collector(sys.stderr)
+    mode = "мемы" if "--memes" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
+    started, error = datetime.datetime.now(TZ), ""
+    try:
+        main()
+    except Exception as ex:
+        error = f"{type(ex).__name__}: {ex}"
+        raise
+    finally:
+        write_status(mode, started, error)
+
+
 if __name__ == "__main__":
-    main()
+    run()
