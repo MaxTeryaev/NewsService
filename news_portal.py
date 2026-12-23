@@ -32,18 +32,18 @@ OUTPUT_FILE = ROOT / "index.html"
 TZ = datetime.timezone(datetime.timedelta(hours=7))  # Новосибирск (UTC+7)
 HEADERS = {"User-Agent": "Mozilla/5.0 (S.News aggregator)"}
 MAX_AGE_HOURS = 36       # записи старше не берём
-PER_FEED = 8             # сколько записей брать из одной ленты
-PER_CATEGORY = 6         # сколько новостей категории оставить на день
+PER_FEED = 15            # сколько записей брать из одной ленты
+PER_CATEGORY = 10        # сколько новостей категории оставить на день
 MONTH_TOP = 30           # сколько новостей в ленте «Главное за <месяц>»
 MONTH_PER_CATEGORY = 6   # не больше стольких новостей одной категории в ленте месяца
 DAYS_SHOWN = 3           # дневные ленты: сегодня, вчера, позавчера
 MEME = "Мемы"           # категория картинок: без Gemini, с источником и голосами
 MEME_RU_CHANNELS = ["s4vepic", "picturenochki", "miupic", "justp1c_tg"]  # русские мемы (Telegram, публичный просмотр)
 MEME_EN_CHANNELS = ["rugag"]                                         # английские мемы (9GAG)
-MEME_EN_FALLBACK = "memes"                                           # добор английских, если свежих постов мало
-MEME_PER_LANG = 6
-MEME_POOL = 15            # сколько самых популярных постов на язык смотрим, прежде чем выбрать остроумные
-MEME_MIN_SCORE = 6        # оценка остроумия от 0 до 10, ниже — мем не показываем
+MEME_EN_SUBS = ["memes", "dankmemes", "me_irl", "ProgrammerHumor", "wholesomememes"]  # Reddit без ключа
+MEME_PER_LANG = 12
+MEME_POOL = 30            # сколько самых популярных постов на язык смотрим, прежде чем выбрать остроумные
+MEME_MIN_SCORE = 5        # оценка остроумия от 0 до 10, ниже — мем не показываем
 MEME_MAX_AGE_DAYS = 3
 MEME_SCORES_FILE = ROOT / "meme_scores.json"  # оценки уже виденных мемов, чтобы не платить Gemini дважды
 MEME_PROMPT = (
@@ -60,7 +60,7 @@ MEME_PROMPT = (
     "Общее у всего: вторая мысль, которую читатель достраивает сам. Мат и лёгкая пошлость допустимы, "
     "только если шутка держится не на них.\n"
     "Оцени мем от 0 до 10. 8–10: точно его вкус, хочется переслать. 6–7: остроумно. "
-    "0–5: шутка в лоб, картинка с очевидной подписью, мотивашки, реклама, анонсы каналов, пожелания, "
+    "5: обычная, но смешная шутка. 0–4: шутка в лоб, картинка с очевидной подписью, мотивашки, реклама, анонсы каналов, пожелания, "
     "заезженный шаблон без новой мысли. "
     "Всегда ставь 0 мемам о войне, армии, мобилизации и российских властях и чиновниках.\n"
     'Верни только JSON вида {"score": число, "about": "до 15 слов: тема и приём юмора"}.'
@@ -70,7 +70,7 @@ FUN_SHOWN = 60           # сколько вышедших карточек по
 FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
 FUN_BUFFER_MIN = 150     # запас очереди Fun-facts на случай задержки запуска
 FUN_CANDIDATES = 120     # сколько кандидатов Fun-facts показывать Gemini за раз
-MIN_IMPORTANCE = 5       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
+MIN_IMPORTANCE = 4       # новости с оценкой ниже не публикуем (кроме Ютуба и Fun-facts)
 SEEN_DAYS = 9            # сколько дней помнить уже оценённые новости
 MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает ленту месяца
 BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
@@ -94,6 +94,7 @@ CATEGORIES = {
                   "прорывы в науке, крупнейшие сделки и инвестиции, законы и решения, которые меняют отрасль. Не "
                   "брать мелкие обновления, функции отдельных приложений, частные мнения и обзоры."),
         "feeds": [
+            ("iXBT ИИ", "https://www.ixbt.com/export/sec_ai.rss", None),
             ("The Decoder", "https://the-decoder.com/feed/", None),
             ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed", None),
             ("404 Media", "https://www.404media.co/rss/", "ai"),
@@ -108,6 +109,7 @@ CATEGORIES = {
         "brief": ("Новые ИИ-модели и инструменты, которые помогают эффективнее работать в медиа, видео, дизайне, "
                   "веб-дизайне и искусстве. В тезисах обязательно: что умеет и чем лучше конкурентов."),
         "feeds": [
+            ("iXBT ИИ", "https://www.ixbt.com/export/sec_ai.rss", None),
             ("Hugging Face", "https://huggingface.co/blog/feed.xml", None),
             ("MarkTechPost", "https://www.marktechpost.com/feed/", None),
             ("Simon Willison", "https://simonwillison.net/atom/everything/", None),
@@ -188,29 +190,26 @@ CATEGORIES = {
                   "проекты. Новость должна быть именно о Бали. Не брать советы для туристов, визы и рейсы, цены, "
                   "погоду, скидки и рекламу, рядовые мелкие происшествия и новости для обывателя."),
         "feeds": [
+            ("Бали: природа", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Бали (затопление OR приливы OR суперлуние OR предупреждение OR землетрясение)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Бали (отель OR ресторан OR стройка OR фестиваль OR концерт OR открытие OR закрытие OR извержение OR наводнение)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Bali (hotel OR restaurant OR opens OR closes OR festival OR concert OR construction OR eruption OR flood)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
     "Недвижимость": {
         "per_feed": 30,
-        "brief": ("Только красивые и дорогие объекты в России, в первую очередь в Новосибирске: новые жилые комплексы "
-                  "с продуманной архитектурой, посёлки и загородные проекты, клубные дома, премиальные застройщики и "
-                  "знаковые проекты. Новость должна быть о конкретном объекте или проекте. Не брать ипотечные ставки, "
-                  "статистику рынка, цены за квадратный метр в общем виде, рекламу, мелкие ремонты и бытовые советы, "
-                  "новости о снятии с продаж и банкротствах."),
+        "brief": ('Красивые и дорогие объекты по всему миру и в России, особенно в Новосибирске: новые жилые комплексы и резиденции класса люкс, клубные дома, курорты, заметные многофункциональные центры, а также открытия ярких ресторанов и общественных пространств. Новость о конкретном объекте. Не брать ипотеку, статистику рынка, цены в общем виде, рекламу и бытовые советы.'),
         "feeds": [
+            ("Люкс-проекты мира", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"luxury residences" OR "branded residences" (launch OR unveils OR construction)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Рестораны и пространства", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(открылся ресторан) OR (клубный дом Москва)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(ЖК OR "клубный дом" OR посёлок OR "премиальный" OR застройщик) Новосибирск') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News РФ", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("клубный дом" OR "загородный посёлок" OR "элитный ЖК" OR архитектурный проект жилой) Россия') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
     "Афиша": {
         "per_feed": 30,
-        "brief": ("События, которые могут заинтересовать взыскательного читателя в Новосибирске, Москве и Дубае: "
-                  "концерты и фестивали, выставки и архитектурные показы, премьеры спектаклей и кинопоказы, заметные "
-                  "открытия пространств. Новость должна быть о конкретном событии с датой или местом. Не брать "
-                  "массовые развлечения для детей, распродажи, мелкие локальные мероприятия и рекламу."),
+        "brief": ('Что посетить в Новосибирске, Москве и Дубае сегодня и в ближайшие дни: балет и спектакли, концерты, фестивали, ярмарки, выставки, шоу, матчи главных команд города. Новость о конкретном событии с датой или местом. Не брать детские утренники, распродажи и рекламу.'),
         "feeds": [
+            ("Афиша сегодня", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(афиша OR балет OR ярмарка OR матч) Новосибирск') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News Новосибирск", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Новосибирск (концерт OR фестиваль OR выставка OR спектакль OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News Москва", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Москва (концерт OR фестиваль OR выставка OR спектакль OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Google News Дубай", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Дубай (концерт OR фестиваль OR выставка OR премьера OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
@@ -240,6 +239,7 @@ CATEGORIES = {
                   "мобильные игры, инди, бесплатные проекты, распродажи и скидки, обзоры, мелкие патчи, слухи без "
                   "подтверждения."),
         "feeds": [
+            ("iXBT.games", "https://ixbt.games/export/rss.xml", None),
             ("Google News Игры EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('("GTA" OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft OR "Electronic Arts" OR Activision OR "Call of Duty" OR "Take-Two" OR Valve OR "Final Fantasy" OR "Elder Scrolls" OR "Resident Evil") (trailer OR release OR delay OR reveal OR announced OR sales)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("PC Gamer", "https://www.pcgamer.com/rss/", None),
             ("Eurogamer", "https://www.eurogamer.net/feed", None),
@@ -251,15 +251,7 @@ CATEGORIES = {
     "Кино": {
         "hours": 168,  # крупный фильм, вышедший на этой неделе, всё ещё «можно посмотреть сегодня»
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
-        "brief": ("Новость — факт выхода крупного мирового фильма или сериала, который можно посмотреть уже сегодня: "
-                  "стартовал прокат в кинотеатрах, вышел на стриминге, вышел новый сезон. Подходит любая статья, из "
-                  "которой ясно, что релиз уже состоялся: о старте проката, рекордах первого уикенда, реакции зрителей. "
-                  "Заголовок пиши как факт выхода, например «В прокат вышла „Дюна: Часть третья“», в тезисах — где "
-                  "смотреть и чем релиз заметен. Крупный — это блокбастеры и громкие релизы мировых студий и "
-                  "стримингов, лидеры мирового проката и самые громкие российские премьеры. Каждый фильм — одна "
-                  "новость за всё время. Не брать: анонсы и даты будущих выходов, трейлеры, кастинг, новости о "
-                  "режиссёрах, актёрах, студиях, скандалах и судьбе персонажей, ретроспективы, малые и фестивальные "
-                  "фильмы."),
+        "brief": ('Главные новости мирового кино и сериалов: выход крупных фильмов и сезонов в прокат и на стриминги, первые трейлеры самых ожидаемых фильмов, начало и завершение съёмок больших франшиз, рекорды проката, громкий провал или восторг критиков о блокбастере. Каждый факт — одна новость. Не брать слухи, светскую хронику, малые и фестивальные фильмы.'),
         "feeds": [
             ("Deadline", "https://deadline.com/feed/", "premiere"),
             ("IndieWire", "https://www.indiewire.com/feed/", "premiere"),
@@ -301,6 +293,7 @@ CATEGORIES = {
         "brief": ("Главные новости о блогерах: их новые видео и треки, а также события из жизни — проекты, скандалы, "
                   "суды, переезды, семья, бизнес, болезни. Не брать рекламу, сплетни без подтверждения и мелочи."),
         "feeds": [
+            ("Стримеры", "https://news.google.com/rss/search?q=" + urllib.parse.quote('стример (Братишкин OR Пятёрка OR Бустер OR Twitch OR "премия SLAY")') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
             ("Exile", "https://news.google.com/rss/search?q=Exile%20%D0%B1%D0%BB%D0%BE%D0%B3%D0%B5%D1%80+when:7d&hl=ru&gl=RU&ceid=RU:ru", "exile|экзайл"),
             ("Парадеевич", "https://news.google.com/rss/search?q=%D0%9F%D0%B0%D1%80%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%D0%B8%D1%87+when:7d&hl=ru&gl=RU&ceid=RU:ru", "парадеевич"),
             ("Лёша Кореш", "https://news.google.com/rss/search?q=%D0%9B%D1%91%D1%88%D0%B0%20%D0%9A%D0%BE%D1%80%D0%B5%D1%88+when:7d&hl=ru&gl=RU&ceid=RU:ru", "кореш"),
@@ -339,7 +332,7 @@ CATEGORIES = {
     MEME: {
         "brief": "",
         "feeds": [],
-        "cap": 12,
+        "cap": 36,
         "meme": True,
     },
     FUN: {
@@ -557,7 +550,7 @@ ANNOUNCE_RE = re.compile(
     r"трейлер\w*|тизер\w*|кастинг\w*|слух\w*|coming|upcoming|will|to premiere|set to|announc\w*|teaser|trailer|"
     r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere|premieres? (in|on) \w+ 20\d\d)\b", re.I)
 # Эти категории не публикуют анонсы и слухи: заголовок или описание с такими словами отбрасываем.
-NO_ANNOUNCE = {"Кино", "Музыка", "Гаджеты", "Хайп", "Афиша", "Недвижимость", "Авто", "Игры"}
+NO_ANNOUNCE = {"Музыка", "Гаджеты", "Хайп", "Афиша", "Недвижимость", "Авто", "Игры"}
 
 
 # ---- проверка «по теме»: категория принимает новость, только если в тексте есть признаки нужного типа события ----
@@ -654,17 +647,15 @@ def on_topic(cat, *texts):
     if cat == "Авто":
         return bool(CAR_BRAND_RE.search(text) and CAR_EVENT_RE.search(text)) and not CAR_EXCLUDE_RE.search(text)
     if cat == "Игры":
-        return bool(GAME_PUB_RE.search(text)) and not GAME_EXCLUDE_RE.search(text)
+        return not GAME_EXCLUDE_RE.search(text)
     if cat == "Недвижимость":
-        return bool(REALTY_RE.search(text)) and not REALTY_EXCLUDE_RE.search(text)
+        return not REALTY_EXCLUDE_RE.search(text)
     if cat == "Афиша":
-        return bool(EVENT_RE.search(text)) and bool(EVENT_PLACE_RE.search(text)) and not EVENT_EXCLUDE_RE.search(text)
+        return not EVENT_EXCLUDE_RE.search(text)
     if cat == "Москва":
         return bool(MSK_RE.search(text)) and not MSK_EXCLUDE_RE.search(text)
     if cat == "Бали":
         return bool(BALI_RE.search(text)) and not BALI_EXCLUDE_RE.search(text)
-    if cat == "Кино":
-        return bool(KINO_RELEASE_RE.search(text)) and not KINO_EXCLUDE_RE.search(text)
     return True
 
 
@@ -969,14 +960,44 @@ def apply_learning(candidates, model):
     return out
 
 
-def ask_gemini(candidates, task=None, published=None, limits=None):
+GEMINI_BATCH = 80   # не больше стольких свежих кандидатов категории в одном запросе
+
+
+def ask_by_category(candidates, published=None, limits=None):
+    """Отдельный запрос на каждую категорию: в общем запросе на сотни кандидатов модель отдаёт единицы.
+    Возвращает (записи, кандидаты категорий, по которым получен ответ)."""
+    result, answered, errors = [], {}, []
+    for i, (cat, items) in enumerate(candidates.items()):
+        batch = items if CATEGORIES[cat].get("tab") else sorted(
+            items, key=lambda it: it.get("ts", ""), reverse=True)[:GEMINI_BATCH]
+        if not batch:
+            continue
+        try:
+            rows = ask_gemini({cat: batch}, published={cat: (published or {}).get(cat, [])},
+                              limits=limits, prefix=f"c{i}_")
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            errors.append(e)
+            print(f"  ! {cat}: {e}", file=sys.stderr)
+            if len(errors) >= 3 and not answered:
+                break  # Gemini недоступен целиком, дальше не пытаемся
+            continue
+        print(f"  {cat}: Gemini отобрал {len(rows)} из {len(batch)}")
+        if rows:
+            result += rows
+            answered[cat] = batch
+    if errors and not answered:
+        raise RuntimeError(f"Gemini не ответил ни по одной категории: {errors[-1]}")
+    return result, answered
+
+
+def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n"):
     """Каждому кандидату даём короткий номер: длинные ссылки Google News модель переписывает с ошибками."""
     limits = limits or {}
     n = 0
     for cat, items in candidates.items():
         for it in items:
             n += 1
-            it["id"], it["cat"] = f"n{n}", cat
+            it["id"], it["cat"] = f"{prefix}{n}", cat
     briefs = "\n".join(f'- «{cat}»: {c["brief"]}' for cat, c in CATEGORIES.items() if cat in candidates)
     quotas = "; ".join(f"для «{cat}» — до {k}" for cat, k in limits.items() if cat in candidates)
     task = task or (f"Для каждой категории отбери до {PER_CATEGORY} самых значимых новостей из её кандидатов"
@@ -1005,18 +1026,18 @@ def ask_gemini(candidates, task=None, published=None, limits=None):
   "image_query": "короткий запрос для поиска картинки по смыслу: имя человека, название продукта или фильма, город или страна, либо общее понятие",
   "importance": число от 1 до 10 — насколько событие значимо в своей категории для взыскательного читателя: 10 — о нём узнает весь мир (или весь город для «Новосибирска»), 8 — заметное событие, 6 — интересно, но не главное, 5 и ниже — второстепенное}}
 
-Анонс — это событие, которое ещё не произошло: «состоится», «выйдет», «в январе», «ожидается», трейлер, тизер, кастинг, слухи. Такие новости в категориях «Кино», «Музыка», «Гаджеты» и «Хайп» не брать, даже если других нет.
+Анонс — это событие, которое ещё не произошло: «состоится», «выйдет», «в январе», «ожидается», трейлер, тизер, кастинг, слухи. Такие новости в категориях «Музыка», «Гаджеты» и «Хайп» не брать, даже если других нет.
 {SIGNIFICANCE}
 
 Для категории «Ютуб»: если в кандидатах есть подходящие новости, отбери не меньше трёх.
 Для «{FUN}» отбери ровно указанное количество, если хватает подходящих.
-Для остальных категорий отбирай все подходящие по правилам новости до лимита категории, даже если их немного. Новости с оценкой 4 и ниже не возвращай.
+Для остальных категорий отбирай все подходящие по правилам новости до лимита категории, даже если их немного. Новости с оценкой 3 и ниже не возвращай.
 
 {RELIABILITY}
 
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
     result = as_list(gemini_json(prompt))
-    if not result:
+    if not result and sum(len(v) for v in candidates.values()) >= 5:
         print("  ! ответ Gemini без записей; повторяю на более сильной модели " + GEMINI_MODELS[-1], file=sys.stderr)
         try:
             result = as_list(gemini_json(prompt, model_order=[GEMINI_MODELS[-1]]))
@@ -1253,20 +1274,22 @@ def fetch_memes(scores, disliked=frozenset()):
 
     ru_pool = recent(MEME_RU_CHANNELS)
     en_pool = recent(MEME_EN_CHANNELS)
-    if len(en_pool) < MEME_POOL:  # свежих английских постов мало: добираем популярными мемами Reddit без ключа
+    have = {p["link"] for p in en_pool}
+    reddit = []
+    for sub_name in MEME_EN_SUBS:
         try:
-            r = requests.get(f"https://meme-api.com/gimme/{MEME_EN_FALLBACK}/50", headers=HEADERS, timeout=20).json()
-            extra = sorted([m for m in r.get("memes", []) if not m.get("nsfw") and m.get("url")],
-                           key=lambda m: m.get("ups") or 0, reverse=True)
-            have = {p["link"] for p in en_pool}
-            for m in extra:
-                if len(en_pool) >= MEME_POOL:
-                    break
-                if m["postLink"] not in have:
-                    en_pool.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
-                                    "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
+            r = requests.get(f"https://meme-api.com/gimme/{sub_name}/50", headers=HEADERS, timeout=20).json()
         except Exception as e:
-            print(f"  ! мемы (добор): {e}", file=sys.stderr)
+            print(f"  ! мемы r/{sub_name}: {e}", file=sys.stderr)
+            continue
+        for m in r.get("memes", []):
+            if m.get("nsfw") or not m.get("url") or m.get("postLink") in have:
+                continue
+            have.add(m["postLink"])
+            reddit.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
+                           "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
+    reddit.sort(key=lambda p: p["views"], reverse=True)
+    en_pool = en_pool + reddit[:max(0, MEME_POOL - len(en_pool))]
 
     hint, bonus = meme_taste(scores)
     failed = 0  # после трёх неудач подряд больше не дёргаем Gemini в этом запуске
@@ -1287,7 +1310,8 @@ def fetch_memes(scores, disliked=frozenset()):
             score = info["score"]
             if score < MEME_MIN_SCORE:
                 continue
-            dt = p["dt"].astimezone(TZ) if p["dt"].tzinfo else p["dt"]
+            first = info.setdefault("first", p["dt"].astimezone(TZ).isoformat())
+            dt = datetime.datetime.fromisoformat(first)
             title = p["caption"][:120] or f"Мем {p['source']}"
             rated.append({"category": MEME, "source": p["source"], "title": title, "summary": [], "url": p["link"],
                           "importance": score, "time": dt.strftime("%H:%M"), "ts": dt.isoformat(), "image": p["image"],
@@ -2409,7 +2433,7 @@ def merge_today(articles, previous, today=None):
 MEMES_FILE = ROOT / "memes.json"      # накопленные мемы (последние MEMES_KEEP)
 MEMES_HTML = ROOT / "memes.html"      # готовые карточки для страницы, страница подтягивает их раз в минуту
 MEMES_KEEP = 60
-MEMES_SHOW = 24
+MEMES_SHOW = 36
 
 
 def memes_update():
@@ -2460,18 +2484,15 @@ def main():
         articles = demo_pick(candidates, limits)
     else:
         try:
-            raw_answer = ask_gemini(candidates, published=published, limits=limits)
+            raw_answer, answered = ask_by_category(candidates, published=published, limits=limits)
             print(f"Gemini вернул {len(raw_answer)} записей из {sum(len(v) for v in candidates.values())} кандидатов")
             imps = Counter(str(a.get("importance")) for a in raw_answer)
             print("  оценки значимости в ответе: " + (", ".join(f"{k}: {v}" for k, v in sorted(imps.items())) or "нет"))
             per_cat = Counter(a.get("category") for a in raw_answer)
             print("  по категориям в ответе: " + (", ".join(f"{k}: {v}" for k, v in per_cat.items()) or "нет"))
             articles = validate(raw_answer, candidates, limits=limits)
-            # Пустой ответ не помечаем: иначе кандидаты навсегда уходят из очереди Gemini.
-            if raw_answer:
-                save_seen(seen, candidates, today)
-            else:
-                print("  ! кандидаты не помечены как просмотренные: Gemini ничего не вернул", file=sys.stderr)
+            # Помечаем только категории с ответом: остальные кандидаты вернутся в следующий запуск.
+            save_seen(seen, answered, today)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             # Gemini недоступен: показываем сырые новости без отбора. Fun-facts без проверки не публикуем.
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
