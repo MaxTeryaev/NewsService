@@ -3,6 +3,7 @@
 Запуск:  GEMINI_API_KEY=... python news_portal.py
 Тест без ключа:  python news_portal.py --demo   (без Gemini, берёт свежие записи как есть)
 """
+import base64
 import datetime
 import hashlib
 import math
@@ -41,7 +42,29 @@ MEME_RU_CHANNELS = ["s4vepic", "picturenochki", "miupic", "justp1c_tg"]  # ру�
 MEME_EN_CHANNELS = ["rugag"]                                         # английские мемы (9GAG)
 MEME_EN_FALLBACK = "memes"                                           # добор английских, если свежих постов мало
 MEME_PER_LANG = 6
+MEME_POOL = 15            # сколько самых популярных постов на язык смотрим, прежде чем выбрать остроумные
+MEME_MIN_SCORE = 6        # оценка остроумия от 0 до 10, ниже — мем не показываем
 MEME_MAX_AGE_DAYS = 3
+MEME_SCORES_FILE = ROOT / "meme_scores.json"  # оценки уже виденных мемов, чтобы не платить Gemini дважды
+MEME_PROMPT = (
+    "Ты отбираешь мемы для одного взыскательного русскоязычного читателя. Вот что он любит "
+    "(составлено по его примерам):\n"
+    "1. Игра слов и двойной смысл: буквальное прочтение идиомы, каламбур, обыгранные сокращения в шуточном опросе.\n"
+    "2. Абсурдный диалог из жизни с невозмутимой развязкой: переписка с клиентом, покупателем, в дейтинге.\n"
+    "3. Сухое и точное наблюдение о городе, работе, технологиях и быте: названия ЖК, баннер про куки, "
+    "объявление об услугах, ожидание будущего против реальности.\n"
+    "4. Животное как персонаж с человеческой эмоцией и короткой подписью, меняющей смысл фото.\n"
+    "5. Найденный абсурд в реальности: вывеска, афиша, совпадение на фото, где смешно без пояснений.\n"
+    "6. Самоирония об отношениях, психотерапии, взрослой жизни.\n"
+    "7. Визуальный абсурд и отсылки к кино, играм, поп-культуре с неожиданным поворотом.\n"
+    "Общее у всего: вторая мысль, которую читатель достраивает сам. Мат и лёгкая пошлость допустимы, "
+    "только если шутка держится не на них.\n"
+    "Оцени мем от 0 до 10. 8–10: точно его вкус, хочется переслать. 6–7: остроумно. "
+    "0–5: шутка в лоб, картинка с очевидной подписью, мотивашки, реклама, анонсы каналов, пожелания, "
+    "заезженный шаблон без новой мысли. "
+    "Всегда ставь 0 мемам о войне, армии, мобилизации и российских властях и чиновниках.\n"
+    'Верни только JSON вида {"score": число, "about": "до 15 слов: тема и приём юмора"}.'
+)
 FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
 FUN_SHOWN = 60           # сколько вышедших карточек показывать во вкладке Fun-facts
 FUN_INTERVAL_MIN = 12    # новая карточка Fun-facts выходит каждые 12 минут
@@ -837,6 +860,7 @@ def tokens_of(title, category):
 
 PIN_VOTE = 2        # закреп «важно» хранится как голос 2 в таблице votes
 PIN_WEIGHT = 2      # закреп сильнее обычного лайка при обучении
+MEME_VOTES = {}     # ссылка мема -> сила реакции владельца; заполняет load_feedback()
 PINNED_URLS = set()  # ссылки, которые владелец закрепил; заполняет load_feedback()
 
 
@@ -863,6 +887,7 @@ def load_feedback():
     now = datetime.datetime.now(datetime.timezone.utc)
     net, info = {}, {}
     PINNED_URLS.clear()
+    MEME_VOTES.clear()
     for r in rows:
         if r.get("client") not in owners:
             continue  # голоса посетителей видны, но на отбор не влияют
@@ -878,6 +903,12 @@ def load_feedback():
         age = (now - when).total_seconds() / 86400
         prev = info.get(url)
         info[url] = (min(age, prev[0]) if prev else age, r.get("title", ""), r.get("category", ""))
+    # мемы учатся отдельно: их подписи не должны влиять на отбор новостей
+    for url in [u for u in net if info[u][2] == MEME]:
+        if net[url]:
+            MEME_VOTES[url] = net[url] * (PIN_WEIGHT if url in PINNED_URLS else 1)
+    disliked_memes = {u for u, v in MEME_VOTES.items() if v < 0}
+    net = {u: v for u, v in net.items() if info[u][2] != MEME}
     # модель: каждой новости — один голос, вес зависит от давности
     pos, neg, labeled = {}, {}, 0
     for url, v in net.items():
@@ -891,17 +922,18 @@ def load_feedback():
         labeled += 1
     model = (pos, neg, labeled)
     disliked = {u for u, v in net.items() if v < 0}
-    liked_titles = [info[u][1] for u, v in net.items() if v > 0][:15]
-    disliked_titles = [info[u][1] for u in disliked][:15]
+    recent_first = sorted(net, key=lambda u: info[u][0])
+    liked_titles = [info[u][1] for u in recent_first if net[u] > 0][:15]
+    disliked_titles = [info[u][1] for u in recent_first if net[u] < 0][:15]
     text = ""
-    fav_titles = [info[u][1] for u in PINNED_URLS if u in info][:10]
+    fav_titles = [info[u][1] for u in recent_first if u in PINNED_URLS][:10]
     if fav_titles:
         text += "\nЧитатель особенно ценит такие новости, их тематика важна: " + "; ".join(f"«{t}»" for t in fav_titles)
     if liked_titles:
         text += "\nДля ориентира: читателю интересны такие новости — " + "; ".join(f"«{t}»" for t in liked_titles)
     if disliked_titles:
         text += "\nЧитателю не интересны такие новости, брать их только если событие действительно значимое: " + "; ".join(f"«{t}»" for t in disliked_titles)
-    return disliked, text, model
+    return disliked | disliked_memes, text, model
 
 
 def learned_score(title, category, model):
@@ -1156,40 +1188,118 @@ def tg_photo_posts(channel):
     return out
 
 
-def fetch_memes():
-    """Популярные мемы за последние дни: по просмотрам. Половина русских из Telegram, половина английских."""
+def load_scores():
+    return json.loads(MEME_SCORES_FILE.read_text(encoding="utf-8")) if MEME_SCORES_FILE.exists() else {}
+
+
+def save_scores(scores):
+    kept = dict(list(scores.items())[-1000:])  # храним последние 1000 оценок
+    MEME_SCORES_FILE.write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def meme_taste(scores):
+    """Что владелец отметил среди мемов: описания для промпта и поправка к оценке по каналам."""
+    liked, disliked, by_source = [], [], {}
+    for url, weight in MEME_VOTES.items():
+        info = scores.get(url)
+        if not info:
+            continue
+        if info.get("about"):
+            (liked if weight > 0 else disliked).append(info["about"])
+        by_source.setdefault(info.get("source", ""), []).append(max(-2, min(2, weight)))
+    hint = ""
+    if liked:
+        hint += "\nНедавно читателю понравились мемы: " + "; ".join(liked[-20:]) + "."
+    if disliked:
+        hint += "\nНе понравились: " + "; ".join(disliked[-20:]) + "."
+    # от -1 до +1; пока реакций на канал мало, поправка небольшая
+    bonus = {src: max(-1.0, min(1.0, sum(v) / (len(v) + 3))) for src, v in by_source.items() if src}
+    return hint, bonus
+
+
+def rate_meme(url, image, source, scores, hint=""):
+    """Оценка остроумия 0–10: Gemini смотрит на картинку. Результат кэшируется по ссылке поста.
+    Если картинка или ответ не получены, возвращаем None и пробуем в следующий раз."""
+    if url in scores:
+        return scores[url]
+    try:
+        img = requests.get(image, headers=HEADERS, timeout=20)
+        mime = img.headers.get("Content-Type", "").split(";")[0].strip()
+        if mime not in ("image/jpeg", "image/png", "image/webp") or len(img.content) > 4_000_000:
+            scores[url] = {"score": 0, "about": "", "source": source}  # не картинка или слишком большая
+            return scores[url]
+        body = {"contents": [{"parts": [
+                    {"text": MEME_PROMPT + hint},
+                    {"inline_data": {"mime_type": mime, "data": base64.b64encode(img.content).decode()}}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
+        res = call_gemini(body)
+        data = json.loads(res["candidates"][0]["content"]["parts"][0]["text"].strip())
+        scores[url] = {"score": int(data["score"]), "about": str(data.get("about", ""))[:120], "source": source}
+    except Exception as e:
+        print(f"  ! оценка мема {url}: {e}", file=sys.stderr)
+        return None
+    return scores[url]
+
+
+def fetch_memes(scores, disliked=frozenset()):
+    """Популярные свежие мемы, отобранные по остроумию (Gemini). Половина русских, половина английских.
+    Мемы, которые владелец отметил дизлайком, не показываем."""
     now = datetime.datetime.now(TZ)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=MEME_MAX_AGE_DAYS)
 
     def recent(channels):
         posts = [p for ch in channels for p in tg_photo_posts(ch) if p["dt"] >= cutoff]
-        return sorted(posts, key=lambda p: p["views"], reverse=True)
+        return sorted(posts, key=lambda p: p["views"], reverse=True)[:MEME_POOL]
 
-    ru = recent(MEME_RU_CHANNELS)[:MEME_PER_LANG]
-    en = recent(MEME_EN_CHANNELS)[:MEME_PER_LANG]
-    if len(en) < MEME_PER_LANG:  # свежих английских постов мало: добираем популярными мемами Reddit без ключа
+    ru_pool = recent(MEME_RU_CHANNELS)
+    en_pool = recent(MEME_EN_CHANNELS)
+    if len(en_pool) < MEME_POOL:  # свежих английских постов мало: добираем популярными мемами Reddit без ключа
         try:
             r = requests.get(f"https://meme-api.com/gimme/{MEME_EN_FALLBACK}/50", headers=HEADERS, timeout=20).json()
             extra = sorted([m for m in r.get("memes", []) if not m.get("nsfw") and m.get("url")],
                            key=lambda m: m.get("ups") or 0, reverse=True)
-            have = {p["link"] for p in en}
+            have = {p["link"] for p in en_pool}
             for m in extra:
-                if len(en) >= MEME_PER_LANG:
+                if len(en_pool) >= MEME_POOL:
                     break
                 if m["postLink"] not in have:
-                    en.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
-                               "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
+                    en_pool.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
+                                    "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
         except Exception as e:
             print(f"  ! мемы (добор): {e}", file=sys.stderr)
-    out = []
-    for p in ru + en:
-        dt = p["dt"].astimezone(TZ) if p["dt"].tzinfo else p["dt"]
-        title = p["caption"][:120] or f"Мем {p['source']}"
-        out.append({"category": MEME, "source": p["source"], "title": title, "summary": [], "url": p["link"],
-                    "importance": 5, "time": dt.strftime("%H:%M"), "ts": dt.isoformat(), "image": p["image"],
-                    "image_query": "", "author": p["source"].lstrip("@"), "digest": "", "meme": True})
-    print(f"Мемы: {len(ru)} русских, {len(en)} английских")
-    return out
+
+    hint, bonus = meme_taste(scores)
+    failed = 0  # после трёх неудач подряд больше не дёргаем Gemini в этом запуске
+
+    def best(pool):
+        nonlocal failed
+        rated = []
+        for p in pool:
+            if p["link"] in disliked:
+                continue
+            if failed >= 3 and p["link"] not in scores:
+                continue
+            info = rate_meme(p["link"], p["image"], p["source"], scores, hint)
+            if info is None:
+                failed += 1
+                continue
+            failed = 0
+            score = info["score"]
+            if score < MEME_MIN_SCORE:
+                continue
+            dt = p["dt"].astimezone(TZ) if p["dt"].tzinfo else p["dt"]
+            title = p["caption"][:120] or f"Мем {p['source']}"
+            rated.append({"category": MEME, "source": p["source"], "title": title, "summary": [], "url": p["link"],
+                          "importance": score, "time": dt.strftime("%H:%M"), "ts": dt.isoformat(), "image": p["image"],
+                          "image_query": "", "author": p["source"].lstrip("@"), "digest": "", "meme": True,
+                          "score": score})
+        rated.sort(key=lambda a: a["score"] + bonus.get(a["source"], 0), reverse=True)  # при равной оценке остаётся порядок по просмотрам
+        return rated[:MEME_PER_LANG]
+
+    ru, en = best(ru_pool), best(en_pool)
+    print(f"Мемы: {len(ru)} русских, {len(en)} английских (оценка от {MEME_MIN_SCORE}; "
+          f"оценено всего {len(scores)})")
+    return ru + en
 
 
 def month_pool(history, today, backfill=()):
@@ -1495,7 +1605,7 @@ def meme_card(a, i=0):
     base = re.sub(r'<div class="points">.*?</div>', pic, base, count=1, flags=re.S)
     base = re.sub(r'<span class="more-wrap"[^>]*>\s*<a class="more".*?</a>\s*</span>', "", base, count=1, flags=re.S)
     base = re.sub(r'<span class="src">.*?</span>',
-                  f'<a class="src" href="{esc(a["url"])}" target="_blank" rel="noopener">u/{esc(a.get("author", ""))}</a>',
+                  f'<a class="src" href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a.get("source", ""))}</a>',
                   base, count=1, flags=re.S)
     return base
 
@@ -1642,11 +1752,20 @@ def render(days, month_title, month, fun, w, updated):
   .chip i {{ color: #ffb300; font-style: normal; }}
   .chip[data-cat="Мемы"] {{ border-color: #FEB200; }}
   .chip[data-cat="Мемы"].active {{ border-color: #FEB200; box-shadow: inset 0 0 0 var(--chip-ring-active) #FEB200; }}
-  .card.meme {{ padding-left: 40px; padding-bottom: 130px; }}
-  .card.meme .votes {{ left: 40px; }}
-  .card.meme .fav {{ left: 176px; }}
-  .card.meme .meme-pic {{ margin: 72px 0 0; display: flex; justify-content: center; }}
-  .card.meme .meme-pic img {{ max-width: 100%; max-height: 480px; object-fit: contain; border-radius: 20px; }}
+  /* Мем: ширина как у новостей, высота по пропорциям картинки; без шумового фона карточки */
+  .card.meme {{ align-self: flex-start; min-height: 0; padding: 0 0 68px; border: 0; border-radius: 0;
+               background: transparent; box-shadow: none; overflow: visible; }}
+  .card.meme::after {{ display: none; }}
+  .card.meme .meme-pic {{ margin: 0; }}
+  /* Высокие картинки ограничены по высоте и центрируются, пропорции не меняются */
+  .card.meme .meme-pic img {{ display: block; width: auto; height: auto; max-width: 100%; max-height: 600px;
+                             margin: 0 auto; border-radius: 24px; }}
+  .card.meme .votes {{ left: 0; bottom: 0; }}
+  .card.meme .fav {{ left: 136px; bottom: 0; }}
+  .card.meme .top {{ position: absolute; right: 0; bottom: 0; z-index: 3; }}
+  .card.meme .time {{ display: none; }}
+  .card.meme .src {{ background: #000; border: 0; color: #fff; text-decoration: none; height: 44px; box-sizing: border-box;
+                    display: inline-flex; align-items: center; padding: 0 20px; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 56px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
@@ -1799,6 +1918,12 @@ def render(days, month_title, month, fun, w, updated):
     .points p::before {{ left: 4px; }}
     .time, .src, .card .top .time {{ font-size: 14px; }}
     .src {{ padding: 6px 14px; font-size: 14px; }}
+    .card.meme {{ padding: 0 0 60px; }}
+    .card.meme .meme-pic img {{ max-height: 62vh; }}
+    .card.meme .votes {{ left: 0; }}
+    .card.meme .fav {{ left: 136px; }}
+    .card.meme .top {{ right: 0; bottom: 0; }}
+    .card.meme .src {{ height: 36px; padding: 0 14px; font-size: 14px; }}
     .more {{ font-size: 15px; gap: 14px; }}
     .nav {{ display: none; }}
     .disclaimer {{ font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }}
@@ -2289,10 +2414,13 @@ def memes_update():
     now = datetime.datetime.now(TZ)
     stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
     known = {a["url"] for a in stored}
-    new = [a for a in fetch_memes() if a["url"] not in known]
+    scores = load_scores()
+    disliked, _, _ = load_feedback()
+    new = [a for a in fetch_memes(scores, disliked) if a["url"] not in known]
+    save_scores(scores)
     items = sorted(new + stored, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)
     items = [a for a in items if datetime.datetime.fromisoformat(a["ts"]) > now - datetime.timedelta(days=MEME_MAX_AGE_DAYS + 1)]
-    items = items[:MEMES_KEEP]
+    items = [a for a in items if a.get("score") and a["url"] not in disliked][:MEMES_KEEP]
     MEMES_FILE.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(items[:MEMES_SHOW])), encoding="utf-8")
     print(f"Мемы: новых {len(new)}, всего {len(items)}")
@@ -2353,7 +2481,13 @@ def main():
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
-    memes = fetch_memes()
+    scores = load_scores()
+    memes = fetch_memes(scores, disliked)
+    save_scores(scores)
+    stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
+    fetched = {a["url"] for a in memes}
+    memes += [a for a in stored if a.get("score") and a["url"] not in fetched and a["url"] not in disliked]
+    memes = sorted(memes, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)[:MEMES_SHOW]
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
     articles = merge_today(articles + memes, previous, today)
     print(f"На сайте за сегодня: {len(articles)}")
