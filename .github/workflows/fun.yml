@@ -1,0 +1,44 @@
+# Положить в репозиторий как .github/workflows/fun.yml (заменить старый файл)
+name: Update fun facts
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+# Цикл запускается по расписанию раз в 6 часов и сам обновляет фан-факты каждые 30 минут (около 5,5 часов).
+# Так даже если GitHub задержит или пропустит одно срабатывание, карточки продолжают выходить.
+concurrency:
+  group: fun-loop
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install feedparser requests
+      - name: Fun facts loop
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
+        run: |
+          git config user.name "News Bot"
+          git config user.email "bot@github.com"
+          for i in $(seq 1 11); do
+            git fetch origin main && git reset --hard origin/main
+            python news_portal.py --fun || echo "fun run failed"
+            git add -A
+            git diff --cached --quiet || { git commit -m "Update fun facts" && git pull --rebase -X theirs && git push; } || echo "push skipped"
+            sleep 1800
+          done
