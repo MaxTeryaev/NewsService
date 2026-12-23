@@ -1,0 +1,34 @@
+name: Update fun facts
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: news-publish
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  fun:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install feedparser requests
+      - name: Fun facts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
+        run: python news_portal.py --fun
+      - name: Save changes
+        run: |
+          git config user.name "News Bot"
+          git config user.email "bot@github.com"
+          git add -A
+          git commit -m "Update fun facts" || exit 0
+          git pull --rebase -X theirs
+          git push
