@@ -3782,20 +3782,130 @@
    "release": "2026-12-23T20:38:53.583954+00:00"
   },
   {
+   "category": "Fun-facts",
+   "source": "NASA",
+   "title": "В остатке сверхновой не нашли ожидаемый компактный объект",
+   "summary": [
+    "Исследован остаток сверхновой SNR G156.2+5.7",
+    "Ожидаемая нейтронная звезда или черная дыра не обнаружены",
+    "Находка уточняет модели конца жизни массивных звезд"
+   ],
+   "digest": "Астрономы исследовали остаток сверхновой SNR G156.2+5.7 и не обнаружили там ожидаемого компактного объекта — нейтронной звезды или черной дыры. Это может означать, что объект скрыт или не сформировался по стандартной модели. Находка помогает уточнить представления о завершении эволюции массивных звезд.",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+   "importance": 7,
+   "time": "12:05",
+   "ts": "2026-12-23T05:05:00+00:00",
+   "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SNR_G1562_57.png?w=1500&h=2048&fit=clip",
+   "image_query": "остаток сверхновой SNR G156.2+5.7",
+   "release": "2026-12-23T21:08:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Designboom",
+   "title": "Десять главных моментов моды и дизайна 2026 года",
+   "summary": [
+    "Designboom подвёл итоги года в моде и дизайне",
+    "В подборке — платья с 2000 экранами E Ink и другие эксперименты",
+    "Обзор охватывает показы и инновационные проекты в Париже"
+   ],
+   "digest": "Журнал Designboom выбрал десять наиболее заметных моментов в моде и дизайне за 2026 год. Среди них — платья с тысячами электронных чернильных дисплеев и другие экспериментальные проекты. Подборка показывает, как мода соединяется с технологиями и архитектурой.",
+   "url": "https://www.designboom.com/design/top-10-fashion-design-moments-2026/",
+   "importance": 6,
+   "time": "04:35",
+   "ts": "2026-12-22T21:35:35+00:00",
+   "image": "https://www.designboom.com/wp-content/uploads/2026/12/giant-flowers-twisting-vines-bureau-betak-enchanted-garden-chanel-designboom-700-2-500x400-22b08q85r744.jpg",
+   "image_query": "модный показ 2026 платья E Ink",
+   "release": "2026-12-23T21:38:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Популярная механика",
+   "title": "У собак и людей нашли общие гены характера",
+   "summary": [
+    "Исследование почти 1100 ретриверов выявило общие генетические черты",
+    "Гены связаны с социальным поведением и смелостью",
+    "Поведение зависит от множества мелких изменений генома"
+   ],
+   "digest": "Учёные обнаружили общие генетические особенности у собак и людей, связанные с характером. В исследовании почти 1100 ретриверов показалось, что социальное поведение и смелость определяются множеством небольших изменений в геноме, а не отдельными генами. Это помогает лучше понять биологию поведения обоих видов.",
+   "url": "https://www.techinsider.ru/news/news-1752333-uchenye-obnarujili-u-sobak-i-lyudei-obshchie-geny-svyazannye-s-harakterom/",
+   "importance": 7,
+   "time": "18:04",
+   "ts": "2026-12-23T11:04:00+00:00",
+   "image": "https://images.techinsider.ru/upload/img_cache/512/512782c048b223ced339cbb22116cafc_ce_1920x1010x0x135_cropped_1200x630.jpg",
+   "image_query": "ретривер человек генетика поведения",
+   "release": "2026-12-23T22:08:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "ZME Science",
+   "title": "Недостаток витамина D сокращает сон на 23 минуты",
+   "summary": [
+    "Люди с дефицитом витамина D спят на 23 минуты меньше каждую ночь",
+    "Ученые нашли возможную биологическую связь",
+    "Исследование касается механизмов регуляции сна"
+   ],
+   "digest": "Исследователи установили, что дефицит витамина D связан с сокращением сна на 23 минуты в сутки. Ученые считают, что витамин играет роль в биологическом механизме, управляющем сном. Результаты могут объяснить связь между уровнем витамина и качеством отдыха.",
+   "url": "https://www.zmescience.com/medicine/people-with-vitamin-d-deficiency-slept-23-minutes-less-every-night-and-scientists-think-they-know-why/",
+   "importance": 6,
+   "time": "18:06",
+   "ts": "2026-12-23T11:06:03+00:00",
+   "image": "https://cdn.zmescience.com/wp-content/uploads/2026/12/pexels-ron-lach-9615241-750x499.jpg",
+   "image_query": "витамин D сон человек",
+   "release": "2026-12-23T22:38:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Phys.org",
+   "title": "Гистоны меняют сигналы за минуты при включении генов",
+   "summary": [
+    "Исследование проведено на эмбриональных стволовых клетках мыши",
+    "Сигналы модификации гистонов меняются за считанные минуты",
+    "Процесс связан с началом или остановкой синтеза РНК"
+   ],
+   "digest": "Учёные из Университета Кюсю обнаружили, что сигналы модификации гистонов могут меняться за считанные минуты. Это происходит в момент, когда ген начинает или прекращает синтез РНК. Открытие уточняет понимание быстрой регуляции активности генов.",
+   "url": "https://phys.org/news/2026-12-histone-shift-minutes-genes.html",
+   "importance": 5,
+   "time": "17:00",
+   "ts": "2026-12-23T10:00:03+00:00",
+   "image": "https://scx1.b-cdn.net/csz/news/tmb/2026/signals-from-histone-m.jpg",
+   "image_query": "гистоны ДНК гены клетка",
+   "release": "2026-12-23T23:08:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Designboom",
+   "title": "Укрытие из рождественских подарков построили архитекторы",
+   "summary": [
+    "Архитектурное бюро UMA создало зимнее убежище из упакованных подарков",
+    "Использованы картонные коробки, упаковочная бумага и ленты",
+    "Проект исследует накопление материала как способ создания пространства"
+   ],
+   "digest": "Архитекторы из бюро Ulf Mejergren Architects построили небольшое зимнее укрытие, сложив упакованные рождественские подарки. В качестве строительных блоков использованы картонные коробки, бумага и ленты. Проект демонстрирует необычный подход к созданию интерьерного пространства из праздничных материалов.",
+   "url": "https://www.designboom.com/art/ulf-mejergren-architects-uma-wrapped-christmas-presents-tapering-winter-shelter/",
+   "importance": 7,
+   "time": "14:25",
+   "ts": "2026-12-23T07:25:40+00:00",
+   "image": "https://www.designboom.com/wp-content/uploads/2026/12/christmas-gift.hut-ulf-mejergren-architects-uma-sweden-designboom-700-500x400-22b08q85r638.jpg",
+   "image_query": "убежище из рождественских подарков архитектура",
+   "release": "2026-12-23T23:38:53.583954+00:00"
+  },
+  {
    "category": "Мемы",
    "source": "@s4vepic",
    "title": "Мем @s4vepic",
    "summary": [],
    "url": "https://t.me/s4vepic/136706",
    "importance": 9,
-   "time": "18:02",
-   "ts": "2026-12-23T18:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/YgqZtj84M9LNoOCryspdpMMl5DmO_jIpXj85Ex_rIH2YcWZ7zUGFoH-UY1rQZcR6ygw5OkiC0DP0GU3U7-cngHub2J5VvlNLA1KIrVQGMw7KcQ-8hfxClgigpY5dfcR9CajHPV-j8bFj2wQec3vtdBx35H4H5vjZWqscljv_E_fUiua81EUR9RPnrMnZifdSu4VwqeJvSNCxQEsVfXmgDq3r2TkSoZAcco9TLtbEatuVYzD_w7HzuyuSABcO3VtOls3Vw3tFgTmKcyUu7s6BD_fH4llI4JeU0ScSwx7dMxRFGOmAHM3BtVi4qdrjq0bXY5E1m6BnXYi7reryTSQ0LQ.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T18:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -3804,14 +3914,16 @@
    "summary": [],
    "url": "https://redd.it/1ym6ibt",
    "importance": 9,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/kr3u40eufw7i1.png",
    "image_query": "",
    "author": "r/dankmemes",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3820,14 +3932,16 @@
    "summary": [],
    "url": "https://redd.it/1ym5h7x",
    "importance": 8,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/20gpnm5j3w7i1.png",
    "image_query": "",
    "author": "r/ProgrammerHumor",
    "digest": "",
    "meme": true,
-   "score": 8
+   "score": 8,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3836,14 +3950,16 @@
    "summary": [],
    "url": "https://redd.it/1ymhmre",
    "importance": 8,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/8fdjxbvoyy7i1.png",
    "image_query": "",
    "author": "r/ProgrammerHumor",
    "digest": "",
    "meme": true,
-   "score": 8
+   "score": 8,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3852,14 +3968,16 @@
    "summary": [],
    "url": "https://redd.it/1yonyzr",
    "importance": 7,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/y83unwd8si8i1.png",
    "image_query": "",
    "author": "r/ProgrammerHumor",
    "digest": "",
    "meme": true,
-   "score": 7
+   "score": 7,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3868,14 +3986,16 @@
    "summary": [],
    "url": "https://redd.it/1yo55xk",
    "importance": 7,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/zgven4cnld8i1.png",
    "image_query": "",
    "author": "r/me_irl",
    "digest": "",
    "meme": true,
-   "score": 7
+   "score": 7,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3884,14 +4004,16 @@
    "summary": [],
    "url": "https://redd.it/1y311bm",
    "importance": 5,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://i.redd.it/dltxyarqj83i1.png",
    "image_query": "",
    "author": "r/wholesomememes",
    "digest": "",
    "meme": true,
-   "score": 5
+   "score": 5,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T16:30:34.729435+07:00"
   },
   {
    "category": "Мемы",
@@ -3900,14 +4022,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136699",
    "importance": 9,
-   "time": "15:15",
-   "ts": "2026-12-23T15:15:27+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/LQV3KJLeYmzlaK16gTijKozClY4phmCMDd73Lj7NN8MvaJTWhklHbVjhhCFXLlHwK5frAE8o6dG6B1udQ0QI2DGQeWs9HPVe34ket_7XM3Mvle1jtn1WVRJX_y3KQr-mRIubsbv_oCMxGPyUCv89hCTURLRqp910IXEy8DjAhFmu3O4wPZx3-eX2TlCzAAwN9T-PzatE2ztdGHuAI0Bo5DBkYP9BYl6qTygkcr1LKdn5AdNlyNpLQjOvNVU06Y1lXvpqQA-jR8nVcn1qcujbFwCtO0TMMpZK8SNS9yVEt23BOFdXuw5hJ0IAmjNBTARIrxrYII5j6Imzm3DLXD-_sg.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T15:15:27+07:00"
   },
   {
    "category": "Мемы",
@@ -3916,14 +4040,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136697",
    "importance": 9,
-   "time": "14:02",
-   "ts": "2026-12-23T14:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/rB2nqEXz3jMmy4lC6Sk8_6YewMFDWQ70eYxLhBaKwa9qs_aTeOQmsYBZdPUoSnB0oUKjDelSmN0FMk2rQt9eeBJxE-17V4SrjiROMiKZZEVVtqjIT5Vrp1BY7Q29rNOSG8_bkVKSBeJJOqR_4ZTVZYCPr5sHAY_DAY9oNzFuh6ORG0Xnsm0yDR4FWhN8PXcPf9WCUuFE6Xus9Y8JNTzyK8xZmj3g30zmYHi5tBVjQ9pnNIsZ6cV0RjEUmP6gDyFttGzOlaehxVhEiYdqFrzbKozfc65JRJuGxjBwNOr5nVFSt7S9HrzOiI0XgsAJ59KkMc4URRInuJFjvfzhZ9P6Cw.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T14:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -3932,14 +4058,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136696",
    "importance": 9,
-   "time": "13:01",
-   "ts": "2026-12-23T13:01:05+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/hMG7fdkFrLf-S32ZYSTf7DPl0GjaAp2T8lhfvJtmUSfdC-zyP2FBriGiFj5bcoDPnQ6W3bOx5oj3KE0gNDdVuul18pkvXst3feeA2Yy1UdjM4DML7w6d5ZkTVwmwJwDa2bakBny0KvnYlgSs4GkMDauOiGxu0gjCmhr8SttSa2L1spzfYCjy6CLg4EEH_EGi1vRzJ6PpycEmAvrICsZwiYwh9NkAEda2m1123qpFKAp1tNLdxspR_wFXJ3xqusp2CEaUlAA6vEfCApjB0XFzAOZx8SRazw6_y-ot-NJdAXCYTerLQ4sXdOjw60wTjyditvSrU1sT9ipfB2xrfFkOJg.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T13:01:05+07:00"
   },
   {
    "category": "Мемы",
@@ -3948,14 +4076,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136693",
    "importance": 9,
-   "time": "11:00",
-   "ts": "2026-12-23T11:00:52+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/M42FRhZZX-8WBtXrt0VkrI2FRKRptpA85zjUf58Xtb6tFg0xfKNuH63xDUSi5_kTL1uh8GJKahBDywP0nYfPgGzqUMBxeH9GQEGNhaJzS-5LWnKgBdjKZijsdngF6oMhQf9vLUXtJzuAqPdFDtU1Xoh_UCiwTqN5fJ0zecH8lO0y_fXoDc9HKPOWbmFB2et8o712QPFpniP1Xzs_35ktl_rrqxNBbmC97DZD9-NcCKTy7RmMGLp6gF2lYK5WnaMgnaTOV-hlP9xFjj-XgprFeyqtM3NZsnGwtETv0GsxzkwYzP_P6E0Uq9MKCh_04hIH_h3kPdbzfbED8ByYkj6YwQ.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T11:00:52+07:00"
   },
   {
    "category": "Мемы",
@@ -3964,14 +4094,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136692",
    "importance": 9,
-   "time": "10:02",
-   "ts": "2026-12-23T10:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/krb-Md1sywOSbGKfjJZJ00krjjdHMz2txfnKu_RY7kqvlKKKAbvAHx4hq4V7kFj06JSE52r1lTpGdeSLNUOXnkU-4BeNLPz64tDCx2HJjjUztrgTJv4TpbfIr4q_8d_Q7eKeLIXu5ArHG6ZVNnIVyVJPF550LlHFXoOrgnDJaNHFXc14XnFcjUzQAsYrxihk9PJmE60Dn9ySttTWORrPNqkSsV5Ep5VjWzjYssMSNdg9kXdPuRnWdTZxnQD0Cb_O6f6dMbpEiaDJ-ja0rZ_O25l90Wwl00Kh7stDLcDeunGJSHCYManV0j5d16_7Y251g2FKYtA22Ao7UorlJ59dog.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T10:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -3980,14 +4112,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136690",
    "importance": 9,
-   "time": "06:02",
-   "ts": "2026-12-23T06:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/PUjIgbtt6cQaFNy-B997E4N9qoK2RB9-WRV0dm167g7SZRO2ZNrkxSVL6KVwMCQx_2mcN71Juhw1Yl9nznudYQSNkjf_EMNxfEq1JbbcjgYLUo3j-kwaMyNq-2r897m0Rf_d5PLa2WR0GMPUC4QtoFiqY8UZ7wMnae54nNK0eHD-dnYgJQjYgQbyztOuHT7GMMTlNzEGpdn7CaONJvf1slCeQI7ngty-YjOf2H59j6-P0nW4S-FTLdN-Gn2WXsNo8md3sm1bnw0HmBvGJIYRPLoYYbl46zWJ5zQ_64eNkPDYBKuSgKLmLPt7phLJ9axPyc11RN9KlNbJ9JDYTy_5IQ.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T06:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -3996,14 +4130,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136689",
    "importance": 9,
-   "time": "04:02",
-   "ts": "2026-12-23T04:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/vhohY6t0FEDQ938OUqNwph_6P9xpq311-OM2xHjmDIWNQQ1pGg-49-uN3dztD4jkMv4BVk0CWwKdbPxV6-NVRLRfPmKaf41-R05bJit_eUjJQaoYjtqQcBVgXr9-ou13PGSlsUR9wSdBK4s6qAs0TkxMtVH8X3mWEUD3cri8DlZIZNL_bm81G5EQLuLEWxd7t6A2etvx-0NfuKWX5Prx2w14iaSCZcY7L-AUpvoflqi3A1UxhE5QhyEIMpzW0yNLBcT7zRU_8WEiZYUNAgplVnqKgrMfB_5C8k_IybkSQ95_myTU0oI_jmdOHOTeAeFYAI9Yl9GMJUhyengpstp15Q.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T04:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -4012,14 +4148,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136687",
    "importance": 9,
-   "time": "02:02",
-   "ts": "2026-12-23T02:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/NJdZ9pCdbLEv0D-gBcBn5t3SHQPSSB3uF9lXZuk240m8lBhMLJ5URvxeIIWHs8aWeP7a9xeXPytiGCIix4oKc8pe0aBLCf6LkCRa4slssx2HzXnFcD1uIuL-envY0-vFcXEOJiBV0u-lsnkDWuiLA5JtooNaPHjdbxsECQpWFaYXHM6nHrzqUZ1f8puUD9uebJGh2txfDrk9NycWd4V34Kbr_rXpW2-uMdfrzPmU_EpapQ8BPjG8oCL29fh5_eHSqalMqnTPitRa73Rfodn059T81EFl3YLFl-JuC464fJzvJPsZBJXQ5Yxo5DpKSLBBFc13FK_KFJNp7WOVFWCMaQ.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-23T02:02:01+07:00"
   },
   {
    "category": "Мемы",
@@ -4028,14 +4166,16 @@
    "summary": [],
    "url": "https://t.me/picturenochki/22484",
    "importance": 9,
-   "time": "01:46",
-   "ts": "2026-12-23T01:46:08+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/Z1UzpAtG95JJ0Ir31oJJ2NUCuxNKCT4ETe9498hv4YBwx-tt_uc-N7ACu_DNW63bYPVRHNCsI4SHv8C2P4Voq--Y2OdIS53cJMJmvuZqetCdOeuqCghxENezJPghjN7P7GEEEUKQmxN9SFzz7ZI2z7ZJpdT0iFG1zposhgN9pxXScbNRiIpyle2ZcZXlvDhvUIEk5gHTBaDIQMwvd8VKpfmAaqeC0BthVg3Siy0UgF3MvKOhM5o4VvUWPR-7Aw8QorRxIDPrTlrv-J-FtnwMhxKThd1d1Lvyv7TuZ--AltsuUahRgg7lhModvre2MEjgr1hs194yz3jEJBRwVjtvgw.jpg",
    "image_query": "",
    "author": "picturenochki",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "source_ts": "2026-12-23T01:46:08+07:00",
+   "site_ts": "2026-12-23T18:25:26.993510+07:00"
   },
   {
    "category": "Мемы",
@@ -4044,14 +4184,16 @@
    "summary": [],
    "url": "https://t.me/s4vepic/136684",
    "importance": 9,
-   "time": "00:02",
-   "ts": "2026-12-23T00:02:01+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/izptHgFZSXaE0MS9w50hauM6DGzu_YoPnbARhkuqaqQt6qq-gGi4CxqCQSjzmkVZEZBxt9qfeFYbt6v5VfgsU3gn1OuzfZIZDpkxocOOQ64VSUuYfB6tFA2PC_G2ubi7GdrjiLn2nMVCEee5LuoZa6Hm4-FtMPDOwwkh6OeDqN1GmVB8RDI3L7pPQcW-4xRpxKQOd9PdMr8orb8wWgmpoEe60Hs92kLqR3vFZS7IhLTHZyT0b1r95uCObV2xTB0muCdBFcY2GWSU0aVQ9Ywrjb2516L7Ni3fYx8kpqtdgPe3mojFcgmpPOiTUs9S05aqbAUrmQriSUCxjF90VcO-fA.jpg",
    "image_query": "",
    "author": "s4vepic",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "source_ts": "2026-12-23T00:02:01+07:00",
+   "site_ts": "2026-12-23T18:25:26.993510+07:00"
   },
   {
    "category": "Мемы",
@@ -4060,14 +4202,16 @@
    "summary": [],
    "url": "https://t.me/picturenochki/22482",
    "importance": 9,
-   "time": "22:51",
-   "ts": "2026-12-22T22:51:08+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/Sibs4E6n-Yvezh5XZ2ycOaW28PO3SzdDyK0AZM0zM2GsTB6d9eB9HlmoZTrbNuMutXC68b_8O2hgodJOYnW6jLwZ7ldzMwcgJ0jlyLHbdQLaIyjLBPv4w4x53c1rnA2kHzxNT9TuL6dntkzBKJcg5n9MjwO2NAwkGEqWp2morPr5rhQChkz31ZOFijbtAitdDfEPzC02XJfSV-sg2cGiqb90DDdet8QeyOIoxbBMNPtuC0H6RX4IhLiPvRkOb9Hkx1Df4V8hzDhdDRjXwwqdMsGaaAO7sRRfqvbUYiNs-LsJ-PUT5-6DZQLUe5O38xV5sj_ELCWBIz9UYNvqIol3nw.jpg",
    "image_query": "",
    "author": "picturenochki",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-22T22:51:08+07:00"
   },
   {
    "category": "Мемы",
@@ -4076,14 +4220,16 @@
    "summary": [],
    "url": "https://t.me/picturenochki/22480",
    "importance": 9,
-   "time": "19:35",
-   "ts": "2026-12-22T19:35:14+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/WIG3MyqMD7SKtmp9QKkKqDsKIcPhnLW_9I3aglPrJaxBuXnZlDB3a9oKL-LqNUqtDcpQJhznseVxujJj8K3ZD2dpYsrFTzGqsPAWDGOSkpsQLnWj5zPdqLaMTyNS2RBLB7Q3YCePC9tFwUPruDQp-vXlYTwutfShpRknUfbuypm5V7923705mFX246Vnzs9z7GrZ8nHtPZ-Z-FqYSJga3bDkBWJtNVnFmc4vWEsdnzCCGAP443KFrwSz1_l0SXDbpbG40wYV3dHI2Zv-mibLPCbSN21sIf5__K4Cd5QhbgdSm1QHGgf84GGk51GWIeA8LQtXMfNG8_nzjkZno5G7AQ.jpg",
    "image_query": "",
    "author": "picturenochki",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-22T19:35:14+07:00"
   },
   {
    "category": "Мемы",
@@ -4092,14 +4238,16 @@
    "summary": [],
    "url": "https://t.me/picturenochki/22479",
    "importance": 9,
-   "time": "17:56",
-   "ts": "2026-12-22T17:56:08+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/PCU4l_eh1430IDkHc5obhIeTxfYcZ5oCSnaOUGQ9jde7gkbH6yTgW89BVsEvFqxHefywOdDyP2SvY4Pm0tYuwDma7MzmWn51E_y_exotEXCc5N1V3mdRKJaortuX8Cd2YC7K3YJtMGKcnLt9x46XxjWUgxPJxyaIgEXjTBnewJWPh613OrwGYWC9C4VNuD5ByDVSQmgmU-Q3otsybZekgIfjLnzM_Y0FjKmFaNmPvPDbdXRspepEUETc9BkF_OnrK4XUMILcN5X34s08dtJIzfy2uzt8toBa0M7hGGigMe60bziNVgavwE2KQESOMjXf5LehK-K48Ypo-sd7W2YaMA.jpg",
    "image_query": "",
    "author": "picturenochki",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-22T17:56:08+07:00"
   },
   {
    "category": "Мемы",
@@ -4108,14 +4256,16 @@
    "summary": [],
    "url": "https://t.me/rugag/18525",
    "importance": 9,
-   "time": "01:47",
-   "ts": "2026-12-22T01:47:47+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/G3YF_aax1hHTDieAiF75qjACPy9xX-ZvdZOTLFDgmXehe3ClZ3Al7loRLiMKRibR01_kvmf3ZkxWSY7au_xMweyCMbBM_i4e_94j-89QGIpcMwQMDhzLKSOBapOhgMIjh4w9MrMYPxPPBhww6GXYyrQKVCtBvj-nAF0tdT0thrD-80k7bwlwPgpCktpQM_MeyyARm4eJEhC3SA7Rm4Ed2Xaj7ATrJsHI_e2Xzc5ah_W0GHkMe53ifrjeeznv7_mOQGVEBrqVrXtB6ys3_CaIj9Ttizqabum_1buZ_pmE3ukLGNlnIT2zKpku6mIpmgIKEjIop5zOg2oxTXXLIiF-3A.jpg",
    "image_query": "",
    "author": "rugag",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-22T01:47:47+07:00"
   },
   {
    "category": "Мемы",
@@ -4124,14 +4274,16 @@
    "summary": [],
    "url": "https://t.me/rugag/18524",
    "importance": 9,
-   "time": "23:21",
-   "ts": "2026-12-20T23:21:44+07:00",
+   "time": "18:25",
+   "ts": "2026-12-23T18:25:26.993510+07:00",
    "image": "https://cdn4.telesco.pe/file/gQSY08IKyFb3wLfvjsh7g9D0MblQL2CQKruEae0-NHnQqj0Du1E-DAVGZCLZHyJr0Le6bgx4fe43UYU81aPFs4OI2sZJTagZrTJB7eE-dNh_D8aMd8jHzyzk6CD-VYVfkB8G6y1mD1vS-nVMroF-IDfXqD52vWJsECDHNjFVG6k3Ql9d-EKSduREMFIzDKW1RlvZyWEcJ9utUVEKrdr9swMjD1N88GQgXYy1CqBdFi-6BfWwWID6pP4fNrkiPukVo9xWG0w0exZ9S8hP01m5Dzgj4owA48_Z0Xruy3ut_qFSAdjeRF23tUHKeb1wETVoskaC9laDVZTvDWZhftDaRA.jpg",
    "image_query": "",
    "author": "rugag",
    "digest": "",
    "meme": true,
-   "score": 9
+   "score": 9,
+   "site_ts": "2026-12-23T18:25:26.993510+07:00",
+   "source_ts": "2026-12-20T23:21:44+07:00"
   }
  ]
 }
