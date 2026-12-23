@@ -2803,6 +2803,8 @@ def main():
     fetched = {a["url"] for a in memes}
     memes += [a for a in stored if a.get("score") and a["url"] not in fetched and a["url"] not in disliked]
     memes = sorted(memes, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)[:MEMES_SHOW]
+    # страница каждую минуту сверяет мемы с memes.html: он должен совпадать с тем, что вошло в сводку
+    MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(memes)), encoding="utf-8")
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
     articles = merge_today(articles + memes, previous, today)
     print(f"На сайте за сегодня: {len(articles)}")
