@@ -1,14 +1,15 @@
 # Положить в репозиторий как .github/workflows/memes.yml
 name: Update memes
 
+# Расписание GitHub ненадёжно, поэтому один запуск сам обновляет мемы каждые 6,5 минут около 5,5 часов.
+# Следующий запуск по расписанию ждёт в очереди и подхватывает.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
-# Не запускаем одновременно с основной сборкой сайта (run.yml): обе пишут в репозиторий.
 concurrency:
-  group: news-publish
+  group: memes-loop
   cancel-in-progress: false
 
 permissions:
@@ -17,23 +18,26 @@ permissions:
 jobs:
   memes:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install feedparser requests
-      - name: Fetch memes
-        run: python news_portal.py --memes
+      - name: Fetch memes in a loop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
-      - name: Save changes
         run: |
           git config user.name "News Bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add memes.json memes.html meme_scores.json
-          git commit -m "Update memes" || exit 0
-          git pull --rebase
-          git push
+          for i in $(seq 1 50); do
+            git fetch origin main && git reset --hard origin/main
+            if python news_portal.py --memes; then
+              git add memes.json memes.html meme_scores.json
+              git diff --cached --quiet || { git commit -m "Update memes" && git push; } || echo "push skipped"
+            fi
+            sleep 390
+          done
