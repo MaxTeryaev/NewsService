@@ -2611,10 +2611,24 @@ def is_stale_for_today(a, today):
     return dt is not None and dt < day_cutoff(today)
 
 
+def stamp_site_time(a, now):
+    """Время карточки и порядок в ленте — момент появления на сайте, а не публикации у источника.
+    Время источника сохраняем в source_ts. Fun-facts не трогаем: у них своя очередь (release)."""
+    if a.get("site_ts") or CATEGORIES.get(a.get("category"), {}).get("tab"):
+        return
+    a["source_ts"] = a.get("ts", "")
+    a["site_ts"] = now.isoformat()
+    a["ts"] = now.isoformat()
+    a["time"] = fmt_time(now)
+
+
 def merge_today(articles, previous, today=None):
     """Новости, уже показанные сегодня, остаются на странице; новый отбор добавляется к ним."""
     if today is not None:
         previous = [a for a in previous if not is_stale_for_today(a, today)]
+    now = datetime.datetime.now(TZ)
+    for a in articles:
+        stamp_site_time(a, now)
     seen, count, merged = set(), {}, []
     for a in previous + articles:
         cat = a.get("category")
@@ -2641,6 +2655,8 @@ def memes_update():
     disliked, _, _ = load_feedback()
     new = [a for a in fetch_memes(scores, disliked) if a["url"] not in known]
     save_scores(scores)
+    for a in new:
+        stamp_site_time(a, now)
     items = sorted(new + stored, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)
     items = [a for a in items if datetime.datetime.fromisoformat(a["ts"]) > now - datetime.timedelta(days=MEME_MAX_AGE_DAYS + 1)]
     items = [a for a in items if a.get("score") and a["url"] not in disliked][:MEMES_KEEP]
@@ -2803,6 +2819,10 @@ def main():
     memes = [] if fun_only else fetch_memes(scores, disliked)
     save_scores(scores)
     stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
+    known_ts = {a["url"]: a for a in stored}
+    for a in memes:
+        if a["url"] in known_ts:  # мем уже был в накопителе: его время появления не меняем
+            a["ts"], a["time"], a["site_ts"] = known_ts[a["url"]]["ts"], known_ts[a["url"]]["time"], known_ts[a["url"]].get("site_ts", "")
     fetched = {a["url"] for a in memes}
     memes += [a for a in stored if a.get("score") and a["url"] not in fetched and a["url"] not in disliked]
     memes = sorted(memes, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)[:MEMES_SHOW]
