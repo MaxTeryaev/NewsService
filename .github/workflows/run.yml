@@ -32,4 +32,5 @@ jobs:
           git config user.email "bot@github.com"
           git add -A
           git commit -m "Update dashboard" || exit 0
+          git pull --rebase -X theirs
           git push
