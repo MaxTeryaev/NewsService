@@ -1,7 +1,5 @@
 name: Update News
 on:
-  schedule:
-    - cron: '0 1,6,12 * * *'
   workflow_dispatch:
 concurrency:
   group: news-publish
