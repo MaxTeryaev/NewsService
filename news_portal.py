@@ -1601,7 +1601,8 @@ def meme_card(a, i=0):
     base = news_card(a, i)
     base = base.replace('<article class="card" ', '<article class="card meme" ', 1)
     base = re.sub(r"<h3>(.*?)</h3>", r"<h3 hidden>\1</h3>", base, count=1, flags=re.S)  # заголовок нужен голосам
-    pic = f'<div class="meme-pic"><img src="{esc(a["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>'
+    pic = (f'<div class="meme-pic"><img src="{esc(a["image"])}" alt="" loading="lazy" draggable="false" '
+           f'referrerpolicy="no-referrer"></div>')
     base = re.sub(r'<div class="points">.*?</div>', pic, base, count=1, flags=re.S)
     base = re.sub(r'<span class="more-wrap"[^>]*>\s*<a class="more".*?</a>\s*</span>', "", base, count=1, flags=re.S)
     base = re.sub(r'<span class="src">.*?</span>',
@@ -1758,8 +1759,10 @@ def render(days, month_title, month, fun, w, updated):
   .card.meme::after {{ display: none; }}
   .card.meme .meme-pic {{ margin: 0; }}
   /* Высокие картинки ограничены по высоте и центрируются, пропорции не меняются */
+  /* Картинка не перетаскивается и не выделяется: нажатие уходит карточке и прокручивает ленту */
   .card.meme .meme-pic img {{ display: block; width: auto; height: auto; max-width: 100%; max-height: 600px;
-                             margin: 0 auto; border-radius: 24px; }}
+                             margin: 0 auto; border-radius: 0; pointer-events: none; user-select: none;
+                             -webkit-user-drag: none; -webkit-touch-callout: none; }}
   .card.meme .votes {{ left: 0; bottom: 0; }}
   .card.meme .fav {{ left: 136px; bottom: 0; }}
   .card.meme .top {{ position: absolute; right: 0; bottom: 0; z-index: 3; }}
