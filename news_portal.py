@@ -775,7 +775,8 @@ GEMINI_PAUSE = 30  # секунд между попытками
 
 
 def usage_path(job=None):
-    return ROOT / f"usage_{job or ('memes' if '--memes' in sys.argv else 'news')}.json"
+    kind = 'memes' if '--memes' in sys.argv else ('fun' if '--fun' in sys.argv else 'news')
+    return ROOT / f"usage_{job or kind}.json"
 
 
 def record_usage(res, model):
