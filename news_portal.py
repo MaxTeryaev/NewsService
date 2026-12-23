@@ -76,7 +76,7 @@ MONTH_REBUILD_HOURS = 3  # как часто Gemini пересобирает л�
 BACKFILL_MONTH = "2026-12"  # разовое наполнение ленты месяца делается только для этого месяца
 BACKFILL_VERSION = 3        # версия 1 потеряла новости со ссылками Google News, версия 2 собирает заново, версия 3 сохраняет всех кандидатов месяца
 MONTH_CANDIDATES = 100      # кандидатов на категорию для разового наполнения
-MERGE_CAP = 12           # сколько новостей категории может накопиться на «Сегодня» за день
+MERGE_CAP = 30           # сколько новостей категории может накопиться на «Сегодня» за день
 HISTORY_DAYS = 31
 
 # Категории: описание для Gemini, ленты и ключевые слова.
@@ -253,11 +253,11 @@ CATEGORIES = {
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
         "brief": ('Главные новости мирового кино и сериалов: выход крупных фильмов и сезонов в прокат и на стриминги, первые трейлеры самых ожидаемых фильмов, начало и завершение съёмок больших франшиз, рекорды проката, громкий провал или восторг критиков о блокбастере. Каждый факт — одна новость. Не брать слухи, светскую хронику, малые и фестивальные фильмы.'),
         "feeds": [
-            ("Deadline", "https://deadline.com/feed/", "premiere"),
-            ("IndieWire", "https://www.indiewire.com/feed/", "premiere"),
-            ("Variety", "https://variety.com/feed/", "premiere"),
-            ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", "premiere"),
-            ("Slashfilm", "https://www.slashfilm.com/feed/", "premiere"),
+            ("Deadline", "https://deadline.com/feed/", None),
+            ("IndieWire", "https://www.indiewire.com/feed/", None),
+            ("Variety", "https://variety.com/feed/", None),
+            ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", None),
+            ("Slashfilm", "https://www.slashfilm.com/feed/", None),
             ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Box office", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"box office" ("opening weekend" OR "record opening" OR "global debut")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Now streaming", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"now streaming" (Netflix OR "Disney+" OR "Apple TV+" OR "Prime Video" OR HBO OR Max)') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
@@ -458,6 +458,9 @@ def entry_image(e):
     return html.unescape(m.group(1)) if m else ""
 
 
+GAP_SOURCE = "Проверка пропусков"
+
+
 def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -478,7 +481,8 @@ def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
             continue
         if title and e.get("link"):
             dt = datetime.datetime(*stamp[:6], tzinfo=datetime.timezone.utc) if stamp else None
-            items.append({"source": source, "title": title, "link": e.link, "desc": desc,
+            name = (e.get("source") or {}).get("title") if source == GAP_SOURCE else None
+            items.append({"source": name or source, "title": title, "link": e.link, "desc": desc,
                           "time": fmt_time(dt) if dt else "", "ts": dt.isoformat() if dt else "",
                           "image": entry_image(e)})
         if len(items) >= per_feed:
@@ -550,7 +554,7 @@ ANNOUNCE_RE = re.compile(
     r"трейлер\w*|тизер\w*|кастинг\w*|слух\w*|coming|upcoming|will|to premiere|set to|announc\w*|teaser|trailer|"
     r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere|premieres? (in|on) \w+ 20\d\d)\b", re.I)
 # Эти категории не публикуют анонсы и слухи: заголовок или описание с такими словами отбрасываем.
-NO_ANNOUNCE = {"Музыка", "Гаджеты", "Хайп", "Афиша", "Недвижимость", "Авто", "Игры"}
+NO_ANNOUNCE = {"Музыка", "Гаджеты", "Хайп", "Авто"}
 
 
 # ---- проверка «по теме»: категория принимает новость, только если в тексте есть признаки нужного типа события ----
@@ -2453,6 +2457,90 @@ def memes_update():
     print(f"Мемы: новых {len(new)}, всего {len(items)}")
 
 
+AUDIT_HOURS = 2                 # как часто проверять, не упускаем ли важное (новости, Fun-facts)
+AUDIT_MIN_IMPORTANCE = 7        # событие из проверки считаем пропуском, если его важность не ниже этой
+AUDIT_FILE = ROOT / "audit_state.json"
+AUDIT_PROMPT = ("Ты редактор новостного сайта. Используя поиск Google, найди главные новости за последние сутки "
+                "по теме категории «CATEGORY»: BRIEF "
+                "Верни только JSON-массив до 8 объектов вида {\"title\": \"заголовок на русском\", "
+                "\"source\": \"издание\", \"importance\": число от 1 до 10}. Только реальные события, найденные поиском. "
+                "Если значимого нет, верни []. Без пояснений.")
+
+
+def grounded_list(prompt):
+    """Запрос к Gemini с поиском Google: без него модель не знает сегодняшних новостей."""
+    body = {"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}],
+            "generationConfig": {"temperature": 0.2}}
+    res = call_gemini(body)
+    text = "".join(part.get("text", "") for part in res["candidates"][0]["content"].get("parts", []))
+    m = re.search(r"\[.*\]", text, re.S)
+    return as_list(json.loads(m.group(0))) if m else []
+
+
+def covered(title, items):
+    """Есть ли среди уже собранных статей похожий заголовок (та же проверка, что у дублей)."""
+    tk = title_key(title)
+    for it in items:
+        ik = title_key(it.get("title", "") or "")
+        common = len(tk & ik)
+        if common >= 3 and common / max(1, min(len(tk), len(ik))) >= 0.5:
+            return True
+    return False
+
+
+def audit_gaps(raw, published, now):
+    """Раз в AUDIT_HOURS спрашиваем Gemini о главном по каждой категории и возвращаем пропуски (категория, заголовок)."""
+    state = json.loads(AUDIT_FILE.read_text(encoding="utf-8")) if AUDIT_FILE.exists() else {}
+    last = parse_ts(state.get("last"))
+    if last and now - last < datetime.timedelta(hours=AUDIT_HOURS):
+        return []
+    checked = state.get("checked", {})
+    gaps, failed = [], 0
+    for cat, c in CATEGORIES.items():
+        if c.get("meme") or cat == MEME:
+            continue
+        prompt = AUDIT_PROMPT.replace("CATEGORY", cat).replace("BRIEF", c.get("brief", ""))
+        try:
+            answer = grounded_list(prompt)
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            print(f"  ! проверка пропусков «{cat}»: {e}", file=sys.stderr)
+            failed += 1
+            if failed >= 3:
+                break
+            continue
+        failed = 0
+        have = [{"title": a.get("title", "")} for a in raw.get(cat, [])] + [{"title": t} for t in published.get(cat, [])]
+        for a in answer:
+            title = str(a.get("title", "")).strip()
+            try:
+                imp = int(float(a.get("importance") or 0))
+            except (TypeError, ValueError):
+                imp = 0
+            if not title or imp < AUDIT_MIN_IMPORTANCE or title in checked or covered(title, have):
+                continue
+            checked[title] = now.date().isoformat()
+            gaps.append((cat, title))
+    border = (now.date() - datetime.timedelta(days=3)).isoformat()
+    state = {"last": now.isoformat(), "checked": {k: v for k, v in checked.items() if v >= border}}
+    AUDIT_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Проверка пропусков: найдено пропущенных {len(gaps)}")
+    return gaps
+
+
+def add_gap_sources(raw, gaps, now):
+    """По каждому пропуску ищем статьи в Google News и добавляем их кандидатами (правила отбора остаются прежними)."""
+    if not gaps:
+        return raw
+    jobs = []
+    for cat, title in gaps:
+        url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(title[:90]) + "+when:2d&hl=ru&gl=RU&ceid=RU:ru"
+        jobs.append((cat, GAP_SOURCE, url, None, 48, 10))
+    extra = gather(jobs)
+    for cat, items in extra.items():
+        raw.setdefault(cat, []).extend(items)
+    return raw
+
+
 def main():
     if "--memes" in sys.argv:
         memes_update()
@@ -2475,7 +2563,11 @@ def main():
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
-    candidates = fresh_candidates(collect(), seen, published_urls, quota)
+    raw = collect()
+    if not demo and os.environ.get("GEMINI_API_KEY"):
+        gaps = audit_gaps(raw, published, now)
+        raw = add_gap_sources(raw, gaps, now)
+    candidates = fresh_candidates(raw, seen, published_urls, quota)
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
     candidates = apply_learning(candidates, model)
