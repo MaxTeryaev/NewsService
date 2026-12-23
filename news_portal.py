@@ -974,7 +974,10 @@ def gemini_json(prompt, model_order=None, prefer="gemini"):
 def as_list(data):
     """Gemini иногда заворачивает массив в объект: {"articles": [...]}."""
     if isinstance(data, dict):
-        data = next((v for v in data.values() if isinstance(v, list)), [])
+        if "id" in data:  # одна запись без массива
+            return [data]
+        # разбивка по категориям {"Игры": [...], "Кино": [...]}: берём все списки, а не только первый
+        data = [x for v in data.values() if isinstance(v, list) for x in v]
     return [x for x in data if isinstance(x, dict)] if isinstance(data, list) else []
 
 
@@ -1157,7 +1160,17 @@ def ask_by_category(candidates, published=None, limits=None):
             errors.append(e)
             print(f"  ! {', '.join(part)}: {e}", file=sys.stderr)
             continue
-        print(f"  {', '.join(part)}: Gemini отобрал {len(rows)} из {sum(map(len, part.values()))}")
+        total = sum(map(len, part.values()))
+        if not rows and total >= 5 and not all(CATEGORIES[c].get("tab") for c in part):
+            # ноль из многих кандидатов похож на сбой ответа: показываем его в логе и спрашиваем другую модель
+            print(f"  ! пустой отбор, ответ модели: {json.dumps(gemini_last, ensure_ascii=False)[:400]}", file=sys.stderr)
+            if or_available():
+                try:
+                    rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
+                                      limits=limits, prefix=f"c{i}_", prefer="openrouter")
+                except (RuntimeError, ValueError, KeyError, TypeError) as e:
+                    print(f"  ! повторный запрос не удался: {e}", file=sys.stderr)
+        print(f"  {', '.join(part)}: отобрано {len(rows)} из {total}")
         if rows:
             result += rows
             answered.update(part)
