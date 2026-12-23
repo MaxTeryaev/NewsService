@@ -6,21 +6,24 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
-# Цикл запускается по расписанию раз в 6 часов и сам обновляет фан-факты каждые 30 минут (около 5,5 часов).
-# Так даже если GitHub задержит или пропустит одно срабатывание, карточки продолжают выходить.
+# Цикл сам обновляет сайт каждые 30 минут (около 5 часов) и в конце запускает следующий.
+# Расписание раз в 6 часов остаётся только страховкой на случай, если цепочка прервётся.
 concurrency:
   group: fun-loop
   cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: write   # чтобы цикл сам запускал следующий, не дожидаясь расписания
 
 jobs:
   fun:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200   # по истории коммитов видно, когда последний раз обновлялись новости
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -35,10 +38,24 @@ jobs:
         run: |
           git config user.name "News Bot"
           git config user.email "bot@github.com"
-          for i in $(seq 1 11); do
+          for i in $(seq 1 10); do
             git fetch origin main && git reset --hard origin/main
-            python news_portal.py --fun || echo "fun run failed"
+            # Новости и мемы: 3 раза в день (08:00, 13:00, 19:00 по Новосибирску), в остальное время фан-факты.
+            hour=$(TZ=Asia/Novosibirsk date +%-H)
+            slot=""
+            if [ "$hour" -ge 19 ]; then slot=19; elif [ "$hour" -ge 13 ]; then slot=13; elif [ "$hour" -ge 8 ]; then slot=8; fi
+            last=$(git log -E --grep='^Update (news|dashboard)' -1 --format=%ct)
+            mode="--fun"; msg="Update fun facts"
+            if [ -n "$slot" ] && [ "${last:-0}" -lt "$(TZ=Asia/Novosibirsk date -d "today $slot:00" +%s)" ]; then
+              mode=""; msg="Update news"
+            fi
+            python news_portal.py $mode || echo "run failed"
             git add -A
-            git diff --cached --quiet || { git commit -m "Update fun facts" && git pull --rebase -X theirs && git push; } || echo "push skipped"
+            git diff --cached --quiet || { git commit -m "$msg" && git pull --rebase -X theirs && git push; } || echo "push skipped"
             sleep 1800
           done
+      - name: Start next loop
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fun.yml --ref main
