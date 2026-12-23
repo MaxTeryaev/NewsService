@@ -2966,6 +2966,70 @@
    "image_query": "Бустер стример"
   },
   {
+   "category": "AI модели",
+   "source": "iXBT ИИ",
+   "title": "Российская модель GigaChat 4 вошла в топ компактных ИИ",
+   "summary": [
+    "GigaChat 4 37B вошла в пятёрку лучших компактных ИИ-моделей по версии The AI Journal",
+    "Модель отметили за работу с длинными документами и сложными инструкциями"
+   ],
+   "digest": "Американское издание The AI Journal включило российскую ИИ-модель GigaChat 4 37B в подборку пяти компактных моделей с открытыми весами. Модель выделили среди разработок таких компаний, как Google, Alibaba и Nvidia. Издание оценило ее возможности по работе с длинными документами и сложными инструкциями для различных бизнес-задач.",
+   "url": "https://www.ixbt.com/news/2026/12/22/rossiiskaia-model-gigachat-4-vosla-v-piaterku-lucsix-kompaktnyx-ii-modelei-po-versii-the-ai-journal.html",
+   "importance": 7,
+   "time": "00:52",
+   "ts": "2026-12-22T17:52:00+00:00",
+   "image": "https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1759866/media-22f4c3f986e22563b0e7d9db7d1f5e75abd28c6f694a8a5d72068b7202f57646.png",
+   "image_query": "GigaChat Сбер искусственный интеллект"
+  },
+  {
+   "category": "AI модели",
+   "source": "iXBT ИИ",
+   "title": "DeepSeek V4.1 Flash победила в тесте на кибератаки",
+   "summary": [
+    "Китайская модель заняла первое место среди ИИ-агентов в тесте CyberWarBench",
+    "Модель взломала корпоративную сеть за 23 цента всего за 19 секунд"
+   ],
+   "digest": "Китайская ИИ-модель DeepSeek V4.1 Flash 1214 заняла первое место среди ИИ-агентов в тесте CyberWarBench, выполняя задания по проникновению в компьютерные сети. В ходе симуляции ИИ добрался от публичного сайта компании до сервера через VPN и сервер всего за 19 секунд, обогнав американские аналоги, которые отказались от атаки.",
+   "url": "https://www.ixbt.com/news/2026/12/22/deepseek-vzlomala-korporativnuiu-set-za-23-centa-amerikanskie-ii-modeli-otkazalis-ot-ataki.html",
+   "importance": 8,
+   "time": "01:23",
+   "ts": "2026-12-22T18:23:00+00:00",
+   "image": "https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1759879/ai-image-gqeivdzbl6ft1ixesmdapia8.png",
+   "image_query": "DeepSeek искусственный интеллект кибербезопасность"
+  },
+  {
+   "category": "AI модели",
+   "source": "iXBT ИИ",
+   "title": "Moonshot AI представила быструю модель Kimi K3.2 Flash",
+   "summary": [
+    "Модель поддерживает контекст до 1 млн токенов и оптимизирована под собственные чипы",
+    "Разработка нацелена на быстрые и недорогие ИИ-вычисления"
+   ],
+   "digest": "Китайская компания Moonshot AI представила модель Kimi K3.2 Flash, ориентированную на быстрые и недорогие вычисления. Главной особенностью разработки стал контекст до 1 млн токенов и оптимизация под собственные ускорители компании, что позволяет запускать модель без потери качества.",
+   "url": "https://www.ixbt.com/news/2026/12/22/moonshot-ai-predstavila-kimi-k32-flash-nedoroguiu-i-bystruiu-model-s-kontekstom-do-1-mln-tokenov.html",
+   "importance": 6,
+   "time": "20:19",
+   "ts": "2026-12-22T13:19:00+00:00",
+   "image": "https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1759795/media-fb232d23f01b0365672787d49d58c095cd75b08648f14e02883b9817cf1390c6.jpg",
+   "image_query": "Moonshot AI Kimi искусственный интеллект"
+  },
+  {
+   "category": "Мемы",
+   "source": "r/me_irl",
+   "title": "me_irl",
+   "summary": [],
+   "url": "https://redd.it/1yo6w5d",
+   "importance": 8,
+   "time": "16:43",
+   "ts": "2026-12-23T16:43:37.553789+07:00",
+   "image": "https://i.redd.it/ethotj7jzd8i1.png",
+   "image_query": "",
+   "author": "r/me_irl",
+   "digest": "",
+   "meme": true,
+   "score": 8
+  },
+  {
    "category": "Мемы",
    "source": "r/wholesomememes",
    "title": "Carving with Jack",
@@ -3103,22 +3167,6 @@
    "time": "16:30",
    "ts": "2026-12-23T16:30:34.729435+07:00",
    "image": "https://i.redd.it/8fdjxbvoyy7i1.png",
-   "image_query": "",
-   "author": "r/ProgrammerHumor",
-   "digest": "",
-   "meme": true,
-   "score": 8
-  },
-  {
-   "category": "Мемы",
-   "source": "r/ProgrammerHumor",
-   "title": "letsSeePaulAllensPublicKey",
-   "summary": [],
-   "url": "https://redd.it/1yos8b2",
-   "importance": 8,
-   "time": "16:30",
-   "ts": "2026-12-23T16:30:34.729435+07:00",
-   "image": "https://i.redd.it/hd069mteoj8i1.png",
    "image_query": "",
    "author": "r/ProgrammerHumor",
    "digest": "",
