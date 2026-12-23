@@ -1145,6 +1145,8 @@ def curate_month(pool, today, now, use_gemini=True):
     month = today.strftime("%Y-%m")
     cache = json.loads(MONTH_FILE.read_text(encoding="utf-8")) if MONTH_FILE.exists() else {}
     by_url = {a["url"]: a for a in pool}
+    # Новости, которые уже попали в ленту месяца, остаются в ней: храним их полные данные, а не только ссылки.
+    stored = cache.get("items", {}) if cache.get("month") == month else {}
     fresh_cache = (cache.get("month") == month and cache.get("built")
                    and now - datetime.datetime.fromisoformat(cache["built"]) < datetime.timedelta(hours=MONTH_REBUILD_HOURS))
     if use_gemini and pool and not fresh_cache:
@@ -1173,23 +1175,22 @@ def curate_month(pool, today, now, use_gemini=True):
                     if a["url"] not in urls and count.get(a["category"], 0) < MONTH_PER_CATEGORY:
                         count[a["category"]] = count.get(a["category"], 0) + 1
                         urls.append(a["url"])
-            # Если Gemini отобрал меньше MONTH_TOP, добираем самыми важными из остатка пула (с тем же лимитом на категорию).
-            for a in sorted(pool, key=lambda a: a.get("importance", 5), reverse=True):
-                if len(urls) >= MONTH_TOP:
-                    break
-                if a["url"] not in urls and count.get(a["category"], 0) < MONTH_PER_CATEGORY:
-                    count[a["category"]] = count.get(a["category"], 0) + 1
-                    urls.append(a["url"])
-            urls = urls[:MONTH_TOP]
-            cache = {"month": month, "built": now.isoformat(), "urls": urls}
+            # Общего лимита на подборку нет: в неё попадают все новости, которые Gemini счёл значимыми.
+            stored = {**stored, **{u: by_url[u] for u in urls}}
+            cache = {"month": month, "built": now.isoformat(), "items": stored}
             MONTH_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
-            print(f"Лента месяца пересобрана: {len(urls)} новостей")
+            print(f"Лента месяца пересобрана: добавлено {len(urls)}, всего {len(stored)}")
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             print(f"! Лента месяца не пересобрана, беру прошлую подборку: {e}", file=sys.stderr)
-    if cache.get("month") == month and cache.get("urls"):
-        top = [by_url[u] for u in cache["urls"] if u in by_url]
-    else:
-        top = rank_by_importance(pool)
+    if not stored and cache.get("month") == month and cache.get("urls"):
+        # переход со старого формата (только ссылки): переносим уже показанные новости целиком
+        stored = {u: by_url[u] for u in cache["urls"] if u in by_url}
+    if not stored:
+        # первая сборка месяца без Gemini: берём самые важные из пула и сохраняем, чтобы они не пропали
+        stored = {a["url"]: a for a in rank_by_importance(pool)[:MONTH_TOP]}
+        cache = {"month": month, "built": now.isoformat(), "items": stored}
+        MONTH_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    top = list(stored.values())
 
     # Показываем по датам: свежие первыми. На карточке вместо времени — дата.
     top = sorted(top, key=lambda a: (a["day"], article_dt(a, a["day"])), reverse=True)
@@ -1610,8 +1611,11 @@ def render(days, month_title, month, fun, w, updated):
   .votes .vdiv {{ width: 1px; height: 22px; background: #D7D7D7; }}
   .fav {{ position: absolute; left: 200px; bottom: 40px; z-index: 3; width: 44px; height: 44px; padding: 0; box-sizing: border-box;
          border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer;
-         display: flex; align-items: center; justify-content: center; transition: background .2s ease; }}
+         display: flex; align-items: center; justify-content: center;
+         transition: background .4s ease, border-color .4s ease, color .4s ease; }}
   .fav:hover {{ background: #EFEFEF; }}
+  .fav.pop {{ animation: favPop .5s cubic-bezier(.2, .7, .2, 1); }}
+  @keyframes favPop {{ 0% {{ transform: scale(1); }} 40% {{ transform: scale(1.14); }} 100% {{ transform: scale(1); }} }}
   .fav svg {{ width: 20px; height: 20px; }}
   .fav svg path {{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }}
   .fav.on {{ background: #000; border-color: #000; color: #FFD400; }}
@@ -1741,6 +1745,9 @@ def render(days, month_title, month, fun, w, updated):
     let s = st.s, f = st.f;
     if (btn.classList.contains('fav')) {{
       f = f ? 0 : 1;
+      btn.classList.remove('pop');
+      void btn.offsetWidth;  // перезапуск анимации при каждом клике
+      btn.classList.add('pop');
     }} else {{
       const want = parseInt(btn.dataset.vote);
       s = st.s === want ? 0 : want;
