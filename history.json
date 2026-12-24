@@ -6581,6 +6581,42 @@
    "release": "2026-12-25T03:38:53.583954+00:00"
   },
   {
+   "category": "Fun-facts",
+   "source": "Space.com",
+   "title": "Астронавт NASA запечатлел с МКС ночную Землю, светящуюся словно рождественская гирлянда",
+   "summary": [
+    "тезис 1: Астронавт Люк Делейни сделал уникальный снимок Юго-Восточной Азии с борта МКС",
+    "тезис 2: На фотографии с длинной выдержкой огни городов и рыболовецких судов слились в яркое свечение",
+    "тезис 3: Кадр вошел в подборку лучших космических снимков NASA конца 2026 года"
+   ],
+   "digest": "Астронавт NASA Люк Делейни, находясь на борту Международной космической станции, запечатлел ночной вид Земли с помощью длительной выдержки. Снимок был сделан над территорией Юго-Восточной Азии в конце ноября 2026 года. На получившемся кадре яркие огни многочисленных рыболовецких лодок и крупных городов слились в единый узор. Полученный эффект сделал ночной пейзаж планеты похожим на сияющие рождественские гирлянды. NASA признало эту фотографию одним из самых впечатляющих космических кадров дня в декабре 2026 года.",
+   "url": "https://www.space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026",
+   "importance": 8,
+   "time": "22:24",
+   "ts": "2026-12-24T15:24:19+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/yugRDabbw3goczbUF2rHsX-1920-80.jpg",
+   "image_query": "International Space Station Earth lights long exposure",
+   "release": "2026-12-25T04:08:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Space.com",
+   "title": "Ученые объяснили, почему самая яркая звезда Сириус мерцает красным и синим светом",
+   "summary": [
+    "тезис 1: Самая яркая звезда ночного неба Сириус зимой устраивает яркое световое шоу",
+    "тезис 2: Красные и синие вспышки возникают из-за преломления света в атмосфере Земли",
+    "тезис 3: Эффект сцинтилляции наиболее силен, когда звезда находится низко над горизонтом"
+   ],
+   "digest": "В зимний период на ночном небе традиционно привлекает внимание Сириус — самая яркая звезда, которую часто называют «Рождественской звездой». Наблюдатели регулярно замечают, что она активно пульсирует, вспыхивая яркими красными и синими оттенками. Это оптическое явление объясняется эффектом атмосферной сцинтилляции. Свет звезды, проходя через плотные и движущиеся слои земной атмосферы, преломляется и расщепляется на цвета спектра. Подобный зрелищный эффект проявляется наиболее отчетливо именно зимой, когда Сириус располагается относительно низко над горизонтом.",
+   "url": "https://www.space.com/stargazing/my-favorite-christmas-star-is-back-but-why-is-it-flashing-red-and-blue",
+   "importance": 7,
+   "time": "23:00",
+   "ts": "2026-12-24T16:00:00+00:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/fmoGA6mRZMGa5H4Y4UVL7a-1920-80.jpg",
+   "image_query": "Sirius star night sky",
+   "release": "2026-12-25T04:38:53.583954+00:00"
+  },
+  {
    "category": "Мемы",
    "source": "@s4vepic",
    "title": "Мем @s4vepic",
@@ -6777,23 +6813,6 @@
    "score": 8,
    "source_ts": "2026-12-24T19:15:07.865229+07:00",
    "site_ts": "2026-12-24T19:10:00.146832+07:00"
-  },
-  {
-   "category": "Мемы",
-   "source": "r/ProgrammerHumor",
-   "title": "darkTheme",
-   "summary": [],
-   "url": "https://redd.it/1yrtdsj",
-   "importance": 6,
-   "time": "13:19",
-   "ts": "2026-12-24T13:19:16.745255+07:00",
-   "image": "https://i.redd.it/diwlqimr9b9i1.png",
-   "image_query": "",
-   "author": "r/ProgrammerHumor",
-   "digest": "",
-   "meme": true,
-   "score": 6,
-   "site_ts": "2026-12-24T13:19:16.745255+07:00"
   },
   {
    "category": "Мемы",
@@ -7202,6 +7221,23 @@
    "meme": true,
    "score": 9,
    "site_ts": "2026-12-22T01:47:47+07:00"
+  },
+  {
+   "category": "Мемы",
+   "source": "@rugag",
+   "title": "Мем @rugag",
+   "summary": [],
+   "url": "https://t.me/rugag/18524",
+   "importance": 9,
+   "time": "23:21",
+   "ts": "2026-12-20T23:21:44+07:00",
+   "image": "https://cdn4.telesco.pe/file/gQSY08IKyFb3wLfvjsh7g9D0MblQL2CQKruEae0-NHnQqj0Du1E-DAVGZCLZHyJr0Le6bgx4fe43UYU81aPFs4OI2sZJTagZrTJB7eE-dNh_D8aMd8jHzyzk6CD-VYVfkB8G6y1mD1vS-nVMroF-IDfXqD52vWJsECDHNjFVG6k3Ql9d-EKSduREMFIzDKW1RlvZyWEcJ9utUVEKrdr9swMjD1N88GQgXYy1CqBdFi-6BfWwWID6pP4fNrkiPukVo9xWG0w0exZ9S8hP01m5Dzgj4owA48_Z0Xruy3ut_qFSAdjeRF23tUHKeb1wETVoskaC9laDVZTvDWZhftDaRA.jpg",
+   "image_query": "",
+   "author": "rugag",
+   "digest": "",
+   "meme": true,
+   "score": 9,
+   "site_ts": "2026-12-20T23:21:44+07:00"
   }
  ]
 }
