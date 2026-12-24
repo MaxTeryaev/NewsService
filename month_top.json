@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-23T14:53:01.180886+07:00",
+ "built": "2026-12-24T11:12:33.672723+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -481,6 +481,229 @@
    "image": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f399.png",
    "image_query": "Meta voice AI",
    "day": "2026-12-19"
+  },
+  "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/": {
+   "category": "AI модели",
+   "source": "MarkTechPost",
+   "title": "Prime Intellect выпустила INTELLECT-4 — открытую MoE-модель на 284 млрд параметров",
+   "summary": [
+    "Модель обучена нативно как рекурсивный языковой язык для работы в качестве агента.",
+    "Решение лидирует среди 6 открытых аналогов в бенчмарке APEX-Agents 1.1.",
+    "Архитектура ориентирована на сложные многошаговые автономные задачи."
+   ],
+   "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+   "importance": 7,
+   "time": "06:24",
+   "day": "2026-12-21"
+  },
+  "https://t.me/cgevent/17900": {
+   "category": "AI модели",
+   "source": "CGEvent",
+   "title": "Мета выпустила открытую 4D-модель ActionMeshV2 для анимации по видео",
+   "summary": [
+    "Мета Reality Labs вместе с SpAItial и UCL выпустила открытую модель ActionMeshV2",
+    "Модель переносит движение с видео на 3D-меши и Gaussian Splats в 11 раз быстрее предыдущей версии",
+    "В открытый доступ выложены код, веса, демо и препринт"
+   ],
+   "digest": "Мета Reality Labs совместно с исследователями из SpAItial и UCL представила открытую 4D-модель ActionMeshV2. Она предназначена для переноса движения с видео произвольной длины на полигональные меши и 3D Gaussian Splats. По данным разработчиков, новая модель работает в 11 раз быстрее предыдущей версии ActionMesh. В публичный доступ выложены код, веса модели, Space-демо и препринт исследования. Технология относится к инструментам для работы с видео, анимацией и цифровым искусством. Авторы отмечают, что под капотом используется не модель, обучённая с нуля, но подробности в описании не раскрываются.",
+   "url": "https://t.me/cgevent/17900",
+   "importance": 8,
+   "time": "21:03",
+   "ts": "2026-12-23T21:03:52.242991+07:00",
+   "image": "https://cdn4.telesco.pe/file/t1qxTGPpH6B-d8mbT1SgZODiw0RuDH0C73sroEYt3elEjEx9tV-bKzcl2q5PHutPsByLZ_WPEexJsxb4KDZpLNf115T16Ll7kHPbv0z_LFZcm9CRA6PMh19wBpdOHoUEGtL5t4PRRfz3nj-CpKvDL9oHYQMebPQAbl0YzuLHyWezCAlIiqtJuAv_y7qDlXWokWWW08PLCDauiKWCHR6no7NkTNuklvlkHPmUMqDl0o7cUT5oAD65J9JIBg_onSr8Sj74yDRep1XYbalXNPlr3musLB0yX6zac9HkQCk96XUp-OtvE_zrRIunuf2arIOzmIpwquUB4AThIOJL8s39TA",
+   "image_query": "ActionMeshV2 Meta 4D animation Gaussian Splats",
+   "source_ts": "2026-12-22T14:01:15+00:00",
+   "site_ts": "2026-12-23T21:03:52.242991+07:00",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSWdueWRsMWZBMnd0ZmprMDJyMmZKeUZUTEJCNktQcEViY1lhRmhjV0FhOGtMOVRJaUptUVdRTF9qRU9ZYy1oaTFpaVhqamkydk93TGRhMENpbVRfZU5GU09VUVdKWnRxLXE2Z0NjWmdHQmVncjZtQm9xWmtrWUt1eG5RZk9sM3lvbUtFcjIxaVJONWpTZmc1RnVWa2lpdDZkNUJobFJVajBNUdIBrwFBVV95cUxOU1NYNVJzd2JMNWhzbF9STHF6TGNDcXljVGt3OHVYcGc5RXZkN1gxR01KYlFINERfTEJjQUZWVGZ1TlFfZ1E3UHNSX0tRTXV6cXNqNTlRU3pIdVY1SkdLR1JHaXlKbXVtSGZ5VmIyYWdVUDRnMG4zYThDLTBQc2tDdnJXS2FrRld0Z3dmTzhoUHZoQ2Q0dU45RTBJQ00zUkRKcXFibWU4blVqT0hiU1Jn?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Мэр Москвы рассказал о реконструкции развязки Звенигородского шоссе и ТТК",
+   "summary": [
+    "Мэр Москвы сообщил подробности о масштабной реконструкции транспортной развязки.",
+    "Работы затрагивают пересечение Звенигородского шоссе и Третьего транспортного кольца."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSWdueWRsMWZBMnd0ZmprMDJyMmZKeUZUTEJCNktQcEViY1lhRmhjV0FhOGtMOVRJaUptUVdRTF9qRU9ZYy1oaTFpaVhqamkydk93TGRhMENpbVRfZU5GU09VUVdKWnRxLXE2Z0NjWmdHQmVncjZtQm9xWmtrWUt1eG5RZk9sM3lvbUtFcjIxaVJONWpTZmc1RnVWa2lpdDZkNUJobFJVajBNUdIBrwFBVV95cUxOU1NYNVJzd2JMNWhzbF9STHF6TGNDcXljVGt3OHVYcGc5RXZkN1gxR01KYlFINERfTEJjQUZWVGZ1TlFfZ1E3UHNSX0tRTXV6cXNqNTlRU3pIdVY1SkdLR1JHaXlKbXVtSGZ5VmIyYWdVUDRnMG4zYThDLTBQc2tDdnJXS2FrRld0Z3dmTzhoUHZoQ2Q0dU45RTBJQ00zUkRKcXFibWU4blVqT0hiU1Jn?oc=5",
+   "importance": 8,
+   "time": "16:55",
+   "ts": "2026-12-21T09:55:27+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Moscow_July_2011-16.jpg/960px-Moscow_July_2011-16.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Moscow Zvenigorodsky highway TTK",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHTUwyblBDYzJvMTU4TW50QXpzY3Z1RlFlcmxhT3k2T0lhZzhCQUU2UFhXY09HY1hHcVNHQmZSaE50cTI5THhCMUVsbEZjdnoxSHJvZ25KTF8xRW9wQ2EyN01HZm1jWG10d0VXUUxlU3c?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "В Москве состоялся Зимний фестиваль ОАЭ 2026",
+   "summary": [
+    "тезис 1: проведение международного Зимнего фестиваля ОАЭ",
+    "тезис 2: событие прошло в Москве в 2026 году"
+   ],
+   "digest": "В Москве прошел Зимний фестиваль ОАЭ 2026. Мероприятие было посвящено культуре и традициям Объединенных Арабских Эмиратов. Программа объединила культурные и презентационные площадки.",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHTUwyblBDYzJvMTU4TW50QXpzY3Z1RlFlcmxhT3k2T0lhZzhCQUU2UFhXY09HY1hHcVNHQmZSaE50cTI5THhCMUVsbEZjdnoxSHJvZ25KTF8xRW9wQ2EyN01HZm1jWG10d0VXUUxlU3c?oc=5",
+   "importance": 6,
+   "time": "10:41",
+   "ts": "2026-12-23T03:41:56+00:00",
+   "image": "",
+   "image_query": "Зимний фестиваль ОАЭ Москва",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSVhsSUpSTmJiV3c4Z3pjTmtyNEpXQlQ4VVgwUzFPeUl3WEdWX1lCSE5lZnRxRFY5NnZ5ZWNJOUF2Y2FhcEtyMk9ZVE9vX0JOTHVGNmJyaHVFM1FZeWx5OEg2OVpZbEtYRU1nVGppWG5iY1JVNUdSU2RpTndGRHQzVVViRWkwdTFibjl0V1c2Znd1X01ySWRVTmdGWm0?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Адель: стадионные хиты в камерном звучании джаза на открытой крыше в Москве",
+   "summary": [
+    "В Москве пройдет концерт с исполнением хитов Адель в джазовой обработке",
+    "Мероприятие состоится на площадке с открытой крышей"
+   ],
+   "digest": "В Москве анонсировано музыкальное событие: известные стадионные хиты певицы Адель прозвучат в камерном джазовом звучании. Концерт пройдет на площадке с открытой крышей, что обеспечит особую атмосферу для зрителей. Организаторы обещают уникальные аранжировки популярных композиций. Событие ориентировано на ценителей качественной живой музыки и нестандартных концертных форматов в столице.",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSVhsSUpSTmJiV3c4Z3pjTmtyNEpXQlQ4VVgwUzFPeUl3WEdWX1lCSE5lZnRxRFY5NnZ5ZWNJOUF2Y2FhcEtyMk9ZVE9vX0JOTHVGNmJyaHVFM1FZeWx5OEg2OVpZbEtYRU1nVGppWG5iY1JVNUdSU2RpTndGRHQzVVViRWkwdTFibjl0V1c2Znd1X01ySWRVTmdGWm0?oc=5",
+   "importance": 6,
+   "time": "18:46",
+   "ts": "2026-12-23T18:46:19.564187+07:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Moscow_July_2011-16.jpg/960px-Moscow_July_2011-16.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Moscow rooftop jazz concert",
+   "source_ts": "2026-12-22T05:37:45+00:00",
+   "site_ts": "2026-12-23T18:46:19.564187+07:00",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQzd0cm9HNm1oZEhReDVIZEwtSnFRYTJPZ09sR042RXJadnoyWUJqeGFBNklLSk5vZ2VveFRjX0NnTjByNWVkcFRmUWd2WVNXcE82ZkxlYm94c190UGJPTURzbmY5dDBhaVNCeG5QaW5yY1dBWWctZ1ZMcnFxSkRSOW1Sc2xiQWszSml4YVl4cEJ4ZXFuSXUyTHFZdWJZRTl6dm5MbQ?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "Аэропорт Бали готовится принять 1,38 миллиона пассажиров в праздничный сезон",
+   "summary": [
+    "Аэропорт Бали ожидает поток в 1,38 миллиона пассажиров в период праздников.",
+    "Усилена подготовка инфраструктуры для обслуживания возросшего трафика."
+   ],
+   "digest": "Международный аэропорт Бали ведет активную подготовку к приему путешественников в период праздничного сезона. Ожидается, что пассажиропоток составит около 1,38 миллиона человек. В связи с этим службы аэропорта переведены в усиленный режим работы для обеспечения комфортного прохождения всех процедур.",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQzd0cm9HNm1oZEhReDVIZEwtSnFRYTJPZ09sR042RXJadnoyWUJqeGFBNklLSk5vZ2VveFRjX0NnTjByNWVkcFRmUWd2WVNXcE82ZkxlYm94c190UGJPTURzbmY5dDBhaVNCeG5QaW5yY1dBWWctZ1ZMcnFxSkRSOW1Sc2xiQWszSml4YVl4cEJ4ZXFuSXUyTHFZdWJZRTl6dm5MbQ?oc=5",
+   "importance": 7,
+   "time": "00:10",
+   "ts": "2026-12-22T17:10:48+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ngurah_Rai_Internasional_Airport_Welcome_Sign.jpg/960px-Ngurah_Rai_Internasional_Airport_Welcome_Sign.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Ngurah Rai airport Bali",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONlI4VmxMenFrZ3JxYWRWeWdZbkd2TjU1Z1NIVE9KWjFkSWZ0TzJ1TkZDdFdySlNrSHlBZzE0R2x3YW5yZGtQYVdCYTU4RFozdlR1LXNuWkRrYWw0a2RseC1UaV9wR1ZNUlBCVDZGMTc5bzNSWDJtZ0pJUWlzSkdjTHdPODE3U3Bub3o4?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "В двух районах Восточного Бали объявили тревогу из-за бешенства",
+   "summary": [
+    "Власти ввели режим красной зоны в двух районах региона.",
+    "Ситуация требует повышенных мер безопасности от местных жителей и туристов."
+   ],
+   "digest": "На востоке Бали введено официальное предупреждение из-за угрозы распространения бешенства. Сразу два округа региона были переведены в статус красной зоны опасности. Местные службы здравоохранения призывают соблюдать осторожность на фоне роста числа случаев заболевания.",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONlI4VmxMenFrZ3JxYWRWeWdZbkd2TjU1Z1NIVE9KWjFkSWZ0TzJ1TkZDdFdySlNrSHlBZzE0R2x3YW5yZGtQYVdCYTU4RFozdlR1LXNuWkRrYWw0a2RseC1UaV9wR1ZNUlBCVDZGMTc5bzNSWDJtZ0pJUWlzSkdjTHdPODE3U3Bub3o4?oc=5",
+   "importance": 7,
+   "time": "09:09",
+   "ts": "2026-12-23T02:09:26+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bali_in_Indonesia_%28special_marker%29.svg/960px-Bali_in_Indonesia_%28special_marker%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Bali landscape",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYy1rR2ZMQ3RZVDNpZjV4SDJNcEhPODJ5djRsSko4bERnNHJSVkVVcHZiaVo1NS11TElqZHZ6ZW1FRXNRMUk2cEMwLU1EdEF3TGNmaGpVSFRGUlpfSWdNbm91eTJtYzRyd2VFdGpqS09kUy0yeG10RnBLQ0NxR29tTDJ6T29IUXdHdnZEMGRJY2ZRZlg5bEtra3VTd0xWU0F0aE1QWWlzWTQ1ZXFTT3JxdzlLQmFraFRBQ2E4ZS16YTd2X3Nkb1ppYWpB?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "Сеть The Pavilions расширяет балийский веллнес-бренд Revīvō на международный рынок",
+   "summary": [
+    "тезис 1: международная экспансия премиального веллнес-бренда Revīvō с Бали",
+    "тезис 2: открытие новых локаций бренда в Доломитовых Альпах"
+   ],
+   "digest": "Гостиничная группа The Pavilions объявлила о международном расширении своего премиального веллнес-бренда Revīvō, созданного на Бали. Концепция оздоровительных курортов выйдет на европейский рынок с открытием объекта в Доломитах. Проект ориентирован на поклонников премиального отдыха и оздоровительного туризма.",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYy1rR2ZMQ3RZVDNpZjV4SDJNcEhPODJ5djRsSko4bERnNHJSVkVVcHZiaVo1NS11TElqZHZ6ZW1FRXNRMUk2cEMwLU1EdEF3TGNmaGpVSFRGUlpfSWdNbm91eTJtYzRyd2VFdGpqS09kUy0yeG10RnBLQ0NxR29tTDJ6T29IUXdHdnZEMGRJY2ZRZlg5bEtra3VTd0xWU0F0aE1QWWlzWTQ1ZXFTT3JxdzlLQmFraFRBQ2E4ZS16YTd2X3Nkb1ppYWpB?oc=5",
+   "importance": 6,
+   "time": "15:34",
+   "ts": "2026-12-23T08:34:29+00:00",
+   "image": "",
+   "image_query": "Revivo wellness resort Bali",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1Vvd2lqNXYyVjJCTVpZblV2YlZfM0RSUmN3UDRXalhVR1JwNUhhVmIxMzcwSnNLR2w1LXR5VmxuSnFmNzJNNUtwQWUxZm5Bb2lOdkM2UFNlY1MyMGswOU1ReHBZTUlscTVMSm5xeFNqOVBwS0toSDVzVHB1N0tjQnRZMlhxMHE2c2ZNYk1fQnVWQU1XQ09vM1gwUHlFdXQtRGJaSjJOclA1cGRvLTZLNFIzOE1EMG5HdEJKMWRqRVdjZzZlSkFmenU4elQ3WXVJbnlpZHZWWkR3aVlVU0tmOEF1QWlIUGppdVBuZEwtMWJDcFp0c0xIelV2bENZQQ?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News РФ",
+   "title": "В Благовещенске выбрали четыре концепции жилого комплекса на «Серебряной миле»",
+   "summary": [
+    "В Благовещенске подвели итоги архитектурного отбора для нового жилого комплекса",
+    "Проект на набережной Амура называют архитектурным фасадом России, обращенным к Китаю",
+    "Жюри определило четыре финальные концепции застройки ключевой прибрежной зоны"
+   ],
+   "digest": "В Благовещенске подвели итоги отбора концепций для будущего жилого комплекса на территории «Серебряной мили». Эксперты выбрали четыре проекта-финалиста, предложивших современные архитектурные решения для застройки прибрежной территории реки Амур. Новый комплекс позиционируется как архитектурный фасад России на границе с Китаем. Проект призван сформировать эстетичный и узнаваемый облик зоны развития города.",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1Vvd2lqNXYyVjJCTVpZblV2YlZfM0RSUmN3UDRXalhVR1JwNUhhVmIxMzcwSnNLR2w1LXR5VmxuSnFmNzJNNUtwQWUxZm5Bb2lOdkM2UFNlY1MyMGswOU1ReHBZTUlscTVMSm5xeFNqOVBwS0toSDVzVHB1N0tjQnRZMlhxMHE2c2ZNYk1fQnVWQU1XQ09vM1gwUHlFdXQtRGJaSjJOclA1cGRvLTZLNFIzOE1EMG5HdEJKMWRqRVdjZzZlSkFmenU4elQ3WXVJbnlpZHZWWkR3aVlVU0tmOEF1QWlIUGppdVBuZEwtMWJDcFp0c0xIelV2bENZQQ?oc=5",
+   "importance": 7,
+   "time": "09:36",
+   "ts": "2026-12-23T02:36:33+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/960px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Благовещенск Серебряная миля жилой комплекс",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzJmSnF3RmFkWThiNzI4OGdNcEVWZ0xOUFpCbjRrdUNTX2p6Y1lvalk0LWExbUdFdWtxUFRaQ3NmenR6b1psdUxBdUh6XzNjTjV4a1hScUthVHdrRFRuYzJWTktwV1hlR3ZPcE50eVB0NHItWVVIN0RhTWRTazhyQWR6VUN4eE9UR0NZMUp6VDRhX1o0ZFFxaW1TWTE1YzVaaUY3Mzd4Qm4wM05vblBLZ1pIZVVTaUFXSlFHNkR3?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News РФ",
+   "title": "У омского метромоста построят новый жилой комплекс с учебным комбинатом",
+   "summary": [
+    "Проект включает возведение современного жилого комплекса.",
+    "На территории построят образовательный комбинат, рассчитанный на 63 ученика."
+   ],
+   "digest": "Вблизи омского метромоста появится новый жилой комплекс, который дополнит инфраструктуру района. Помимо жилых корпусов, проект предусматривает строительство специализированного образовательного комбината. Учебное заведение будет рассчитано на 63 учащихся.",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzJmSnF3RmFkWThiNzI4OGdNcEVWZ0xOUFpCbjRrdUNTX2p6Y1lvalk0LWExbUdFdWtxUFRaQ3NmenR6b1psdUxBdUh6XzNjTjV4a1hScUthVHdrRFRuYzJWTktwV1hlR3ZPcE50eVB0NHItWVVIN0RhTWRTazhyQWR6VUN4eE9UR0NZMUp6VDRhX1o0ZFFxaW1TWTE1YzVaaUY3Mzd4Qm4wM05vblBLZ1pIZVVTaUFXSlFHNkR3?oc=5",
+   "importance": 6,
+   "time": "19:39",
+   "ts": "2026-12-22T12:39:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/960px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "modern residential complex architecture",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa1pfX2xLZ041d2tLVG1maUQ4aUFxWnA0MVcxVjZJeldlV3cyc2pSX2tlblJZU0FNS25KbW5VNS1RNEVkenhrc2xfVlZOSUhBazU3Y0dnam15WHU2VHJocFJ1dWgza3Iwd3BLRE84LVJJLTU3UGdhdlNvNExkbXdNU1RzWktsQ001V0ZMMDFucTFRQlFOWWZBTElUdFJyRVN0b0VIVFFWUDM4c21ZZ3hHeGxNMDJ0bVphakpCb0VPQ0Y3T0g5UENfNWlGOU5SNlMy0gHWAUFVX3lxTE04amViMUZXLUFTaC1iMVZWeDZZZlZ2Rnk3VGFnSGVPM2RZeHgxaFN6SjduLVF0cWtFUTlOTlRqcWJFVjZqc0xZQTBQSEtIcUFoWUpYUnh5VEtFYjJ0RDNTeWpZY240OUFRd2N1MlZJTEVkclNmTWtXamVJVnhJeXhkN3R3NzVpMFdNRnJtbkRfNXJyZGFBb3RUVWlkZDV1cGFqQTdJQlh0Z09mM0dfeXBnVm9PQmw5MXNHM3pnZzAzeDU2TE5fRldUNERjSl9rSjZwOHB1S3c?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "Tonino Lamborghini планирует премиальные резиденции в Мумбаи",
+   "summary": [
+    "Tonino Lamborghini заключила партнерство с Raveshia Realty",
+    "Проект направлен на развитие сегмента роскошной жилой недвижимости в Мумбаи"
+   ],
+   "digest": "Компания Tonino Lamborghini объединила усилия с застройщиком Raveshia Realty для реализации масштабного проекта по созданию брендированных элитных резиденций. Строительство развернется в Мумбаи, расширяя присутствие бренда в сегменте люксовой недвижимости. Партнерство призвано привнести стандарты премиального дизайна и комфорта на индийский рынок. Новые жилые объекты займут заметное место в архитектурном ландшафте города.",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa1pfX2xLZ041d2tLVG1maUQ4aUFxWnA0MVcxVjZJeldlV3cyc2pSX2tlblJZU0FNS25KbW5VNS1RNEVkenhrc2xfVlZOSUhBazU3Y0dnam15WHU2VHJocFJ1dWgza3Iwd3BLRE84LVJJLTU3UGdhdlNvNExkbXdNU1RzWktsQ001V0ZMMDFucTFRQlFOWWZBTElUdFJyRVN0b0VIVFFWUDM4c21ZZ3hHeGxNMDJ0bVphakpCb0VPQ0Y3T0g5UENfNWlGOU5SNlMy0gHWAUFVX3lxTE04amViMUZXLUFTaC1iMVZWeDZZZlZ2Rnk3VGFnSGVPM2RZeHgxaFN6SjduLVF0cWtFUTlOTlRqcWJFVjZqc0xZQTBQSEtIcUFoWUpYUnh5VEtFYjJ0RDNTeWpZY240OUFRd2N1MlZJTEVkclNmTWtXamVJVnhJeXhkN3R3NzVpMFdNRnJtbkRfNXJyZGFBb3RUVWlkZDV1cGFqQTdJQlh0Z09mM0dfeXBnVm9PQmw5MXNHM3pnZzAzeDU2TE5fRldUNERjSl9rSjZwOHB1S3c?oc=5",
+   "importance": 7,
+   "time": "15:12",
+   "ts": "2026-12-23T08:12:40+00:00",
+   "image": "",
+   "image_query": "Tonino Lamborghini luxury residences Mumbai",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLV9SblcybWwwSXVJMlp4RVVsY1BFYVhyUzlpYkxrN051MDdZcEtRV01GRnVDOFV5NXpsN2lwMjExSU1SeXc4eDNyUHg5bXY0TU5MWTBCV2lXbGFCYmtqajZDM3dWeUs4ejc0c01NcXZib1BfbEE1cWpkQzV3bGJNdF9QQ3NySnZGTTJ6WUlybEJmaG15ZFdzQUhzZGtkZlRmLVg0S3V5TFFCQndadUU0Y2FmeHZBUEFRT2E1X3ZFMA?oc=5": {
+   "category": "Недвижимость",
+   "source": "Рестораны и пространства",
+   "title": "Команда Cruise II by Kuznyahouse займет прачечную дома Наркомфина",
+   "summary": [
+    "Историческое пространство прачечной дома Наркомфина получит новое гастрономическое и культурное назначение",
+    "Проект реализует команда Cruise II by Kuznyahouse с рестораном, музыкой и террасой"
+   ],
+   "digest": "Историческое здание прачечной знаменитого дома Наркомфина обретет новую жизнь благодаря команде Cruise II by Kuznyahouse. На площадке планируют открыть общественное пространство с рестораном, музыкальной составляющей и террасой. Проект органично впишется в концепцию развития знакового памятника конструктивизма. Подобные инициативы привлекают внимание ценителей качественной городской среды и гастрономии.",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLV9SblcybWwwSXVJMlp4RVVsY1BFYVhyUzlpYkxrN051MDdZcEtRV01GRnVDOFV5NXpsN2lwMjExSU1SeXc4eDNyUHg5bXY0TU5MWTBCV2lXbGFCYmtqajZDM3dWeUs4ejc0c01NcXZib1BfbEE1cWpkQzV3bGJNdF9QQ3NySnZGTTJ6WUlybEJmaG15ZFdzQUhzZGtkZlRmLVg0S3V5TFFCQndadUU0Y2FmeHZBUEFRT2E1X3ZFMA?oc=5",
+   "importance": 8,
+   "time": "11:33",
+   "ts": "2026-12-23T04:33:36+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Moscow%2C_Narkomfin_building_in_May_2021_03.jpg/960px-Moscow%2C_Narkomfin_building_in_May_2021_03.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "дом Наркомфина Москва",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JYjd4VV9xSkx5Q1c0TFFDT2lPb3p3cDlIbEtROEhla1BGbzB4VEM1ZFl2c0VJdExQbXFud19NQm1rUWZNTUdMeEE1RDNRd2x4QVcweVlVUjZpZjlHQ3c?oc=5": {
+   "category": "Недвижимость",
+   "source": "Рестораны и пространства",
+   "title": "White Rabbit Family откроет ресторан «Ба» на курорте «Манжерок»",
+   "summary": [
+    "Ресторанный холдинг White Rabbit Family расширяет географию присутствия",
+    "В новом заведении гостям предложат блюда из вагю и блинную станцию"
+   ],
+   "digest": "Известный ресторанный холдинг White Rabbit Family анонсировал открытие нового заведения под названием «Ба» на курорте «Манжерок». Концепция ресторана включает в себя блюда из мраморной говядины вагю и специальную блинную станцию. Появление качественных гастрономических проектов на популярных курортах повышает уровень туристической инфраструктуры. Заведение обещает стать точкой притяжения для отдыхающих.",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JYjd4VV9xSkx5Q1c0TFFDT2lPb3p3cDlIbEtROEhla1BGbzB4VEM1ZFl2c0VJdExQbXFud19NQm1rUWZNTUdMeEE1RDNRd2x4QVcweVlVUjZpZjlHQ3c?oc=5",
+   "importance": 7,
+   "time": "18:16",
+   "ts": "2026-12-22T11:16:02+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%D0%9C%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BA_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.jpg/960px-%D0%9C%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BA_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "курорт Манжерок Алтай",
+   "day": "2026-12-23"
   }
  }
 }
