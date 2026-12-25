@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-24T11:12:33.672723+07:00",
+ "built": "2026-12-25T07:42:26.202403+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -704,6 +704,252 @@
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%D0%9C%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BA_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.jpg/960px-%D0%9C%D0%B0%D0%BD%D0%B6%D0%B5%D1%80%D0%BE%D0%BA_%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_query": "курорт Манжерок Алтай",
    "day": "2026-12-23"
+  },
+  "https://t.me/cgevent/17924": {
+   "category": "AI модели",
+   "source": "CGEvent",
+   "title": "Kandinsky Lab представила модель ImageSR 2.0 Flash для апскейла изображений до 8K за 4 секунды",
+   "summary": [
+    "что умеет: выполняет апскейл и повышение качества изображений до разрешения 8K всего за 4 секунды",
+    "чем лучше конкурентов: одношаговая архитектура Diffusion Transformer на 2 млрд параметров работает значительно быстрее за счет локального внимания 31×31"
+   ],
+   "digest": "Команда Kandinsky Lab выпустила ускоренную модель Kandinsky ImageSR 2.0 Flash, предназначенную для сверхбыстрого увеличения разрешения изображений. Новый инструмент способен повышать детализацию картинки до разрешения 8K всего за 4 секунды. В основе модели лежит одношаговый Diffusion Transformer на 2 миллиарда параметров с 47 визуальными блоками. В отличие от оригинальной ImageSR 2.0 на 4 миллиарда параметров, версия Flash использует локальный механизм внимания с окном 31×31 токен. Инструмент уже доступен для использования в популярном интерфейсе ComfyUI.",
+   "url": "https://t.me/cgevent/17924",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "https://cdn4.telesco.pe/file/NzwHWmT0u2AZh_ifNak3eO5-sNWjDvq3wZjU3_a-TaQMJXXmUPLaX6CP6FqzCBkZq85EM272z87XRt7V8KA2YflX2KdioG4r4pOLwGVCuUk2SHTmgnLLLmNcRFwGFKrt2_4PNk3kxyrgKkxE0rxG4qpjHoimd_W1zOyDZF0RBtlMaT13XTeV1c73gsztAkZ5kiQp1ZWafpOQsWzwANumXpGU8OaEZNffGYc6JhQLIKqdf13OTVqDe-I3YjJTzZrZwJ5MB6mbqzYtiRfTb3e54CpvqaS0MKfrDIVrddKf1PDMVMz0Z0GwJm7HkDtTa_-8coxXielv6rZvhMeauuy-kQ",
+   "image_query": "Kandinsky ImageSR 2.0 Flash upscaler",
+   "source_ts": "2026-12-24T10:35:21+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdG85dU5qY1RkM29SNXNnT3h6X3lCVDJUYTk5amhsNlpKMXUxb3N0Mk1kNlI2MVFSb0JMVENQSDVwZ3poSGhNVjlLbUEwa2MzblFzVUFaLTJYQ3FUOV8xRm1ZYjNDc09XUm9TcG5MYTE4YXk2TG9oUXVjX1dLZWdFQ25nMDNKRTdGQXk4OWtRTFhmRkRLb2JlZHUzT1FYU2NXMUZ2LTdNYkU4UWRfZzJ6dmZSdll5Tk1xaDlOb2dMMVJoTGc?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "В Газетном переулке открылся новый ресторан Meat_Coin Asia",
+   "summary": [
+    "В Москве открылся мясной ресторан Алексея Когая в японском стиле",
+    "Заведение расположено в Газетном переулке"
+   ],
+   "digest": "На гастрономической карте Москвы появилось новое место: в Газетном переулке начал работу ресторан Meat_Coin Asia. Новая концепция создана ресторатором Алексеем Когаем и объединяет мясную тематику с элементами японского стиля.",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdG85dU5qY1RkM29SNXNnT3h6X3lCVDJUYTk5amhsNlpKMXUxb3N0Mk1kNlI2MVFSb0JMVENQSDVwZ3poSGhNVjlLbUEwa2MzblFzVUFaLTJYQ3FUOV8xRm1ZYjNDc09XUm9TcG5MYTE4YXk2TG9oUXVjX1dLZWdFQ25nMDNKRTdGQXk4OWtRTFhmRkRLb2JlZHUzT1FYU2NXMUZ2LTdNYkU4UWRfZzJ6dmZSdll5Tk1xaDlOb2dMMVJoTGc?oc=5",
+   "importance": 7,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Aragvi_Moscow.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image_query": "ресторан Москва интерьер еда",
+   "source_ts": "2026-12-24T02:44:32+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tZ1BHb2hnbkFUWUpjTDkyc0llcDZNLUhVelJsM1EyU3BDT2RXUTc3OTZ5Tmw3VjZHQVRwbDlRdEdjUG1FajR6MExyUkdqSkZwZDYwT1hSRWR5cEhJTDVZUVBGNXJDZ2Z2d0E?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "В Москве остановили на старте более 40 незаконных строек",
+   "summary": [
+    "Городские службы пресекли незаконное возведение объектов",
+    "Более 40 строительных проектов были остановлены на начальном этапе"
+   ],
+   "digest": "В Москве пресечена незаконная градостроительная деятельность. На начальной стадии были остановлены более 40 строительных объектов, которые возводились без получения соответствующих согласований и разрешительной документации.",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tZ1BHb2hnbkFUWUpjTDkyc0llcDZNLUhVelJsM1EyU3BDT2RXUTc3OTZ5Tmw3VjZHQVRwbDlRdEdjUG1FajR6MExyUkdqSkZwZDYwT1hSRWR5cEhJTDVZUVBGNXJDZ2Z2d0E?oc=5",
+   "importance": 8,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "",
+   "image_query": "строительство Москва небоскребы",
+   "source_ts": "2026-12-23T20:40:26+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMiR0FVX3lxTFAxbXAycnJCR1RuMllnaVl1VUZ4VWJDeWhyVDdSMjZLblh6SGI1ZHVjY20ycktpaFpOcTJqR0RRRkF4ZXJNekk4?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Следственный комитет предъявил обвинение аниматору после пожара в ресторане Butler",
+   "summary": [
+    "Происшествие произошло в элитном заведении в центре Москвы",
+    "СК расследует причины возгорания в премиальном ресторане"
+   ],
+   "digest": "Следственный комитет РФ официально предъявил обвинение аниматору по делу о пожаре в ресторане Butler, расположенном в центре Москвы. Инцидент в премиальном заведении вызвал большой резонанс среди городской публики. В ходе расследования правоохранительные органы установили обстоятельства возникновения огня во время мероприятия. Обвинение связано с нарушением требований безопасности при проведении развлекательной программы. Заведению был причинён ущерб, а следственные действия продолжают устанавливать степень ответственности всех участников.",
+   "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFAxbXAycnJCR1RuMllnaVl1VUZ4VWJDeWhyVDdSMjZLblh6SGI1ZHVjY20ycktpaFpOcTJqR0RRRkF4ZXJNekk4?oc=5",
+   "importance": 7,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "Butler restaurant Moscow Fire Investigators",
+   "source_ts": "2026-12-24T08:11:00+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQXdjYWJ1a3U3eGxBUnk5V1ZfellWaU1PMGdCbDdhWi1nYlMweDdwM0xYODFYZFRVM3h5NzZNcFpKMjM1TlJjRHkxOFg2ZVQ4a2sxVEJiUlZ0VkJkTDBsSEdQXzFEcGlPZk5LRHBvOXFqVjBYdnlWTGNnTWJ0dUNEby1KN2hQc1E?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "Grand Hyatt Bali представил новые виллы на побережье",
+   "summary": [
+    "Курорт Grand Hyatt Bali открыл новые виллы у пляжа",
+    "Проект расширяет предложение премиального размещения на острове"
+   ],
+   "digest": "На курорте Grand Hyatt Bali состоялось открытие новых пляжных вилл. Новый проект призван усилить позиции отеля в сегменте элитного отдыха на побережье и предложить гостям острова еще более высокий уровень комфорта и приватности.",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQXdjYWJ1a3U3eGxBUnk5V1ZfellWaU1PMGdCbDdhWi1nYlMweDdwM0xYODFYZFRVM3h5NzZNcFpKMjM1TlJjRHkxOFg2ZVQ4a2sxVEJiUlZ0VkJkTDBsSEdQXzFEcGlPZk5LRHBvOXFqVjBYdnlWTGNnTWJ0dUNEby1KN2hQc1E?oc=5",
+   "importance": 7,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "",
+   "image_query": "Grand Hyatt Bali виллы",
+   "source_ts": "2026-12-24T06:01:21+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWWlrT0U5N21EX2QtMEpqZThrNGVSN254SzVsV1JYT0J5SkdKczNHMFN0NXhLQ21nYk0yQjJfbmo5T2NObXNzbVBMQ3JVLUZ2T1lNajRjaElmMEw3eFJSY29LNUtENkU1WnlQSXJ5Sy1EeG50M052SHZsNFNUSFR5dmx4Wk4?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "На Бали представлен обзор самых заметных новых ресторанов и концепций декабря",
+   "summary": [
+    "Остров пополнился яркими гастрономическими локациями",
+    "В декабре открылись концептуальные заведения премиум-класса"
+   ],
+   "digest": "На острове Бали сформирован традиционный ежемесячный гид по самым интересным ресторанным открытиям декабря 2026 года. В список вошли оригинальные заведения с авторской кухней и уникальными дизайнерскими пространствами. Отрасль премиального гостеприимства острова продолжает пополняться новыми концепциями от известных шеф-поваров. Локации предлагают гостям сочетание местной органики и трендовых мировых кулинарных техник. Открытия заведений привлекают ценителей качественной гастрономии и элитного отдыха со всего мира.",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQWWlrT0U5N21EX2QtMEpqZThrNGVSN254SzVsV1JYT0J5SkdKczNHMFN0NXhLQ21nYk0yQjJfbmo5T2NObXNzbVBMQ3JVLUZ2T1lNajRjaElmMEw3eFJSY29LNUtENkU1WnlQSXJ5Sy1EeG50M052SHZsNFNUSFR5dmx4Wk4?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "luxury restaurant Bali interior fine dining",
+   "source_ts": "2026-12-24T06:45:06+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYy13ZEcyOFBETEowVzN3NnZsclJmVE9QbXBud3llcnRUUkxiU0xtNUdlaU1qUXlNRnJYYVNmUldFM2lvSjR5ZjhHNlVaZG5nU2s1cFhZQmphVDhXclNHWFUtX0xZRmZJdG11b0loV0lYY0xzWGhGVDdSWnJSbkluOUx2aw?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "На Бали обвинение запросило смертную казнь для двух россиян по делу о нарколаборатории",
+   "summary": [
+    "Прокуратура требует высшую меру наказания для фигурантов",
+    "В уголовном деле фигурирует ликвидированное подпольное производство"
+   ],
+   "digest": "На острове Бали прокуроры запросили высшую меру наказания в виде смертной казни для двух граждан России. Фигурантов обвиняют в организации и эксплуатации подпольной лаборатории по производству запрещённых веществ. Правоохранительные органы Индонезии провели масштабную операцию по пресечению деятельности этой нелегальной структуры. Судебный процесс подошёл к стадии прений, где обвинение настояло на максимальном наказании по местному законодательству. Окончательное решение индонезийский суд вынесет в ближайшее время.",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYy13ZEcyOFBETEowVzN3NnZsclJmVE9QbXBud3llcnRUUkxiU0xtNUdlaU1qUXlNRnJYYVNmUldFM2lvSjR5ZjhHNlVaZG5nU2s1cFhZQmphVDhXclNHWFUtX0xZRmZJdG11b0loV0lYY0xzWGhGVDdSWnJSbkluOUx2aw?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "courtroom trial Bali drug lab case",
+   "source_ts": "2026-12-24T00:30:48+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xcUdRdHlSZUNKZV9OU1M4eWNPVVdCTG9Tb2pjcmhvN0ZlRUhBNEs2QTZuZ1ZyWWFDaGZXX09NTVREUHhiLWRGOFJpb215UXNnZlZNenVZYXNJTjJraUM5MFhUaw?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News РФ",
+   "title": "«Донстрой» завершил строительство первого в Москве дома с «парящими» мостами",
+   "summary": [
+    "Компания «Донстрой» завершила строительство премиального жилого объекта",
+    "Архитектурной особенностью дома стали «парящие» мосты"
+   ],
+   "digest": "Девелопер «Донстрой» объявил о завершении строительства своего нового жилого проекта в Москве. Главной особенностью комплекса стало архитектурное решение с использованием «парящих» мостов, соединяющих корпуса здания на высоте.",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xcUdRdHlSZUNKZV9OU1M4eWNPVVdCTG9Tb2pjcmhvN0ZlRUhBNEs2QTZuZ1ZyWWFDaGZXX09NTVREUHhiLWRGOFJpb215UXNnZlZNenVZYXNJTjJraUM5MFhUaw?oc=5",
+   "importance": 8,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "",
+   "image_query": "элитный жилой комплекс Москва архитектура",
+   "source_ts": "2026-12-23T17:12:54+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQTI5NmtIT0puNFlmbW1kZGR4ZW9fUmZFUEozX2w0aWFWOTc5cDkzS2tDVFI1d0k1Q1lKVDJVNkxmQW5rSUdOVVZzWHBJR0FJLWxvUUd3VUdxVlhFLXRfNHRXeGMtZjR5MDBwVXNnT3VuVjRyOENUNkVBV2xPZ2RxVGlwSnZxajRnaTIwS1Y5OFVSdnEwdXNnZ0FOU0tBai1mTEw5NmxIVzZmWHBSSjVpTkx6a3BDcW0wWXl0RFBYN0taaHZTLWVQLWJRdFVnUQ?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News РФ",
+   "title": "В Адмиралтейской слободе Казани построят ЖК «Пять мастеров» по проекту Рубена Аракеляна",
+   "summary": [
+    "Известный архитектор создал концепцию нового жилого комплекса",
+    "Проект преобразит историческую часть Казани"
+   ],
+   "digest": "В Адмиралтейской слободе Казани планируется возведение нового жилого комплекса под названием «Пять мастеров». Авторство архитектурной концепции принадлежит известному архитектору Рубену Аракеляну. Проект предполагает создание современного жилого пространства премиум-класса с глубоким уважением к историческому контексту района. В составе комплекса предусмотрены продуманные дворовые зоны, качественные фасады и инфраструктура для жителей. Реализация проекта станет заметным событием в девелопменте и архитектурном облике Казани.",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQTI5NmtIT0puNFlmbW1kZGR4ZW9fUmZFUEozX2w0aWFWOTc5cDkzS2tDVFI1d0k1Q1lKVDJVNkxmQW5rSUdOVVZzWHBJR0FJLWxvUUd3VUdxVlhFLXRfNHRXeGMtZjR5MDBwVXNnT3VuVjRyOENUNkVBV2xPZ2RxVGlwSnZxajRnaTIwS1Y5OFVSdnEwdXNnZ0FOU0tBai1mTEw5NmxIVzZmWHBSSjVpTkx6a3BDcW0wWXl0RFBYN0taaHZTLWVQLWJRdFVnUQ?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "Admiralty Sloboda Kazan architecture project",
+   "source_ts": "2026-12-24T08:05:00+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTTJqQmZGejZPcHo3V3JNdVQ2clVjc1lRd1lFVGdqZzNiMGk3Xy1RODBPWHZ0RG83MHdhX3NZMzU0NklMa01HUU9wTWJ0dXh2YjIxNzM4SFFvWS1CU0oxX216ZWZud3ZIVnVJUmJxNFBvY2xFOTRDQjN2WU9OakQ5Nm8yWm95d0IzTDY1QmxEd1ZFZWhOalhhTzZpMjhCSHp4d1lkRzRROXZUTGxvZWlyTFd6UDM2YVRjMHNNRHZ30gHYAUFVX3lxTE13OWtxOVVrZTE4VTRrakpsX0EtLXMwQmp2Y1F2c2JDdG42TmZ5ZkJPcGE2YVlPYUUzcXkwQVFXMVQwQk1uY2NCUmNSZjZhalZhWUxoSGtkT0wtUVBfTWFOVlZMMkY5cjcwWERoM3ZfZVNnaURiX3hHb3BKZ19YZkdVdld6YkNoZHc4aFF5S1BxQ0wzM18tZHdWVlZFOGNpWk4zazVrYkxXSHRoX1RhTm1wcnZTOWdnSExzZVBULWdiZDVGUWRrYU5XR0YwelpQRVpOejFkWnpaWA?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Dubai EN",
+   "title": "В Дубае стартовал торговый фестиваль Dubai Shopping Festival с участием тысяч брендов",
+   "summary": [
+    "тезис 1: проведение масштабного Dubai Shopping Festival",
+    "тезис 2: участие более 1000 брендов и 4000 торговых точек"
+   ],
+   "digest": "В Дубае проходит ежегодный фестиваль Dubai Shopping Festival. В нем принимают участие более 1000 международных и местных брендов, а также свыше 4000 розничных магазинов. Программа включает шопинг-события, развлекательные шоу и специальные акции по всему городу.",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTTJqQmZGejZPcHo3V3JNdVQ2clVjc1lRd1lFVGdqZzNiMGk3Xy1RODBPWHZ0RG83MHdhX3NZMzU0NklMa01HUU9wTWJ0dXh2YjIxNzM4SFFvWS1CU0oxX216ZWZud3ZIVnVJUmJxNFBvY2xFOTRDQjN2WU9OakQ5Nm8yWm95d0IzTDY1QmxEd1ZFZWhOalhhTzZpMjhCSHp4d1lkRzRROXZUTGxvZWlyTFd6UDM2YVRjMHNNRHZ30gHYAUFVX3lxTE13OWtxOVVrZTE4VTRrakpsX0EtLXMwQmp2Y1F2c2JDdG42TmZ5ZkJPcGE2YVlPYUUzcXkwQVFXMVQwQk1uY2NCUmNSZjZhalZhWUxoSGtkT0wtUVBfTWFOVlZMMkY5cjcwWERoM3ZfZVNnaURiX3hHb3BKZ19YZkdVdld6YkNoZHc4aFF5S1BxQ0wzM18tZHdWVlZFOGNpWk4zazVrYkxXSHRoX1RhTm1wcnZTOWdnSExzZVBULWdiZDVGUWRrYU5XR0YwelpQRVpOejFkWnpaWA?oc=5",
+   "importance": 7,
+   "time": "15:21",
+   "ts": "2026-12-23T08:21:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Coca-Cola_Arena_during_the_Dubai_Shopping_Festival_Closing_Celebrations.jpg/960px-Coca-Cola_Arena_during_the_Dubai_Shopping_Festival_Closing_Celebrations.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Dubai Shopping Festival fireworks",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSW5RRlRFUlpmVDlLWHNvaWs5TE1PNWVCaEs1RHpld0xNdDF3c2tET19yUlZRYjJLbXUxT2tRdERjQWlyZV9WQ3ZVR1lMSzRqekhWNktXNmZ0Y3d4TUtZT2RMUUZ1aU4zZ0JFMkxCenM5M21fZXdjbUJVOTBtZ3YwanE0RXBLeEtVT1MwM0paTQ?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Новосибирск",
+   "title": "Спектакль новосибирского театра «Красный факел» выйдет в кинопрокат",
+   "summary": [
+    "Постановка известного новосибирского театра появится на экранах кинотеатров",
+    "Спектакль увидят зрители по всей России"
+   ],
+   "digest": "Театр «Красный факел» из Новосибирска объявил о скором выходе своего спектакля в широкий российский кинопрокат. Благодаря этому масштабному культурному событию театральную постановку смогут оценить зрители далеко за пределами региона.",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSW5RRlRFUlpmVDlLWHNvaWs5TE1PNWVCaEs1RHpld0xNdDF3c2tET19yUlZRYjJLbXUxT2tRdERjQWlyZV9WQ3ZVR1lMSzRqekhWNktXNmZ0Y3d4TUtZT2RMUUZ1aU4zZ0JFMkxCenM5M21fZXdjbUJVOTBtZ3YwanE0RXBLeEtVT1MwM0paTQ?oc=5",
+   "importance": 7,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "",
+   "image_query": "театр Красный факел Новосибирск сцена",
+   "source_ts": "2026-12-24T04:40:50+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jU3lQLWtxTGZFOXA2alIzNGs2TVhrS1NrMmhteUxsUmxIc3dIWUE4SjY4RzN5a3FpUmlVdGFDSGRiQ1l6cG83Qms4dGROdmtkZWRPcmxFMTNEdExvVnJKblVDT0twcEs0NWV3aGROVQ?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Москва",
+   "title": "В Москве открывается художественная выставка «Константин Коровин. Грани»",
+   "summary": [
+    "Экспозиция посвящена творчеству выдающегося русского импрессиониста",
+    "В центре внимания — редкие живописные и графические работы"
+   ],
+   "digest": "В Москве начинает работу масштабная выставка «Константин Коровин. Грани», посвященная многогранному наследию знаменитого живописца. Посетители смогут увидеть работы мастера, отражающие его вклад в развитие русского импрессионизма и театрально-декорационного искусства. В экспозиции представлены произведения из музейных и частных собраний, многие из которых демонстрируются редко. Выставка станет важным культурным событием сезона для жителей и гостей столицы. Организаторы подготовили также специальную экскурсионную и образовательную программу.",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jU3lQLWtxTGZFOXA2alIzNGs2TVhrS1NrMmhteUxsUmxIc3dIWUE4SjY4RzN5a3FpUmlVdGFDSGRiQ1l6cG83Qms4dGROdmtkZWRPcmxFMTNEdExvVnJKblVDT0twcEs0NWV3aGROVQ?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "Konstantin Korovin painting exhibition Moscow",
+   "source_ts": "2026-12-24T09:22:26+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/": {
+   "category": "Музыка",
+   "source": "Billboard",
+   "title": "Travis Scott и Manni L. Perez выпустили клип Burn This Sh– Down для GTA VI",
+   "summary": [
+    "Видеоклип посвящен масштабному ограблению в Вайс-Сити",
+    "Трек вошел в официальный альбом игры Grand Theft Auto VI",
+    "Композиция поднялась до 61 строчки в чарте Billboard Hot 100"
+   ],
+   "digest": "Трэвис Скотт и звезда Grand Theft Auto VI Манни Л. Перес представили новый клип на композицию «Burn This Sh– Down». Видеоролик воссоздает атмосферу Вайс-Сити и масштабного ограбления. Трек, вошедший в официальный музыкальный альбом грядущей игры, уже успел отметиться в чартах. Песня поднялась до 61-й позиции в престижном хит-параде Billboard Hot 100.",
+   "url": "https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/",
+   "importance": 8,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "",
+   "image_query": "Travis Scott GTA 6",
+   "source_ts": "2026-12-24T00:23:53+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
   }
  }
 }
