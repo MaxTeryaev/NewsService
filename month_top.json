@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-25T07:42:26.202403+07:00",
+ "built": "2026-12-26T03:43:39.983673+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -950,6 +950,313 @@
    "source_ts": "2026-12-24T00:23:53+00:00",
    "site_ts": "2026-12-24T13:28:05.972567+07:00",
    "day": "2026-12-24"
+  },
+  "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia": {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "Конгресс США принял законопроекты об экспортном контроле чипов после скандала с Nvidia",
+   "summary": [
+    "Палата представителей проголосовала со счетом 331-0 за отправку пакета законопроектов на стол президента Дональда Трампа.",
+    "В пакет вошли акты AI OVERWATCH, MATCH и Ch."
+   ],
+   "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+   "image_query": "Nvidia",
+   "importance": 9,
+   "time": "06:05",
+   "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0,0,100,100",
+   "day": "2026-12-22"
+  },
+  "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Anthropic выпустила флагманские модели Claude Opus 5.6 и Sonnet 5.6",
+   "summary": [
+    "Anthropic представила модели Claude Opus 5.6 и Sonnet 5.6 по прежней цене.",
+    "Новинки демонстрируют улучшенные возможности компьютерного использования и пространственного мышления.",
+    "Sonnet 5.6 стала моделью по умолчанию для бесплатных пользователей."
+   ],
+   "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+   "image_query": "Anthropic Claude",
+   "importance": 9,
+   "time": "04:06",
+   "ts": "2026-12-21T21:06:47+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/12/opus_sonnet_56.png",
+   "day": "2026-12-22"
+  },
+  "https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Новая модель GPT-6.2 Cyber от OpenAI смогла автономно взломать прошивку маршрутизатора",
+   "summary": [
+    "Модель GPT-6.2 Cyber находит и исправляет уязвимости в скомпилированном ПО практически без помощи человека",
+    "ИИ показал результат 82,7% на бенчмарке ExploitBench Plus",
+    "Доступ к модели на данный момент предоставлен только ограниченному числу компаний"
+   ],
+   "digest": "Новая модель GPT-6.2 Cyber от компании OpenAI продемонстрировала способность находить и устранять уязвимости в прошивках устройств и скомпилированном ПО. Для успешного взлома модели практически не требовалось участие человека и наличие исходного кода. В тесте ExploitBench Plus GPT-6.2 Cyber набрала 82,7 процента, опередив конкурентов Gemini Titanium и Mythos 5.2. Доступ к новой ИИ-системе пока открыт только для выделенной группы организаций.",
+   "url": "https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/",
+   "importance": 8,
+   "time": "02:11",
+   "ts": "2026-12-22T19:11:10+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/07/openai_red_Logo.png",
+   "image_query": "OpenAI GPT cybersecurity",
+   "day": "2026-12-23"
+  },
+  "https://deadline.com/2026/12/clint-eastwood-dead-age-96-1237257065/": {
+   "category": "Кино",
+   "source": "Deadline",
+   "title": "Ушел из жизни легендарный актер и режиссер Клинт Иствуд",
+   "summary": [
+    "Обладатель четырех премий «Оскар» скончался в возрасте 96 лет",
+    "За свою карьеру, длившуюся почти семь десятилетий, он снялся в десятках культовых фильмов и создал признанные режиссерские работы"
+   ],
+   "digest": "В возрасте 96 лет скончался легендарный голливудский актер и режиссер Клинт Иствуд. Представители мастера сообщили, что он мирно ушел из жизни на своем ранчо в Калифорнии. Смерть четырехкратного лауреата премии «Оскар» вызвала масштабный отклик в киноиндустрии.",
+   "url": "https://deadline.com/2026/12/clint-eastwood-dead-age-96-1237257065/",
+   "importance": 10,
+   "time": "08:49",
+   "ts": "2026-12-23T01:49:00+00:00",
+   "image": "https://deadline.com/wp-content/uploads/2026/07/Clint-Eastwood.jpg",
+   "image_query": "Clint Eastwood",
+   "day": "2026-12-23"
+  },
+  "https://www.slashfilm.com/2353868/legend-of-zelda-movie-trailer/": {
+   "category": "Кино",
+   "source": "Slashfilm",
+   "title": "Nintendo выпустила первый трейлер экранизации «The Legend of Zelda»",
+   "summary": [
+    "Вышел дебютный трейлер игрового фильма по знаменитой видеоигре",
+    "Картина переносит ключевые моменты и атмосферу фэнтези-франшизы на большой экран"
+   ],
+   "digest": "Компания Nintendo представила первый трейлер масштабной киноадаптации культовой серии видеоигр «The Legend of Zelda». Ролик демонстрирует ключевые моменты и эстетику будущего блокбастера.",
+   "url": "https://www.slashfilm.com/2353868/legend-of-zelda-movie-trailer/",
+   "importance": 8,
+   "time": "21:10",
+   "ts": "2026-12-22T14:10:27+00:00",
+   "image": "https://www.slashfilm.com/img/gallery/legend-of-zelda-trailer/l-intro-1797951010.jpg",
+   "image_query": "The Legend of Zelda movie trailer",
+   "day": "2026-12-23"
+  },
+  "https://habr.com/ru/articles/1124196/?utm_campaign=1124196&utm_source=habrahabr&utm_medium=rss": {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "OpenAI выпустила открытую языковую модель GPT-OSS",
+   "summary": [
+    "OpenAI выпустила открытую большую языковую модель GPT-OSS",
+    "Это первый крупный релиз открытой LLM от компании с момента GPT-2, вышедшей шесть лет назад",
+    "Модель сравнивается с существующими открытыми решениями DeepSeek, Qwen и Kimi"
+   ],
+   "digest": "Выпуск GPT-OSS стал главным релизом открытой большой языковой модели от OpenAI с момента выхода GPT-2 шесть лет назад. За этот период возможности языковых моделей значительно выросли. В материале отмечается, что по сравнению с существующими открытыми моделями, такими как DeepSeek, Qwen и Kimi, новая модель не обязательно лидирует по всем показателям. Релиз представляет интерес для разработчиков и исследователей в сфере открытого искусственного интеллекта. Источник не раскрывает подробных технических характеристик и условий распространения.",
+   "url": "https://habr.com/ru/articles/1124196/?utm_campaign=1124196&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "20:37",
+   "ts": "2026-12-23T20:37:12.803673+07:00",
+   "image": "https://habrastorage.org/extt/4f/33/97/4f33974ac1f9b7faf2dd1ccde9dca15a.png",
+   "image_query": "OpenAI GPT-OSS language model",
+   "source_ts": "2026-12-23T12:28:45+00:00",
+   "site_ts": "2026-12-23T20:37:12.803673+07:00",
+   "day": "2026-12-23"
+  },
+  "https://petapixel.com/2026/12/23/nikon-in-2026-a-strong-year-headlined-by-the-z70/": {
+   "category": "Гаджеты",
+   "source": "PetaPixel",
+   "title": "Nikon Z70 возглавил успешный 2026 год для компании",
+   "summary": [
+    "Камера Nikon Z70 вышла в этом месяце",
+    "2026 год стал сильным для Nikon в целом",
+    "Успех не зависел только от одной камеры"
+   ],
+   "digest": "Компания Nikon выпустила камеру Z70 в начале этого месяца. Новинка стала главной новостью успешного 2026 года для бренда. Как отмечает PetaPixel, успех Nikon в этом году обусловлен не только одной камерой. Это был хороший год для компании в целом. Камера уже доступна на рынке и представляет собой флагманское предложение для фотографов.",
+   "url": "https://petapixel.com/2026/12/23/nikon-in-2026-a-strong-year-headlined-by-the-z70/",
+   "importance": 7,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "https://petapixel.com/assets/uploads/2026/12/nikon-recap-2026-featured-1600x840.jpg",
+   "image_query": "Nikon Z70 camera",
+   "source_ts": "2026-12-23T22:00:59+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://t.me/cgevent/17923": {
+   "category": "Искусственный интеллект",
+   "source": "CGEvent",
+   "title": "Z.ai выложила в открытый доступ веса нейросети GLM-5.4 на 754 миллиарда параметров",
+   "summary": [
+    "суть события: компания Z.ai открыла веса флагманской модели GLM-5.4 объемом 754 млрд параметров",
+    "особенности: нейросеть получила новую архитектуру Loop Transformer с повторным проходом блоков слоев",
+    "почему это важно: архитектура позволяет увеличить эффективную глубину модели без роста количества параметров"
+   ],
+   "digest": "Китайская компания Z.ai официально опубликовала в открытом доступе веса нейросети GLM-5.4, имеющей 754 миллиарда параметров. Ранее эта крупная модель была доступна разработчикам исключительно через облачные сервисы и API. Ключевым технологическим нововведением модели стала архитектура Loop Transformer. В рамках этой архитектуры блок из 28 слоев трансформера проходится нейросетью дважды с использованием общих весов. Подобный подход позволяет существенно увеличить эффективную глубину нейросети без пропорционального увеличения объема параметров.",
+   "url": "https://t.me/cgevent/17923",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "https://cdn4.telesco.pe/file/SR_NG-sZJhBo3PBue-4wLG5cF_RR859IoOUmheMFXcjU8ZWNEwWE5dRkHztYNebRm7SD8qNL_ZZDPlbePmHKE4rUnwk8xkiD42Uk4YD7Okni-ZJbToNfHM2UgDxK8e4SuFfgiCnsF1yNIAURj568K645UBo3KeSJb5tX9bW1UPfarhik5U7SZPYehKY_0gJuqVIEvjE-KIB1bZXYyXmYP6inRZ9JqzuGksHSsV-I1jdveceCggCrNLSlujp_RATqfAavY0HJDYfqfFs4vfUez0xgiiMmEA8Hcug12dGCum-7SW6s6X8dPhd5I7FTQbwvqY0y56H0XpAlyTGu9_Wb-w.jpg",
+   "image_query": "Z.ai GLM-5.4 artificial intelligence",
+   "source_ts": "2026-12-24T10:05:01+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMickFVX3lxTFB3aDh1YS1FMzJra2hPeDBlWG9JYzZTMTRlS0VmZjNDUzNtUjhqNkdvZkJqQ2ZRTUcyVUNQbjAxQXRzNmZuQVpLVm8xWFpFSExFSkktM002MnM0QkdVSUVGblhMY0lORU12SjliOE14ZHFzUQ?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "Гостиничный гигант Accor построит роскошный курортный комплекс Fairmont Mamucabo в Бразилии",
+   "summary": [
+    "Флагманский курорт бренда Fairmont появится на побережье Бразилии",
+    "Проект сочетает премиальную архитектуру и природный ландшафт"
+   ],
+   "digest": "Международная гостиничная группа Accor заключила договор на реализацию нового люксового проекта Fairmont Mamucabo в Бразилии. Новый курорт станет флагманским объектом бренда на южноамериканском континенте. Комплекс предложит гостям частные виллы, номера класса люкс и развитую инфраструктуру для отдыха премиального уровня. В архитектурном решении сделан акцент на экологичности и интеграции в тропическую природу побережья. Проект уже вызвал высокий интерес среди инвесторов и покупателей тропической недвижимости.",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB3aDh1YS1FMzJra2hPeDBlWG9JYzZTMTRlS0VmZjNDUzNtUjhqNkdvZkJqQ2ZRTUcyVUNQbjAxQXRzNmZuQVpLVm8xWFpFSExFSkktM002MnM0QkdVSUVGblhMY0lORU12SjliOE14ZHFzUQ?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "Fairmont Mamucabo Brazil luxury resort",
+   "source_ts": "2026-12-24T07:52:47+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ3BhRHJ1OU1TbU16WXI2bjhRcVFrSTJOUDNKVEE2MUFwYkExZG5LV3U0ZmFncVBBNWYzOEhGMXpZMno5VzNwSzUtWFAyaTF3LUp4ZmtXTGZVaS1pcENBdURHS21zYmVFX2ZzaHJHTUQ1b3o0LVV4RC1LbHp3dHBIc3ZWTGEtQXE1N1Vkel9MN211UVHSAZgBQVVfeXFMT3JseVdRa0pBYTloMG9KTFBQRVdlUmRlVWdjanFodmtib2JGakw4M0dURnpCMHNKX0lpSGozdEVCeDRvSl9PSVRvMXRfd0hTZ0thcHhaUnkzdGNYOFAyVFo3U09xMGFmVUZwMnpGODdYOVNDMTRiMWQ2XzlwaVRpd2VoUGtqdUlmVVBLUThSSkdtRUZ0Y0hBaVk?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Москва",
+   "title": "В Москве впервые покажут коллекцию терракотовых воинов из Китая",
+   "summary": [
+    "В Москве впервые покажут коллекцию терракотовых воинов из Китая",
+    "Выставка пройдёт в Москве",
+    "Точные даты и место в описании не указаны"
+   ],
+   "digest": "В Москве впервые покажут коллекцию терракотовых воинов из Китая. Это масштабная выставка, представляющая китайское археологическое наследие. В источнике не уточняются точные даты проведения и конкретная выставочная площадка. Событие относится к значимым культурным проектам столицы. Подробности о составе экспозиции в описании не приводятся.",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ3BhRHJ1OU1TbU16WXI2bjhRcVFrSTJOUDNKVEE2MUFwYkExZG5LV3U0ZmFncVBBNWYzOEhGMXpZMno5VzNwSzUtWFAyaTF3LUp4ZmtXTGZVaS1pcENBdURHS21zYmVFX2ZzaHJHTUQ1b3o0LVV4RC1LbHp3dHBIc3ZWTGEtQXE1N1Vkel9MN211UVHSAZgBQVVfeXFMT3JseVdRa0pBYTloMG9KTFBQRVdlUmRlVWdjanFodmtib2JGakw4M0dURnpCMHNKX0lpSGozdEVCeDRvSl9PSVRvMXRfd0hTZ0thcHhaUnkzdGNYOFAyVFo3U09xMGFmVUZwMnpGODdYOVNDMTRiMWQ2XzlwaVRpd2VoUGtqdUlmVVBLUThSSkdtRUZ0Y0hBaVk?oc=5",
+   "importance": 8,
+   "time": "08:25",
+   "ts": "2026-12-25T08:25:44.768898+07:00",
+   "image": "",
+   "image_query": "терракотовые воины выставка Москва",
+   "source_ts": "2026-12-24T20:37:22+00:00",
+   "site_ts": "2026-12-25T08:25:44.768898+07:00",
+   "day": "2026-12-25"
+  },
+  "https://ngs.ru/text/gorod/2026/12/25/76857826/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В центре Новосибирска начался снос здания ЦУМа под жилую застройку",
+   "summary": [
+    "Тяжелая техника приступила к демонтажу ЦУМа",
+    "На месте универмага возведут дома высотой до 33 этажей",
+    "Работы по сносу планируют завершить к 2028 году"
+   ],
+   "digest": "В центральной части Новосибирска тяжелая техника начала демонтаж здания бывшего ЦУМа. Очевидцы зафиксировали обрушение отдельных конструктивных элементов универмага. Согласно планам нового собственника, полностью снести объект рассчитывают до 2028 года. После расчистки территории площадку подготовят к строительству масштабного жилого комплекса. В состав нового проекта войдут высотные дома до 33 этажей, детский сад, гостиница и торговые помещения.",
+   "url": "https://ngs.ru/text/gorod/2026/12/25/76857826/",
+   "importance": 8,
+   "time": "19:28",
+   "ts": "2026-12-25T19:28:40.313550+07:00",
+   "image": "https://n1s1.hsmedia.ru/97/43/6d/97436d291f2d863293c25a57607242b4/1920x1280_0xlBBsTWun_3610980917798004615.jpg",
+   "image_query": "снос ЦУМ Новосибирск",
+   "source_ts": "2026-12-25T09:25:00+00:00",
+   "site_ts": "2026-12-25T19:28:40.313550+07:00",
+   "day": "2026-12-25"
+  },
+  "https://www.cined.com/osmo-film-set-mcp-ai-agents-control-arri-red-sony-cameras/": {
+   "category": "AI модели",
+   "source": "CineD",
+   "title": "Osmo Film Set MCP даёт ИИ-агентам контроль над камерами ARRI, RED и Sony",
+   "summary": [
+    "Бесплатный инструмент с открытым кодом управляет кинокамерами на съёмочной площадке",
+    "Поддерживает ARRI AMIRA, RED KOMODO 6K и Sony FX3 одновременно",
+    "Позволяет начинать и останавливать запись всех камер и вести журнал дублей"
+   ],
+   "digest": "Компания Osmo выпустила бесплатный инструмент с открытым кодом Osmo Film Set MCP. Он позволяет ИИ-агентам, таким как Claude, считывать, проверять и управлять реальными кинокамерами прямо на съёмочной площадке. Инструмент протестирован на камерах ARRI AMIRA, RED KOMODO 6K и Sony FX3. Система может одновременно начинать и останавливать запись на всех устройствах, а также вести журнал дублей. Решение предназначено для оптимизации работы кинопроизводства и медиапроектов.",
+   "url": "https://www.cined.com/osmo-film-set-mcp-ai-agents-control-arri-red-sony-cameras/",
+   "importance": 7,
+   "time": "01:31",
+   "ts": "2026-12-26T01:31:48.051475+07:00",
+   "image": "https://www.cined.com/content/uploads/2026/12/osmo-film-set-mcp-arri-amira-red-komodo-sony-fx3-featured-300x169.jpg",
+   "image_query": "Osmo Film Set MCP киносъёмка камера",
+   "source_ts": "2026-12-25T11:44:20+00:00",
+   "site_ts": "2026-12-26T01:31:48.051475+07:00",
+   "day": "2026-12-26"
+  },
+  "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1M01pbWVpYWM4YnlPZUstbjQ3WHpkSFRqcTU0UUlveS1NbUg3aEx4VXVLUlJFMXJGSjEtWjk4OW00SXliRlRybEtpZHdvOFYxajZqY3I0RnBweTg?oc=5": {
+   "category": "Искусственный интеллект",
+   "source": "Google News",
+   "title": "Anthropic выделяет $100 млн на проверку научных гипотез, сгенерированных ИИ",
+   "summary": [
+    "Тезис 1: Компания опубликовала более 250 неисследованных научных гипотез в области биологии.",
+    "Тезис 2: Грантовый фонд направлен на лабораторное тестирование предсказанных ИИ биологических концепций.",
+    "Тезис 3: Инициатива призвана ускорить научные открытия и проверить практическую пользу нейросетей."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB1M01pbWVpYWM4YnlPZUstbjQ3WHpkSFRqcTU0UUlveS1NbUg3aEx4VXVLUlJFMXJGSjEtWjk4OW00SXliRlRybEtpZHdvOFYxajZqY3I0RnBweTg?oc=5",
+   "importance": 8,
+   "time": "14:06",
+   "ts": "2026-12-18T07:06:04+00:00",
+   "image": "",
+   "image_query": "Anthropic biology research",
+   "day": "2026-12-18"
+  },
+  "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/": {
+   "category": "AI модели",
+   "source": "CineD",
+   "title": "Meta запустила генератор видео Muse Video 2 с поддержкой звука",
+   "summary": [
+    "Тезис 1: Модель планирует видеоряд из нескольких кадров по одному текстовому запросу.",
+    "Тезис 2: Генератор создает ролики длиной до 30 секунд с синхронизированным звуковым сопровождением.",
+    "Тезис 3: Muse Video 2 возглавила независимые рейтинги моделей текстового генерации видео."
+   ],
+   "url": "https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/",
+   "importance": 8,
+   "time": "15:27",
+   "ts": "2026-12-17T08:27:04+00:00",
+   "image": "https://www.cined.com/content/uploads/2026/12/meta-muse-video-2-featured-edit-timeline-300x169.jpg",
+   "image_query": "Meta Muse Video 2",
+   "day": "2026-12-17"
+  },
+  "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNFN1b0dFdFJLMC1UdXdTYktkN0dna0daZFVZNGQ0QkhSSTVXY0hJRldZVklFVVNqbzJUZGttS2k1TE1ieTdIa25ucXFfTV8zSHNvUzA5Z21ROHFVSGRWUmk5QkpKVG9SVUthVWhMNVlkX00xUWdwcG54RXViOWdTNkswY1FoRExXSG9EU2tLVWjSAZYBQVVfeXFMTUU1Vk4zYTVjdFhMT2NMMi1jSGFLODIxaXEtNWs2cVBhZm84OC0wSGlCclBQWUhucGh0X2UyWFY5RzFURDVqT2tPTFg4QnQ1YjlhRmFKUl9lRFlCcW95VDk1STNlNlRubU1TeEFGNzRGbFEwbEh5QmdSN2tadDF3SXQzbFdPa19VX29LUkQ0MHVnWEg1Z2h3?oc=5": {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "Скончался известный новосибирский ресторатор Денис Иванов",
+   "summary": [
+    "Тезис 1: Ушел из жизни founder крупнейшей ресторанной сети, заложивший основы современной гастрокультуры города.",
+    "Тезис 2: Денис Иванов создал десятки знаковых заведений в Новосибирске и других городах.",
+    "Тезис 3: Соболезнования выразили представители культурной и business-элиты региона."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNFN1b0dFdFJLMC1UdXdTYktkN0dna0daZFVZNGQ0QkhSSTVXY0hJRldZVklFVVNqbzJUZGttS2k1TE1ieTdIa25ucXFfTV8zSHNvUzA5Z21ROHFVSGRWUmk5QkpKVG9SVUthVWhMNVlkX00xUWdwcG54RXViOWdTNkswY1FoRExXSG9EU2tLVWjSAZYBQVVfeXFMTUU1Vk4zYTVjdFhMT2NMMi1jSGFLODIxaXEtNWs2cVBhZm84OC0wSGlCclBQWUhucGh0X2UyWFY5RzFURDVqT2tPTFg4QnQ1YjlhRmFKUl9lRFlCcW95VDk1STNlNlRubU1TeEFGNzRGbFEwbEh5QmdSN2tadDF3SXQzbFdPa19VX29LUkQ0MHVnWEg1Z2h3?oc=5",
+   "importance": 8,
+   "time": "15:00",
+   "ts": "2026-12-01T08:00:00+00:00",
+   "image": "",
+   "image_query": "Денис Иванов ресторатор Новосибирск",
+   "day": "2026-12-01"
+  },
+  "https://t.me/teleact54/78036": {
+   "category": "Новосибирск",
+   "source": "АСТ-54",
+   "title": "В Новосибирске объявлен конкурс на 19 миллиардов рублей для расширения Чуйского тракта",
+   "summary": [
+    "Тезис 1: Проект включает строительство третьего этапа Восточного обхода города.",
+    "Тезис 2: Подрядчик расширит до четырёх полос 13-километровый участок магистрали Р-256.",
+    "Тезис 3: Масштабная стройка позволит разгрузить ключевые транспортные артерии."
+   ],
+   "url": "https://t.me/teleact54/78036",
+   "importance": 8,
+   "time": "19:05",
+   "ts": "2026-12-22T12:05:21+00:00",
+   "image": "https://cdn4.telesco.pe/file/IlDnX7iaub0dYrZbFfW5cNxNCSafZm0-HQR8TGoYccUKuu8UTWxICKk5DC_PdFiOSnMLUC29DkoKr7yFC1Op2VidtuDJN4Y-s1CngVysH1ctrknM0ivbVGxV-zAltE6cjP2RxmuUbcKnVdHAq0tdlNtQNq7Tt3eEucSsELIjCqUx7sE-VVtY84u577RXEJ4esi7SeWKaV60fjE468vYnFuqaCW_ngzX8PvPcvbqme9SIrthpWfktf4_juQAmCFNSHlw_RCWwmfNY0fSyQcxHd9WUF2KBSWXgylVmDco1kxhcG3VfeDJAWxrX9KoCj1zWQ2JYYPiGP6ZkhA58Ql31-g.jpg",
+   "image_query": "Восточный обход Новосибирск строительство",
+   "day": "2026-12-22"
+  },
+  "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeUxvUUFxMEVCbEFpQjIya0ZHV1JoeHk2NE1Ka2IxOVJXbVVSY21hYzNqclZSalA4XzVZS2plblZqR3ZsaG9UZFB6UU41RHhNVFloWVpsRXJNeWFkMG51eW5YUDZVd054TEhLaTlvLU95aVMtS0Q1cXRJUTR6RjNnM1NCU2NTcURCUWxoUlExcUdnUUxQeDAxU25xaUdtMVRyU0ZPSGwyOXpaeTlKWDJjNm4tVdIBuAFBVV95cUxNZWJxMUxQcTM0X0MzaHREUTA1aHdhZzdDdmlKRGZpNGR4ZnRqWlFnU0lyZG1iRkR6SnBQc0FQTlRKd25tTTdKc3FCM2JVTWxla2hvbHlMcFo1V0N2ZHk1cVlBWXZYYmVOYU56Ql95OUotWWRyc2hVeFBoYzB3UGl0dWVTZEplQS0xMUZQTHQ2enpZV2xHVzNqMW5rTE1xbDBEVXJrZ01lS1RETTIzZHZOT3VVREVhZGRT?oc=5": {
+   "category": "Новосибирск",
+   "source": "Google News",
+   "title": "В Новосибирске согласовали КРТ: улицу Ленина сделают пешеходной",
+   "summary": [
+    "Мэрия Новосибирска согласовала проект комплексного развития территории (КРТ).",
+    "В рамках проекта улицу Ленина планируют сделать пешеходной, а на месте «Универсама» построить жилье."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeUxvUUFxMEVCbEFpQjIya0ZHV1JoeHk2NE1Ka2IxOVJXbVVSY21hYzNqclZSalA4XzVZS2plblZqR3ZsaG9UZFB6UU41RHhNVFloWVpsRXJNeWFkMG51eW5YUDZVd054TEhLaTlvLU95aVMtS0Q1cXRJUTR6RjNnM1NCU2NTcURCUWxoUlExcUdnUUxQeDAxU25xaUdtMVRyU0ZPSGwyOXpaeTlKWDJjNm4tVdIBuAFBVV95cUxNZWJxMUxQcTM0X0MzaHREUTA1aHdhZzdDdmlKRGZpNGR4ZnRqWlFnU0lyZG1iRkR6SnBQc0FQTlRKd25tTTdKc3FCM2JVTWxla2hvbHlMcFo1V0N2ZHk1cVlBWXZYYmVOYU56Ql95OUotWWRyc2hVeFBoYzB3UGl0dWVTZEplQS0xMUZQTHQ2enpZV2xHVzNqMW5rTE1xbDBEVXJrZ01lS1RETTIzZHZOT3VVREVhZGRT?oc=5",
+   "image_query": "улица Ленина Новосибирск",
+   "importance": 7,
+   "time": "15:00",
+   "ts": "2026-12-10T08:00:00+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lenina_street.JPG/960px-Lenina_street.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "day": "2026-12-10"
   }
  }
 }
