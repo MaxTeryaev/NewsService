@@ -8612,6 +8612,42 @@
    "release": "2026-12-26T14:08:53.583954+00:00"
   },
   {
+   "category": "Fun-facts",
+   "source": "Interesting Engineering",
+   "title": "Китайская GAC запустила серийный выпуск твердотельных батарей на 60 А·ч",
+   "summary": [
+    "Китайская компания GAC Group достигла непрерывного производства твердотельных пакетных элементов ёмкостью свыше 60 А·ч",
+    "Это важная веха в развитии твердотельных аккумуляторных технологий для электротранспорта и гаджетов",
+    "Компания отказалась от целевого показателя начала испытаний электромобилей в 2026 году"
+   ],
+   "digest": "Китайская компания GAC Group объявила о достижении непрерывного производства твердотельных пакетных элементов ёмкостью свыше 60 А·ч. Это важная веха в развитии твердотельных аккумуляторных технологий. Одновременно компания отказалась от целевого показателя начала испытаний электромобилей в 2026 году. Подробности о сроках коммерциализации и партнёрах в источнике не приводятся. Достижение относится к сфере гаджетов и электротранспорта. Информация основана на данных Interesting Engineering.",
+   "url": "https://interestingengineering.com/energy/china-gac-60-ah-solid-state-battery-ev",
+   "importance": 7,
+   "time": "09:26",
+   "ts": "2026-12-26T02:26:08+00:00",
+   "image": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/GAC-magazine-battery.jpg",
+   "image_query": "GAC твердотельный аккумулятор электромобиль",
+   "release": "2026-12-26T14:38:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Yanko Design",
+   "title": "M5Stack представил Cardputer с Linux, камерой и 46 крошечными клавишами",
+   "summary": [
+    "M5Stack представил компактный компьютер Cardputer с операционной системой Linux",
+    "Устройство оснащено камерой и 46 крошечными клавишами",
+    "Физическая клавиатура в описании сравнивается с устройствами BlackBerry"
+   ],
+   "digest": "Компания M5Stack представила новое устройство Cardputer. Оно работает под управлением Linux, оснащено камерой и 46 крошечными клавишами. Устройство позиционируется как компактный компьютер с физической клавиатурой. В описании упоминается сравнение с клавиатурой BlackBerry. Cardputer связан с платформой Arduino UNO. Подробности о цене и дате начала продаж в источнике не приводятся.",
+   "url": "https://www.yankodesign.com/2026/12/25/m5stacks-latest-cardputer-packs-linux-a-camera-and-46-tiny-keys/?utm_source=rss&utm_medium=rss&utm_campaign=m5stacks-latest-cardputer-packs-linux-a-camera-and-46-tiny-keys",
+   "importance": 6,
+   "time": "06:30",
+   "ts": "2026-12-25T23:30:26+00:00",
+   "image": "https://www.yankodesign.com/images/design_news/2026/12/draft-cardputer/cardputer_uno_q_1.jpeg",
+   "image_query": "M5Stack Cardputer Linux камера",
+   "release": "2026-12-26T15:08:53.583954+00:00"
+  },
+  {
    "category": "Мемы",
    "source": "@s4vepic",
    "title": "Мем @s4vepic",
