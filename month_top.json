@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-26T03:43:39.983673+07:00",
+ "built": "2026-12-27T00:07:13.896626+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -1257,6 +1257,166 @@
    "ts": "2026-12-10T08:00:00+00:00",
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lenina_street.JPG/960px-Lenina_street.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "day": "2026-12-10"
+  },
+  "https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "OpenAI и Anthropic предлагают девятизначные суммы за эксклюзивный доступ к новым ИИ-моделям",
+   "summary": [
+    "Компании ведут переговоры об эксклюзивном доступе к новейшим невыпущенным фронтирным моделям.",
+    "Стоимость потенциальных сделок оценивается в сотни миллионов долларов.",
+    "Это может привести к созданию двухуровневой системы доступа к самым мощным технологиям."
+   ],
+   "url": "https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/",
+   "importance": 8,
+   "time": "21:28",
+   "day": "2026-12-21"
+  },
+  "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSndGMGZVay1PQnNvcnBvcWJadG1JQkdmZk4xQzYzVWRYQVdzNUtrYjFnX1V4WG1KYkxHTDFIcWt6b3ZFOXBDWjE1NFJ2Wnc5THNEZlRGcUU4OGxsOGxzVElBS2d6WWlHR3QzdU8zRHp4OXpxajhQbGlXaHBEczBkanJsVTFBS1NsYnhVc3lCbnYtZnlvV0d6QzZkNHI4TlF3YTBidC1mdWhvWUs5VWlWQ0R1QmVaOFhvMURGazBlWdIBxAFBVV95cUxPNUp2TWg2OGJBZkJyS3RVT0h2N29KdlA3aEd0RW9VYWI5OU85Vk10c0s1NllBU0tWV2xvSlRaTHlTbkh5Q0hFeUl1MnA2YkU3M1h6Sm9CejItM3FvdWUtU2tuZVdkRjI4YkNHaVRicE1rVFQ3bWxySUI3dHNhNEZNT05nUjFFSTJreGlCbFdETzMzQWRINnZROE10YVhlQW1rWmdnYTMxTzZOUi1zV2hlU0FfRkJTbE9vQXU2MXJXamhGM2ZO?oc=5": {
+   "category": "Игры",
+   "source": "Google News Игры RU",
+   "title": "Анонс Grand Theft Auto VI в Twitter установил рекорд по популярности в игровой индустрии",
+   "summary": [
+    "Публикация с анонсом GTA VI стала самым популярным игровым постом в истории Twitter",
+    "Запись обошла все прошлые рекорды игровой индустрии в социальных сетях",
+    "Интерес к проекту Rockstar Games бьёт исторические рекорды"
+   ],
+   "digest": "Официальный анонс Grand Theft Auto VI в социальной сети Twitter стал самым популярным постом о видеоиграх за всю историю платформы. Публикация Rockstar Games набрала рекордное количество откликов, подтвердив высокий интерес аудитории к проекту.",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSndGMGZVay1PQnNvcnBvcWJadG1JQkdmZk4xQzYzVWRYQVdzNUtrYjFnX1V4WG1KYkxHTDFIcWt6b3ZFOXBDWjE1NFJ2Wnc5THNEZlRGcUU4OGxsOGxzVElBS2d6WWlHR3QzdU8zRHp4OXpxajhQbGlXaHBEczBkanJsVTFBS1NsYnhVc3lCbnYtZnlvV0d6QzZkNHI4TlF3YTBidC1mdWhvWUs5VWlWQ0R1QmVaOFhvMURGazBlWdIBxAFBVV95cUxPNUp2TWg2OGJBZkJyS3RVT0h2N29KdlA3aEd0RW9VYWI5OU85Vk10c0s1NllBU0tWV2xvSlRaTHlTbkh5Q0hFeUl1MnA2YkU3M1h6Sm9CejItM3FvdWUtU2tuZVdkRjI4YkNHaVRicE1rVFQ3bWxySUI3dHNhNEZNT05nUjFFSTJreGlCbFdETzMzQWRINnZROE10YVhlQW1rWmdnYTMxTzZOUi1zV2hlU0FfRkJTbE9vQXU2MXJXamhGM2ZO?oc=5",
+   "importance": 8,
+   "time": "14:44",
+   "ts": "2026-12-23T07:44:45+00:00",
+   "image": "",
+   "image_query": "Grand Theft Auto VI Twitter record",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aVWJ6ZGdqaUVqUUxINjYwRk85dG42SWNkRnN0SU5QczdyMzJSRFA1dnNCTkFia0N1Z1RTMzlGUkZRVzE2TlRYWXUtWUlqY1NsUU5KWWpaM1k0bWIxcTNIRWlTak1GUG5LUS1TaGxpRFllVVZ5U1Vr?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "Бренд MGallery Collection анонсировал строительство нового альпийского курорта в Давосе",
+   "summary": [
+    "Премиальная коллекция отелей расширяет свое присутствие в Альпах",
+    "Проект пополнит портфель роскошной курортной недвижимости"
+   ],
+   "digest": "Бренд премиальных отелей MGallery Collection подписал соглашение о строительстве нового высокогорного курортного комплекса в швейцарском Давосе. Проект призван предложить ценителям альпийского отдыха эксклюзивные условия проживания и сервис высочайшего класса. Архитектура и дизайн нового объекта будут гармонично вписаны в окружающий горный ландшафт. Комплекс пополнит мировое портфолио премиальной недвижимости под управлением ведущего гостиничного оператора. Открытие курорта станет важным событием для европейского рынка люксовой недвижимости.",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aVWJ6ZGdqaUVqUUxINjYwRk85dG42SWNkRnN0SU5QczdyMzJSRFA1dnNCTkFia0N1Z1RTMzlGUkZRVzE2TlRYWXUtWUlqY1NsUU5KWWpaM1k0bWIxcTNIRWlTak1GUG5LUS1TaGxpRFllVVZ5U1Vr?oc=5",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "",
+   "image_query": "Davos Alpine resort luxury hotel MGallery",
+   "source_ts": "2026-12-24T11:20:53+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://habr.com/ru/articles/1124842/?utm_campaign=1124842&utm_source=habrahabr&utm_medium=rss": {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "OpenAI добавила генерацию звука и музыки в ChatGPT и Codex",
+   "summary": [
+    "OpenAI запустила новую аудиомодель для создания звуковых эффектов, фонового шума, музыки и речи по тексту",
+    "Инструмент интегрирован напрямую в ChatGPT и Codex для озвучивания игр и анимации"
+   ],
+   "digest": "Компания OpenAI продемонстрировала возможность озвучивания игр и анимации непосредственно в ChatGPT и Codex. Новая аудиомодель создает по текстовому описанию звуковые эффекты, фоновый шум, инструментальную музыку и речь. Разработка позволяет пользователям генерировать аудиоконтент прямо в интерфейсе сервисов. Новая функция стала доступна пользователям на всех платных тарифах ChatGPT, начиная с подписки Go. Официальный показ инструмента состоялся 24 декабря.",
+   "url": "https://habr.com/ru/articles/1124842/?utm_campaign=1124842&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "08:25",
+   "ts": "2026-12-25T08:25:44.768898+07:00",
+   "image": "https://habrastorage.org/extt/b5/1c/e9/b51ce94e89d881ff0e53ad037eb6b67b.jpg",
+   "image_query": "OpenAI ChatGPT audio generation",
+   "source_ts": "2026-12-24T16:32:01+00:00",
+   "site_ts": "2026-12-25T08:25:44.768898+07:00",
+   "day": "2026-12-25"
+  },
+  "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVXFjZFZ1bFpXWmg5TWFydHFOUkNuQno0Tk14UWowMDZZMFBjRUFIQXN2cWJOUW9ma2YtSnRTakdsOUdnbDB4czRiYnYzYW9RZS1SRS1HZ3lfMUhZS0JRTWtmdjFyM3BPUEVsM1VtaHBhSHRFT2c0aHpHNFdQYW9iMFNuZHJRd3Z6NXVmcDlpWEpUd2paSDBkWFZFTjBPRVFxaXo1azFuYm5FbkpuNnRqcGktcFNvTWFSREl4OUZnU2RhMXdNQUFfTkJnS0ZPZ29sWmxoNHBqU1pJWXpISlE?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Москва решила ликвидировать Зеленый театр Стаса Намина",
+   "summary": [
+    "Мэрия Москвы приняла решение о ликвидации Зеленого театра Стаса Намина",
+    "На проект выделено десять миллиардов рублей без проведения тендеров",
+    "Планируется снос памятника"
+   ],
+   "digest": "Мэрия Москвы решила ликвидировать Зеленый театр Стаса Намина. На реализацию этого решения выделено десять миллиардов рублей без проведения тендеров. В рамках проекта планируется снос памятника. Инициатива вызвала резонанс из-за отсутствия конкурсных процедур и участия известного деятеля культуры. Подробности о сроках сноса и дальнейшей застройке территории в описании не приводятся.",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVXFjZFZ1bFpXWmg5TWFydHFOUkNuQno0Tk14UWowMDZZMFBjRUFIQXN2cWJOUW9ma2YtSnRTakdsOUdnbDB4czRiYnYzYW9RZS1SRS1HZ3lfMUhZS0JRTWtmdjFyM3BPUEVsM1VtaHBhSHRFT2c0aHpHNFdQYW9iMFNuZHJRd3Z6NXVmcDlpWEpUd2paSDBkWFZFTjBPRVFxaXo1azFuYm5FbkpuNnRqcGktcFNvTWFSREl4OUZnU2RhMXdNQUFfTkJnS0ZPZ29sWmxoNHBqU1pJWXpISlE?oc=5",
+   "importance": 9,
+   "time": "08:25",
+   "ts": "2026-12-25T08:25:44.768898+07:00",
+   "image": "",
+   "image_query": "Зеленый театр Стаса Намина Москва",
+   "source_ts": "2026-12-24T12:21:23+00:00",
+   "site_ts": "2026-12-25T08:25:44.768898+07:00",
+   "day": "2026-12-25"
+  },
+  "https://news.google.com/rss/articles/CBMiX0FVX3lxTFByMy0tejh6RnJoWTNqSUhkTEY2d21nSEhFSm95cV82LWhacU1ZQVI0LXBYZ1JxbVdzcFA1dVByRklhZFJyOExlVl95SDhOUTB4WkpZUm9pa25oNWJ2N1U4?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "В отельном комплексе «Метрополь» в Москве открылся ресторан Atelier Meat",
+   "summary": [
+    "В историческом отеле «Метрополь» начала работу новая гастрономическая локация Atelier Meat",
+    "Заведение специализируется на мясных блюдах высокой кухни"
+   ],
+   "digest": "В Москве на территории легендарного отеля «Метрополь» открылся новый мясной ресторан Atelier Meat. Новое концептуальное пространство предлагает гостям изысканные блюда из мяса и высокий уровень сервиса в премиальной локации. Открытие заведения пополнило список ключевых гастрономических точек в самом центре столицы. Ресторан ориентирован на ценителей авторской кухни и премиального отдыха.",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFByMy0tejh6RnJoWTNqSUhkTEY2d21nSEhFSm95cV82LWhacU1ZQVI0LXBYZ1JxbVdzcFA1dVByRklhZFJyOExlVl95SDhOUTB4WkpZUm9pa25oNWJ2N1U4?oc=5",
+   "importance": 7,
+   "time": "01:31",
+   "ts": "2026-12-26T01:31:48.051475+07:00",
+   "image": "",
+   "image_query": "Atelier Meat ресторан Метрополь Москва",
+   "source_ts": "2026-12-25T14:49:23+00:00",
+   "site_ts": "2026-12-26T01:31:48.051475+07:00",
+   "day": "2026-12-26"
+  },
+  "https://news.google.com/rss/articles/CBMivgFBVV95cUxONnJkdXpqNHN5TnAwNE5ybVJTc0VMaE4yZUp5UURxdUhhYXdBMk00bllmTHlfc0JWdkNRdzlVRGtyTGtEWV9pUWdjcEpibnJFczZuUWpGMV9nd2xwbE5rdVlKODR4V3NjcE5jbk5tekRHaE5mMHJXaWxPWmZ1R2U0TTMwU3RLYmk5eWhPNW1WZ3VkZXdwMEFvWjM2VkVMdTA0a0JRNDM4X3ZsLVV3aHhiOXVPU1NiNGFMVmtCSUFR?oc=5": {
+   "category": "AI модели",
+   "source": "Google News",
+   "title": "Google DeepMind представила музыкальную ИИ-модель Lyria 4",
+   "summary": [
+    "Тезис 1: Модель способна превращать напевание голосом в полноценные музыкальные треки длиной до 5 минут.",
+    "Тезис 2: Инструмент предлагает студийные возможности редактирования для профессиональных продюсеров.",
+    "Тезис 3: Нейросеть обеспечивает точный контроль над аранжировкой и стилем звучания."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONnJkdXpqNHN5TnAwNE5ybVJTc0VMaE4yZUp5UURxdUhhYXdBMk00bllmTHlfc0JWdkNRdzlVRGtyTGtEWV9pUWdjcEpibnJFczZuUWpGMV9nd2xwbE5rdVlKODR4V3NjcE5jbk5tekRHaE5mMHJXaWxPWmZ1R2U0TTMwU3RLYmk5eWhPNW1WZ3VkZXdwMEFvWjM2VkVMdTA0a0JRNDM4X3ZsLVV3aHhiOXVPU1NiNGFMVmtCSUFR?oc=5",
+   "importance": 8,
+   "time": "17:11",
+   "ts": "2026-12-16T10:11:20+00:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Platform_37_-_2026-04-25_2.jpg/960px-Platform_37_-_2026-04-25_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Google DeepMind Lyria 4",
+   "day": "2026-12-16"
+  },
+  "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcGt0Q1NFYi0xeXVNTjdpY2VMWkRtcjZwZ0JtRnpvVHRha0hIaTVWbU44dUNUb3Fxd2JaY2hQWktmNVhiR1JvbnQwRTZIWVY1Tm45RGdsSDQxbExIZDJCWFV3LXNiOUVzV1JIT1lSc3VaZjBiZ0hwd0lNckQ5TUowaExELTRWY3N6VkZjOWpmRlNMZWVRdk1JQ2xNcFBPdURpem5zMGJRZ3ZfbjFFXzBUMmNxZUxfb2Q3R1NiM2l4dHFwLWphcjZEYVhYU0xYRUJ5OVZ5WDczN3BkQlp4Y1dLYV9EeU1aTVZGcVowaUl5MFB2eVE?oc=5": {
+   "category": "Кино",
+   "source": "Box office",
+   "title": "В мировой прокат вышел блокбастер «Мстители: Доктор Дум»",
+   "summary": [
+    "Тезис 1: Фильм стартовал в кинотеатрах и установил абсолютный рекорд кассовых сборов первого уикенда в США — $365 млн.",
+    "Тезис 2: Лента знаменует возвращение Роберта Дауни-младшего в киновселенную Marvel в роли главного злодея.",
+    "Тезис 3: Релиз стал крупнейшим кинособытием года, несмотря на сдержанные отзывы критиков."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPcGt0Q1NFYi0xeXVNTjdpY2VMWkRtcjZwZ0JtRnpvVHRha0hIaTVWbU44dUNUb3Fxd2JaY2hQWktmNVhiR1JvbnQwRTZIWVY1Tm45RGdsSDQxbExIZDJCWFV3LXNiOUVzV1JIT1lSc3VaZjBiZ0hwd0lNckQ5TUowaExELTRWY3N6VkZjOWpmRlNMZWVRdk1JQ2xNcFBPdURpem5zMGJRZ3ZfbjFFXzBUMmNxZUxfb2Q3R1NiM2l4dHFwLWphcjZEYVhYU0xYRUJ5OVZ5WDczN3BkQlp4Y1dLYV9EeU1aTVZGcVowaUl5MFB2eVE?oc=5",
+   "importance": 10,
+   "time": "00:20",
+   "ts": "2026-12-20T17:20:56+00:00",
+   "image": "",
+   "image_query": "Avengers Doomsday movie poster",
+   "day": "2026-12-21"
+  },
+  "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX081NjF6WGtFRHhqeUhuLXJhQXFkZEVERDlEMXczNmJJX2dPM0ZGNnRKWDVVRDRDVTZyVVNmdmJwaml2Q0NmRXI4R2ZUR1hwMTJhd3otSWR2eWxBXzhmc0pOTUZNeU90dHp5bTdiRXVkWTktM3JzcVVZTHdzMDgyV0hSY3N2N3ZwVDBUMTBwVmo1dnkwTHhtU3FqaVNmSGZqSnVLRWJaa3AydmRS?oc=5": {
+   "category": "Хайп",
+   "source": "Биткоин",
+   "title": "Крипторынок пережил рекордный обвал: капитализация упала на $2,5 трлн",
+   "summary": [
+    "Тезис 1: Масштабные принудительные продажи биткоина и альткоинов обесценили рынок почти вдвое от пика.",
+    "Тезис 2: Падение затронуло институциональные фонды и публичные компании, державшие криптовалюту.",
+    "Тезис 3: Событие стало крупнейшей волной ликвидаций на финансовом рынке за последние годы."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX081NjF6WGtFRHhqeUhuLXJhQXFkZEVERDlEMXczNmJJX2dPM0ZGNnRKWDVVRDRDVTZyVVNmdmJwaml2Q0NmRXI4R2ZUR1hwMTJhd3otSWR2eWxBXzhmc0pOTUZNeU90dHp5bTdiRXVkWTktM3JzcVVZTHdzMDgyV0hSY3N2N3ZwVDBUMTBwVmo1dnkwTHhtU3FqaVNmSGZqSnVLRWJaa3AydmRS?oc=5",
+   "importance": 9,
+   "time": "19:33",
+   "ts": "2026-12-21T12:33:41+00:00",
+   "image": "",
+   "image_query": "Bitcoin crash crypto market",
+   "day": "2026-12-21"
   }
  }
 }
