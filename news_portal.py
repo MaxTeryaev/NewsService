@@ -6,6 +6,7 @@
 import base64
 import datetime
 import hashlib
+import hmac
 import math
 import html
 import json
@@ -38,34 +39,6 @@ MONTH_TOP = 30           # сколько новостей в ленте «Гл�
 MONTH_PER_CATEGORY = 6   # не больше стольких новостей одной категории в ленте месяца
 DAYS_SHOWN = 3           # дневные ленты: сегодня, вчера, позавчера
 MEME = "Мемы"           # категория картинок: без Gemini, с источником и голосами
-MEME_RU_CHANNELS = ["s4vepic", "picturenochki", "miupic", "justp1c_tg"]  # русские мемы (Telegram, публичный просмотр)
-MEME_EN_CHANNELS = ["rugag"]                                         # английские мемы (9GAG)
-MEME_EN_SUBS = ["memes", "dankmemes", "me_irl", "ProgrammerHumor", "wholesomememes"]  # Reddit без ключа
-MEME_PER_LANG = 12
-MEME_POOL = 30            # сколько самых популярных постов на язык смотрим, прежде чем выбрать остроумные
-MEME_MAX_RATE_PER_RUN = 24  # новых оценок картинок за один запуск
-MEME_MIN_SCORE = 5        # оценка остроумия от 0 до 10, ниже — мем не показываем
-MEME_MAX_AGE_DAYS = 3
-MEME_SCORES_FILE = ROOT / "meme_scores.json"  # оценки уже виденных мемов, чтобы не платить Gemini дважды
-MEME_PROMPT = (
-    "Ты отбираешь мемы для одного взыскательного русскоязычного читателя. Вот что он любит "
-    "(составлено по его примерам):\n"
-    "1. Игра слов и двойной смысл: буквальное прочтение идиомы, каламбур, обыгранные сокращения в шуточном опросе.\n"
-    "2. Абсурдный диалог из жизни с невозмутимой развязкой: переписка с клиентом, покупателем, в дейтинге.\n"
-    "3. Сухое и точное наблюдение о городе, работе, технологиях и быте: названия ЖК, баннер про куки, "
-    "объявление об услугах, ожидание будущего против реальности.\n"
-    "4. Животное как персонаж с человеческой эмоцией и короткой подписью, меняющей смысл фото.\n"
-    "5. Найденный абсурд в реальности: вывеска, афиша, совпадение на фото, где смешно без пояснений.\n"
-    "6. Самоирония об отношениях, психотерапии, взрослой жизни.\n"
-    "7. Визуальный абсурд и отсылки к кино, играм, поп-культуре с неожиданным поворотом.\n"
-    "Общее у всего: вторая мысль, которую читатель достраивает сам. Мат и лёгкая пошлость допустимы, "
-    "только если шутка держится не на них.\n"
-    "Оцени мем от 0 до 10. 8–10: точно его вкус, хочется переслать. 6–7: остроумно. "
-    "5: обычная, но смешная шутка. 0–4: шутка в лоб, картинка с очевидной подписью, мотивашки, реклама, анонсы каналов, пожелания, "
-    "заезженный шаблон без новой мысли. "
-    "Всегда ставь 0 мемам о войне, армии, мобилизации и российских властях и чиновниках.\n"
-    'Верни только JSON вида {"score": число, "about": "до 15 слов: тема и приём юмора"}.'
-)
 FUN = "Fun-facts"        # вкладка с лёгкими новостями, открывается кнопкой справа сверху
 FUN_SHOWN = 60           # сколько вышедших карточек показывать во вкладке Fun-facts
 FUN_INTERVAL_MIN = 30    # новая карточка Fun-facts выходит каждые 12 минут
@@ -124,6 +97,13 @@ CATEGORIES = {
             ("CGEvent", "tg:cgevent", None),
         ],
     },
+    "Кремниевая долина": {
+        "brief": ('Интересные и крупные события Кремниевой долины: большие сделки и раунды, взлёты и крахи стартапов, заметные люди и решения технологических компаний, необычные проекты. Не брать мелкие раунды и колонки.'),
+        "feeds": [
+            ("Google News Долина", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Silicon Valley" (startup OR founder OR billion OR layoffs OR acquisition)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News Долина RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Кремниевая долина" OR "Кремниевой долине"') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
     "Гаджеты": {
         "brief": ("Только громкие новинки, которые уже можно купить или заказать: новый смартфон, камера, объектив, "
                   "ноутбук, планшет, часы, наушники, монитор, велосипед брендов Apple, Samsung, Sony, RED, Canon, "
@@ -175,6 +155,38 @@ CATEGORIES = {
             ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Новосибирск (ЖК OR высотка OR небоскрёб OR снос OR реконструкция OR ресторан OR фестиваль OR концерт OR открытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
+    "СГУГиТ": {
+        "hours": 168,
+        "window": True,   # узкая тема: берём за неделю, а не только за сегодня
+        "brief": ('Только реально значимые и крупные новости университета СГУГиТ (Сибирский государственный университет геосистем и технологий, Новосибирск): открытия, крупные проекты и гранты, новые центры, знаковые события и назначения. Не брать рядовые мероприятия и поздравления. Значимость оценивай в масштабе жителей этого места. Только новости именно о нём; рекламу и объявления о продаже квартир не брать.'),
+        "feeds": [
+            ("Google News СГУГиТ", "https://news.google.com/rss/search?q=" + urllib.parse.quote('СГУГиТ OR "университет геосистем и технологий"') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", 'сгугит|геосистем'),
+        ],
+    },
+    "ЖК Ричмонд": {
+        "hours": 168,
+        "window": True,   # узкая тема: берём за неделю, а не только за сегодня
+        "brief": ('Новости о жилом комплексе «Ричмонд» в Новосибирске: стройка, сдача домов, инфраструктура, происшествия, решения властей и застройщика. Значимость оценивай в масштабе жителей этого места. Только новости именно о нём; рекламу и объявления о продаже квартир не брать.'),
+        "feeds": [
+            ("Google News Ричмонд", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Ричмонд" Новосибирск (ЖК OR "жилой комплекс" OR микрорайон)') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", 'ричмонд'),
+        ],
+    },
+    "ЖК Европейский берег": {
+        "hours": 168,
+        "window": True,   # узкая тема: берём за неделю, а не только за сегодня
+        "brief": ('Новости о жилом комплексе «Европейский берег» в Новосибирске: стройка, школы и инфраструктура, набережная, транспорт, происшествия, решения властей и застройщика. Значимость оценивай в масштабе жителей этого места. Только новости именно о нём; рекламу и объявления о продаже квартир не брать.'),
+        "feeds": [
+            ("Google News Евроберег", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Европейский берег" Новосибирск') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", 'европейск\\w+ берег|евроберег'),
+        ],
+    },
+    "Красноглинное": {
+        "hours": 168,
+        "window": True,   # узкая тема: берём за неделю, а не только за сегодня
+        "brief": ('Новости села Красноглинное Новосибирской области: дороги, стройки, газ и коммуникации, школы, происшествия, решения властей. Значимость оценивай в масштабе жителей этого места. Только новости именно о нём; рекламу и объявления о продаже квартир не брать.'),
+        "feeds": [
+            ("Google News Красноглинное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Красноглинное Новосибирск') + "+when:7d&hl=ru&gl=RU&ceid=RU:ru", 'красноглинн'),
+        ],
+    },
     "Москва": {
         "per_feed": 40,  # крупный город: новостей в сутки много, 8 последних — мало
         "brief": ("Только значимые события Москвы для взыскательного читателя: большие стройки и небоскрёбы, снос и "
@@ -221,6 +233,20 @@ CATEGORIES = {
             ("Google News Dubai EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Dubai (concert OR festival OR exhibition OR premiere OR opening)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
         ],
     },
+    "Атомная энергетика": {
+        "brief": ('Только крупные и реально значимые события атомной энергетики: пуски и стройки АЭС, новые реакторы и технологии (включая термояд и малые реакторы), крупнейшие контракты, серьёзные происшествия. Без политики и военной тематики.'),
+        "feeds": [
+            ("Google News атом EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"nuclear power plant" OR "small modular reactor" OR "fusion reactor"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News атом RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Росатом OR АЭС OR реактор OR термоядерный') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
+    "МЛМ": {
+        "brief": ('Крупные новости сетевого маркетинга и прямых продаж: известные компании (Amway, Herbalife, Oriflame, Faberlic, Siberian Wellness и другие), регулирование, суды, финансовые итоги, разоблачения пирамид. Не брать рекламу, вербовку и обещания дохода.'),
+        "feeds": [
+            ("Google News МЛМ", "https://news.google.com/rss/search?q=" + urllib.parse.quote('МЛМ OR "сетевой маркетинг" OR "прямые продажи" (компания OR суд OR закон)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("Google News MLM EN", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"multi-level marketing" OR "direct selling" (lawsuit OR FTC OR earnings OR acquisition)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+        ],
+    },
     "Авто": {
         "per_feed": 30,
         "brief": ("Только новинки и крупнейшие инфоповоды в мире автомобилей: премьеры новых моделей и концептов, "
@@ -237,6 +263,13 @@ CATEGORIES = {
             ("Google News Авто RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Aurus OR Lada OR Москвич OR Аурус) (новинка OR премьера OR представил OR анонсировал)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
+    "Apple": {
+        "brief": ('Только крупные и значимые новости компании Apple: новые устройства и чипы, большие обновления систем, крупные сделки, суды и решения, смена руководства. Не брать слухи, скидки, советы, аксессуары и мелкие обновления.'),
+        "feeds": [
+            ("Google News Apple", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Apple (unveils OR launches OR announces OR acquires OR court)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News Apple RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Apple (представила OR выпустила OR купила OR суд)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
     "Игры": {
         "per_feed": 30,
         "brief": ("Только главные ААА-игры и крупнейшие инфоповоды в мире компьютерных игр: трейлеры и анонсы больших "
@@ -251,6 +284,13 @@ CATEGORIES = {
             ("GameSpot", "https://www.gamespot.com/feeds/mashup/", None),
             ("Kotaku", "https://www.kotaku.com/rss", None),
             ("Google News Игры RU","https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+        ],
+    },
+    "Игровая периферия": {
+        "brief": ('Заметные новинки игровой периферии: мыши, клавиатуры, гарнитуры, геймпады, игровые мониторы, рули и кресла известных брендов. Не брать скидки, подборки и обзоры старых моделей.'),
+        "feeds": [
+            ("Google News периферия", "https://news.google.com/rss/search?q=" + urllib.parse.quote('(Logitech G OR Razer OR SteelSeries OR HyperX OR Corsair OR Wooting) (launches OR announces OR unveils)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
+            ("Google News периферия RU", "https://news.google.com/rss/search?q=" + urllib.parse.quote('игровая (мышь OR клавиатура OR гарнитура OR геймпад) (представила OR выпустила)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
     "Кино": {
@@ -334,12 +374,6 @@ CATEGORIES = {
             ("Mashable", "https://mashable.com/feeds/rss/all", None),
         ],
     },
-    MEME: {
-        "brief": "",
-        "feeds": [],
-        "cap": 36,
-        "meme": True,
-    },
     FUN: {
         "tab": True,     # не чип, а отдельная вкладка
         "hours": 168,    # факты не стареют так быстро, как новости
@@ -415,6 +449,28 @@ BACKFILL_QUERIES = {
                ("en", '("Taylor Swift" OR Drake OR "The Weeknd" OR "Billie Eilish" OR "Bad Bunny" OR "Dua Lipa") (album OR single) (released OR "out now")')],
     "Хайп": [("en", '"took over the internet" OR "viral sensation" OR "world record" OR "all-time high"')],
 }
+
+# ---- свои категории, созданные с сайта (см. apply_topic_requests) ----
+TOPICS_FILE = ROOT / "topics.json"
+MAX_TOPICS = 8
+
+
+def read_topics():
+    try:
+        data = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    return {"last_id": int(data.get("last_id", 0)), "topics": data.get("topics", []), "results": data.get("results", {})}
+
+
+def topic_category(topic):
+    return {"brief": topic["brief"], "feeds": [tuple(f) for f in topic["feeds"]],
+            "hours": 168, "window": True, "custom": True}
+
+
+for _topic in read_topics()["topics"]:
+    CATEGORIES.setdefault(_topic["name"], topic_category(_topic))
+
 
 KEYWORDS = {
     "premiere": r"premiere|premieres|in theaters|hits theaters|now streaming|streaming now|debuts on|arrives on|"
@@ -548,9 +604,10 @@ def gather(jobs, limit=None):
     return result
 
 
-def collect():
+def collect(only=None):
     return gather([(cat, src, url, kw, c.get("hours", MAX_AGE_HOURS), c.get("per_feed", PER_FEED))
-                   for cat, c in CATEGORIES.items() for src, url, kw in c["feeds"]])
+                   for cat, c in CATEGORIES.items() if only is None or cat in only
+                   for src, url, kw in c["feeds"]])
 
 
 ANNOUNCE_RE = re.compile(
@@ -716,6 +773,8 @@ def is_fresh(item, cat):
     if CATEGORIES[cat].get("tab"):
         hours = CATEGORIES[cat].get("hours", MAX_AGE_HOURS)
         return datetime.datetime.now(datetime.timezone.utc) - dt <= datetime.timedelta(hours=hours)
+    if CATEGORIES[cat].get("window"):
+        return datetime.datetime.now(datetime.timezone.utc) - dt <= datetime.timedelta(hours=CATEGORIES[cat]["hours"])
     return dt >= day_cutoff(datetime.datetime.now(TZ).date())
 
 
@@ -764,14 +823,17 @@ def collect_month(today):
 
 # ---------- отбор через Gemini ----------
 
-GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]  # в бесплатном режиме порядок обратный
-CHIPS_PER_ROW = 8  # на десктопе категории делятся на два ряда: первый ряд этой длины
+# От слабой к сильной. В бесплатном режиме порядок обратный: сначала Helium, при отказе или квоте — следующая.
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-helium"]
+EXHAUSTED = set()   # модели, у которых в этом запуске кончилась дневная квота или которые отклонили запрос
+CHIPS_PER_ROW = 99  # категорий много: переносятся по ширине сами, без принудительного разрыва
 GEMINI_ATTEMPTS = 3
 # Бесплатный режим: оплата Gemini не подключена, сводка выходит 2–3 раза в день (расписание в run.yml).
 FREE_MODE = True
-FREE_CALLS_PER_DAY = 30     # потолок запросов в сутки на обе модели (у flash на бесплатном тарифе 20)
+FREE_CALLS_PER_DAY = 60     # потолок запросов в сутки на все модели Gemini (квота у каждой модели своя)
 # Бюджет Gemini для платного режима. Цены за миллион токенов (вход, выход с «размышлениями»), прайс от 23.12.2026.
-PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.5-flash": (0.75, 3.75)}
+PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.5-flash": (0.75, 3.75),
+          "gemini-3.8-flash": (0.75, 3.75), "gemini-helium": (1.50, 7.50)}
 MONTH_BUDGET_USD = 12.0     # жёсткий потолок на месяц с запасом до 15 долларов
 OPTIONAL_SHARE = 0.7        # дополнительные запросы (пропуски, оценка мемов) отключаются после этой доли бюджета
 gemini_last = None  # последний разобранный ответ Gemini, для диагностики пустых ответов
@@ -779,7 +841,7 @@ GEMINI_PAUSE = 30  # секунд между попытками
 
 
 def usage_path(job=None):
-    kind = 'memes' if '--memes' in sys.argv else ('fun' if '--fun' in sys.argv else 'news')
+    kind = 'topics' if '--topics' in sys.argv else ('fun' if '--fun' in sys.argv else 'news')
     return ROOT / f"usage_{job or kind}.json"
 
 
@@ -842,13 +904,12 @@ def optional_allowed():
 
 
 def call_gemini(body, model_order=None):
-    """До GEMINI_ATTEMPTS попыток. При 503 переходим к следующей модели. При исчерпанной дневной квоте
-    сразу останавливаемся: повторы ничего не дадут и только тратят запросы."""
-    models = list(model_order or (GEMINI_MODELS[::-1] if FREE_MODE else GEMINI_MODELS))
-    model_idx, last_error = 0, None
-    for attempt in range(1, GEMINI_ATTEMPTS + 1):
-        if not models:
-            break
+    """Модели по очереди. Исчерпанная квота, 404 и отклонённый запрос сразу передают ход следующей модели
+    и не тратят попытки; повторы с паузой остаются для временных сбоев (503, 429 в минуту, сеть)."""
+    order = list(model_order or (GEMINI_MODELS[::-1] if FREE_MODE else GEMINI_MODELS))
+    models = [m for m in order if m not in EXHAUSTED]
+    model_idx, attempt, last_error = 0, 0, "все модели Gemini недоступны: квота или отказ"
+    while models and attempt < GEMINI_ATTEMPTS:
         model = models[model_idx]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
@@ -856,30 +917,31 @@ def call_gemini(body, model_order=None):
             res = resp.json()
         except (requests.RequestException, ValueError) as e:
             last_error = f"{model}: сетевая ошибка {e}"
+            model_idx = (model_idx + 1) % len(models)
         else:
             if "candidates" in res:
                 record_usage(res, model)
-                print(f"Gemini ({model}), попытка {attempt}")
+                print(f"Gemini ({model})")
+                RUN.setdefault("models", []).append(model)
                 return res
             code = res.get("error", {}).get("code")
             last_error = f"{model}: {res}"
-            if code == 429 and ("PerDay" in json.dumps(res) or "per day" in json.dumps(res).lower()):
-                print(f"  ! дневная квота исчерпана: {model}", file=sys.stderr)
-                models.pop(model_idx)
-                if not models:
-                    raise RuntimeError("дневная квота исчерпана у всех моделей")
-                model_idx %= len(models)
-                continue
-            if code == 404:
+            daily = code == 429 and ("PerDay" in json.dumps(res) or "per day" in json.dumps(res).lower())
+            if daily or code in (400, 403, 404):
+                reason = "дневная квота исчерпана" if daily else f"модель отклонила запрос ({code})"
+                print(f"  ! {reason}: {model}", file=sys.stderr)
+                if not daily:
+                    print(f"  ! {model}: {res.get('error', {}).get('message', '')[:200]}", file=sys.stderr)
+                EXHAUSTED.add(model)
                 models.pop(model_idx)
                 model_idx = model_idx % len(models) if models else 0
-                print(f"  ! {model} недоступна (404), исключена из ротации", file=sys.stderr)
-            elif code in (503, 429):
-                model_idx = (model_idx + 1) % len(models)
+                continue
+            model_idx = (model_idx + 1) % len(models)
+        attempt += 1
         print(f"  ! попытка {attempt}/{GEMINI_ATTEMPTS} не удалась: {last_error}", file=sys.stderr)
-        if attempt < GEMINI_ATTEMPTS and models:
+        if attempt < GEMINI_ATTEMPTS:
             time.sleep(GEMINI_PAUSE)
-    raise RuntimeError(f"Ошибка API Gemini после {GEMINI_ATTEMPTS} попыток: {last_error}")
+    raise RuntimeError(f"Ошибка API Gemini: {last_error}")
 
 
 OR_MODELS = ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-26b-a4b-it:free"]
@@ -1135,6 +1197,8 @@ FUN_BATCH = 25      # для Fun-facts: столько кандидатов на
 
 
 NEWS_GROUPS = [["Искусственный интеллект", "AI модели", "Гаджеты", "Игры", "Авто"],
+               ["Apple", "Игровая периферия", "Кремниевая долина", "Атомная энергетика", "МЛМ"],
+               ["СГУГиТ", "ЖК Ричмонд", "ЖК Европейский берег", "Красноглинное"],
                ["Новосибирск", "Москва", "Бали", "Недвижимость", "Афиша"],
                ["Кино", "Музыка", "Ютуб", "Хайп"],
                ["Fun-facts"]]
@@ -1144,7 +1208,8 @@ def ask_by_category(candidates, published=None, limits=None):
     """Отдельный запрос на каждую категорию: в общем запросе на сотни кандидатов модель отдаёт единицы.
     Возвращает (записи, кандидаты категорий, по которым получен ответ)."""
     result, answered, errors = [], {}, []
-    groups = NEWS_GROUPS if FREE_MODE else [[c] for c in candidates]
+    own = [c for c in candidates if CATEGORIES[c].get("custom")]  # свои темы — по 4 в запросе
+    groups = NEWS_GROUPS + [own[i:i + 4] for i in range(0, len(own), 4)] if FREE_MODE else [[c] for c in candidates]
     rest = [c for c in candidates if not any(c in g for g in groups)]
     for i, group in enumerate(groups + [[c] for c in rest]):
         part = {}
@@ -1402,152 +1467,6 @@ def tg_photo_posts(channel):
     return out
 
 
-def load_scores():
-    return json.loads(MEME_SCORES_FILE.read_text(encoding="utf-8")) if MEME_SCORES_FILE.exists() else {}
-
-
-def save_scores(scores):
-    kept = dict(list(scores.items())[-1000:])  # храним последние 1000 оценок
-    MEME_SCORES_FILE.write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
-
-
-def meme_taste(scores):
-    """Что владелец отметил среди мемов: описания для промпта и поправка к оценке по каналам."""
-    liked, disliked, by_source = [], [], {}
-    for url, weight in MEME_VOTES.items():
-        info = scores.get(url)
-        if not info:
-            continue
-        if info.get("about"):
-            (liked if weight > 0 else disliked).append(info["about"])
-        by_source.setdefault(info.get("source", ""), []).append(max(-2, min(2, weight)))
-    hint = ""
-    if liked:
-        hint += "\nНедавно читателю понравились мемы: " + "; ".join(liked[-20:]) + "."
-    if disliked:
-        hint += "\nНе понравились: " + "; ".join(disliked[-20:]) + "."
-    # от -1 до +1; пока реакций на канал мало, поправка небольшая
-    bonus = {src: max(-1.0, min(1.0, sum(v) / (len(v) + 3))) for src, v in by_source.items() if src}
-    return hint, bonus
-
-
-def rate_meme(url, image, source, scores, hint=""):
-    """Оценка остроумия 0–10: Gemini смотрит на картинку. Результат кэшируется по ссылке поста.
-    Если картинка или ответ не получены, возвращаем None и пробуем в следующий раз."""
-    if url in scores:
-        return scores[url]
-    try:
-        img = requests.get(image, headers=HEADERS, timeout=20)
-        mime = img.headers.get("Content-Type", "").split(";")[0].strip()
-        if mime not in ("image/jpeg", "image/png", "image/webp") or len(img.content) > 4_000_000:
-            scores[url] = {"score": 0, "about": "", "source": source}  # не картинка или слишком большая
-            return scores[url]
-        body = {"contents": [{"parts": [
-                    {"text": MEME_PROMPT + hint},
-                    {"inline_data": {"mime_type": mime, "data": base64.b64encode(img.content).decode()}}]}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
-        res = call_gemini(body)
-        data = json.loads(res["candidates"][0]["content"]["parts"][0]["text"].strip())
-        scores[url] = {"score": int(data["score"]), "about": str(data.get("about", ""))[:120], "source": source}
-    except Exception as e:
-        print(f"  ! оценка мема {url}: {e}", file=sys.stderr)
-        return None
-    return scores[url]
-
-
-def rate_memes_batch(posts, scores, hint=""):
-    """Оцениваем до 12 картинок одним запросом: на бесплатном тарифе ограничено число запросов, а не картинок."""
-    for start in range(0, len(posts), 12):
-        parts, sent = [{"text": MEME_PROMPT + hint + " Мемов несколько, перед каждым его номер. Верни JSON-массив "
-                        'объектов {"n": номер, "score": число, "about": "..."} по всем мемам.'}], []
-        for p in posts[start:start + 12]:
-            try:
-                img = requests.get(p["image"], headers=HEADERS, timeout=20)
-            except requests.RequestException as e:
-                print(f"  ! мем {p['link']}: {e}", file=sys.stderr)
-                continue
-            mime = img.headers.get("Content-Type", "").split(";")[0].strip()
-            if mime not in ("image/jpeg", "image/png", "image/webp") or len(img.content) > 1_500_000:
-                continue
-            sent.append(p)
-            parts += [{"text": f"Мем {len(sent)}:"},
-                      {"inline_data": {"mime_type": mime, "data": base64.b64encode(img.content).decode()}}]
-        if not sent:
-            continue
-        try:
-            text = llm_text(parts, prefer="openrouter", model_order=GEMINI_MODELS)
-            for row in as_list(json.loads(text)):
-                i = int(row["n"]) - 1
-                if 0 <= i < len(sent):
-                    scores[sent[i]["link"]] = {"score": int(row["score"]), "about": str(row.get("about", ""))[:120],
-                                               "source": sent[i]["source"]}
-        except (RuntimeError, ValueError, KeyError, TypeError) as e:
-            print(f"  ! оценка мемов: {e}", file=sys.stderr)
-            return
-
-
-def fetch_memes(scores, disliked=frozenset()):
-    """Популярные свежие мемы, отобранные по остроумию (Gemini). Половина русских, половина английских.
-    Мемы, которые владелец отметил дизлайком, не показываем."""
-    now = datetime.datetime.now(TZ)
-    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=MEME_MAX_AGE_DAYS)
-
-    def recent(channels):
-        posts = [p for ch in channels for p in tg_photo_posts(ch) if p["dt"] >= cutoff]
-        return sorted(posts, key=lambda p: p["views"], reverse=True)[:MEME_POOL]
-
-    ru_pool = recent(MEME_RU_CHANNELS)
-    en_pool = recent(MEME_EN_CHANNELS)
-    have = {p["link"] for p in en_pool}
-    reddit = []
-    for sub_name in MEME_EN_SUBS:
-        try:
-            r = requests.get(f"https://meme-api.com/gimme/{sub_name}/50", headers=HEADERS, timeout=20).json()
-        except Exception as e:
-            print(f"  ! мемы r/{sub_name}: {e}", file=sys.stderr)
-            continue
-        for m in r.get("memes", []):
-            if m.get("nsfw") or not m.get("url") or m.get("postLink") in have:
-                continue
-            have.add(m["postLink"])
-            reddit.append({"link": m["postLink"], "image": m["url"], "dt": now, "views": m.get("ups") or 0,
-                           "caption": m.get("title", ""), "source": f"r/{m.get('subreddit', '')}"})
-    reddit.sort(key=lambda p: p["views"], reverse=True)
-    en_pool = en_pool + reddit[:max(0, MEME_POOL - len(en_pool))]
-
-    hint, bonus = meme_taste(scores)
-
-    if within_pace():
-        # поровну русских и английских
-        new = [[p for p in pool if p["link"] not in scores and p["link"] not in disliked][:MEME_MAX_RATE_PER_RUN // 2]
-               for pool in (ru_pool, en_pool)]
-        rate_memes_batch(new[0] + new[1], scores, hint)
-
-    def best(pool):
-        rated = []
-        for p in pool:
-            if p["link"] in disliked or p["link"] not in scores:
-                continue
-            info = scores[p["link"]]
-            score = info["score"]
-            if score < MEME_MIN_SCORE:
-                continue
-            first = info.setdefault("first", p["dt"].astimezone(TZ).isoformat())
-            dt = datetime.datetime.fromisoformat(first)
-            title = p["caption"][:120] or f"Мем {p['source']}"
-            rated.append({"category": MEME, "source": p["source"], "title": title, "summary": [], "url": p["link"],
-                          "importance": score, "time": dt.strftime("%H:%M"), "ts": dt.isoformat(), "image": p["image"],
-                          "image_query": "", "author": p["source"].lstrip("@"), "digest": "", "meme": True,
-                          "score": score})
-        rated.sort(key=lambda a: a["score"] + bonus.get(a["source"], 0), reverse=True)  # при равной оценке остаётся порядок по просмотрам
-        return rated[:MEME_PER_LANG]
-
-    ru, en = best(ru_pool), best(en_pool)
-    print(f"Мемы: {len(ru)} русских, {len(en)} английских (оценка от {MEME_MIN_SCORE}; "
-          f"оценено всего {len(scores)})")
-    return ru + en
-
-
 def month_pool(history, today, backfill=()):
     """Все новости текущего месяца, которые уже были в лентах, плюс разовое наполнение. Без Fun-facts."""
     prefix = today.strftime("%Y-%m")
@@ -1762,29 +1681,8 @@ def air_level(pm25):
     return AIR_LEVELS[-1][1], AIR_LEVELS[-1][2]
 
 
-def clean_air_note(nsk):
-    """Когда воздух станет чистым: первый час прогноза с US AQI ниже порога «Хорошо» (Open-Meteo, без ключа)."""
-    r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality",
-                     params={**nsk, "hourly": "us_aqi", "forecast_days": 3}, timeout=10).json()
-    now = datetime.datetime.now(TZ)
-    floor = now.replace(minute=0, second=0, microsecond=0)
-    for t, v in zip(r["hourly"]["time"], r["hourly"]["us_aqi"]):
-        when = datetime.datetime.fromisoformat(t).replace(tzinfo=TZ)
-        if when < floor or v is None or v > AQI_LEVELS[0][0]:
-            continue
-        days = (when.date() - now.date()).days
-        if days == 0:
-            text = f"сегодня в {when:%H}:00"
-        elif days == 1:
-            text = f"завтра в {when:%H}:00"
-        else:
-            text = f"{when:%d.%m} в {when:%H}:00"
-        return f"Чистый воздух {text}"
-    return "в ближайшие 3 дня чистого воздуха не ожидается"
-
-
 def widgets():
-    w = {"pm25": "—", "pm25_level": "", "pm25_color": "#ffb300", "temp": "—", "usd": "—", "clean_html": ""}
+    w = {"pm25": "—", "pm25_level": "", "pm25_color": "#ffb300", "temp": "—", "usd": "—"}
     nsk = {"latitude": 55.03, "longitude": 82.92, "timezone": "Asia/Novosibirsk"}
     try:
         r = requests.get("https://api.open-meteo.com/v1/forecast",
@@ -1814,12 +1712,6 @@ def widgets():
             w["pm25_level"], w["pm25_color"] = air_level(value)
         except Exception as e:
             print(f"  ! PM2.5: {e}", file=sys.stderr)
-    if w["pm25_color"] != AQI_LEVELS[0][2]:  # не «Хорошо»: показываем прогноз, когда воздух станет чистым
-        try:
-            note = clean_air_note(nsk)
-            w["clean_html"] = f'<div class="widget clean"><span>{esc(note)}</span></div>'
-        except Exception as e:
-            print(f"  ! прогноз воздуха: {e}", file=sys.stderr)
     try:
         xml = requests.get("https://www.cbr.ru/scripts/XML_daily.asp", headers=HEADERS, timeout=10)
         xml.encoding = "windows-1251"
@@ -1842,24 +1734,15 @@ def card_style(url):
     return f"--seed:{round((h % 10000) / 10000, 4)};--gdur:{0.4 + ((h >> 8) % 4) * 0.1:.1f}s"
 
 
-def meme_card(a, i=0):
-    """Карточка мема: картинка вместо текста, автор ведёт на первоисточник, без «Читать полностью»."""
-    base = news_card(a, i)
-    base = base.replace('<article class="card" ', '<article class="card meme" ', 1)
-    base = re.sub(r"<h3>(.*?)</h3>", r"<h3 hidden>\1</h3>", base, count=1, flags=re.S)  # заголовок нужен голосам
-    pic = (f'<div class="meme-pic"><img src="{esc(a["image"])}" alt="" loading="lazy" draggable="false" '
-           f'referrerpolicy="no-referrer"></div>')
-    base = re.sub(r'<div class="points">.*?</div>', pic, base, count=1, flags=re.S)
-    base = re.sub(r'<span class="more-wrap"[^>]*>\s*<a class="more".*?</a>\s*</span>', "", base, count=1, flags=re.S)
-    base = re.sub(r'<span class="src">.*?</span>',
-                  f'<a class="src" href="{esc(a["url"])}" target="_blank" rel="noopener">{esc(a.get("source", ""))}</a>',
-                  base, count=1, flags=re.S)
-    return base
+def card_day(a):
+    """День появления карточки по Новосибирску: счётчики непрочитанного считают только сегодняшние."""
+    dt = parse_ts(a.get("release"))
+    if dt is None:
+        dt = parse_ts(a.get("ts"))
+    return dt.astimezone(TZ).date().isoformat() if dt else ""
 
 
 def card(a, i=0):
-    if a.get("meme"):
-        return meme_card(a, i)
     return news_card(a, i)
 
 
@@ -1872,7 +1755,7 @@ def news_card(a, i=0):
     if a.get("release"):
         release = f' data-release="{int(datetime.datetime.fromisoformat(a["release"]).timestamp() * 1000)}"'
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}"{release} style="--i:{i};{card_style(a['url'])}">
+      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}"{release} style="--i:{i};{card_style(a['url'])}">
         {photo}
         <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><span class="src">{esc(a['source'])}</span></div>
         <h3>{esc(a['title'])}</h3>
@@ -1927,14 +1810,225 @@ def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (
     return "data:image/svg+xml;base64," + base64.b64encode(text.encode("utf-8")).decode("ascii")
 
 
+# ---------- свои категории: кнопка «+», окно и ожидание на странице ----------
+
+TOPICS_CSS = """
+  .chip[hidden] { display: none; }
+  .chip.custom { padding-right: 48px; }
+  .chip-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px;
+    line-height: 1; color: #A8A8A8; }
+  .chip-x:hover { background: #EFEFEF; color: #000; }
+  .chip-add, .chip-pending { position: relative; background: transparent; border: var(--chip-w) solid #E6E6E6;
+    border-radius: 999px; padding: 0 28px; min-width: 104px; min-height: 52px; display: flex; align-items: center;
+    justify-content: center; gap: 12px; font: inherit; color: #7D7D7D; }
+  .chip-add { cursor: pointer; font-size: 26px; font-weight: 300; color: #BDBDBD; }
+  .chip-add:hover { border-color: #BDBDBD; color: #7D7D7D; }
+  .chip-pending { font-size: 16px; }
+  .chip-pending.error { color: #C62828; }
+  .chip-pending button { border: 0; background: transparent; color: inherit; font-size: 19px; cursor: pointer; padding: 0; }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #E0E0E0; border-top-color: #7D7D7D;
+    animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sheet { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .sheet[hidden] { display: none; }
+  .sheet form { width: min(340px, calc(100vw - 48px)); background: rgba(246,246,246,.94); border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; text-align: center; color: #000; }
+  .sheet h4 { margin: 22px 18px 6px; font-size: 17px; font-weight: 600; }
+  .sheet p { margin: 0 18px 14px; font-size: 13px; line-height: 1.4; color: #3C3C43; }
+  .sheet p.problem { color: #FF3B30; }
+  .sheet input { display: block; box-sizing: border-box; width: calc(100% - 36px); margin: 0 18px 10px;
+    padding: 10px 12px; border: 1px solid rgba(60,60,67,.2); border-radius: 10px; background: #fff;
+    font: inherit; font-size: 16px; }
+  .sheet input:focus { outline: 3px solid rgba(0,122,255,.35); border-color: #007AFF; }
+  .sheet input[hidden] { display: none; }
+  .sheet .actions { display: flex; margin-top: 8px; border-top: 1px solid rgba(60,60,67,.2); }
+  .sheet .actions button { flex: 1; height: 48px; border: 0; background: transparent; font: inherit; font-size: 17px;
+    color: #007AFF; cursor: pointer; }
+  .sheet .actions button + button { border-left: 1px solid rgba(60,60,67,.2); font-weight: 600; }
+  .sheet .actions button.danger { color: #FF3B30; }
+  .sheet .actions button:disabled { opacity: .4; }
+  @media (max-width: 720px) {
+    .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
+    .chip.custom { padding-right: 40px; }
+    .chip-x { right: 8px; }
+  }
+"""
+
+TOPICS_HTML = """<div class="sheet" hidden role="dialog" aria-modal="true">
+  <form autocomplete="off">
+    <h4></h4>
+    <p></p>
+    <input name="topic" type="text" maxlength="40" placeholder="Например, космический туризм">
+    <input name="code" type="password" maxlength="100" placeholder="Код владельца">
+    <div class="actions"><button type="button" class="cancel">Отмена</button><button type="submit" class="ok"></button></div>
+  </form>
+</div>"""
+
+# Заявка уходит в Supabase, сервер настраивает категорию, страница ждёт ответа в topics.json.
+TOPICS_JS = """
+  const nav = document.querySelector('.chips');
+  const addBtn = nav.querySelector('.chip-add');
+  const sheet = document.querySelector('.sheet');
+  const sheetForm = sheet.querySelector('form');
+  const [nameInput, codeInput] = sheet.querySelectorAll('input');
+  const sheetTitle = sheet.querySelector('h4');
+  const sheetText = sheet.querySelector('p');
+  const okBtn = sheet.querySelector('.ok');
+  const readList = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } };
+  let pending = readList('snTopicsPending');
+  let removed = readList('snTopicsDeleted');
+  let asking = null;
+  const ERRORS = { bad_code: 'неверный код', failed: 'не получилось, попробуйте позже',
+                   limit: 'достигнут лимит своих тем', exists: 'такая тема уже есть' };
+  const cleanName = v => v.replace(/[<>"'`{}\\[\\]\\\\«»]/g, ' ').split(' ').filter(Boolean).join(' ').slice(0, 40).trim();
+  const realChip = name => [...chips].find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+
+  function saveTopics() {
+    localStorage.setItem('snTopicsPending', JSON.stringify(pending));
+    localStorage.setItem('snTopicsDeleted', JSON.stringify(removed));
+  }
+
+  function paintTopics() {
+    nav.querySelectorAll('.chip-pending').forEach(el => el.remove());
+    chips.forEach(c => {
+      c.hidden = removed.some(r => r.name === c.dataset.cat);
+      if (c.hidden && c.classList.contains('active')) { c.classList.remove('active'); applyFilter(null); }
+    });
+    pending.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'chip-pending' + (item.error ? ' error' : '');
+      const slow = !item.error && Date.now() - item.at > 20 * 60000;
+      el.append(item.error ? item.name + ': ' + ERRORS[item.error] : item.name + (slow ? ' · ждёт сервер' : ''));
+      const tail = document.createElement(item.error || slow ? 'button' : 'span');
+      if (item.error || slow) {
+        tail.type = 'button';
+        tail.textContent = '×';
+        tail.addEventListener('click', () => { pending = pending.filter(p => p !== item); saveTopics(); paintTopics(); });
+      } else {
+        tail.className = 'spinner';
+      }
+      el.append(tail);
+      nav.insertBefore(el, addBtn);
+    });
+  }
+
+  function openSheet(mode, name) {
+    asking = { mode: mode, name: name };
+    const add = mode === 'add';
+    sheetTitle.textContent = add ? 'Новая тема' : 'Удалить тему «' + name + '»?';
+    sheetText.textContent = add ? 'Напишите, о чём хотите читать. ИИ составит правило отбора и подберёт источники.'
+                                : 'Тема и её новости исчезнут с сайта.';
+    sheetText.className = '';
+    nameInput.hidden = !add;
+    nameInput.value = '';
+    codeInput.hidden = !!localStorage.getItem('snTopicsCode');
+    codeInput.value = '';
+    okBtn.textContent = add ? 'Создать' : 'Удалить';
+    okBtn.classList.toggle('danger', !add);
+    okBtn.disabled = false;
+    sheet.hidden = false;
+    if (add) nameInput.focus(); else if (!codeInput.hidden) codeInput.focus(); else okBtn.focus();
+  }
+
+  const closeSheet = () => { sheet.hidden = true; };
+  const problem = text => { sheetText.textContent = text; sheetText.className = 'problem'; okBtn.disabled = false; };
+
+  sheetForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const add = asking.mode === 'add';
+    const name = add ? cleanName(nameInput.value) : asking.name;
+    const code = localStorage.getItem('snTopicsCode') || codeInput.value.trim();
+    if (name.length < 2) return problem('Напишите название темы.');
+    if (add && realChip(name) && !removed.some(r => r.name === name)) return problem('Такая тема уже есть.');
+    if (!code) return problem('Введите код владельца.');
+    okBtn.disabled = true;
+    const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try {
+      const res = await fetch(SB_URL + '/rest/v1/topic_requests', {
+        method: 'POST',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ rid: rid, action: add ? 'add' : 'delete', name: name, code: code })
+      });
+      if (!res.ok) return problem(res.status === 404 ? 'Таблица заявок в Supabase ещё не создана.' : 'Не отправилось (' + res.status + ').');
+    } catch (err) {
+      return problem('Нет связи с сервером.');
+    }
+    localStorage.setItem('snTopicsCode', code);
+    if (add) {
+      pending = pending.filter(p => p.name !== name);
+      removed = removed.filter(r => r.name !== name);
+      pending.push({ rid: rid, name: name, at: Date.now() });
+    } else {
+      removed.push({ rid: rid, name: name });
+    }
+    saveTopics();
+    paintTopics();
+    closeSheet();
+  });
+
+  async function pollTopics() {
+    if (!pending.length && !removed.length) return;
+    let results;
+    try {
+      const r = await fetch('topics.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return paintTopics();
+      results = (await r.json()).results || {};
+    } catch (e) { return; }
+    let reload = false;
+    removed = removed.filter(item => {
+      if (!realChip(item.name)) return false;
+      if (results[item.rid] !== 'bad_code') return true;
+      localStorage.removeItem('snTopicsCode');
+      pending.push({ rid: item.rid, name: item.name, at: Date.now(), error: 'bad_code' });
+      return false;
+    });
+    pending = pending.filter(item => {
+      if (item.error) return true;
+      const state = results[item.rid];
+      if (state && ERRORS[state]) {
+        if (state === 'bad_code') localStorage.removeItem('snTopicsCode');
+        item.error = state;
+        return true;
+      }
+      if (realChip(item.name)) return false;
+      if (state === 'ready' && Date.now() - (item.reloadedAt || 0) > 120000) { item.reloadedAt = Date.now(); reload = true; }
+      return true;
+    });
+    saveTopics();
+    paintTopics();
+    if (reload) location.replace(location.pathname + '?v=' + Date.now());
+  }
+
+  addBtn.addEventListener('click', () => openSheet('add', ''));
+  nav.querySelectorAll('.chip-x').forEach(x => x.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    openSheet('delete', x.closest('.chip').dataset.cat);
+  }));
+  sheet.querySelector('.cancel').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  paintTopics();
+  pollTopics();
+  setInterval(pollTopics, 30000);
+"""
+
+
 def render(days, month_title, month, fun, w, updated):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
-    chips = "".join(
-        f'<button class="chip{" active" if i == 0 else ""}" data-cat="{esc(c)}">{esc(c)}'
-        f'{" <i>⚡</i>" if c == "Хайп" else ""}{" <i>🏁</i>" if c == "AI модели" else ""}'
-        f'<span class="badge" hidden></span></button>'
-        + ('<span class="chip-break"></span>' if i == CHIPS_PER_ROW - 1 else "")
-        for i, c in enumerate(c for c in CATEGORIES if not CATEGORIES[c].get("tab")))
+    def chip(i, c):
+        own = CATEGORIES[c].get("custom")
+        return (f'<button class="chip{" active" if i == 0 else ""}{" custom" if own else ""}" data-cat="{esc(c)}">{esc(c)}'
+                f'{" <i>⚡</i>" if c == "Хайп" else ""}{" <i>🏁</i>" if c == "AI модели" else ""}'
+                f'<span class="badge" hidden></span>'
+                + ('<span class="chip-x" role="button" aria-label="Удалить тему">×</span>' if own else "")
+                + '</button>'
+                + ('<span class="chip-break"></span>' if i == CHIPS_PER_ROW - 1 else ""))
+
+    chips = "".join(chip(i, c) for i, c in enumerate(c for c in CATEGORIES if not CATEGORIES[c].get("tab")))
+    chips += '<button class="chip-add" type="button" aria-label="Добавить свою тему" title="Добавить свою тему">+</button>'
     font_src = asset_uri("coolvetica-rg.ttf", "font/ttf")
     logo_src = asset_uri("logo-icon.png", "image/png")
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
@@ -1952,7 +2046,7 @@ def render(days, month_title, month, fun, w, updated):
     fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
                f'<span class="badge" hidden></span></button>')
     widgets_html = f"""<div class="widgets">
-      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>{w.get('clean_html', '')}
+      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>
       <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
@@ -2025,8 +2119,6 @@ def render(days, month_title, month, fun, w, updated):
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
-  .widget.clean {{ align-items: center; }}
-  .widget.clean span {{ font-size: 16px; font-weight: 500; white-space: nowrap; }}
   .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
                 color: #8A8A8A; text-align: center; }}
   .chip {{ position: relative; }}
@@ -2145,7 +2237,6 @@ def render(days, month_title, month, fun, w, updated):
     .widget strong {{ font-size: 12px; }}
     .widget sup {{ font-size: 5px; }}
     .widget small {{ font-size: 3px; }}
-    .widget.clean span {{ font-size: 7px; }}
     .widget .dot {{ width: 5px; height: 5px; }}
     .brand {{ order: -2; margin: 40px 0 0; gap: 8px; }}
     .logo {{ font-size: 26px; gap: 8px; }}
@@ -2177,7 +2268,7 @@ def render(days, month_title, month, fun, w, updated):
     .nav {{ display: none; }}
     .disclaimer {{ font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }}
   }}
-</style>
+{TOPICS_CSS}</style>
 </head>
 <body>
 <div class="wrap">
@@ -2366,10 +2457,14 @@ def render(days, month_title, month, fun, w, updated):
     localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-1000)));
   }}
 
+  // Счётчики показывают только сегодняшнее (по Новосибирску): после долгого перерыва сотни не копятся.
+  const nskToday = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+
   function updateBadges() {{
     const unseen = {{}};
+    const today = nskToday();
     document.querySelectorAll('section.today .card').forEach(card => {{
-      if (seen.has(card.dataset.url)) return;
+      if (card.dataset.day !== today || seen.has(card.dataset.url)) return;
       (unseen[card.dataset.category] ||= new Set()).add(card.dataset.url);
     }});
     chips.forEach(chip => {{
@@ -2380,7 +2475,7 @@ def render(days, month_title, month, fun, w, updated):
     }});
     const funUnseen = new Set();
     document.querySelectorAll('section.fun .card:not(.pending)').forEach(card => {{
-      if (!seen.has(card.dataset.url)) funUnseen.add(card.dataset.url);
+      if (card.dataset.day === today && !seen.has(card.dataset.url)) funUnseen.add(card.dataset.url);
     }});
     const funBadge = funBtn.querySelector('.badge');
     funBadge.hidden = funUnseen.size === 0;
@@ -2449,6 +2544,7 @@ def render(days, month_title, month, fun, w, updated):
   }}
   releaseFun();
   setInterval(releaseFun, 20000);
+  setInterval(updateBadges, 60000);  // в полночь счётчики обнуляются и без перезагрузки
   updateBadges();
 
   // Окно «Кратко»: отдельный слой поверх страницы, чтобы не обрезаться карточкой и накрывать соседние блоки.
@@ -2491,32 +2587,6 @@ def render(days, month_title, month, fun, w, updated):
   }});
   document.addEventListener('scroll', hideDigest, true);
   window.addEventListener('resize', hideDigest);
-  // Мемы обновляются отдельно (memes.html каждые 5 минут на сервере), страница проверяет их раз в минуту.
-  async function refreshMemes() {{
-    try {{
-      const r = await fetch('memes.html?t=' + Date.now(), {{ cache: 'no-store' }});
-      if (!r.ok) return;
-      const tmp = document.createElement('div');
-      tmp.innerHTML = await r.text();
-      const next = [...tmp.querySelectorAll('.card')];
-      const row = document.querySelector('section.today .row');
-      if (!row || !next.length) return;
-      const current = [...row.querySelectorAll('.card[data-category="Мемы"]')].map(c => c.dataset.url).join();
-      if (current === next.map(c => c.dataset.url).join()) return;
-      row.querySelectorAll('.card[data-category="Мемы"]').forEach(c => c.remove());
-      next.forEach(c => {{
-        c.classList.add('fresh');
-        if (seen.has(c.dataset.url)) c.classList.add('read');
-      }});
-      row.prepend(...next);
-      paintVotes();
-      updateBadges();
-      const cur = document.querySelector('.chip.active')?.dataset.cat;
-      if (cur) applyFilter(cur);
-    }} catch (e) {{}}
-  }}
-  refreshMemes();
-  setInterval(refreshMemes, 60000);
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 <footer class="disclaimer">
@@ -2524,6 +2594,8 @@ def render(days, month_title, month, fun, w, updated):
   правообладателям. Новости ведут на первоисточники. По запросу правообладателя материал будет удалён.
   <a href="status.html" style="color:inherit">Для разработчика</a>
 </footer>
+{TOPICS_HTML}
+<script>{TOPICS_JS}</script>
 </body>
 </html>"""
 
@@ -2667,29 +2739,6 @@ def merge_today(articles, previous, today=None):
     return merged
 
 
-MEMES_FILE = ROOT / "memes.json"      # накопленные мемы (последние MEMES_KEEP)
-MEMES_HTML = ROOT / "memes.html"      # готовые карточки для страницы, страница подтягивает их раз в минуту
-MEMES_KEEP = 60
-MEMES_SHOW = 36
-
-
-def memes_update():
-    """Режим --memes: запускается каждые 5 минут. Добавляет свежие мемы к накопленным и пишет memes.html."""
-    now = datetime.datetime.now(TZ)
-    stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
-    known = {a["url"] for a in stored}
-    scores = load_scores()
-    disliked, _, _ = load_feedback()
-    new = [a for a in fetch_memes(scores, disliked) if a["url"] not in known]
-    save_scores(scores)
-    for a in new:
-        stamp_site_time(a, now)
-    items = sorted(new + stored, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)
-    items = [a for a in items if datetime.datetime.fromisoformat(a["ts"]) > now - datetime.timedelta(days=MEME_MAX_AGE_DAYS + 1)]
-    items = [a for a in items if a.get("score") and a["url"] not in disliked][:MEMES_KEEP]
-    MEMES_FILE.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
-    MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(items[:MEMES_SHOW])), encoding="utf-8")
-    print(f"Мемы: новых {len(new)}, всего {len(items)}")
 
 
 AUDIT_HOURS = 4                 # как часто проверять, не упускаем ли важное (новости, Fun-facts)
@@ -2776,10 +2825,127 @@ def add_gap_sources(raw, gaps, now):
     return raw
 
 
+# ---------- свои категории: заявки с сайта, настройка через ИИ ----------
+
+def topic_requests(after):
+    """Заявки с сайта новее after. Читать таблицу может только секретный ключ."""
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not key or not os.environ.get("TOPICS_CODE", "").strip():
+        return []
+    try:
+        rows = requests.get(f"{SUPABASE_URL}/rest/v1/topic_requests",
+                            params={"select": "id,rid,action,name,code", "id": f"gt.{after}",
+                                    "order": "id.asc", "limit": "50"},
+                            headers={"apikey": key, "Authorization": f"Bearer {key}"}, timeout=15).json()
+    except (requests.RequestException, ValueError) as e:
+        print(f"  ! заявки на категории: {e}", file=sys.stderr)
+        return []
+    if not isinstance(rows, list):
+        print(f"  ! заявки на категории: {str(rows)[:200]}", file=sys.stderr)
+        return []
+    return rows
+
+
+def clean_topic_name(name):
+    return " ".join(re.sub(r'[<>"\'`{}\[\]\\«»]', " ", str(name)).split())[:40].strip()
+
+
+def news_query(query, lang):
+    loc = "hl=ru&gl=RU&ceid=RU:ru" if lang == "ru" else "hl=en-US&gl=US&ceid=US:en"
+    return "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "+when:7d&" + loc
+
+
+def build_topic(name):
+    """ИИ составляет правило отбора и подбирает источники. Из ленты берём только то, что реально отвечает."""
+    prompt = f"""Ты настраиваешь новостной сайт для взыскательного читателя. Читатель добавляет свою тему: «{name}».
+Верни JSON-объект:
+{{"brief": "правило отбора на русском, 2–4 предложения: что в этой теме значимо и что не брать",
+  "queries_ru": ["1–2 поисковых запроса для Google News на русском"],
+  "queries_en": ["1–2 поисковых запроса для Google News на английском; пустой список, если тема чисто местная"],
+  "keywords": ["5–10 слов или основ слов на русском и английском, по которым узнаётся эта тема"],
+  "sources": [{{"name": "название", "url": "адрес RSS-ленты или телеграм-канала вида https://t.me/имя"}}]}}
+В sources — до 6 самых авторитетных источников именно по этой теме. Указывай только адреса, в которых уверен."""
+    data = gemini_json(prompt)
+    if isinstance(data, list):
+        data = data[0]
+    brief = str(data["brief"]).strip()
+    words = [str(w).strip() for w in data.get("keywords") or [] if len(str(w).strip()) >= 3][:12]
+    kw = "|".join(re.escape(w) for w in words) or re.escape(name)
+    feeds = [("Google News", news_query(str(q), lang), None)
+             for lang in ("ru", "en") for q in (data.get(f"queries_{lang}") or [])[:2]]
+    feeds = feeds or [("Google News", news_query(name, "ru"), None)]
+    month_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=30)
+    for src in (data.get("sources") or [])[:8]:
+        title, url = str(src.get("name", "")).strip()[:40], str(src.get("url", "")).strip()
+        if url.startswith("https://t.me/"):
+            url = "tg:" + url.rstrip("/").split("/")[-1]
+        if not title or not re.fullmatch(r"tg:\w{4,32}|https://\S+", url):
+            continue
+        if url.startswith("tg:"):
+            if any((parse_ts(it["ts"]) or month_ago) > month_ago for it in fetch_telegram(title, url[3:])):
+                feeds.append((title, url, None))
+        elif fetch_rss(title, url, kw, 24 * 30, 3):
+            feeds.append((title, url, kw))
+    return brief + " Значимость оценивай в масштабе этой темы. Рекламу не брать.", feeds
+
+
+def apply_topic_requests():
+    """Обрабатывает новые заявки. Возвращает (были ли заявки, названия добавленных категорий)."""
+    data = read_topics()
+    rows = topic_requests(data["last_id"])
+    code = os.environ.get("TOPICS_CODE", "").strip()
+    added = []
+    for r in rows:
+        data["last_id"] = max(data["last_id"], int(r["id"]))
+        name = clean_topic_name(r.get("name", ""))
+        custom = {t["name"].lower(): t["name"] for t in data["topics"]}
+        if not hmac.compare_digest(str(r.get("code", "")).strip().encode(), code.encode()):
+            status = "bad_code"
+        elif r.get("action") == "delete":
+            real = custom.get(name.lower())
+            if real:
+                data["topics"] = [t for t in data["topics"] if t["name"] != real]
+                CATEGORIES.pop(real, None)
+                if real in added:
+                    added.remove(real)
+            status = "deleted"
+        elif len(name) < 2:
+            status = "failed"
+        elif name.lower() in {c.lower() for c in [*CATEGORIES, MEME, FUN]}:
+            status = "exists"
+        elif len(data["topics"]) >= MAX_TOPICS:
+            status = "limit"
+        else:
+            try:
+                brief, feeds = build_topic(name)
+            except Exception as e:  # любой сбой фиксируем в ответе, иначе заявка повторялась бы каждую минуту
+                print(f"  ! категория «{name}»: {e}", file=sys.stderr)
+                status = "failed"
+            else:
+                topic = {"name": name, "brief": brief, "feeds": feeds}
+                data["topics"].append(topic)
+                CATEGORIES[name] = topic_category(topic)
+                added.append(name)
+                status = "ready"
+                print(f"Новая категория «{name}»: источников {len(feeds)}")
+        data["results"][str(r.get("rid", ""))[:40]] = status
+    if rows:
+        data["results"] = dict(list(data["results"].items())[-30:])
+        TOPICS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return bool(rows), added
+
+
 def main():
-    if "--memes" in sys.argv:
-        memes_update()
+    if "--memes" in sys.argv:  # категории «Мемы» больше нет
+        print("Мемы отключены")
         return
+    topics_mode = "--topics" in sys.argv  # заявки с сайта: собираем новости только для новых категорий
+    new_topics = []
+    if topics_mode:
+        pending, new_topics = apply_topic_requests()
+        if not pending:
+            print("Новых заявок на категории нет")
+            return
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
     today = now.date()
@@ -2799,8 +2965,8 @@ def main():
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
-    raw = collect()
-    if not demo and not fun_only and os.environ.get("GEMINI_API_KEY") and optional_allowed():
+    raw = collect(new_topics if topics_mode else None)
+    if not demo and not fun_only and not topics_mode and os.environ.get("GEMINI_API_KEY") and optional_allowed():
         gaps = audit_gaps(raw, published, now)
         raw = add_gap_sources(raw, gaps, now)
     candidates = fresh_candidates(raw, seen, published_urls, quota)
@@ -2844,30 +3010,8 @@ def main():
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
 
-    scores = load_scores()
-    memes = [] if fun_only else fetch_memes(scores, disliked)
-    save_scores(scores)
-    stored = json.loads(MEMES_FILE.read_text(encoding="utf-8")) if MEMES_FILE.exists() else []
-    known_ts = {a["url"]: a for a in stored}
-    for a in memes:
-        if a["url"] in known_ts:  # мем уже был в накопителе: его время появления не меняем
-            a["ts"], a["time"], a["site_ts"] = known_ts[a["url"]]["ts"], known_ts[a["url"]]["time"], known_ts[a["url"]].get("site_ts", "")
-    for a in memes:
-        if a["url"] not in known_ts:
-            stamp_site_time(a, now)
-    fetched = {a["url"] for a in memes}
-    memes += [a for a in stored if a.get("score") and a["url"] not in fetched and a["url"] not in disliked]
-    memes = sorted(memes, key=lambda a: datetime.datetime.fromisoformat(a["ts"]), reverse=True)[:MEMES_SHOW]
-    for a in memes:
-        a["site_ts"] = a.get("site_ts") or a["ts"]  # старые мемы не поднимаем наверх заново
-    # накопитель сохраняем и здесь: иначе следующая сборка сочтёт эти мемы новыми и сменит им время
-    kept = {a["url"] for a in memes}
-    MEMES_FILE.write_text(json.dumps((memes + [a for a in stored if a["url"] not in kept and a["url"] not in disliked])[:MEMES_KEEP],
-                                     ensure_ascii=False, indent=1), encoding="utf-8")
-    # страница каждую минуту сверяет мемы с memes.html: он должен совпадать с тем, что вошло в сводку
-    MEMES_HTML.write_text("".join(meme_card(a, i) for i, a in enumerate(memes)), encoding="utf-8")
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
-    articles = merge_today(articles + memes, previous, today)
+    articles = merge_today(articles, previous, today)
     print(f"На сайте за сегодня: {len(articles)}")
     RUN["on_site"] = len(articles)
     if not fallback:
@@ -2875,7 +3019,7 @@ def main():
         history = save_history(history, today, articles)
 
     # Разовое наполнение ленты месяца (только декабрь 2026): только с Gemini и только пока не собрана версия 2.
-    if not fallback and not fun_only and backfill_needed(today):
+    if not fallback and not fun_only and not topics_mode and backfill_needed(today):
         try:
             run_backfill(today)
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
@@ -2901,7 +3045,8 @@ def main():
             and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
     if not pool:  # пустая история (локальный просмотр): показываем то, что есть
         pool = month_pool({today.isoformat(): plain(articles)}, today)
-    month = curate_month(pool, today, now, use_gemini=not fallback)
+    month = curate_month(pool, today, now, use_gemini=not fallback and not topics_mode)
+    month = [a for a in month if a["category"] in CATEGORIES]  # без удалённых тем
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
 
     page = render(days, month_title, month, fun_feed(history, today, articles, now), widgets(),
@@ -2917,7 +3062,7 @@ STATUS_HTML = ROOT / "status.html"
 STATUS_KEEP = 100
 WARNINGS = []   # строки «! ...» из этого запуска
 RUN = {}        # что сделал этот запуск
-SECRET_ENVS = ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "IQAIR_API_KEY", "SUPABASE_SERVICE_KEY", "OWNER_CLIENT_IDS")
+SECRET_ENVS = ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "IQAIR_API_KEY", "SUPABASE_SERVICE_KEY", "OWNER_CLIENT_IDS", "TOPICS_CODE")
 
 
 def redact(text):
@@ -3008,12 +3153,13 @@ table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border-bottom:
 </style></head><body>
 <p><a href="./">← на сайт</a></p><h1>Состояние системы</h1>
 <div id="alert"></div>
-<p>Последний запуск: <b>{when(last)}</b> НСК ({e(last['mode'])}). Обновления идут каждые 30 минут, новости в 08:00, 13:00 и 19:00.</p>
+<p>Последний запуск: <b>{when(last)}</b> НСК ({e(last['mode'])}). Обновления идут каждые 30 минут, новости в 08:00, 13:00, 15:00, 19:00 и 22:00.</p>
 <h2>Лимиты нейросетей сегодня</h2>
 {bar("Gemini, запросов (наш потолок)", last["gemini"], FREE_CALLS_PER_DAY)}
 {bar("OpenRouter, запросов (наш потолок)", last["openrouter"], OR_DAILY_CAP)}
 <p>Исчерпана дневная квота у моделей: <b>{e(", ".join(exhausted) or "нет")}</b>. Google обновляет квоты около 15:00 НСК, наши счётчики — в полночь.</p>
 <p>Расход по платному прайсу (оценка): сегодня ${last["usd_day"]:.2f}, за месяц ${last["usd_month"]:.2f}.</p>
+<p>Ответившие модели Gemini сегодня: <b>{e(", ".join(f"{m} ×{n}" for m, n in Counter(m for r in day_runs for m in r.get("models", [])).items()) or "нет")}</b>.</p>
 <h2>Последний сбор новостей</h2>{detail}
 <h2>Ошибки за сегодня</h2><table><tr><th>Раз</th><th>Сообщение</th></tr>{error_rows}</table>
 <h2>Запуски</h2><table><tr><th>Время</th><th>Тип</th><th>Отобрано</th><th>Gemini</th><th>OpenRouter</th><th>Ошибок</th><th>Итог</th></tr>{history}</table>
@@ -3026,8 +3172,10 @@ if (age > 75) {{ const a = document.getElementById('alert'); a.style.display = '
 
 
 def run():
+    if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
+        sys.exit(0 if topic_requests(read_topics()["last_id"]) else 1)
     sys.stderr = Collector(sys.stderr)
-    mode = "мемы" if "--memes" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
+    mode = "темы" if "--topics" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
     started, error = datetime.datetime.now(TZ), ""
     try:
         main()
