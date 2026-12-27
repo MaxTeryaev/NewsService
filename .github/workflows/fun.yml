@@ -35,24 +35,38 @@ jobs:
           IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
+          TOPICS_CODE: ${{ secrets.TOPICS_CODE }}
         run: |
           git config user.name "News Bot"
           git config user.email "bot@github.com"
-          for i in $(seq 1 10); do
+          publish() {
+            git add -A
+            git diff --cached --quiet || { git commit -m "$1" && git pull --rebase -X theirs && git push; } || echo "push skipped"
+          }
+          stop=$(( $(date +%s) + 5 * 3600 ))
+          while [ "$(date +%s)" -lt "$stop" ]; do
             git fetch origin main && git reset --hard origin/main
-            # Новости и мемы: 3 раза в день (08:00, 13:00, 19:00 по Новосибирску), в остальное время фан-факты.
+            next=$(( $(date +%s) + 1800 ))
+            # Новости: 5 раз в день (08:00, 13:00, 15:00, 19:00, 22:00 по Новосибирску), в остальное время фан-факты.
             hour=$(TZ=Asia/Novosibirsk date +%-H)
             slot=""
-            if [ "$hour" -ge 19 ]; then slot=19; elif [ "$hour" -ge 13 ]; then slot=13; elif [ "$hour" -ge 8 ]; then slot=8; fi
+            if [ "$hour" -ge 22 ]; then slot=22; elif [ "$hour" -ge 19 ]; then slot=19; elif [ "$hour" -ge 15 ]; then slot=15; elif [ "$hour" -ge 13 ]; then slot=13; elif [ "$hour" -ge 8 ]; then slot=8; fi
             last=$(git log -E --grep='^Update (news|dashboard)' -1 --format=%ct)
             mode="--fun"; msg="Update fun facts"
             if [ -n "$slot" ] && [ "${last:-0}" -lt "$(TZ=Asia/Novosibirsk date -d "today $slot:00" +%s)" ]; then
               mode=""; msg="Update news"
             fi
             python news_portal.py $mode || echo "run failed"
-            git add -A
-            git diff --cached --quiet || { git commit -m "$msg" && git pull --rebase -X theirs && git push; } || echo "push skipped"
-            sleep 1800
+            publish "$msg"
+            # Пока ждём следующий круг, раз в минуту проверяем заявки на новые категории.
+            while [ "$(date +%s)" -lt "$next" ]; do
+              sleep 60
+              if python news_portal.py --topics-check; then
+                git fetch origin main && git reset --hard origin/main
+                python news_portal.py --topics || echo "topics run failed"
+                publish "Update topics"
+              fi
+            done
           done
       - name: Start next loop
         if: ${{ !cancelled() }}
