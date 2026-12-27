@@ -460,7 +460,8 @@ def read_topics():
         data = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         data = {}
-    return {"last_id": int(data.get("last_id", 0)), "topics": data.get("topics", []), "results": data.get("results", {})}
+    return {"last_id": int(data.get("last_id", 0)), "topics": data.get("topics", []),
+            "facts": data.get("facts", []), "results": data.get("results", {})}
 
 
 def topic_category(topic):
@@ -1813,7 +1814,9 @@ def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (
 # ---------- свои категории: кнопка «+», окно и ожидание на странице ----------
 
 TOPICS_CSS = """
-  .chip[hidden] { display: none; }
+  .chip[hidden], section.lane[hidden] { display: none; }
+  .fact-chips { display: none; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }
+  body.fun-mode .fact-chips { display: flex; }
   .chip.custom { padding-right: 48px; }
   .chip-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
     border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px;
@@ -1854,6 +1857,8 @@ TOPICS_CSS = """
     .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
     .chip.custom { padding-right: 40px; }
     .chip-x { right: 8px; }
+    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
+      padding: 12px 16px; }
   }
 """
 
@@ -1869,8 +1874,6 @@ TOPICS_HTML = """<div class="sheet" hidden role="dialog" aria-modal="true">
 
 # Заявка уходит в Supabase, сервер настраивает категорию, страница ждёт ответа в topics.json.
 TOPICS_JS = """
-  const nav = document.querySelector('.chips');
-  const addBtn = nav.querySelector('.chip-add');
   const sheet = document.querySelector('.sheet');
   const sheetForm = sheet.querySelector('form');
   const [nameInput, codeInput] = sheet.querySelectorAll('input');
@@ -1883,8 +1886,13 @@ TOPICS_JS = """
   let asking = null;
   const ERRORS = { bad_code: 'неверный код', failed: 'не получилось, попробуйте позже',
                    limit: 'достигнут лимит своих тем', exists: 'такая тема уже есть' };
+  // kind: 'news' — категория новостей, 'fact' — тема фактов внутри Fun-facts
+  const kindOf = item => item.kind || 'news';
+  const navOf = kind => document.querySelector(kind === 'fact' ? '.fact-chips' : '.chips');
   const cleanName = v => v.replace(/[<>"'`{}\\[\\]\\\\«»]/g, ' ').split(' ').filter(Boolean).join(' ').slice(0, 40).trim();
-  const realChip = name => [...chips].find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+  const realChip = (name, kind) => [...navOf(kind).querySelectorAll('.chip')]
+    .find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+  const same = (item, name, kind) => item.name === name && kindOf(item) === kind;
 
   function saveTopics() {
     localStorage.setItem('snTopicsPending', JSON.stringify(pending));
@@ -1892,10 +1900,13 @@ TOPICS_JS = """
   }
 
   function paintTopics() {
-    nav.querySelectorAll('.chip-pending').forEach(el => el.remove());
-    chips.forEach(c => {
-      c.hidden = removed.some(r => r.name === c.dataset.cat);
+    document.querySelectorAll('.chip-pending').forEach(el => el.remove());
+    ['news', 'fact'].forEach(kind => navOf(kind).querySelectorAll('.chip').forEach(c => {
+      c.hidden = removed.some(r => same(r, c.dataset.cat, kind));
       if (c.hidden && c.classList.contains('active')) { c.classList.remove('active'); applyFilter(null); }
+    }));
+    document.querySelectorAll('section.lane').forEach(lane => {
+      lane.hidden = removed.some(r => same(r, lane.dataset.topic, 'fact'));
     });
     pending.forEach(item => {
       const el = document.createElement('div');
@@ -1911,19 +1922,23 @@ TOPICS_JS = """
         tail.className = 'spinner';
       }
       el.append(tail);
-      nav.insertBefore(el, addBtn);
+      const nav = navOf(kindOf(item));
+      nav.insertBefore(el, nav.querySelector('.chip-add'));
     });
   }
 
-  function openSheet(mode, name) {
-    asking = { mode: mode, name: name };
+  function openSheet(mode, name, kind) {
+    asking = { mode: mode, name: name, kind: kind };
     const add = mode === 'add';
-    sheetTitle.textContent = add ? 'Новая тема' : 'Удалить тему «' + name + '»?';
-    sheetText.textContent = add ? 'Напишите, о чём хотите читать. ИИ составит правило отбора и подберёт источники.'
-                                : 'Тема и её новости исчезнут с сайта.';
+    const fact = kind === 'fact';
+    sheetTitle.textContent = add ? (fact ? 'Новая тема фактов' : 'Новая тема') : 'Удалить тему «' + name + '»?';
+    sheetText.textContent = !add ? (fact ? 'Тема и её лента фактов исчезнут с сайта.' : 'Тема и её новости исчезнут с сайта.')
+      : fact ? 'О чём присылать факты? ИИ будет находить их в Википедии и выпускать по одному в отдельную ленту.'
+             : 'Напишите, о чём хотите читать. ИИ составит правило отбора и подберёт источники.';
     sheetText.className = '';
     nameInput.hidden = !add;
     nameInput.value = '';
+    nameInput.placeholder = fact ? 'Например, осьминоги' : 'Например, космический туризм';
     codeInput.hidden = !!localStorage.getItem('snTopicsCode');
     codeInput.value = '';
     okBtn.textContent = add ? 'Создать' : 'Удалить';
@@ -1939,13 +1954,14 @@ TOPICS_JS = """
   sheetForm.addEventListener('submit', async e => {
     e.preventDefault();
     const add = asking.mode === 'add';
+    const kind = asking.kind;
     const name = add ? cleanName(nameInput.value) : asking.name;
     const code = localStorage.getItem('snTopicsCode') || codeInput.value.trim();
     if (name.length < 2) return problem('Напишите название темы.');
-    if (add && realChip(name) && !removed.some(r => r.name === name)) return problem('Такая тема уже есть.');
+    if (add && realChip(name, kind) && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть.');
     if (!code) return problem('Введите код владельца.');
     okBtn.disabled = true;
-    const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const rid = (kind === 'fact' ? 'f_' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     try {
       const res = await fetch(SB_URL + '/rest/v1/topic_requests', {
         method: 'POST',
@@ -1957,13 +1973,10 @@ TOPICS_JS = """
       return problem('Нет связи с сервером.');
     }
     localStorage.setItem('snTopicsCode', code);
-    if (add) {
-      pending = pending.filter(p => p.name !== name);
-      removed = removed.filter(r => r.name !== name);
-      pending.push({ rid: rid, name: name, at: Date.now() });
-    } else {
-      removed.push({ rid: rid, name: name });
-    }
+    pending = pending.filter(p => !same(p, name, kind));
+    removed = removed.filter(r => !same(r, name, kind));
+    if (add) pending.push({ rid: rid, name: name, kind: kind, at: Date.now() });
+    else removed.push({ rid: rid, name: name, kind: kind });
     saveTopics();
     paintTopics();
     closeSheet();
@@ -1979,10 +1992,10 @@ TOPICS_JS = """
     } catch (e) { return; }
     let reload = false;
     removed = removed.filter(item => {
-      if (!realChip(item.name)) return false;
+      if (!realChip(item.name, kindOf(item))) return false;
       if (results[item.rid] !== 'bad_code') return true;
       localStorage.removeItem('snTopicsCode');
-      pending.push({ rid: item.rid, name: item.name, at: Date.now(), error: 'bad_code' });
+      pending.push({ rid: item.rid, name: item.name, kind: kindOf(item), at: Date.now(), error: 'bad_code' });
       return false;
     });
     pending = pending.filter(item => {
@@ -1993,30 +2006,39 @@ TOPICS_JS = """
         item.error = state;
         return true;
       }
-      if (realChip(item.name)) return false;
+      if (realChip(item.name, kindOf(item))) return false;
       if (state === 'ready' && Date.now() - (item.reloadedAt || 0) > 120000) { item.reloadedAt = Date.now(); reload = true; }
       return true;
     });
     saveTopics();
     paintTopics();
-    if (reload) location.replace(location.pathname + '?v=' + Date.now());
+    if (reload) {
+      if (document.body.classList.contains('fun-mode')) sessionStorage.setItem('snFun', '1');  // вернуться в Fun-facts
+      location.replace(location.pathname + '?v=' + Date.now());
+    }
   }
 
-  addBtn.addEventListener('click', () => openSheet('add', ''));
-  nav.querySelectorAll('.chip-x').forEach(x => x.addEventListener('click', e => {
+  document.querySelectorAll('.chip-add').forEach(btn => btn.addEventListener('click',
+    () => openSheet('add', '', btn.classList.contains('fact-add') ? 'fact' : 'news')));
+  document.querySelectorAll('.chip-x').forEach(x => x.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
-    openSheet('delete', x.closest('.chip').dataset.cat);
+    openSheet('delete', x.closest('.chip').dataset.cat, x.closest('.fact-chips') ? 'fact' : 'news');
+  }));
+  document.querySelectorAll('.fact-chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    const lane = [...document.querySelectorAll('section.lane')].find(s => s.dataset.topic === chip.dataset.cat);
+    if (lane) lane.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
   sheet.querySelector('.cancel').addEventListener('click', closeSheet);
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  if (sessionStorage.getItem('snFun')) { sessionStorage.removeItem('snFun'); funBtn.click(); }
   paintTopics();
   pollTopics();
   setInterval(pollTopics, 30000);
 """
 
 
-def render(days, month_title, month, fun, w, updated):
+def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     def chip(i, c):
         own = CATEGORIES[c].get("custom")
@@ -2053,6 +2075,16 @@ def render(days, month_title, month, fun, w, updated):
     body = ("".join(section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days))
             + section(month_title, month, cls="month")
             + section(FUN, fun, cls="fun"))
+    for name, items in lanes:
+        block = section(name, items, cls="fun lane") or (
+            f'<section class="fun lane"><div class="section-head"><h2>{esc(name)}</h2></div>'
+            '<p class="empty">Факты готовятся и появятся при следующем обновлении.</p></section>')
+        body += block.replace('class="fun lane"', f'class="fun lane" data-topic="{esc(name)}"', 1)
+    fact_chips = "".join(
+        f'<button class="chip custom fact" type="button" data-cat="{esc(n)}">{esc(n)}<span class="badge" hidden></span>'
+        '<span class="chip-x" role="button" aria-label="Удалить тему">×</span></button>' for n, _ in lanes)
+    fact_chips += ('<button class="chip-add fact-add" type="button" aria-label="Добавить тему фактов" '
+                   'title="Добавить тему фактов">+</button>')
 
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -2281,6 +2313,7 @@ def render(days, month_title, month, fun, w, updated):
     <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
+  <nav class="fact-chips">{fact_chips}</nav>
   {body or '<p class="empty">Новостей пока нет.</p>'}
 </div>
 <script>
@@ -2336,7 +2369,7 @@ def render(days, month_title, month, fun, w, updated):
   }}, true);
   paintVotes();
   if (location.hash === '#myid') {{ alert('Ваш идентификатор для OWNER_CLIENT_IDS: ' + clientId); }}
-  const chips = document.querySelectorAll('.chip');
+  const chips = document.querySelectorAll('.chips .chip');
   const funBtn = document.querySelector('.fun-btn');
 
   // Масштаб: макет рассчитан на ширину ~2200 px, меньшие окна уменьшаем пропорционально.
@@ -2476,6 +2509,14 @@ def render(days, month_title, month, fun, w, updated):
     const funUnseen = new Set();
     document.querySelectorAll('section.fun .card:not(.pending)').forEach(card => {{
       if (card.dataset.day === today && !seen.has(card.dataset.url)) funUnseen.add(card.dataset.url);
+    }});
+    document.querySelectorAll('.fact-chips .chip').forEach(chip => {{
+      const lane = [...document.querySelectorAll('section.lane')].find(s => s.dataset.topic === chip.dataset.cat);
+      const n = lane ? [...lane.querySelectorAll('.card:not(.pending)')]
+        .filter(c => c.dataset.day === today && !seen.has(c.dataset.url)).length : 0;
+      const badge = chip.querySelector('.badge');
+      badge.hidden = n === 0;
+      badge.textContent = n;
     }});
     const funBadge = funBtn.querySelector('.badge');
     funBadge.hidden = funUnseen.size === 0;
@@ -2889,18 +2930,173 @@ def build_topic(name):
     return brief + " Значимость оценивай в масштабе этой темы. Рекламу не брать.", feeds
 
 
+# ---------- свои темы в Fun-facts: факты из Википедии ----------
+
+FACTS_FILE = ROOT / "facts.json"   # по каждой теме: статьи для поиска и очередь фактов
+MAX_FACT_TOPICS = 6
+FACT_EVERY_MIN = 120      # по одному факту в ленту темы раз в два часа
+FACT_BATCH = 10           # фактов за один запрос к ИИ (хватает примерно на сутки)
+FACT_REFILL_BELOW = 3     # очередь пополняем, когда в ней осталось меньше
+FACTS_KEEP = 60           # вышедших фактов хранится в ленте темы
+
+
+def change_fact_topics(data, action, name, added):
+    """Заявка на тему фактов: добавить или удалить. Возвращает ответ для страницы."""
+    names = {t["name"].lower(): t["name"] for t in data["facts"]}
+    if action == "delete":
+        real = names.get(name.lower())
+        data["facts"] = [t for t in data["facts"] if t["name"] != real]
+        if real in added:
+            added.remove(real)
+        return "deleted"
+    if len(name) < 2:
+        return "failed"
+    if name.lower() in names:
+        return "exists"
+    if len(data["facts"]) >= MAX_FACT_TOPICS:
+        return "limit"
+    data["facts"].append({"name": name})
+    added.append(name)
+    return "ready"
+
+
+def wiki_page(lang, title):
+    """Статья Википедии. Название от ИИ может быть неточным, поэтому берём первый результат поиска."""
+    params = {"action": "query", "format": "json", "formatversion": 2, "generator": "search", "gsrsearch": title,
+              "gsrlimit": 1, "prop": "extracts|info", "explaintext": 1, "inprop": "url"}
+    try:
+        data = requests.get(f"https://{lang}.wikipedia.org/w/api.php", params=params, headers=HEADERS, timeout=15).json()
+        page = data["query"]["pages"][0]
+    except (requests.RequestException, ValueError, KeyError, IndexError) as e:
+        print(f"  ! Википедия «{title}»: {e}", file=sys.stderr)
+        return None
+    if len(page.get("extract", "")) < 600:
+        return None
+    return {"title": page["title"], "text": page["extract"], "url": page["fullurl"], "lang": lang}
+
+
+def find_pages(name, exclude=()):
+    """ИИ называет статьи Википедии, в которых стоит искать факты по теме."""
+    known = "; ".join(title for _, title in exclude)
+    prompt = f"""Читатель хочет регулярно получать удивительные факты по теме «{name}».
+Назови 20–30 статей Википедии, на русском и английском, в которых есть такие факты. Только существующие статьи.
+{f"Эти уже использованы, не повторяй их: {known}" if known else ""}
+Верни JSON-массив: [{{"lang": "ru" или "en", "title": "точное название статьи"}}]"""
+    used, pages = {title.lower() for _, title in exclude}, []
+    for row in as_list(gemini_json(prompt, prefer="openrouter")):
+        lang, title = str(row.get("lang", "")).strip(), str(row.get("title", "")).strip()
+        if lang in ("ru", "en") and title and title.lower() not in used:
+            used.add(title.lower())
+            pages.append([lang, title])
+    return pages[:30]
+
+
+def make_facts(name, state):
+    """Берёт следующие статьи темы и выбирает из их текста интересные факты. state меняется на месте."""
+    pages = state.setdefault("pages", [])
+    if state.get("next", 0) >= len(pages):
+        pages.extend(find_pages(name, exclude=pages))
+        if state.get("next", 0) >= len(pages):  # новых статей нет: идём по кругу, по следующим частям текста
+            state["next"], state["round"] = 0, state.get("round", 0) + 1
+    articles = []
+    while len(articles) < 3 and state.get("next", 0) < len(pages):
+        lang, title = pages[state.get("next", 0)]
+        state["next"] = state.get("next", 0) + 1
+        page = wiki_page(lang, title)
+        if page:
+            start = state.get("round", 0) * 6000
+            page["text"] = page["text"][start:start + 6000] or page["text"][:6000]
+            articles.append(page)
+    if not articles:
+        return []
+    published = "; ".join(a["title"] for a in state["items"][:60])
+    texts = [{"page": i + 1, "title": a["title"], "text": a["text"]} for i, a in enumerate(articles)]
+    prompt = f"""Ты редактор рубрики «Fun-facts» для взыскательного читателя. Тема читателя: «{name}».
+В статьях Википедии ниже найди до {FACT_BATCH} самых удивительных фактов по этой теме.
+Бери только то, что прямо сказано в тексте, ничего не додумывай. Каждый факт понятен без статьи. Без определений,
+банальностей, политики и войны. Если факта по теме в тексте нет, не выдумывай: верни меньше или ни одного.
+{f"Уже опубликованы, не повторяй: {published}" if published else ""}{FEEDBACK["text"]}
+Верни JSON-массив объектов на русском языке:
+{{"page": номер статьи, "title": "факт одним предложением, до 110 символов", "summary": ["подробность 1", "подробность 2"],
+  "digest": "3–5 предложений с подробностями из статьи"}}
+Статьи: {json.dumps(texts, ensure_ascii=False)}"""
+    facts = []
+    for row in as_list(gemini_json(prompt, prefer="openrouter")):
+        try:
+            number, title = int(row["page"]), str(row["title"]).strip()
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not title or not 1 <= number <= len(articles):
+            continue
+        page = articles[number - 1]
+        facts.append({"category": FUN, "topic": name, "title": title[:140],
+                      "summary": [str(x) for x in row.get("summary") or []][:3], "digest": str(row.get("digest", "")),
+                      "source": "Википедия" if page["lang"] == "ru" else "Wikipedia", "image": "",
+                      # хвост после # делает карточки из одной статьи разными для голосов и «прочитано»
+                      "url": page["url"] + "#f" + hashlib.md5(title.encode("utf-8")).hexdigest()[:8]})
+    return facts[:FACT_BATCH]
+
+
+def schedule_facts(new, items, now):
+    """Новой теме три факта сразу, дальше по одному каждые FACT_EVERY_MIN минут."""
+    step = datetime.timedelta(minutes=FACT_EVERY_MIN)
+    later = max([now] + [parse_ts(a["release"]) + step for a in items]) if items else now + step
+    for i, fact in enumerate(new):
+        if not items and i < 3:
+            when = now - datetime.timedelta(minutes=i)
+        else:
+            when, later = later, later + step
+        fact["release"] = fact["ts"] = when.astimezone(datetime.timezone.utc).isoformat()
+        fact["time"] = fmt_time(when)
+
+
+def update_facts(now, disliked, only=None, generate=True):
+    """Пополняет очереди фактов по своим темам и возвращает ленты для страницы: [(тема, карточки)]."""
+    names = [t["name"] for t in read_topics()["facts"]]
+    try:
+        stored = json.loads(FACTS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        stored = {}
+    before = json.dumps(stored, ensure_ascii=False, sort_keys=True)
+    store = {name: stored.get(name, {"items": []}) for name in names}  # удалённые темы выпадают
+    refilled, lanes = 0, []
+    for name in names:
+        state = store[name]
+        waiting = sum(parse_ts(a["release"]) > now for a in state["items"])
+        wanted = only is None and refilled < 2 or only is not None and name in only
+        if generate and wanted and waiting < FACT_REFILL_BELOW:
+            refilled += 1
+            try:
+                new = make_facts(name, state)
+            except Exception as e:  # факты не должны ронять сборку сайта
+                print(f"  ! факты «{name}»: {e}", file=sys.stderr)
+            else:
+                schedule_facts(new, state["items"], now)
+                state["items"] = state["items"] + new
+                print(f"Факты «{name}»: добавлено {len(new)}")
+        items = sorted(state["items"], key=lambda a: parse_ts(a["release"]), reverse=True)
+        queued = sum(parse_ts(a["release"]) > now for a in items)
+        state["items"] = items[:queued + FACTS_KEEP]
+        lanes.append((name, [a for a in state["items"] if a["url"] not in disliked]))
+    if json.dumps(store, ensure_ascii=False, sort_keys=True) != before:
+        FACTS_FILE.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf-8")
+    return lanes
+
+
 def apply_topic_requests():
-    """Обрабатывает новые заявки. Возвращает (были ли заявки, названия добавленных категорий)."""
+    """Обрабатывает новые заявки. Возвращает (были ли заявки, новые категории, новые темы фактов)."""
     data = read_topics()
     rows = topic_requests(data["last_id"])
     code = os.environ.get("TOPICS_CODE", "").strip()
-    added = []
+    added, added_facts = [], []
     for r in rows:
         data["last_id"] = max(data["last_id"], int(r["id"]))
         name = clean_topic_name(r.get("name", ""))
         custom = {t["name"].lower(): t["name"] for t in data["topics"]}
         if not hmac.compare_digest(str(r.get("code", "")).strip().encode(), code.encode()):
             status = "bad_code"
+        elif str(r.get("rid", "")).startswith("f_"):  # тема для Fun-facts, а не категория новостей
+            status = change_fact_topics(data, r.get("action"), name, added_facts)
         elif r.get("action") == "delete":
             real = custom.get(name.lower())
             if real:
@@ -2932,7 +3128,7 @@ def apply_topic_requests():
     if rows:
         data["results"] = dict(list(data["results"].items())[-30:])
         TOPICS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    return bool(rows), added
+    return bool(rows), added, added_facts
 
 
 def main():
@@ -2940,9 +3136,9 @@ def main():
         print("Мемы отключены")
         return
     topics_mode = "--topics" in sys.argv  # заявки с сайта: собираем новости только для новых категорий
-    new_topics = []
+    new_topics, new_facts = [], []
     if topics_mode:
-        pending, new_topics = apply_topic_requests()
+        pending, new_topics, new_facts = apply_topic_requests()
         if not pending:
             print("Новых заявок на категории нет")
             return
@@ -3049,8 +3245,9 @@ def main():
     month = [a for a in month if a["category"] in CATEGORIES]  # без удалённых тем
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
 
+    lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not demo)
     page = render(days, month_title, month, fun_feed(history, today, articles, now), widgets(),
-                  now.strftime("%d.%m.%Y %H:%M НСК"))
+                  now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
     OUTPUT_FILE.write_text(page, encoding="utf-8")
     print(f"Готово: {OUTPUT_FILE}")
 
