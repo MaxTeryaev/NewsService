@@ -213,7 +213,9 @@
     .disclaimer { font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }
   }
 
-  .chip[hidden] { display: none; }
+  .chip[hidden], section.lane[hidden] { display: none; }
+  .fact-chips { display: none; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }
+  body.fun-mode .fact-chips { display: flex; }
   .chip.custom { padding-right: 48px; }
   .chip-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
     border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px;
@@ -254,6 +256,8 @@
     .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
     .chip.custom { padding-right: 40px; }
     .chip-x { right: 8px; }
+    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
+      padding: 12px 16px; }
   }
 </style>
 </head>
@@ -269,14 +273,85 @@
   </div>
   <header class="brand">
     <a class="logo" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIzOCAzMiA0ODQgOTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xOTQuNjk2IDYyLjUwOTFDMTk0LjI3MyA1OC4xODcxIDE5Mi43MDUgNTQuOTY2OCAxODkuOTkzIDUyLjg0ODJDMTg3LjI4MSA1MC43Mjk2IDE4My4yNTYgNDkuNjcwMiAxNzcuOTE3IDQ5LjY3MDJDMTcyLjkxNyA0OS42NzAyIDE2OS4xNDYgNTAuNTE3NyAxNjYuNjAzIDUyLjIxMjZDMTY0LjA2MSA1My45MDc1IDE2Mi43OSA1Ni4zNjUxIDE2Mi43OSA1OS41ODU0QzE2Mi43OSA2Mi4yOTcyIDE2My43NjQgNjQuNDU4MiAxNjUuNzE0IDY2LjA2ODRDMTY3Ljc0NyA2Ny42Nzg1IDE3MS4xMzcgNjkuMDc2OCAxNzUuODgzIDcwLjI2MzNDMTgwLjcxMyA3MS40NDk3IDE4NS4yOSA3Mi42MzYxIDE4OS42MTIgNzMuODIyNUMxOTQuMDE4IDc0LjkyNDIgMTk3Ljc5IDc2LjE5NTQgMjAwLjkyNSA3Ny42MzYxQzIwMi43ODkgNzguNDgzNSAyMDQuNTI3IDc5LjQ1ODEgMjA2LjEzNyA4MC41NTk4QzIwNy43NDcgODEuNjYxNCAyMDkuMTQ1IDgzLjAxNzQgMjEwLjMzMiA4NC42Mjc1QzIxMS41MTggODYuMjM3NyAyMTIuNDUgODguMTQ0NCAyMTMuMTI4IDkwLjM0NzhDMjEzLjgwNiA5Mi41NTEyIDIxNC4xNDUgOTUuMTM1OSAyMTQuMTQ1IDk4LjEwMTlDMjE0LjE0NSAxMDIuNzYzIDIxMy4yOTggMTA2Ljc4OCAyMTEuNjAzIDExMC4xNzhDMjA5Ljk5MyAxMTMuNDgzIDIwNy42NjIgMTE2LjIzNyAyMDQuNjExIDExOC40NDFDMjAxLjY0NSAxMjAuNjQ0IDE5OC4wODYgMTIyLjI1NCAxOTMuOTM0IDEyMy4yNzFDMTg5Ljg2NiAxMjQuMzczIDE4NS4zNzQgMTI0LjkyNCAxODAuNDU5IDEyNC45MjRDMTc1LjIwNSAxMjQuOTI0IDE3MC40MTcgMTI0LjMzIDE2Ni4wOTUgMTIzLjE0NEMxNjEuNzczIDEyMi4wNDIgMTU4LjA0NCAxMjAuMzA1IDE1NC45MDkgMTE3LjkzMkMxNTEuNzczIDExNS41NTkgMTQ5LjMxNSAxMTIuNjM2IDE0Ny41MzYgMTA5LjE2MUMxNDUuNzU2IDEwNS42MDIgMTQ0LjgyNCAxMDEuNDQ5IDE0NC43MzkgOTYuNzAzN0gxNjEuNzczQzE2MS45NDIgMTAxLjAyNiAxNjMuNjggMTA0LjQ1OCAxNjYuOTg1IDEwN0MxNzAuMzc1IDEwOS40NTggMTc0LjkwOCAxMTAuNjg3IDE4MC41ODYgMTEwLjY4N0MxODUuODQgMTEwLjY4NyAxODkuODY2IDEwOS42NyAxOTIuNjYyIDEwNy42MzZDMTk1LjU0NCAxMDUuNTE3IDE5Ni45ODQgMTAyLjU1MSAxOTYuOTg0IDk4LjczNzVDMTk2Ljk4NCA5Ny40NjY0IDE5Ni43NzMgOTYuMzIyMyAxOTYuMzQ5IDk1LjMwNTRDMTk2LjAxIDk0LjI4ODQgMTk1LjMzMiA5My4zNTYyIDE5NC4zMTUgOTIuNTA4OEMxOTMuMzgzIDkxLjU3NjYgMTkyLjA2OSA5MC43NzE1IDE5MC4zNzQgOTAuMDkzNkMxODguNjc5IDg5LjMzMDggMTg2LjUxOCA4OC42NTI5IDE4My44OTEgODguMDU5N0MxNzguNjM3IDg2Ljg3MzIgMTc0LjE4OCA4NS44NTYzIDE3MC41NDQgODUuMDA4OUMxNjYuOTg1IDg0LjA3NjcgMTYzLjcyMiA4Mi45MzI2IDE2MC43NTYgODEuNTc2N0MxNTYuMTggNzkuNTQyOCAxNTIuNjYzIDc2LjkxNTcgMTUwLjIwNSA3My42OTU0QzE0Ny44MzIgNzAuMzkwNCAxNDYuNjQ2IDY2LjA2ODQgMTQ2LjY0NiA2MC43Mjk1QzE0Ni42NDYgNTYuOTE1OSAxNDcuMjgyIDUzLjQ0MTQgMTQ4LjU1MyA1MC4zMDU4QzE0OS44MjQgNDcuMDg1NSAxNTEuNzMxIDQ0LjMzMTMgMTU0LjI3MyA0Mi4wNDMyQzE1Ni45IDM5Ljc1NTEgMTYwLjEyIDM3Ljk3NTUgMTYzLjkzNCAzNi43MDQzQzE2Ny44MzIgMzUuNDMzMSAxNzIuMzY2IDM0Ljc5NzUgMTc3LjUzNSAzNC43OTc1QzE4Mi44NzQgMzQuNzk3NSAxODcuNjIgMzUuNDc1NSAxOTEuNzczIDM2LjgzMTRDMTk1LjkyNSAzOC4xODczIDE5OS40IDQwLjA5NDEgMjAyLjE5NiA0Mi41NTE3QzIwNS4wNzggNDUuMDA5MyAyMDcuMjgxIDQ3LjkzMyAyMDguODA2IDUxLjMyMjhDMjEwLjQxNiA1NC43MTI2IDIxMS4zMDYgNTguNDQxMyAyMTEuNDc2IDYyLjUwOTFIMTk0LjY5NlpNMjE3LjUzNSAxMjJWMTA0LjgzOUgyMzUuMjA0VjEyMkgyMTcuNTM1Wk0yOTMuNzQ1IDEyMkwyNTcuNjQzIDY1LjMwNTdWMTIySDI0MS4yNDVWMzcuNTk0MUgyNTkuOTMxTDI5My40OSA5MS44NzMyVjM3LjU5NDFIMzEwLjAxNlYxMjJIMjkzLjc0NVpNMzU3LjkxNiA4NC42Mjc1QzM1Ny44MzEgODIuMzM5NCAzNTcuNDA3IDgwLjM0NzkgMzU2LjY0NSA3OC42NTNDMzU1Ljk2NyA3Ni44NzMzIDM1NS4wMzUgNzUuNDMyNyAzNTMuODQ4IDc0LjMzMUMzNTIuNjYyIDczLjE0NDYgMzUxLjMwNiA3Mi4yOTcxIDM0OS43OCA3MS43ODg3QzM0OC4yNTUgNzEuMTk1NCAzNDYuNjg3IDcwLjg5ODggMzQ1LjA3NyA3MC44OTg4QzM0MS43NzIgNzAuODk4OCAzMzguODkxIDcyLjEyNzYgMzM2LjQzMyA3NC41ODUyQzMzNC4wNiA3Ni45NTgxIDMzMi43MDQgODAuMzA1NSAzMzIuMzY1IDg0LjYyNzVIMzU3LjkxNlpNMzMxLjg1NyA5NS4wNTExQzMzMi4xMTEgOTkuNzk2OCAzMzMuNDY3IDEwMy41NjggMzM1LjkyNSAxMDYuMzY1QzMzOC40NjcgMTA5LjE2MSAzNDEuNzcyIDExMC41NTkgMzQ1Ljg0IDExMC41NTlDMzQ4LjU1MiAxMTAuNTU5IDM1MC45MjQgMTA5Ljk2NiAzNTIuOTU4IDEwOC43OEMzNTUuMDc3IDEwNy41MDkgMzU2LjQzMyAxMDUuNzcxIDM1Ny4wMjYgMTAzLjU2OEgzNzQuMDZDMzcyLjExMSAxMTAuMDA5IDM2OC43MjEgMTE0Ljk2NiAzNjMuODkgMTE4LjQ0MUMzNTkuMDYgMTIxLjkxNSAzNTMuMjk3IDEyMy42NTMgMzQ2LjYwMyAxMjMuNjUzQzMyNS43NTUgMTIzLjY1MyAzMTUuMzMyIDExMi4yOTcgMzE1LjMzMiA4OS41ODUxQzMxNS4zMzIgODQuNzU0NiAzMTYuMDEgODAuMzkwMyAzMTcuMzY2IDc2LjQ5MkMzMTguNzIxIDcyLjU5MzcgMzIwLjY3MSA2OS4yNDYzIDMyMy4yMTMgNjYuNDQ5N0MzMjUuODQgNjMuNjUzMSAzMjkuMDE4IDYxLjUzNDUgMzMyLjc0NyA2MC4wOTM5QzMzNi40NzUgNTguNTY4NSAzNDAuNzU1IDU3LjgwNTggMzQ1LjU4NiA1Ny44MDU4QzM1NS4yNDYgNTcuODA1OCAzNjIuNTM1IDYwLjg5ODkgMzY3LjQ1IDY3LjA4NTNDMzcyLjQ1IDczLjI3MTcgMzc0Ljk1IDgyLjU5MzYgMzc0Ljk1IDk1LjA1MTFIMzMxLjg1N1pNNDI3LjkyNiAxMjJMNDE4LjAxMSA4NS42NDQ0TDQwOC4wOTYgMTIySDM5MS4xODlMMzczLjM5MiA1OS40NTgzSDM5MC44MDhMNDAwLjk3NyA5OS42MjczTDQwOS42MjEgNTkuNDU4M0g0MjYuNEw0MzYuMTg4IDk5LjYyNzNMNDQ1LjcyMiA1OS40NTgzSDQ2Mi43NTZMNDQ0LjgzMiAxMjJINDI3LjkyNlpNNTAwLjcxNSA3OC4zOTg4QzUwMC4yOTIgNzUuMzQ3OSA0OTkuMTkgNzMuMjI5MyA0OTcuNDEgNzIuMDQyOUM0OTUuNjMxIDcwLjc3MTcgNDkyLjgzNCA3MC4xMzYxIDQ4OS4wMjEgNzAuMTM2MUM0ODUuODg1IDcwLjEzNjEgNDgzLjQ3IDcwLjU1OTkgNDgxLjc3NSA3MS40MDczQzQ4MC4wOCA3Mi4xNyA0NzkuMjMzIDczLjQ4MzYgNDc5LjIzMyA3NS4zNDc5QzQ3OS4yMzMgNzcuMjEyMyA0ODAuMDggNzguNjUzIDQ4MS43NzUgNzkuNjY5OUM0ODMuNDcgODAuNjAyMSA0ODYuMDEyIDgxLjUzNDMgNDg5LjQwMiA4Mi40NjY1QzQ5Mi45NjEgODMuNDgzNSA0OTYuMzUxIDg0LjQxNTYgNDk5LjU3MSA4NS4yNjMxQzUwMi43OTIgODYuMDI1OCA1MDUuNjMxIDg2Ljg3MzIgNTA4LjA4OCA4Ny44MDU0QzUxMS4zOTMgODkuMTYxNCA1MTMuOTM2IDkxLjAyNTcgNTE1LjcxNSA5My4zOTg2QzUxNy40OTUgOTUuNjg2NyA1MTguMzg1IDk4Ljg2NDYgNTE4LjM4NSAxMDIuOTMyQzUxOC4zODUgMTA5LjQ1OCA1MTYuMDU0IDExNC41NDIgNTExLjM5MyAxMTguMTg2QzUwNi44MTcgMTIxLjgzMSA1MDAuMDM3IDEyMy42NTMgNDkxLjA1NCAxMjMuNjUzQzQ4MS4zOTQgMTIzLjY1MyA0NzMuOTc4IDEyMS42MTkgNDY4LjgwOSAxMTcuNTUxQzQ2My43MjQgMTEzLjQ4MyA0NjEuMDk3IDEwOC4yNzEgNDYwLjkyOCAxMDEuOTE1SDQ3Ny45NjFDNDc3Ljk2MSAxMDQuODgyIDQ3OS4xMDUgMTA3LjE3IDQ4MS4zOTQgMTA4Ljc4QzQ4My42ODIgMTEwLjM5IDQ4Ni44NiAxMTEuMTk1IDQ5MC45MjcgMTExLjE5NUM0OTMuODkzIDExMS4xOTUgNDk2LjQ3OCAxMTAuNzI5IDQ5OC42ODEgMTA5Ljc5N0M1MDAuODg1IDEwOC43OCA1MDEuOTg3IDEwNy4wODUgNTAxLjk4NyAxMDQuNzEyQzUwMS45ODcgMTAyLjUwOSA1MDAuOTcgMTAwLjk0MSA0OTguOTM2IDEwMC4wMDlDNDk2Ljk4NyA5OS4wNzY1IDQ5NC42NTYgOTguMjcxNCA0OTEuOTQ0IDk3LjU5MzVDNDg2LjY5IDk2LjMyMjMgNDgyLjQ1MyA5NS4xNzgyIDQ3OS4yMzMgOTQuMTYxM0M0NzYuMDEyIDkzLjE0NDQgNDczLjMgOTEuOTE1NiA0NzEuMDk3IDkwLjQ3NDlDNDY4LjEzMSA4OC42MTA1IDQ2Ni4wNTUgODYuNDkxOSA0NjQuODY4IDg0LjExOUM0NjMuNzY3IDgxLjc0NjIgNDYzLjIxNiA3OS4xNjE1IDQ2My4yMTYgNzYuMzY0OUM0NjMuMjE2IDczLjczNzggNDYzLjY4MiA3MS4yODAyIDQ2NC42MTQgNjguOTkyMUM0NjUuNTQ2IDY2LjcwNCA0NjcuMDcyIDY0Ljc1NDggNDY5LjE5IDYzLjE0NDdDNDcxLjMwOSA2MS40NDk4IDQ3NC4wMjEgNjAuMTM2MiA0NzcuMzI2IDU5LjIwNEM0ODAuNzE2IDU4LjI3MTkgNDg0Ljc4MyA1Ny44MDU4IDQ4OS41MjkgNTcuODA1OEM0OTguNTk3IDU3LjgwNTggNTA1LjI0OSA1OS41NDMgNTA5LjQ4NiA2My4wMTc2QzUxMy44MDggNjYuNDkyMSA1MTYuMTgxIDcxLjYxOTIgNTE2LjYwNSA3OC4zOTg4SDUwMC43MTVaIiBmaWxsPSJibGFjayIvPgo8cmVjdCB4PSI0MCIgeT0iNDUuNzIyNyIgd2lkdGg9IjcxLjUzMTEiIGhlaWdodD0iNzEuNTMxMSIgcng9IjIyLjc1OTkiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik01OC43ODQ1IDg4LjcxNjVMNTYuMjU3OCA4Ni4wNTI2SDcxLjk0OTNDNzIuNTM0MyA4Ni4wNTI2IDczLjA5NTMgODYuMjg0OSA3My41MDkgODYuNjk4Nkw3NS43ODMxIDg4Ljk3MjdMODAuMTc2MyA4NC41Nzk0QzgwLjUwODYgODQuMjQ3MiA4MC4yNzMzIDgzLjY3OSA3OS44MDM0IDgzLjY3OUg2Mi4zNjE5TDc1Ljc4MzEgNzAuMjU3OEw3OS40ODYxIDczLjk2MDhDNzkuODk5OCA3NC4zNzQ1IDgwLjQ2MDggNzQuNjA2OSA4MS4wNDU4IDc0LjYwNjlIOTAuOTkwM0M5MS41NzUyIDc0LjYwNjkgOTIuMTM2MyA3NC44MzkzIDkyLjU0OTkgNzUuMjUyOUw5NS4yNzQ4IDc3Ljk3NzhINzkuNTQ0OUM3OC45NiA3Ny45Nzc4IDc4LjM5ODkgNzcuNzQ1NCA3Ny45ODUzIDc3LjMzMTdMNzUuNzgzMSA3NS4xMjk1TDcxLjM4OTggNzkuNTIyOEM3MS4wNTc1IDc5Ljg1NTEgNzEuMjkyOSA4MC40MjMyIDcxLjc2MjggODAuNDIzMkg4OS4yNjY2TDc1Ljc4MzEgOTMuOTA2OEw3MS45MjY2IDkwLjA1MDNDNzEuNTEzIDg5LjYzNjcgNzAuOTUxOSA4OS40MDQzIDcwLjM2NjkgODkuNDA0M0g2MC4zODQ5QzU5Ljc3OTcgODkuNDA0MyA1OS4yMDEgODkuMTU1NiA1OC43ODQ1IDg4LjcxNjVaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="S.News"></a>
-    <span class="updated">Обновлено: 28.12.2026 06:03 НСК</span>
+    <span class="updated">Обновлено: 28.12.2026 06:27 НСК</span>
   </header>
   <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект<span class="badge" hidden></span></button><button class="chip" data-cat="AI модели">AI модели <i>🏁</i><span class="badge" hidden></span></button><button class="chip" data-cat="Кремниевая долина">Кремниевая долина<span class="badge" hidden></span></button><button class="chip" data-cat="Гаджеты">Гаджеты<span class="badge" hidden></span></button><button class="chip" data-cat="Новосибирск">Новосибирск<span class="badge" hidden></span></button><button class="chip" data-cat="СГУГиТ">СГУГиТ<span class="badge" hidden></span></button><button class="chip" data-cat="ЖК Ричмонд">ЖК Ричмонд<span class="badge" hidden></span></button><button class="chip" data-cat="ЖК Европейский берег">ЖК Европейский берег<span class="badge" hidden></span></button><button class="chip" data-cat="Красноглинное">Красноглинное<span class="badge" hidden></span></button><button class="chip" data-cat="Москва">Москва<span class="badge" hidden></span></button><button class="chip" data-cat="Бали">Бали<span class="badge" hidden></span></button><button class="chip" data-cat="Недвижимость">Недвижимость<span class="badge" hidden></span></button><button class="chip" data-cat="Афиша">Афиша<span class="badge" hidden></span></button><button class="chip" data-cat="Атомная энергетика">Атомная энергетика<span class="badge" hidden></span></button><button class="chip" data-cat="МЛМ">МЛМ<span class="badge" hidden></span></button><button class="chip" data-cat="Авто">Авто<span class="badge" hidden></span></button><button class="chip" data-cat="Apple">Apple<span class="badge" hidden></span></button><button class="chip" data-cat="Игры">Игры<span class="badge" hidden></span></button><button class="chip" data-cat="Игровая периферия">Игровая периферия<span class="badge" hidden></span></button><button class="chip" data-cat="Кино">Кино<span class="badge" hidden></span></button><button class="chip" data-cat="Музыка">Музыка<span class="badge" hidden></span></button><button class="chip" data-cat="Ютуб">Ютуб<span class="badge" hidden></span></button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i><span class="badge" hidden></span></button><button class="chip-add" type="button" aria-label="Добавить свою тему" title="Добавить свою тему">+</button></nav>
+  <nav class="fact-chips"><button class="chip-add fact-add" type="button" aria-label="Добавить тему фактов" title="Добавить тему фактов">+</button></nav>
   
   <section class="day today">
     <div class="section-head"><h2>Сегодня</h2></div>
     <div class="row">
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/" data-day="2026-12-28" style="--i:0;--seed:0.2484;--gdur:0.7s">
+      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNWjgzbV9sTHpHRGlPVV8tWDFPYlJXRUsxOENiVVJ4Yk9WR2FsVjByelk5RVRNcWViUEJXN05ZTFNXM0tTQ2lCM194SU5CMi1pLWhURG5MTmJGSlNUWDJDUVgxTllxR3F4MkNwYm95S00yWXBxd0RwVWM4UnYwR25SSk9mLVZHVzM0MUlwY1FublQ1Wm9jQ2cwcDYySThoSDI2MWdHTjljUXMxMTMxSF9RbUhEMjl3LV9zUjdKd2JnVEZkdzhJSVhvNVhOMzQ0Mi1XZjQ2Q280SGNvUS1ReUNrMHI3bEpXcHhoVGZ0cWI0YmJETlFQZFRjRg?oc=5" data-day="2026-12-28" style="--i:0;--seed:0.4775;--gdur:0.7s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
+        <h3>В Китае стримерам GTA 6 запретили показывать убийства полицейских и угоны</h3>
+        <div class="points"><p>В Китае ввели ограничения для стримеров, транслирующих игру Grand Theft Auto VI.</p><p>Под запрет попал показ убийств полицейских, угонов и других преступлений.</p><p>Ограничение объясняется неприятием демонстрации асоциального поведения.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="По данным портала GoHa.Ru, в Китае для стримеров игры GTA 6 введён запрет на демонстрацию ряда игровых действий во время трансляций. В частности, авторам стримов запрещено показывать убийства полицейских, угоны транспорта и другие преступления. Издание связывает эти ограничения с неприятием демонстрации асоциального поведения. Какие-либо дополнительные подробности о сроках действия запрета или санкциях за его нарушение в сообщении не приводятся.">
+          <a class="more" href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNWjgzbV9sTHpHRGlPVV8tWDFPYlJXRUsxOENiVVJ4Yk9WR2FsVjByelk5RVRNcWViUEJXN05ZTFNXM0tTQ2lCM194SU5CMi1pLWhURG5MTmJGSlNUWDJDUVgxTllxR3F4MkNwYm95S00yWXBxd0RwVWM4UnYwR25SSk9mLVZHVzM0MUlwY1FublQ1Wm9jQ2cwcDYySThoSDI2MWdHTjljUXMxMTMxSF9RbUhEMjl3LV9zUjdKd2JnVEZkdzhJSVhvNVhOMzQ0Mi1XZjQ2Q280SGNvUS1ReUNrMHI3bEpXcHhoVGZ0cWI0YmJETlFQZFRjRg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/posle-uxoda-xarady-v-tekken-nacalas-novaia-epoxa-prodiuser-rasskazal-o-planax-bandai-namco.html" data-day="2026-12-28" style="--i:1;--seed:0.4517;--gdur:0.6s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
+        <h3>Bandai Namco готовит новые проекты вне серии Tekken после ухода Харады</h3>
+        <div class="points"><p>Продюсер Tekken рассказал о планах Bandai Namco после ухода Харады.</p><p>Компания подтвердила разработку нескольких неанонсированных проектов, не связанных с серией файтингов.</p><p>Представитель студии также назвал 2026 год сложным для команды.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="По сообщению iXBT.games, продюсер серии файтингов Tekken прокомментировал текущее положение дел и дальнейшие планы компании Bandai Namco после ухода Харады. По его словам, для студии наступила новая эпоха, при этом 2026 год оказался сложным. Продюсер подтвердил, что в Bandai Namco сейчас ведётся разработка нескольких неанонсированных проектов. Эти игры не будут связаны с франшизой Tekken. Конкретные названия, жанры и сроки выхода новых разработок пока не раскрываются.">
+          <a class="more" href="https://ixbt.games/news/2026/12/27/posle-uxoda-xarady-v-tekken-nacalas-novaia-epoxa-prodiuser-rasskazal-o-planax-bandai-namco.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/sozdatel-metaphor-refantazio-gotovit-novuiu-rpg-atlus-nacelilas-na-jrpg-30.html" data-day="2026-12-28" style="--i:2;--seed:0.1933;--gdur:0.4s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
+        <h3>Директор Metaphor: ReFantazio Кацура Хасино готовит новую RPG для Atlus</h3>
+        <div class="points"><p>Кацура Хасино работает над новой ролевой игрой для студии Atlus.</p><p>Автор Metaphor: ReFantazio поделился концепцией будущего проекта.</p><p>Разработчики стремятся вывести жанр на уровень JRPG 3.0.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="Издание iXBT.games сообщает, что директор Metaphor: ReFantazio Кацура Хасино приступил к работе над новой ролевой игрой для компании Atlus. Разработчик рассказал об общей концепции будущего проекта. По его словам, студия ставит перед собой цель вывести жанр на новый этап развития, который обозначается как JRPG 3.0. Название игры, целевые платформы и возможная дата релиза в публикации не уточняются.">
+          <a class="more" href="https://ixbt.games/news/2026/12/27/sozdatel-metaphor-refantazio-gotovit-novuiu-rpg-atlus-nacelilas-na-jrpg-30.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/dopolnenie-resident-evil-requiem-udivit-igrokov-prodiuser-raskryl-vaznuiu-detal-siuzeta.html" data-day="2026-12-28" style="--i:3;--seed:0.7929;--gdur:0.4s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
+        <h3>Сюжет дополнения для Resident Evil Requiem перенесёт игроков в прошлое</h3>
+        <div class="points"><p>Продюсер Resident Evil Requiem раскрыл сюжетную деталь грядущего дополнения.</p><p>Новая глава отправит игроков в прошлое.</p><p>В центре событий окажется боец отряда Hound Wolf Squad.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="По данным iXBT.games, продюсер игры Resident Evil Requiem поделился важной сюжетной подробностью о будущем дополнении. Новая глава серии перенесёт игроков в прошлое, а её события будут связаны с бойцом отряда Hound Wolf Squad. В сообщении отмечается, что разработчики рассчитывают удивить поклонников таким поворотом. Дата выхода дополнения и другие подробности сюжета пока не называются.">
+          <a class="more" href="https://ixbt.games/news/2026/12/27/dopolnenie-resident-evil-requiem-udivit-igrokov-prodiuser-raskryl-vaznuiu-detal-siuzeta.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/sozdatel-zelda-raskryl-plany-nintendo-switch-2-eshhe-udivit-igrokov.html" data-day="2026-12-28" style="--i:4;--seed:0.2281;--gdur:0.7s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
+        <h3>Создатель Zelda заявил, что Nintendo продолжит удивлять функциями Switch 2</h3>
+        <div class="points"><p>Эйдзи Аонума высказался о планах Nintendo в отношении консоли Switch 2.</p><p>Разработчик напомнил о традиции компании внедрять необычные возможности в свои устройства.</p><p>По его словам, Nintendo намерена придерживаться этого подхода и на новом поколении консоли.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="Как сообщает iXBT.games, создатель серии Zelda Эйдзи Аонума рассказал о планах Nintendo, связанных с консолью Switch 2. Он напомнил, что компания не раз удивляла аудиторию необычными функциями своих игровых систем. По словам Аонумы, Nintendo собирается продолжать эту практику и в рамках платформы Switch 2. О каких именно новых функциях или проектах идёт речь, в сообщении не уточняется.">
+          <a class="more" href="https://ixbt.games/news/2026/12/27/sozdatel-zelda-raskryl-plany-nintendo-switch-2-eshhe-udivit-igrokov.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiekFVX3lxTE1TUS01N0gzNlhNRFBfSGJWV3o5WmtmWG1hZnR4aFRLUGRVRzF3TF90UF9YNER5Z29tOGNWaUNzR2pJTlppY1Z3S0YxSnVQalpyclRQNUtBbXNaVXVQMnZRR29tVzlad3N0bGthZXJEZ1pxbGNhYkVOVm1R?oc=5" data-day="2026-12-28" style="--i:5;--seed:0.2819;--gdur:0.6s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">Google News Apple RU</span></div>
+        <h3>Walmart начал принимать Apple Pay в США после 12 лет отказа</h3>
+        <div class="points"><p>В магазинах Walmart в США начали принимать оплату через сервис Apple Pay.</p><p>Компания изменила свою позицию после 12 лет отказа от поддержки этой платёжной системы.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="По данным издания Techora.ru, сеть Walmart в США начала принимать оплату с помощью платёжного сервиса Apple Pay. Этот шаг произошёл после 12 лет отказа ритейлера от работы с данной системой. Тем самым одна из ведущих торговых сетей США перешла к поддержке платёжного решения компании Apple. Других подробностей о внедрении сервиса в сообщении не приводится.">
+          <a class="more" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE1TUS01N0gzNlhNRFBfSGJWV3o5WmtmWG1hZnR4aFRLUGRVRzF3TF90UF9YNER5Z29tOGNWaUNzR2pJTlppY1Z3S0YxSnVQalpyclRQNUtBbXNaVXVQMnZRR29tVzlad3N0bGthZXJEZ1pxbGNhYkVOVm1R?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMikwFBVV95cUxQME9XVklERjNFakVBZ1YyVjRhRHZXb0xrMjlsbXM3Zi1lTzBsM3F2aFZMMzZlVEt1VWhobVJZX2ZYUXNndGNPNkpDdmJ3R01JcHMxYjhmeHVBaHI2U0tlVUhDUFNiZ1pYY3lVamtadS13OThTakxkVkVJT0xqME5HdmFpTk9HdzNzNzE1VVFwOWQtcjQ?oc=5" data-day="2026-12-28" style="--i:6;--seed:0.4223;--gdur:0.6s">
+        
+        <div class="top"><span class="when"><span class="time">06:31</span><span class="unread"><i></i></span></span><span class="src">Google News EN</span></div>
+        <h3>Шеф-повар Хирофуми Имамура открывает новую кулинарную главу в Убуде на Бали</h3>
+        <div class="points"><p>Шеф-повар Хирофуми Имамура начинает новый кулинарный этап в Убуде на острове Бали.</p><p>О проекте сообщило издание epicure Magazine.</p><p>Подробности о названии заведения, формате кухни и сроках запуска в доступной сводке источника не приводятся.</p></div>
+        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+        <span class="more-wrap" data-digest="Шеф-повар Хирофуми Имамура начинает новую кулинарную главу в Убуде на острове Бали. Об этом сообщило издание epicure Magazine. В доступном сообщении уточняются только имя шеф-повара и место действия — Убуд на Бали. Подробности о формате проекта, названии ресторана, сроках запуска и дальнейших планах автора в описании источника не приведены.">
+          <a class="more" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQME9XVklERjNFakVBZ1YyVjRhRHZXb0xrMjlsbXM3Zi1lTzBsM3F2aFZMMzZlVEt1VWhobVJZX2ZYUXNndGNPNkpDdmJ3R01JcHMxYjhmeHVBaHI2U0tlVUhDUFNiZ1pYY3lVamtadS13OThTakxkVkVJT0xqME5HdmFpTk9HdzNzNzE1VVFwOWQtcjQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
+        </span>
+      </article>
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/" data-day="2026-12-28" style="--i:7;--seed:0.2484;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>OpenAI заявила, что её ИИ доказал усиленную версию задачи тысячелетия по математике</h3>
@@ -286,7 +361,7 @@
           <a class="more" href="https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/nvidia-meniaet-profil-kompaniia-stanet-polnocennym-razrabotcikom-ii-a-svoi-uskoriteli-budet-sdavat-v-arendu.html" data-day="2026-12-28" style="--i:1;--seed:0.7027;--gdur:0.7s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/nvidia-meniaet-profil-kompaniia-stanet-polnocennym-razrabotcikom-ii-a-svoi-uskoriteli-budet-sdavat-v-arendu.html" data-day="2026-12-28" style="--i:8;--seed:0.7027;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">iXBT ИИ</span></div>
         <h3>Nvidia станет разработчиком открытых ИИ-моделей и перейдёт к аренде ускорителей</h3>
@@ -296,7 +371,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/nvidia-meniaet-profil-kompaniia-stanet-polnocennym-razrabotcikom-ii-a-svoi-uskoriteli-budet-sdavat-v-arendu.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/severokoreiskie-xakery-ispolzovali-chatgpt-claude-i-gemini-dlia-krazi-kriptovaliuty-i-dannyx.html" data-day="2026-12-28" style="--i:2;--seed:0.1945;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/severokoreiskie-xakery-ispolzovali-chatgpt-claude-i-gemini-dlia-krazi-kriptovaliuty-i-dannyx.html" data-day="2026-12-28" style="--i:9;--seed:0.1945;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">iXBT ИИ</span></div>
         <h3>Северокорейские хакеры использовали ChatGPT, Claude, Gemini и Grok при хищении свыше $400 млн</h3>
@@ -306,7 +381,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/severokoreiskie-xakery-ispolzovali-chatgpt-claude-i-gemini-dlia-krazi-kriptovaliuty-i-dannyx.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/puzyr-robototexniki-nacinaet-sduvatsia-do-poloviny-kitaiskix-proizvoditelei-gumanoidov-mogut-obankrotitsia-uze-v-2027-godu.html" data-day="2026-12-28" style="--i:3;--seed:0.8486;--gdur:0.4s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/puzyr-robototexniki-nacinaet-sduvatsia-do-poloviny-kitaiskix-proizvoditelei-gumanoidov-mogut-obankrotitsia-uze-v-2027-godu.html" data-day="2026-12-28" style="--i:10;--seed:0.8486;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">iXBT ИИ</span></div>
         <h3>FT: до половины китайских производителей роботов-гуманоидов могут обанкротиться в 2027 году</h3>
@@ -316,7 +391,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/puzyr-robototexniki-nacinaet-sduvatsia-do-poloviny-kitaiskix-proizvoditelei-gumanoidov-mogut-obankrotitsia-uze-v-2027-godu.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/v-ssa-predlozili-zapretit-straxovym-kompaniiam-otkazyvat-pacientam-v-lecenii-na-osnovanii-resenii-ii.html" data-day="2026-12-28" style="--i:4;--seed:0.4216;--gdur:0.7s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/v-ssa-predlozili-zapretit-straxovym-kompaniiam-otkazyvat-pacientam-v-lecenii-na-osnovanii-resenii-ii.html" data-day="2026-12-28" style="--i:11;--seed:0.4216;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">iXBT ИИ</span></div>
         <h3>В США внесли законопроект о запрете страховым компаниям отказывать в лечении силами ИИ</h3>
@@ -326,7 +401,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/v-ssa-predlozili-zapretit-straxovym-kompaniiam-otkazyvat-pacientam-v-lecenii-na-osnovanii-resenii-ii.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/" data-day="2026-12-28" style="--i:5;--seed:0.8346;--gdur:0.5s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/" data-day="2026-12-28" style="--i:12;--seed:0.8346;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>Google DeepMind внедрила защиту от помощи во взломе шифрования в новые модели Gemini</h3>
@@ -336,7 +411,7 @@
           <a class="more" href="https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://habr.com/ru/companies/globalsign/articles/1125806/?utm_campaign=1125806&amp;utm_source=habrahabr&amp;utm_medium=rss" data-day="2026-12-28" style="--i:6;--seed:0.186;--gdur:0.6s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://habr.com/ru/companies/globalsign/articles/1125806/?utm_campaign=1125806&amp;utm_source=habrahabr&amp;utm_medium=rss" data-day="2026-12-28" style="--i:13;--seed:0.186;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Хабр</span></div>
         <h3>Google и Mandiant описали мультиагентные ИИ-фреймворки, которые используют хакеры</h3>
@@ -346,7 +421,7 @@
           <a class="more" href="https://habr.com/ru/companies/globalsign/articles/1125806/?utm_campaign=1125806&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/" data-day="2026-12-28" style="--i:7;--seed:0.9528;--gdur:0.4s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/" data-day="2026-12-28" style="--i:14;--seed:0.9528;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>Исследователи научились внедрять бэкдоры в ИИ правкой одних лишь пользовательских запросов</h3>
@@ -356,7 +431,7 @@
           <a class="more" href="https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/" data-day="2026-12-28" style="--i:8;--seed:0.427;--gdur:0.5s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/" data-day="2026-12-28" style="--i:15;--seed:0.427;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">The Decoder</span></div>
         <h3>Tencent представила модель Hy World 3 для создания редактируемых 3D-миров из текста и фото</h3>
@@ -366,7 +441,7 @@
           <a class="more" href="https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/kitaiskaia-ii-model-razrabotala-55-nanometrovyi-cip-obeshhaiushhii-byt-v-786-raza-energoeffektivnee-nvidia-rtx-pro-6000.html" data-day="2026-12-28" style="--i:9;--seed:0.5493;--gdur:0.4s">
+      <article class="card" data-category="Искусственный интеллект" data-url="https://www.ixbt.com/news/2026/12/27/kitaiskaia-ii-model-razrabotala-55-nanometrovyi-cip-obeshhaiushhii-byt-v-786-raza-energoeffektivnee-nvidia-rtx-pro-6000.html" data-day="2026-12-28" style="--i:16;--seed:0.5493;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">iXBT ИИ</span></div>
         <h3>Китайская MiniMax создала проект 55-нм чипа с помощью собственной ИИ-модели M4</h3>
@@ -376,7 +451,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/kitaiskaia-ii-model-razrabotala-55-nanometrovyi-cip-obeshhaiushhii-byt-v-786-raza-energoeffektivnee-nvidia-rtx-pro-6000.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="AI модели" data-url="https://t.me/cgevent/17938" data-day="2026-12-28" style="--i:10;--seed:0.0049;--gdur:0.5s">
+      <article class="card" data-category="AI модели" data-url="https://t.me/cgevent/17938" data-day="2026-12-28" style="--i:17;--seed:0.0049;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">CGEvent</span></div>
         <h3>Google развивает Antigravity Apps для создания и деплоя веб-приложений прямо из агентной среды</h3>
@@ -386,7 +461,7 @@
           <a class="more" href="https://t.me/cgevent/17938" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Гаджеты" data-url="https://3dnews.ru/1153165/sony-razreshila-sebe-obuchat-ii-na-personalnih-dannih-igrokov-playstation-otkazatsya-nelzya" data-day="2026-12-28" style="--i:11;--seed:0.5151;--gdur:0.6s">
+      <article class="card" data-category="Гаджеты" data-url="https://3dnews.ru/1153165/sony-razreshila-sebe-obuchat-ii-na-personalnih-dannih-igrokov-playstation-otkazatsya-nelzya" data-day="2026-12-28" style="--i:18;--seed:0.5151;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">3DNews</span></div>
         <h3>Sony разрешила себе обучать ИИ на персональных данных игроков PlayStation без возможности отказа</h3>
@@ -396,7 +471,7 @@
           <a class="more" href="https://3dnews.ru/1153165/sony-razreshila-sebe-obuchat-ii-na-personalnih-dannih-igrokov-playstation-otkazatsya-nelzya" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://kotaku.com/yuji-naka-responds-to-alleged-sonic-the-hedgehog-source-code-leak-so-embarrassing-2001013938" data-day="2026-12-28" style="--i:12;--seed:0.0975;--gdur:0.6s">
+      <article class="card" data-category="Игры" data-url="https://kotaku.com/yuji-naka-responds-to-alleged-sonic-the-hedgehog-source-code-leak-so-embarrassing-2001013938" data-day="2026-12-28" style="--i:19;--seed:0.0975;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Kotaku</span></div>
         <h3>Создатель Sonic Юдзи Нака отреагировал на возможную утечку исходного кода игры</h3>
@@ -406,7 +481,7 @@
           <a class="more" href="https://kotaku.com/yuji-naka-responds-to-alleged-sonic-the-hedgehog-source-code-leak-so-embarrassing-2001013938" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQnhSY1pSeHpjOEdRNTFFVENtVGRYNFNyLVBMOV9aYmU5NFh4MjVJdW93cnA3MGRkd1phcWdBMFljTzk3cnhEVmlWUkthc3dRdGxyZmxfVlhHNUotX1RIdjFsLV9nbkpkU3JZQlVMWjlkQTlMRWR3?oc=5" data-day="2026-12-28" style="--i:13;--seed:0.2733;--gdur:0.7s">
+      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQnhSY1pSeHpjOEdRNTFFVENtVGRYNFNyLVBMOV9aYmU5NFh4MjVJdW93cnA3MGRkd1phcWdBMFljTzk3cnhEVmlWUkthc3dRdGxyZmxfVlhHNUotX1RIdjFsLV9nbkpkU3JZQlVMWjlkQTlMRWR3?oc=5" data-day="2026-12-28" style="--i:20;--seed:0.2733;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Долина RU</span></div>
         <h3>ИИ-гиганты Кремниевой долины начали строить собственные электростанции</h3>
@@ -416,7 +491,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQnhSY1pSeHpjOEdRNTFFVENtVGRYNFNyLVBMOV9aYmU5NFh4MjVJdW93cnA3MGRkd1phcWdBMFljTzk3cnhEVmlWUkthc3dRdGxyZmxfVlhHNUotX1RIdjFsLV9nbkpkU3JZQlVMWjlkQTlMRWR3?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUdIBqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUQ?oc=5" data-day="2026-12-28" style="--i:14;--seed:0.431;--gdur:0.7s">
+      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUdIBqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUQ?oc=5" data-day="2026-12-28" style="--i:21;--seed:0.431;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Долина</span></div>
         <h3>Элизабет Холмс осталась без адвокатов перед попыткой выйти из тюрьмы</h3>
@@ -426,7 +501,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUdIBqgFBVV95cUxOemQ3NFZkRlRWWE40QTlTak14ZUUzUFVwNC1KNThJeHd3M1BYWHBxTmZHWkJ3OHZFRHlqUWNRVmJQQ0I3ZVJsRnRFS3EybGN5Zm5KTG9mTl9jUEJNY0trWG1RZWh4RElPWEJrUEIyRkZGcWtrWFF5eHdMNFJYYlk2WDZxeUFPcGFUVDBqY0hZczMwNzJfT3dEUnpsYjVjbEh4LTdkT3kxaXdlUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMifEFVX3lxTFBFZElVRHpaUEM1anpPTkF2ZHN2M2UyTG5xcXQwQmtRWjVPZGcwNl90Qk51NFJmQVVNUnZsTFpuZlF2a3RhZVBJa19DQ3EwNUFfX29BbXg4VGFvbmpoUWpCOHlMMTc5OUlheWpNY09SSDRTYi0wUEJGWmhJTUo?oc=5" data-day="2026-12-28" style="--i:15;--seed:0.1833;--gdur:0.7s">
+      <article class="card" data-category="Кремниевая долина" data-url="https://news.google.com/rss/articles/CBMifEFVX3lxTFBFZElVRHpaUEM1anpPTkF2ZHN2M2UyTG5xcXQwQmtRWjVPZGcwNl90Qk51NFJmQVVNUnZsTFpuZlF2a3RhZVBJa19DQ3EwNUFfX29BbXg4VGFvbmpoUWpCOHlMMTc5OUlheWpNY09SSDRTYi0wUEJGWmhJTUo?oc=5" data-day="2026-12-28" style="--i:22;--seed:0.1833;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Долина</span></div>
         <h3>Оборонные стартапы Кремниевой долины опасаются провала ставок на Трампа</h3>
@@ -436,7 +511,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBFZElVRHpaUEM1anpPTkF2ZHN2M2UyTG5xcXQwQmtRWjVPZGcwNl90Qk51NFJmQVVNUnZsTFpuZlF2a3RhZVBJa19DQ3EwNUFfX29BbXg4VGFvbmpoUWpCOHlMMTc5OUlheWpNY09SSDRTYi0wUEJGWmhJTUo?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUk05di02NEVaek8xNmo0QVRmTDItNG43UVZZbE1DWU0tdmRtczlTRFVGUDNubFowLUpXR184SFMyYmF5aWxsTThuSUJXcjVzYVB1XzhKaWR2Tk1uUmhYTFN6YlpnaW9HdTB0T21HZm13TTlFS2tlOHdPQ2xlWVQtbnYtbXhQQkI4X0xXMmpyMVpCdVpfeDJqeWZ6ejh3Rko4WEx6Q2JMeklyRi0ybjR6RmJOc2dsVHNl?oc=5" data-day="2026-12-28" style="--i:16;--seed:0.1479;--gdur:0.5s">
+      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUk05di02NEVaek8xNmo0QVRmTDItNG43UVZZbE1DWU0tdmRtczlTRFVGUDNubFowLUpXR184SFMyYmF5aWxsTThuSUJXcjVzYVB1XzhKaWR2Tk1uUmhYTFN6YlpnaW9HdTB0T21HZm13TTlFS2tlOHdPQ2xlWVQtbnYtbXhQQkI4X0xXMmpyMVpCdVpfeDJqeWZ6ejh3Rko4WEx6Q2JMeklyRi0ybjR6RmJOc2dsVHNl?oc=5" data-day="2026-12-28" style="--i:23;--seed:0.1479;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News атом EN</span></div>
         <h3>Первый энергоблок АЭС «Руппур» получил лицензию на опытно-промышленную эксплуатацию</h3>
@@ -446,7 +521,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUk05di02NEVaek8xNmo0QVRmTDItNG43UVZZbE1DWU0tdmRtczlTRFVGUDNubFowLUpXR184SFMyYmF5aWxsTThuSUJXcjVzYVB1XzhKaWR2Tk1uUmhYTFN6YlpnaW9HdTB0T21HZm13TTlFS2tlOHdPQ2xlWVQtbnYtbXhQQkI4X0xXMmpyMVpCdVpfeDJqeWZ6ejh3Rko4WEx6Q2JMeklyRi0ybjR6RmJOc2dsVHNl?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DYlFYZzlReXJobWhIMlhLLTlOMVNHLXBmeTlqM1hDT2NHV1FBYkJURlNBQmVubUJ5bUpoRzhXUjAxQUFvLW56QnJrMXd0TjBfZ0hCXzFZYnNhaDZndEE?oc=5" data-day="2026-12-28" style="--i:17;--seed:0.496;--gdur:0.7s">
+      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DYlFYZzlReXJobWhIMlhLLTlOMVNHLXBmeTlqM1hDT2NHV1FBYkJURlNBQmVubUJ5bUpoRzhXUjAxQUFvLW56QnJrMXd0TjBfZ0hCXzFZYnNhaDZndEE?oc=5" data-day="2026-12-28" style="--i:24;--seed:0.496;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News атом EN</span></div>
         <h3>Японский термоядерный стартап начнет испытания пилотного реактора в 2027 году</h3>
@@ -456,7 +531,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DYlFYZzlReXJobWhIMlhLLTlOMVNHLXBmeTlqM1hDT2NHV1FBYkJURlNBQmVubUJ5bUpoRzhXUjAxQUFvLW56QnJrMXd0TjBfZ0hCXzFZYnNhaDZndEE?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMirAFBVV95cUxNc0VvWTB1MnlNdmRVM214bGMyRXpnZVVJY3plbHJ1aE1JNmtxVkl6QUZoSUNoM2FlMWRUN1R5MGpobTctZllyVUxDTVc4T2wxdmNCU2RKQ042NFNEdXpCYVB2X20ySmRmdjRETGFVcTFsbDA0TFJNd1FSajY5WGRObE03X1NVdW9kTEtmTWZPQjQ0ckVSSHpPY2huX0Q1Si1fSlZDemRTUG1xQ1VC?oc=5" data-day="2026-12-28" style="--i:18;--seed:0.1055;--gdur:0.4s">
+      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMirAFBVV95cUxNc0VvWTB1MnlNdmRVM214bGMyRXpnZVVJY3plbHJ1aE1JNmtxVkl6QUZoSUNoM2FlMWRUN1R5MGpobTctZllyVUxDTVc4T2wxdmNCU2RKQ042NFNEdXpCYVB2X20ySmRmdjRETGFVcTFsbDA0TFJNd1FSajY5WGRObE03X1NVdW9kTEtmTWZPQjQ0ckVSSHpPY2huX0Q1Si1fSlZDemRTUG1xQ1VC?oc=5" data-day="2026-12-28" style="--i:25;--seed:0.1055;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News атом RU</span></div>
         <h3>В Ростовской области определят площадку для строительства Южной АЭС</h3>
@@ -466,7 +541,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNc0VvWTB1MnlNdmRVM214bGMyRXpnZVVJY3plbHJ1aE1JNmtxVkl6QUZoSUNoM2FlMWRUN1R5MGpobTctZllyVUxDTVc4T2wxdmNCU2RKQ042NFNEdXpCYVB2X20ySmRmdjRETGFVcTFsbDA0TFJNd1FSajY5WGRObE03X1NVdW9kTEtmTWZPQjQ0ckVSSHpPY2huX0Q1Si1fSlZDemRTUG1xQ1VC?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxOVUU1ZEl0SDdXSktwbmMwQjNnc1pBaDVCOUMtNVlIcHZ6eUdRZUpnWG1NYTM2enpJRXlkYjc0aXRaM0FOckhFMWxlYWxEYm1YZGNQMEVwZ1JSaHFhNTBrZlFNMUphemp3RHQzZ0YzZ2t0VllOZWNGV21JMjRuREp2STZqenE2bFpkek9sRUwwbTlGZWpVTTdoUjhteU51WV9fY1FUT0Nuend3OFR1U0hYbFhYMXg?oc=5" data-day="2026-12-28" style="--i:19;--seed:0.5877;--gdur:0.4s">
+      <article class="card" data-category="Атомная энергетика" data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxOVUU1ZEl0SDdXSktwbmMwQjNnc1pBaDVCOUMtNVlIcHZ6eUdRZUpnWG1NYTM2enpJRXlkYjc0aXRaM0FOckhFMWxlYWxEYm1YZGNQMEVwZ1JSaHFhNTBrZlFNMUphemp3RHQzZ0YzZ2t0VllOZWNGV21JMjRuREp2STZqenE2bFpkek9sRUwwbTlGZWpVTTdoUjhteU51WV9fY1FUT0Nuend3OFR1U0hYbFhYMXg?oc=5" data-day="2026-12-28" style="--i:26;--seed:0.5877;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News атом RU</span></div>
         <h3>Нововоронежская АЭС объяснила гибель рыбы ремонтом энергоблока</h3>
@@ -476,7 +551,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOVUU1ZEl0SDdXSktwbmMwQjNnc1pBaDVCOUMtNVlIcHZ6eUdRZUpnWG1NYTM2enpJRXlkYjc0aXRaM0FOckhFMWxlYWxEYm1YZGNQMEVwZ1JSaHFhNTBrZlFNMUphemp3RHQzZ0YzZ2t0VllOZWNGV21JMjRuREp2STZqenE2bFpkek9sRUwwbTlGZWpVTTdoUjhteU51WV9fY1FUT0Nuend3OFR1U0hYbFhYMXg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiygFBVV95cUxPb3BqS2d1SUxPaEc0akZaNVBVQml1Wjlfb0xoZkxQeTZOa3hmZEdxYVJCYkltU18ydmw5RkdlZThLZE44V3JpVFA1Z1JlekZpVnpPaUE3NTNmZ21YbEFBc241TF9RU0tPMEVGNU1FNWF1M3NQa3RsUmN6ckJLZTJPM2EtNWJFS0trNDQ3aUc4QmxPLTV4cUhVV2JyNzhRYXdFc0ptblI1WFIzU3ZWNFJ2aTlhSy1tcWZXTTVNUHlQbmM5YkdOeEVEY3h3?oc=5" data-day="2026-12-28" style="--i:20;--seed:0.9851;--gdur:0.4s">
+      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiygFBVV95cUxPb3BqS2d1SUxPaEc0akZaNVBVQml1Wjlfb0xoZkxQeTZOa3hmZEdxYVJCYkltU18ydmw5RkdlZThLZE44V3JpVFA1Z1JlekZpVnpPaUE3NTNmZ21YbEFBc241TF9RU0tPMEVGNU1FNWF1M3NQa3RsUmN6ckJLZTJPM2EtNWJFS0trNDQ3aUc4QmxPLTV4cUhVV2JyNzhRYXdFc0ptblI1WFIzU3ZWNFJ2aTlhSy1tcWZXTTVNUHlQbmM5YkdOeEVEY3h3?oc=5" data-day="2026-12-28" style="--i:27;--seed:0.9851;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Apple RU</span></div>
         <h3>Apple начала переход на использование сенсорных экранов в MacBook</h3>
@@ -486,7 +561,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPb3BqS2d1SUxPaEc0akZaNVBVQml1Wjlfb0xoZkxQeTZOa3hmZEdxYVJCYkltU18ydmw5RkdlZThLZE44V3JpVFA1Z1JlekZpVnpPaUE3NTNmZ21YbEFBc241TF9RU0tPMEVGNU1FNWF1M3NQa3RsUmN6ckJLZTJPM2EtNWJFS0trNDQ3aUc4QmxPLTV4cUhVV2JyNzhRYXdFc0ptblI1WFIzU3ZWNFJ2aTlhSy1tcWZXTTVNUHlQbmM5YkdOeEVEY3h3?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiTEFVX3lxTE1fMkpoakdyRXI1UDAwY1Jic3BUcWNsbTRQelBiM3lqVzhvdG1sUU96enZMSS1uaTFGQl9WSGU1LU1Ecy1FWmg3RVR2Zjg?oc=5" data-day="2026-12-28" style="--i:21;--seed:0.7239;--gdur:0.4s">
+      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiTEFVX3lxTE1fMkpoakdyRXI1UDAwY1Jic3BUcWNsbTRQelBiM3lqVzhvdG1sUU96enZMSS1uaTFGQl9WSGU1LU1Ecy1FWmg3RVR2Zjg?oc=5" data-day="2026-12-28" style="--i:28;--seed:0.7239;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Apple RU</span></div>
         <h3>Apple предупредила пользователей iPhone о рисках целевых кибератак</h3>
@@ -496,7 +571,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE1fMkpoakdyRXI1UDAwY1Jic3BUcWNsbTRQelBiM3lqVzhvdG1sUU96enZMSS1uaTFGQl9WSGU1LU1Ecy1FWmg3RVR2Zjg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBndnl5MDRyNWRuU0xkZGQ5Y0Frek9lNnAwa0FtSVlzT1JQVjBRRktvdjRHTXpmaUk2d1pTMVJuU1gxN1BpRm1UVzN3Y1pNT09vVjhTYnZPMGZLWVpqeWRKOTRB?oc=5" data-day="2026-12-28" style="--i:22;--seed:0.8408;--gdur:0.5s">
+      <article class="card" data-category="Apple" data-url="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBndnl5MDRyNWRuU0xkZGQ5Y0Frek9lNnAwa0FtSVlzT1JQVjBRRktvdjRHTXpmaUk2d1pTMVJuU1gxN1BpRm1UVzN3Y1pNT09vVjhTYnZPMGZLWVpqeWRKOTRB?oc=5" data-day="2026-12-28" style="--i:29;--seed:0.8408;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Apple RU</span></div>
         <h3>В операционных системах iOS за 2026 год обнаружили свыше 800 уязвимостей</h3>
@@ -506,7 +581,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBndnl5MDRyNWRuU0xkZGQ5Y0Frek9lNnAwa0FtSVlzT1JQVjBRRktvdjRHTXpmaUk2d1pTMVJuU1gxN1BpRm1UVzN3Y1pNT09vVjhTYnZPMGZLWVpqeWRKOTRB?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игровая периферия" data-url="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSTFHQmNvWHJ3dzNBcnpfdmZycjFoS0JLd2kwSVlJVHVKc191UVQyRnpmV1ZZYzhxX0tCLVFaTFU4aE5MNzBza3dOY0lidnRPY2RvNm9mZUZxRW9NX1JJbVAtYnNCc3JDb1VyTlJfb2Z2bUVIWFhocUNpZWZoVU0tWS12WWt1QVVKRWRNanQ0RDNhLXVYMnV6S0R5VXpETmIwTm5vb2hMSmVYSlU2aTVKT1BsMVZKOUNuYTl6WDI0QXjSAcYBQVVfeXFMUHdVaTVYSjFqYXF1b2Y3ZF9VeGpNbDB3S01aV243dTJZN2Y3ZTREX0pvN0tRdEMzdUUtSzk4YW9RTWF4T3dxSlFiUk5HYWpXeXpBdjFSdVFxRFNjcVZkVGtMckp6RzVYdWw1cDFaQlh5Zks0dlZpVVdDUVFBWGxSOFNSRjdpR2o1MGNlSGZERFZZTWtLd0dIbE9jZ0dhVkd5Nzk5TmFYM1dDYmNpWkRyNHcycEltSE95cWxHOXJ5OWo3ajVCMXNB?oc=5" data-day="2026-12-28" style="--i:23;--seed:0.5765;--gdur:0.7s">
+      <article class="card" data-category="Игровая периферия" data-url="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSTFHQmNvWHJ3dzNBcnpfdmZycjFoS0JLd2kwSVlJVHVKc191UVQyRnpmV1ZZYzhxX0tCLVFaTFU4aE5MNzBza3dOY0lidnRPY2RvNm9mZUZxRW9NX1JJbVAtYnNCc3JDb1VyTlJfb2Z2bUVIWFhocUNpZWZoVU0tWS12WWt1QVVKRWRNanQ0RDNhLXVYMnV6S0R5VXpETmIwTm5vb2hMSmVYSlU2aTVKT1BsMVZKOUNuYTl6WDI0QXjSAcYBQVVfeXFMUHdVaTVYSjFqYXF1b2Y3ZF9VeGpNbDB3S01aV243dTJZN2Y3ZTREX0pvN0tRdEMzdUUtSzk4YW9RTWF4T3dxSlFiUk5HYWpXeXpBdjFSdVFxRFNjcVZkVGtMckp6RzVYdWw1cDFaQlh5Zks0dlZpVVdDUVFBWGxSOFNSRjdpR2o1MGNlSGZERFZZTWtLd0dIbE9jZ0dhVkd5Nzk5TmFYM1dDYmNpWkRyNHcycEltSE95cWxHOXJ5OWo3ajVCMXNB?oc=5" data-day="2026-12-28" style="--i:30;--seed:0.5765;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News периферия</span></div>
         <h3>Keychron опубликовала прошивку для клавиатур HE 8K с магнитными переключателями</h3>
@@ -516,7 +591,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSTFHQmNvWHJ3dzNBcnpfdmZycjFoS0JLd2kwSVlJVHVKc191UVQyRnpmV1ZZYzhxX0tCLVFaTFU4aE5MNzBza3dOY0lidnRPY2RvNm9mZUZxRW9NX1JJbVAtYnNCc3JDb1VyTlJfb2Z2bUVIWFhocUNpZWZoVU0tWS12WWt1QVVKRWRNanQ0RDNhLXVYMnV6S0R5VXpETmIwTm5vb2hMSmVYSlU2aTVKT1BsMVZKOUNuYTl6WDI0QXjSAcYBQVVfeXFMUHdVaTVYSjFqYXF1b2Y3ZF9VeGpNbDB3S01aV243dTJZN2Y3ZTREX0pvN0tRdEMzdUUtSzk4YW9RTWF4T3dxSlFiUk5HYWpXeXpBdjFSdVFxRFNjcVZkVGtMckp6RzVYdWw1cDFaQlh5Zks0dlZpVVdDUVFBWGxSOFNSRjdpR2o1MGNlSGZERFZZTWtLd0dIbE9jZ0dhVkd5Nzk5TmFYM1dDYmNpWkRyNHcycEltSE95cWxHOXJ5OWo3ajVCMXNB?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игровая периферия" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxNSGlPeWQwMVdBU1lxaHN5Z1MxR29udkVTSjlPWlQ2XzdHbFh3cGRDTHc4V0dLbnRHX3dsX2hYWkxTbzNaZjhZWmV3OC11dlZSX28yZDh3NGczTy1BLUhDb3VjWkF5N1c4RXlkVGlsMGFmWTlxRDdsaVBleHFqTUZGTnhwSlR5aTd1OXFtSWtIaWtMd0IxR3FKeTZlTm1KMWk4aWpCd0dRbVA2T0F4ZXFIc2p2UzlONlJ3S3BmZFJacjZZUGlpd1cw0gHMAUFVX3lxTE1BbDJtZ3EtTmtfRjViMFhKYVVneGZqdVBnTmQ5YWc4QXRGYWtKbnU4TWpaeEJHSUlUS2FpRFFYVFRGTW5vTDcxYXpIcnRQSWVEaVYzNGdIMTNhNUVvRENtTGQ3Z0ZfZ2xtODNXMXdFcDBYdjZ5WlNVY0tqbVpCMkRDN0M5NndzZmdXLVJZYURybkx3LWFWZzNOVFhjRnViSmRLVXdwWjlLTEdtVERBMFNqSGdoT3I1SmV5X3JpMzBoLVVMX0xYNGlWclBodw?oc=5" data-day="2026-12-28" style="--i:24;--seed:0.6013;--gdur:0.7s">
+      <article class="card" data-category="Игровая периферия" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxNSGlPeWQwMVdBU1lxaHN5Z1MxR29udkVTSjlPWlQ2XzdHbFh3cGRDTHc4V0dLbnRHX3dsX2hYWkxTbzNaZjhZWmV3OC11dlZSX28yZDh3NGczTy1BLUhDb3VjWkF5N1c4RXlkVGlsMGFmWTlxRDdsaVBleHFqTUZGTnhwSlR5aTd1OXFtSWtIaWtMd0IxR3FKeTZlTm1KMWk4aWpCd0dRbVA2T0F4ZXFIc2p2UzlONlJ3S3BmZFJacjZZUGlpd1cw0gHMAUFVX3lxTE1BbDJtZ3EtTmtfRjViMFhKYVVneGZqdVBnTmQ5YWc4QXRGYWtKbnU4TWpaeEJHSUlUS2FpRFFYVFRGTW5vTDcxYXpIcnRQSWVEaVYzNGdIMTNhNUVvRENtTGQ3Z0ZfZ2xtODNXMXdFcDBYdjZ5WlNVY0tqbVpCMkRDN0M5NndzZmdXLVJZYURybkx3LWFWZzNOVFhjRnViSmRLVXdwWjlLTEdtVERBMFNqSGdoT3I1SmV5X3JpMzBoLVVMX0xYNGlWclBodw?oc=5" data-day="2026-12-28" style="--i:31;--seed:0.6013;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News периферия RU</span></div>
         <h3>Dareu представила беспроводные игровые наушники Storm 3 V2 с автономностью до 200 часов</h3>
@@ -526,7 +601,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNSGlPeWQwMVdBU1lxaHN5Z1MxR29udkVTSjlPWlQ2XzdHbFh3cGRDTHc4V0dLbnRHX3dsX2hYWkxTbzNaZjhZWmV3OC11dlZSX28yZDh3NGczTy1BLUhDb3VjWkF5N1c4RXlkVGlsMGFmWTlxRDdsaVBleHFqTUZGTnhwSlR5aTd1OXFtSWtIaWtMd0IxR3FKeTZlTm1KMWk4aWpCd0dRbVA2T0F4ZXFIc2p2UzlONlJ3S3BmZFJacjZZUGlpd1cw0gHMAUFVX3lxTE1BbDJtZ3EtTmtfRjViMFhKYVVneGZqdVBnTmQ5YWc4QXRGYWtKbnU4TWpaeEJHSUlUS2FpRFFYVFRGTW5vTDcxYXpIcnRQSWVEaVYzNGdIMTNhNUVvRENtTGQ3Z0ZfZ2xtODNXMXdFcDBYdjZ5WlNVY0tqbVpCMkRDN0M5NndzZmdXLVJZYURybkx3LWFWZzNOVFhjRnViSmRLVXdwWjlLTEdtVERBMFNqSGdoT3I1SmV5X3JpMzBoLVVMX0xYNGlWclBodw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/politics/2026/12/27/76861721/" data-day="2026-12-28" style="--i:25;--seed:0.0659;--gdur:0.4s">
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/politics/2026/12/27/76861721/" data-day="2026-12-28" style="--i:32;--seed:0.0659;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">НГС</span></div>
         <h3>В Новосибирске изменили порядок избрания мэра</h3>
@@ -536,7 +611,7 @@
           <a class="more" href="https://ngs.ru/text/politics/2026/12/27/76861721/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/business/2026/12/27/76861691/" data-day="2026-12-28" style="--i:26;--seed:0.8616;--gdur:0.5s">
+      <article class="card" data-category="Новосибирск" data-url="https://ngs.ru/text/business/2026/12/27/76861691/" data-day="2026-12-28" style="--i:33;--seed:0.8616;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">НГС</span></div>
         <h3>Владельцы «Марии-Ра» открывают торговый центр «Комсомол» в Новосибирске</h3>
@@ -546,7 +621,7 @@
           <a class="more" href="https://ngs.ru/text/business/2026/12/27/76861691/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdzRUUVplbzNLT0JqY2FPUWpHTU05TVVuWnhIT0hCUXB6RldQRFdhZk5MNnBTdFU2ZW1jMjF0cEVYMWs2SExGUHZwcnJReVZSMi1YbDVPRFgzSXZuQTAzdEdXWk40UkZZMVpjTVl4dUdyM2xPV3JXMU5vcFlWaFdkN1dRSHNsQVg2M21BZTVKdUZUN00xckIwU3FsdndDTEFXOC1KM2FDSUV6X2wyRTRTcVNGTlVTSHlXcG9KZlIxM01LQQ?oc=5" data-day="2026-12-28" style="--i:27;--seed:0.7498;--gdur:0.6s">
+      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdzRUUVplbzNLT0JqY2FPUWpHTU05TVVuWnhIT0hCUXB6RldQRFdhZk5MNnBTdFU2ZW1jMjF0cEVYMWs2SExGUHZwcnJReVZSMi1YbDVPRFgzSXZuQTAzdEdXWk40UkZZMVpjTVl4dUdyM2xPV3JXMU5vcFlWaFdkN1dRSHNsQVg2M21BZTVKdUZUN00xckIwU3FsdndDTEFXOC1KM2FDSUV6X2wyRTRTcVNGTlVTSHlXcG9KZlIxM01LQQ?oc=5" data-day="2026-12-28" style="--i:34;--seed:0.7498;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News EN</span></div>
         <h3>Губернатор Бали отверг заявления об уходе туристов в Таиланд</h3>
@@ -556,7 +631,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdzRUUVplbzNLT0JqY2FPUWpHTU05TVVuWnhIT0hCUXB6RldQRFdhZk5MNnBTdFU2ZW1jMjF0cEVYMWs2SExGUHZwcnJReVZSMi1YbDVPRFgzSXZuQTAzdEdXWk40UkZZMVpjTVl4dUdyM2xPV3JXMU5vcFlWaFdkN1dRSHNsQVg2M21BZTVKdUZUN00xckIwU3FsdndDTEFXOC1KM2FDSUV6X2wyRTRTcVNGTlVTSHlXcG9KZlIxM01LQQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMizwFBVV95cUxQbDFjd3VVRWo4QkhSNTNLUF9QM0JKVmJfOE9pZnQyODF5eVlzckZZdjNOWTVyTjhCLVUzcVpwVTBLbXg5QTh2aE1zdV9nZm51QlMzbVVFOW9ETlB1RzZ2VTFGVmxuS2ROOHZ6MVZjc2xmVGw0Y0xyT1hFOEczY1A4Znk2b3NPLUN1Wm9MSldLZGlQQUhHMGNrcHBBUmQzQ21mTzgwZVkxT2N2YWpBU2tnYzAzLV9Xc25jblU2T2pkT1VOMmxjd2ZFYzRCbEppYkk?oc=5" data-day="2026-12-28" style="--i:28;--seed:0.7132;--gdur:0.4s">
+      <article class="card" data-category="Бали" data-url="https://news.google.com/rss/articles/CBMizwFBVV95cUxQbDFjd3VVRWo4QkhSNTNLUF9QM0JKVmJfOE9pZnQyODF5eVlzckZZdjNOWTVyTjhCLVUzcVpwVTBLbXg5QTh2aE1zdV9nZm51QlMzbVVFOW9ETlB1RzZ2VTFGVmxuS2ROOHZ6MVZjc2xmVGw0Y0xyT1hFOEczY1A4Znk2b3NPLUN1Wm9MSldLZGlQQUhHMGNrcHBBUmQzQ21mTzgwZVkxT2N2YWpBU2tnYzAzLV9Xc25jblU2T2pkT1VOMmxjd2ZFYzRCbEppYkk?oc=5" data-day="2026-12-28" style="--i:35;--seed:0.7132;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Бали: природа</span></div>
         <h3>Возле Денпасара на Бали произошло землетрясение магнитудой 4,5</h3>
@@ -566,7 +641,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQbDFjd3VVRWo4QkhSNTNLUF9QM0JKVmJfOE9pZnQyODF5eVlzckZZdjNOWTVyTjhCLVUzcVpwVTBLbXg5QTh2aE1zdV9nZm51QlMzbVVFOW9ETlB1RzZ2VTFGVmxuS2ROOHZ6MVZjc2xmVGw0Y0xyT1hFOEczY1A4Znk2b3NPLUN1Wm9MSldLZGlQQUhHMGNrcHBBUmQzQ21mTzgwZVkxT2N2YWpBU2tnYzAzLV9Xc25jblU2T2pkT1VOMmxjd2ZFYzRCbEppYkk?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" data-day="2026-12-28" style="--i:29;--seed:0.6618;--gdur:0.7s">
+      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" data-day="2026-12-28" style="--i:36;--seed:0.6618;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>Китайско-российский проект выиграл конкурс на концепцию второго кампуса СКОЛКОВО</h3>
@@ -576,7 +651,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" data-day="2026-12-28" style="--i:30;--seed:0.8603;--gdur:0.7s">
+      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" data-day="2026-12-28" style="--i:37;--seed:0.8603;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае 28–29 декабря пройдёт World Sports Summit 2026 на 2200 участников</h3>
@@ -586,7 +661,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" data-day="2026-12-28" style="--i:31;--seed:0.0846;--gdur:0.5s">
+      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" data-day="2026-12-28" style="--i:38;--seed:0.0846;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>ОАЭ встретят 2027 год фейерверками с прицелом на мировые рекорды</h3>
@@ -596,7 +671,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW9Ga1VDNFNsT21WNHRiWUMzVGxUdEZaaHFGUndIQ2kxSXM5bWVVTmhKN2ZMLXVjdzNwOEpYVUVvNHZTaTNLU1N2MzRvTEJOVFkxUjBjaUU0Y0VmY0FXb0xNUkNLVDlIbUhrTDYxZ1Q2eWtrTE9ITG93SUZwYjBrb1JCZ0VQQW1wSG9IM3pEaUxRZ09MX1E?oc=5" data-day="2026-12-28" style="--i:32;--seed:0.2616;--gdur:0.4s">
+      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW9Ga1VDNFNsT21WNHRiWUMzVGxUdEZaaHFGUndIQ2kxSXM5bWVVTmhKN2ZMLXVjdzNwOEpYVUVvNHZTaTNLU1N2MzRvTEJOVFkxUjBjaUU0Y0VmY0FXb0xNUkNLVDlIbUhrTDYxZ1Q2eWtrTE9ITG93SUZwYjBrb1JCZ0VQQW1wSG9IM3pEaUxRZ09MX1E?oc=5" data-day="2026-12-28" style="--i:39;--seed:0.2616;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>В Новосибирске 12 команд из трёх стран создадут выставку снежных скульптур</h3>
@@ -606,7 +681,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW9Ga1VDNFNsT21WNHRiWUMzVGxUdEZaaHFGUndIQ2kxSXM5bWVVTmhKN2ZMLXVjdzNwOEpYVUVvNHZTaTNLU1N2MzRvTEJOVFkxUjBjaUU0Y0VmY0FXb0xNUkNLVDlIbUhrTDYxZ1Q2eWtrTE9ITG93SUZwYjBrb1JCZ0VQQW1wSG9IM3pEaUxRZ09MX1E?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiSEFVX3lxTE9ZNF9nTTE2WjBtZDRzNFJFeTBoMWxTVXdrd2tOUDRJZzlFcnF6WVo5MFhqOWtyVlNFc1h4MzJjTXlaak94ZVNGcQ?oc=5" data-day="2026-12-28" style="--i:33;--seed:0.8392;--gdur:0.7s">
+      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiSEFVX3lxTE9ZNF9nTTE2WjBtZDRzNFJFeTBoMWxTVXdrd2tOUDRJZzlFcnF6WVo5MFhqOWtyVlNFc1h4MzJjTXlaak94ZVNGcQ?oc=5" data-day="2026-12-28" style="--i:40;--seed:0.8392;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>На Курском вокзале в Москве открылась выставка «Тула – оружейная столица России»</h3>
@@ -616,7 +691,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE9ZNF9nTTE2WjBtZDRzNFJFeTBoMWxTVXdrd2tOUDRJZzlFcnF6WVo5MFhqOWtyVlNFc1h4MzJjTXlaak94ZVNGcQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кино" data-url="https://deadline.com/2026/12/box-office-2026-walt-disney-1237258971/" data-day="2026-12-28" style="--i:34;--seed:0.4459;--gdur:0.5s">
+      <article class="card" data-category="Кино" data-url="https://deadline.com/2026/12/box-office-2026-walt-disney-1237258971/" data-day="2026-12-28" style="--i:41;--seed:0.4459;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Deadline</span></div>
         <h3>Disney первой из студий в 2026 году преодолела отметку $6 млрд в мировом прокате</h3>
@@ -626,7 +701,7 @@
           <a class="more" href="https://deadline.com/2026/12/box-office-2026-walt-disney-1237258971/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кино" data-url="https://www.indiewire.com/news/box-office/werwulf-box-office-werwulf-robert-eggers-earns-20-million-1235239486/" data-day="2026-12-28" style="--i:35;--seed:0.453;--gdur:0.4s">
+      <article class="card" data-category="Кино" data-url="https://www.indiewire.com/news/box-office/werwulf-box-office-werwulf-robert-eggers-earns-20-million-1235239486/" data-day="2026-12-28" style="--i:42;--seed:0.453;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">IndieWire</span></div>
         <h3>Хоррор Роберта Эггерса «Вервульф» собрал $20 млн на старте в праздничный уик-энд</h3>
@@ -636,7 +711,7 @@
           <a class="more" href="https://www.indiewire.com/news/box-office/werwulf-box-office-werwulf-robert-eggers-earns-20-million-1235239486/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Кино" data-url="https://www.indiewire.com/news/box-office/box-office-artificial-scores-per-screen-average-2026-1235239489/" data-day="2026-12-28" style="--i:36;--seed:0.6314;--gdur:0.5s">
+      <article class="card" data-category="Кино" data-url="https://www.indiewire.com/news/box-office/box-office-artificial-scores-per-screen-average-2026-1235239489/" data-day="2026-12-28" style="--i:43;--seed:0.6314;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">IndieWire</span></div>
         <h3>Фильм Луки Гуаданьино Artificial об истоках OpenAI показал мощный старт в ограниченном прокате</h3>
@@ -646,7 +721,7 @@
           <a class="more" href="https://www.indiewire.com/news/box-office/box-office-artificial-scores-per-screen-average-2026-1235239489/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMihAFBVV95cUxNdm1RWmxWNE1PeWViZm93cGh2dlU3QnFPNXJiaWNFWUN3Mnl5clpyMm11bkZWVFVPWmczZUwza1lERzVGUHpPR2xBaGtlVkZxaWRXRDlpaTlMaXdaRW1NRUswck1uT0pabl9PSUhTbXhVLVVvdzdxN3pZVm9IejFoZnhFcFI?oc=5" data-day="2026-12-28" style="--i:37;--seed:0.0124;--gdur:0.7s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMihAFBVV95cUxNdm1RWmxWNE1PeWViZm93cGh2dlU3QnFPNXJiaWNFWUN3Mnl5clpyMm11bkZWVFVPWmczZUwza1lERzVGUHpPR2xBaGtlVkZxaWRXRDlpaTlMaXdaRW1NRUswck1uT0pabl9PSUhTbXhVLVVvdzdxN3pZVm9IejFoZnhFcFI?oc=5" data-day="2026-12-28" style="--i:44;--seed:0.0124;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Ксения Собчак</span></div>
         <h3>Ксения Собчак лишилась обещанной квартиры в Сочи</h3>
@@ -656,7 +731,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNdm1RWmxWNE1PeWViZm93cGh2dlU3QnFPNXJiaWNFWUN3Mnl5clpyMm11bkZWVFVPWmczZUwza1lERzVGUHpPR2xBaGtlVkZxaWRXRDlpaTlMaXdaRW1NRUswck1uT0pabl9PSUhTbXhVLVVvdzdxN3pZVm9IejFoZnhFcFI?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMipwFBVV95cUxQOWlPeFJQNGVnUlFZekZzRTI0NlhMSjFHa1VFVjRfQVNYUjk5SDVHdkJSR2RTRk1YWXZsTFVWV3VhZU1ZMkxHSkJjdTBQWVprOWlLTlJWUGVYbHpwY3RnblRoUjZFX2tYQkJuX2lZRTZsYnBFaXo2NjZleTk1OFlfaDdLX2VCNENDeE15SHRuX1RUaUh0bVRkOVJ1SEE0ZU82RXY1cWJPQdIBrAFBVV95cUxOQ3Z1V3M5cFVnei1kVEI1RTB3NmI2Qk14QW1UeldVSHd1NXVHd1VrUVpQZXpxRGhKT0tQMlZ0MklsRFZUUEJyRFdWbm1iZ2FiMmIzbkpxb0VaVjhIOHVzbzBxcEx2T3lXc1c1UXpsc3NCSXd1RVBHRXgxNVZIMks4SkxoUV9ydkhhWEtPdm1DNDNyeG5TdkNRUG85MUJjOVUteW91UkZoOFZ5Y21k?oc=5" data-day="2026-12-28" style="--i:38;--seed:0.0404;--gdur:0.5s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMipwFBVV95cUxQOWlPeFJQNGVnUlFZekZzRTI0NlhMSjFHa1VFVjRfQVNYUjk5SDVHdkJSR2RTRk1YWXZsTFVWV3VhZU1ZMkxHSkJjdTBQWVprOWlLTlJWUGVYbHpwY3RnblRoUjZFX2tYQkJuX2lZRTZsYnBFaXo2NjZleTk1OFlfaDdLX2VCNENDeE15SHRuX1RUaUh0bVRkOVJ1SEE0ZU82RXY1cWJPQdIBrAFBVV95cUxOQ3Z1V3M5cFVnei1kVEI1RTB3NmI2Qk14QW1UeldVSHd1NXVHd1VrUVpQZXpxRGhKT0tQMlZ0MklsRFZUUEJyRFdWbm1iZ2FiMmIzbkpxb0VaVjhIOHVzbzBxcEx2T3lXc1c1UXpsc3NCSXd1RVBHRXgxNVZIMks4SkxoUV9ydkhhWEtPdm1DNDNyeG5TdkNRUG85MUJjOVUteW91UkZoOFZ5Y21k?oc=5" data-day="2026-12-28" style="--i:45;--seed:0.0404;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Блогеры: суды и скандалы</span></div>
         <h3>Российской блогерше грозят судом и депортацией за негативный отзыв о саудовской клинике</h3>
@@ -666,7 +741,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQOWlPeFJQNGVnUlFZekZzRTI0NlhMSjFHa1VFVjRfQVNYUjk5SDVHdkJSR2RTRk1YWXZsTFVWV3VhZU1ZMkxHSkJjdTBQWVprOWlLTlJWUGVYbHpwY3RnblRoUjZFX2tYQkJuX2lZRTZsYnBFaXo2NjZleTk1OFlfaDdLX2VCNENDeE15SHRuX1RUaUh0bVRkOVJ1SEE0ZU82RXY1cWJPQdIBrAFBVV95cUxOQ3Z1V3M5cFVnei1kVEI1RTB3NmI2Qk14QW1UeldVSHd1NXVHd1VrUVpQZXpxRGhKT0tQMlZ0MklsRFZUUEJyRFdWbm1iZ2FiMmIzbkpxb0VaVjhIOHVzbzBxcEx2T3lXc1c1UXpsc3NCSXd1RVBHRXgxNVZIMks4SkxoUV9ydkhhWEtPdm1DNDNyeG5TdkNRUG85MUJjOVUteW91UkZoOFZ5Y21k?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSnhqQTZjLUJmN3UzWFpJTEFSaktUeHZrSVdndHdzUDBRU3psa3lQMHRHeS1ZYmFQY3V3NTVtaFNsT0ozUXJwbC0tMklZcm9ObW9EQWtpOE9XSTRHLW15VW1yYThBRS1FT20xeWlSQzJiTjd4Wi1TcXkwVmdENnVBNDN2elZHU3NlMmItNW9fdWhsdDZXNXZPTTF1WklOSHpvZ3lhZFlnNGFXMTA?oc=5" data-day="2026-12-28" style="--i:39;--seed:0.0917;--gdur:0.4s">
+      <article class="card" data-category="Ютуб" data-url="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSnhqQTZjLUJmN3UzWFpJTEFSaktUeHZrSVdndHdzUDBRU3psa3lQMHRHeS1ZYmFQY3V3NTVtaFNsT0ozUXJwbC0tMklZcm9ObW9EQWtpOE9XSTRHLW15VW1yYThBRS1FT20xeWlSQzJiTjd4Wi1TcXkwVmdENnVBNDN2elZHU3NlMmItNW9fdWhsdDZXNXZPTTF1WklOSHpvZ3lhZFlnNGFXMTA?oc=5" data-day="2026-12-28" style="--i:46;--seed:0.0917;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">FaZe Clan</span></div>
         <h3>Глава BC.Game заявил, что s1mple и kyousuke не будут играть вместе в FaZe Clan</h3>
@@ -676,7 +751,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSnhqQTZjLUJmN3UzWFpJTEFSaktUeHZrSVdndHdzUDBRU3psa3lQMHRHeS1ZYmFQY3V3NTVtaFNsT0ozUXJwbC0tMklZcm9ObW9EQWtpOE9XSTRHLW15VW1yYThBRS1FT20xeWlSQzJiTjd4Wi1TcXkwVmdENnVBNDN2elZHU3NlMmItNW9fdWhsdDZXNXZPTTF1WklOSHpvZ3lhZFlnNGFXMTA?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Хайп" data-url="https://news.google.com/rss/articles/CBMiVEFVX3lxTE1TanczS0JEakcxQk80dHlYdHpGNDJFbTNVUF93ZGcyOFNnM2dwb1pZY242ZVhhQWNSelV5ZlhpekhEV1lQUnZDaHZ0R1dlNlFaZVdybQ?oc=5" data-day="2026-12-28" style="--i:40;--seed:0.0965;--gdur:0.6s">
+      <article class="card" data-category="Хайп" data-url="https://news.google.com/rss/articles/CBMiVEFVX3lxTE1TanczS0JEakcxQk80dHlYdHpGNDJFbTNVUF93ZGcyOFNnM2dwb1pZY242ZVhhQWNSelV5ZlhpekhEV1lQUnZDaHZ0R1dlNlFaZVdybQ?oc=5" data-day="2026-12-28" style="--i:47;--seed:0.0965;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Биткоин</span></div>
         <h3>Итоги крипторынка 2026 года: биткоин упал на 67%, а токенизация акций выросла на 447%</h3>
@@ -3325,16 +3400,6 @@
         <span class="more-wrap" data-digest="Национальное управление по аэронавтике и исследованию космического пространства США выбрало картину Жана-Франсуа Милле «Звёздная ночь» в качестве «Астрономической фотографии дня» (APOD). В рамках рубрики ежедневно демонстрируется интересное изображение Вселенной или произведение искусства, связанное с космосом, с пояснением астрономов. Публикация за 26 декабря 2026 года показывает связь между художественным живописным наследием и восприятием ночного неба. Изображение и материалы пополнили постоянный открытый архив проекта NASA.">
           <a class="more" href="https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
-      </article>
-      <article class="card" data-category="Fun-facts" data-url="https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/" data-day="2026-12-27" data-release="1798304933583" style="--i:84;--seed:0.639;--gdur:0.7s">
-        
-        <div class="top"><span class="when"><span class="time">00:08</span><span class="unread"><i></i></span></span><span class="src">Dezeen</span></div>
-        <h3>Архитекторы превратили старый кинотеатр в Сингапуре в библиотеку со спиральной башней из книг</h3>
-        <div class="points"><p>В Сингапуре бывший кинотеатр переоборудовали в библиотечное пространство</p><p>Центральным элементом интерьера стала спиральная башня из книг</p><p>Проект выполнен архитектурной студией Scott Brownrigg</p></div>
-        <div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-        <span class="more-wrap" data-digest="Архитектурное бюро Scott Brownrigg завершило трансформацию бывшего кинотеатра, расположенного в торговом центре Сингапура, в библиотеку Ang Mo Kio Library. В центре нового пространства архитекторы установили впечатляющую спиральную башню из книг. Проект превратил заброшенный кинозал в уникальный культурно-образовательный комплекс. Обновлённое помещение объединяет функции чтения и общественного центра, предлагая посетителям оригинальный дизайн интерьера.">
-          <a class="more" href="https://www.dezeen.com/2026/12/26/scott-brownrigg-ang-mo-kio-library-plex/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
-        </span>
       </article></div>
     <div class="nav"><button class="arr" type="button" data-dir="-1" aria-label="Назад">←</button><button class="arr" type="button" data-dir="1" aria-label="Вперёд">→</button></div>
   </section>
@@ -3392,7 +3457,7 @@
   }, true);
   paintVotes();
   if (location.hash === '#myid') { alert('Ваш идентификатор для OWNER_CLIENT_IDS: ' + clientId); }
-  const chips = document.querySelectorAll('.chip');
+  const chips = document.querySelectorAll('.chips .chip');
   const funBtn = document.querySelector('.fun-btn');
 
   // Масштаб: макет рассчитан на ширину ~2200 px, меньшие окна уменьшаем пропорционально.
@@ -3533,6 +3598,14 @@
     document.querySelectorAll('section.fun .card:not(.pending)').forEach(card => {
       if (card.dataset.day === today && !seen.has(card.dataset.url)) funUnseen.add(card.dataset.url);
     });
+    document.querySelectorAll('.fact-chips .chip').forEach(chip => {
+      const lane = [...document.querySelectorAll('section.lane')].find(s => s.dataset.topic === chip.dataset.cat);
+      const n = lane ? [...lane.querySelectorAll('.card:not(.pending)')]
+        .filter(c => c.dataset.day === today && !seen.has(c.dataset.url)).length : 0;
+      const badge = chip.querySelector('.badge');
+      badge.hidden = n === 0;
+      badge.textContent = n;
+    });
     const funBadge = funBtn.querySelector('.badge');
     funBadge.hidden = funUnseen.size === 0;
     funBadge.textContent = funUnseen.size;
@@ -3660,8 +3733,6 @@
   </form>
 </div>
 <script>
-  const nav = document.querySelector('.chips');
-  const addBtn = nav.querySelector('.chip-add');
   const sheet = document.querySelector('.sheet');
   const sheetForm = sheet.querySelector('form');
   const [nameInput, codeInput] = sheet.querySelectorAll('input');
@@ -3674,8 +3745,13 @@
   let asking = null;
   const ERRORS = { bad_code: 'неверный код', failed: 'не получилось, попробуйте позже',
                    limit: 'достигнут лимит своих тем', exists: 'такая тема уже есть' };
+  // kind: 'news' — категория новостей, 'fact' — тема фактов внутри Fun-facts
+  const kindOf = item => item.kind || 'news';
+  const navOf = kind => document.querySelector(kind === 'fact' ? '.fact-chips' : '.chips');
   const cleanName = v => v.replace(/[<>"'`{}\[\]\\«»]/g, ' ').split(' ').filter(Boolean).join(' ').slice(0, 40).trim();
-  const realChip = name => [...chips].find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+  const realChip = (name, kind) => [...navOf(kind).querySelectorAll('.chip')]
+    .find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+  const same = (item, name, kind) => item.name === name && kindOf(item) === kind;
 
   function saveTopics() {
     localStorage.setItem('snTopicsPending', JSON.stringify(pending));
@@ -3683,10 +3759,13 @@
   }
 
   function paintTopics() {
-    nav.querySelectorAll('.chip-pending').forEach(el => el.remove());
-    chips.forEach(c => {
-      c.hidden = removed.some(r => r.name === c.dataset.cat);
+    document.querySelectorAll('.chip-pending').forEach(el => el.remove());
+    ['news', 'fact'].forEach(kind => navOf(kind).querySelectorAll('.chip').forEach(c => {
+      c.hidden = removed.some(r => same(r, c.dataset.cat, kind));
       if (c.hidden && c.classList.contains('active')) { c.classList.remove('active'); applyFilter(null); }
+    }));
+    document.querySelectorAll('section.lane').forEach(lane => {
+      lane.hidden = removed.some(r => same(r, lane.dataset.topic, 'fact'));
     });
     pending.forEach(item => {
       const el = document.createElement('div');
@@ -3702,19 +3781,23 @@
         tail.className = 'spinner';
       }
       el.append(tail);
-      nav.insertBefore(el, addBtn);
+      const nav = navOf(kindOf(item));
+      nav.insertBefore(el, nav.querySelector('.chip-add'));
     });
   }
 
-  function openSheet(mode, name) {
-    asking = { mode: mode, name: name };
+  function openSheet(mode, name, kind) {
+    asking = { mode: mode, name: name, kind: kind };
     const add = mode === 'add';
-    sheetTitle.textContent = add ? 'Новая тема' : 'Удалить тему «' + name + '»?';
-    sheetText.textContent = add ? 'Напишите, о чём хотите читать. ИИ составит правило отбора и подберёт источники.'
-                                : 'Тема и её новости исчезнут с сайта.';
+    const fact = kind === 'fact';
+    sheetTitle.textContent = add ? (fact ? 'Новая тема фактов' : 'Новая тема') : 'Удалить тему «' + name + '»?';
+    sheetText.textContent = !add ? (fact ? 'Тема и её лента фактов исчезнут с сайта.' : 'Тема и её новости исчезнут с сайта.')
+      : fact ? 'О чём присылать факты? ИИ будет находить их в Википедии и выпускать по одному в отдельную ленту.'
+             : 'Напишите, о чём хотите читать. ИИ составит правило отбора и подберёт источники.';
     sheetText.className = '';
     nameInput.hidden = !add;
     nameInput.value = '';
+    nameInput.placeholder = fact ? 'Например, осьминоги' : 'Например, космический туризм';
     codeInput.hidden = !!localStorage.getItem('snTopicsCode');
     codeInput.value = '';
     okBtn.textContent = add ? 'Создать' : 'Удалить';
@@ -3730,13 +3813,14 @@
   sheetForm.addEventListener('submit', async e => {
     e.preventDefault();
     const add = asking.mode === 'add';
+    const kind = asking.kind;
     const name = add ? cleanName(nameInput.value) : asking.name;
     const code = localStorage.getItem('snTopicsCode') || codeInput.value.trim();
     if (name.length < 2) return problem('Напишите название темы.');
-    if (add && realChip(name) && !removed.some(r => r.name === name)) return problem('Такая тема уже есть.');
+    if (add && realChip(name, kind) && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть.');
     if (!code) return problem('Введите код владельца.');
     okBtn.disabled = true;
-    const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const rid = (kind === 'fact' ? 'f_' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     try {
       const res = await fetch(SB_URL + '/rest/v1/topic_requests', {
         method: 'POST',
@@ -3748,13 +3832,10 @@
       return problem('Нет связи с сервером.');
     }
     localStorage.setItem('snTopicsCode', code);
-    if (add) {
-      pending = pending.filter(p => p.name !== name);
-      removed = removed.filter(r => r.name !== name);
-      pending.push({ rid: rid, name: name, at: Date.now() });
-    } else {
-      removed.push({ rid: rid, name: name });
-    }
+    pending = pending.filter(p => !same(p, name, kind));
+    removed = removed.filter(r => !same(r, name, kind));
+    if (add) pending.push({ rid: rid, name: name, kind: kind, at: Date.now() });
+    else removed.push({ rid: rid, name: name, kind: kind });
     saveTopics();
     paintTopics();
     closeSheet();
@@ -3770,10 +3851,10 @@
     } catch (e) { return; }
     let reload = false;
     removed = removed.filter(item => {
-      if (!realChip(item.name)) return false;
+      if (!realChip(item.name, kindOf(item))) return false;
       if (results[item.rid] !== 'bad_code') return true;
       localStorage.removeItem('snTopicsCode');
-      pending.push({ rid: item.rid, name: item.name, at: Date.now(), error: 'bad_code' });
+      pending.push({ rid: item.rid, name: item.name, kind: kindOf(item), at: Date.now(), error: 'bad_code' });
       return false;
     });
     pending = pending.filter(item => {
@@ -3784,23 +3865,32 @@
         item.error = state;
         return true;
       }
-      if (realChip(item.name)) return false;
+      if (realChip(item.name, kindOf(item))) return false;
       if (state === 'ready' && Date.now() - (item.reloadedAt || 0) > 120000) { item.reloadedAt = Date.now(); reload = true; }
       return true;
     });
     saveTopics();
     paintTopics();
-    if (reload) location.replace(location.pathname + '?v=' + Date.now());
+    if (reload) {
+      if (document.body.classList.contains('fun-mode')) sessionStorage.setItem('snFun', '1');  // вернуться в Fun-facts
+      location.replace(location.pathname + '?v=' + Date.now());
+    }
   }
 
-  addBtn.addEventListener('click', () => openSheet('add', ''));
-  nav.querySelectorAll('.chip-x').forEach(x => x.addEventListener('click', e => {
+  document.querySelectorAll('.chip-add').forEach(btn => btn.addEventListener('click',
+    () => openSheet('add', '', btn.classList.contains('fact-add') ? 'fact' : 'news')));
+  document.querySelectorAll('.chip-x').forEach(x => x.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
-    openSheet('delete', x.closest('.chip').dataset.cat);
+    openSheet('delete', x.closest('.chip').dataset.cat, x.closest('.fact-chips') ? 'fact' : 'news');
+  }));
+  document.querySelectorAll('.fact-chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    const lane = [...document.querySelectorAll('section.lane')].find(s => s.dataset.topic === chip.dataset.cat);
+    if (lane) lane.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
   sheet.querySelector('.cancel').addEventListener('click', closeSheet);
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  if (sessionStorage.getItem('snFun')) { sessionStorage.removeItem('snFun'); funBtn.click(); }
   paintTopics();
   pollTopics();
   setInterval(pollTopics, 30000);
