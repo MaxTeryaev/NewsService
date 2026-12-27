@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-27T00:07:13.896626+07:00",
+ "built": "2026-12-27T20:35:16.958722+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -1417,6 +1417,180 @@
    "image": "",
    "image_query": "Bitcoin crash crypto market",
    "day": "2026-12-21"
+  },
+  "https://variety.com/2026/music/news/justin-timberlake-struggles-alcohol-cheating-dui-arrest-1236983290/": {
+   "category": "Кино",
+   "source": "Variety",
+   "title": "Джастин Тимберлейк откровенно рассказал о борьбе с алкоголем и аресте в документальном проекте",
+   "summary": [
+    "Певец и актер дал большое интервью в заключительном эпизоде сериала «Timberlake» на Apple TV",
+    "Артист признался, что проблемы с алкоголем привели к аресту за вождение в нетрезвом виде в 2024 году"
+   ],
+   "digest": "В финальной серии проекта «Timberlake» на стриминговом сервисе Apple TV музыкант и актер Джастин Тимберлейк поделился подробностями борьбы с алкогольной зависимостью. Артист рассказал, как нерешенные проблемы привели к скандалам, обвинениям и аресту.",
+   "url": "https://variety.com/2026/music/news/justin-timberlake-struggles-alcohol-cheating-dui-arrest-1236983290/",
+   "importance": 7,
+   "time": "09:00",
+   "ts": "2026-12-23T02:00:00+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/Timberlake-JessicaBiel.1.jpg",
+   "image_query": "Justin Timberlake",
+   "day": "2026-12-23"
+  },
+  "https://ngs.ru/text/gorod/2026/12/24/76855402/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В Новосибирске презентовали проект 29-этажного жилого комплекса на месте «Универсама»",
+   "summary": [
+    "Архитекторы показали первые эскизы будущего комплекса в центре города",
+    "На месте торгового объекта планируют построить 29-этажную высотку"
+   ],
+   "digest": "В Новосибирске представлены первые наработки по будущей застройке территории популярного торгового объекта «Универсам». Архитекторы показали эскизные решения, демонстрационные материалы и форму будущего жилого комплекса. Проект находится на стадии активного формирования визуального облика и параметров застройки. Согласно представленной концепции, на месте магазина может появиться 29-этажное жилое здание. Власти и авторы продолжают обсуждение будущего облика этой ключевой городской зоны.",
+   "url": "https://ngs.ru/text/gorod/2026/12/24/76855402/",
+   "importance": 8,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "https://n1s1.hsmedia.ru/2f/82/21/2f82212881180fa4bf9888e8dd30c19b/1280x800_0xvGVirMvn_8784655441291453472.jpg",
+   "image_query": "Novosibirsk architectural render skyscraper",
+   "source_ts": "2026-12-24T11:38:00+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://www.indiewire.com/criticism/movies/werwulf-review-robert-eggers-1235238320/": {
+   "category": "Кино",
+   "source": "IndieWire",
+   "title": "На экраны вышел новый хоррор «Вервульф» режиссера Роберта Эггерса",
+   "summary": [
+    "Роберт Эггерс представил мрачный исторический хоррор «Вервульф»",
+    "Критики характеризуют фильм как бескомпромиссную и жесткую фолк-притчу",
+    "Картина стала одним из самых смелых студийных релизов"
+   ],
+   "digest": "Режиссер Роберт Эггерс выпустил свой новый исторический хоррор «Вервульф». Исполнители и кинокритики издания IndieWire называют картину бескомпромиссной, жесткой и атмосферной работой. Обозреватели отмечают мрачный визуальный стиль и смелость студийного проекта. Фильм уже вывал активные обсуждения среди профильных критиков и первых зрителей.",
+   "url": "https://www.indiewire.com/criticism/movies/werwulf-review-robert-eggers-1235238320/",
+   "importance": 7,
+   "time": "19:15",
+   "ts": "2026-12-24T19:15:33.016768+07:00",
+   "image": "https://www.indiewire.com/wp-content/uploads/2026/12/MCDWERW_UC011.jpg?w=650",
+   "image_query": "Werwulf movie Robert Eggers",
+   "source_ts": "2026-12-23T15:00:00+00:00",
+   "site_ts": "2026-12-24T19:15:33.016768+07:00",
+   "day": "2026-12-24"
+  },
+  "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVUZCd0pHbS14amtIaENUemEwTXJiN0Q5YnRfZUJLcmxSdFV5R1VrNUNPd040MU14WUlNR01BWDJ2T2tISHlralZEV0FtcGhCbmUwbzNYMzktR3JoTkVGM3JCd09RSWRvRnBPYkpyaXJaWGU5Uzdjd3dleW1KNklzQTd2bldPVGxtMXln?oc=5": {
+   "category": "Москва",
+   "source": "Google News",
+   "title": "Москва снова примет фестиваль «Китайский Новый год»",
+   "summary": [
+    "В Москве пройдёт фестиваль «Китайский Новый год»",
+    "Город вновь погрузится в атмосферу китайского праздника",
+    "Источник не уточняет даты и программу"
+   ],
+   "digest": "Москва вновь станет местом проведения фестиваля «Китайский Новый год». Город погрузится в атмосферу китайского праздника. Источник не приводит точных дат проведения мероприятия. Также не уточняется конкретная площадка и подробная программа. Фестиваль относится к крупным культурным событиям города.",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVUZCd0pHbS14amtIaENUemEwTXJiN0Q5YnRfZUJLcmxSdFV5R1VrNUNPd040MU14WUlNR01BWDJ2T2tISHlralZEV0FtcGhCbmUwbzNYMzktR3JoTkVGM3JCd09RSWRvRnBPYkpyaXJaWGU5Uzdjd3dleW1KNklzQTd2bldPVGxtMXln?oc=5",
+   "importance": 6,
+   "time": "08:25",
+   "ts": "2026-12-25T08:25:44.768898+07:00",
+   "image": "",
+   "image_query": "фестиваль Китайский Новый год Москва",
+   "source_ts": "2026-12-24T13:04:19+00:00",
+   "site_ts": "2026-12-25T08:25:44.768898+07:00",
+   "day": "2026-12-25"
+  },
+  "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMElSV3pzVXN0N2pvZ19jS3pOVGVGckxvanVSWGZRbXhuVkllUlViQzhiVDdjeGU0TnU2dU5vRXhqZjNsMTBPRVdmUElYdGxyRm9WOUFTTjNhNDlmLWFaR0FNbmh6a0FSVFRwTDBtMUtqdTFxeFhEdjcwODlEdkJsMDlJVHVMN3dVV1RENTlxRUlWTnVaVnFZRWtZWFZPZ2JXS3R0bkU0TmF0X2xrTDJJNmZGMA?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "На Бали разворачивают сеть из 180 зарядных станций для электромобилей к праздникам",
+   "summary": [
+    "тезис 1: Власти острова готовят 180 EV-зарядок к рождественскому и новогоднему пику",
+    "тезис 2: Инфраструктура создаётся для обеспечения увеличившегося потока туристов на электрокарах"
+   ],
+   "digest": "На Бали подготавливают к эксплуатации 180 зарядных станций для электромобилей в рамках подготовки к праздничному сезону. Остров ожидает высокий приток туристов в период Рождества и Нового года. Расширение сети зарядок направлено на поддержку экологичного транспорта и предотвращение сбоев в инфраструктуре острова.",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMElSV3pzVXN0N2pvZ19jS3pOVGVGckxvanVSWGZRbXhuVkllUlViQzhiVDdjeGU0TnU2dU5vRXhqZjNsMTBPRVdmUElYdGxyRm9WOUFTTjNhNDlmLWFaR0FNbmh6a0FSVFRwTDBtMUtqdTFxeFhEdjcwODlEdkJsMDlJVHVMN3dVV1RENTlxRUlWTnVaVnFZRWtZWFZPZ2JXS3R0bkU0TmF0X2xrTDJJNmZGMA?oc=5",
+   "importance": 6,
+   "time": "13:17",
+   "ts": "2026-12-25T13:17:05.222244+07:00",
+   "image": "",
+   "image_query": "Bali EV charging station",
+   "source_ts": "2026-12-24T05:39:02+00:00",
+   "site_ts": "2026-12-25T13:17:05.222244+07:00",
+   "day": "2026-12-25"
+  },
+  "https://www.hollywoodreporter.com/tv/tv-news/where-to-watch-harry-potter-tv-series-2026-hbo-max-free-trial-1236783857/": {
+   "category": "Кино",
+   "source": "The Hollywood Reporter",
+   "title": "Ребут «Гарри Поттера» на HBO: первый сезон по первой книге",
+   "summary": [
+    "Телевизионный ребут «Гарри Поттера» готовится для HBO",
+    "Первый сезон будет основан на первой книге серии",
+    "Источник: The Hollywood Reporter"
+   ],
+   "digest": "The Hollywood Reporter сообщает о подготовке телевизионного ребута «Гарри Поттера» для HBO. Первый сезон адаптации будет основан на первой из семи книг о волшебнике. В публикации не уточняются дата выхода и имена актеров. Ребут относится к крупным проектам стримингового сервиса. Подробности о производстве пока не раскрываются.",
+   "url": "https://www.hollywoodreporter.com/tv/tv-news/where-to-watch-harry-potter-tv-series-2026-hbo-max-free-trial-1236783857/",
+   "importance": 9,
+   "time": "13:17",
+   "ts": "2026-12-25T13:17:05.222244+07:00",
+   "image": "",
+   "image_query": "Гарри Поттер HBO сериал",
+   "source_ts": "2026-12-25T02:56:45+00:00",
+   "site_ts": "2026-12-25T13:17:05.222244+07:00",
+   "day": "2026-12-25"
+  },
+  "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "Суд Нидерландов запретил продажу умных очков Meta с ИИ",
+   "summary": [
+    "Суд Нидерландов приказал Meta немедленно прекратить продажу умных очков с ИИ",
+    "Компании запрещена обработка записей с очков для обучения нейросетей",
+    "Нарушение GDPR из-за возможности скрытой съёмки людей без их ведома"
+   ],
+   "digest": "Суд Нидерландов приказал компании Meta немедленно прекратить продажу своих умных очков с искусственным интеллектом. Компании также запрещено обрабатывать видеозаписи с этих устройств для обучения ИИ. Суд установил, что незаметный дизайн очков облегчает скрытую съёмку людей без их ведома, что является нарушением GDPR. Решение касается деятельности Meta на территории Нидерландов. Компании придётся приостановить реализацию продукта и пересмотреть порядок обработки данных с очков.",
+   "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
+   "importance": 8,
+   "time": "01:31",
+   "ts": "2026-12-26T01:31:48.051475+07:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/04/Ray-Ban-Meta-Always-On-KI.png",
+   "image_query": "Meta умные очки ИИ суд Нидерландов",
+   "source_ts": "2026-12-25T14:43:05+00:00",
+   "site_ts": "2026-12-26T01:31:48.051475+07:00",
+   "day": "2026-12-26"
+  },
+  "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnVveDNKUEZ6SFIxWmhhNkpGM0RlTjluSGlrSXpLblNnRmoweEJlaUIySGUtMDVMcWxpbGZZVEVBZHVGbThfQVVjN1Brc0JZaU5YSUx6MWNFcFdSQWl3OXV5M2VqSW5kS2o0dnVDOUdxeWZ3U2U1U2lHM3YyOVFkYmVKa2xUdUt5SFo0SWtZS2Q4N1lLdUhSc0RXeWJabWli?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News",
+   "title": "Девелопер «Брусника» презентовал концепты новых общественных объектов для Новосибирска",
+   "summary": [
+    "Компания разработала пять нетипичных архитектурных проектов",
+    "Концепции предложены для развития городской среды",
+    "Объекты отличаются оригинальным дизайном"
+   ],
+   "digest": "Девелоперская компания «Брусника» представила пять концептуальных проектов общественных санузлов и малых архитектурных форм для Новосибирска. Проекты выполнены в футуристическом стиле и предназначены для интеграции в современную городскую среду. Застройщик продемонстрировал нестандартные фасадные и планировочные решения для утилитарных городских построек. Презентация призвана привлечь внимание к эстетике общественных пространств. Ожидается, что подобные решения зададут новый уровень благоустройства в жилых кварталах.",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnVveDNKUEZ6SFIxWmhhNkpGM0RlTjluSGlrSXpLblNnRmoweEJlaUIySGUtMDVMcWxpbGZZVEVBZHVGbThfQVVjN1Brc0JZaU5YSUx6MWNFcFdSQWl3OXV5M2VqSW5kS2o0dnVDOUdxeWZ3U2U1U2lHM3YyOVFkYmVKa2xUdUt5SFo0SWtZS2Q4N1lLdUhSc0RXeWJabWli?oc=5",
+   "importance": 6,
+   "time": "13:11",
+   "ts": "2026-12-26T13:11:19.316914+07:00",
+   "image": "",
+   "image_query": "Брусника архитектура концепт",
+   "source_ts": "2026-12-26T03:01:51+00:00",
+   "site_ts": "2026-12-26T13:11:19.316914+07:00",
+   "day": "2026-12-26"
+  },
+  "https://ngs.ru/text/realty/2026/12/26/76857669/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В центре Новосибирска завершили строительство жилого квартала с открытой пешеходной улицей",
+   "summary": [
+    "В центре города достроили новый жилой квартал",
+    "Проект включает внутреннюю пешеходную улицу, открытую для всех жителей"
+   ],
+   "digest": "В центральной части Новосибирска завершилось строительство нового жилого квартала. Главной особенностью объекта стала пешеходная улица, полностью открытая для прогулок всех горожан. Архитектурная концепция построена по принципу «квартала наизнанку», объединяющего приватные дома и публичное городское пространство. Создатели рассчитывают, что построенный квартал станет новым популярным местом притяжения в центре города.",
+   "url": "https://ngs.ru/text/realty/2026/12/26/76857669/",
+   "importance": 8,
+   "time": "08:28",
+   "ts": "2026-12-27T08:28:42.197052+07:00",
+   "image": "https://n1s1.hsmedia.ru/89/c9/42/89c942c21fdad20be195e49f61bc796f/5000x3333_0x3iZsC080_0415680998589311358.jpg",
+   "image_query": "Новосибирск жилой комплекс пешеходная улица",
+   "source_ts": "2026-12-26T14:20:00+00:00",
+   "site_ts": "2026-12-27T08:28:42.197052+07:00",
+   "day": "2026-12-27"
   }
  }
 }
