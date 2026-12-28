@@ -1034,8 +1034,120 @@
    [
     "en",
     "Paks Nuclear Power Plant"
+   ],
+   [
+    "ru",
+    "Ядерный реактор"
+   ],
+   [
+    "ru",
+    "Ядерное деление"
+   ],
+   [
+    "ru",
+    "Цепная реакция"
+   ],
+   [
+    "ru",
+    "Нейтрон"
+   ],
+   [
+    "ru",
+    "Тяжёлая вода"
+   ],
+   [
+    "ru",
+    "Ксенон-135"
+   ],
+   [
+    "ru",
+    "Борная кислота"
+   ],
+   [
+    "ru",
+    "Уран-235"
+   ],
+   [
+    "ru",
+    "Ядерное топливо"
+   ],
+   [
+    "ru",
+    "Обогащение урана"
+   ],
+   [
+    "ru",
+    "Ядерный топливный цикл"
+   ],
+   [
+    "ru",
+    "Отработанное ядерное топливо"
+   ],
+   [
+    "ru",
+    "Кипящий водяной реактор"
+   ],
+   [
+    "ru",
+    "Авария на Чернобыльской АЭС"
+   ],
+   [
+    "en",
+    "Nuclear reactor"
+   ],
+   [
+    "en",
+    "Nuclear fission"
+   ],
+   [
+    "en",
+    "Chain reaction"
+   ],
+   [
+    "en",
+    "Neutron moderator"
+   ],
+   [
+    "en",
+    "Neutron poison"
+   ],
+   [
+    "en",
+    "Samarium-149"
+   ],
+   [
+    "en",
+    "Plutonium-239"
+   ],
+   [
+    "en",
+    "Nuclear power"
+   ],
+   [
+    "en",
+    "Nuclear safety"
+   ],
+   [
+    "en",
+    "Fast neutron reactor"
+   ],
+   [
+    "en",
+    "Heavy water"
+   ],
+   [
+    "en",
+    "Three Mile Island accident"
+   ],
+   [
+    "en",
+    "Emergency core cooling system"
+   ],
+   [
+    "en",
+    "Reactor coolant pump"
    ]
   ],
-  "next": 25
+  "next": 28
  }
 }
