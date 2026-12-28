@@ -2067,9 +2067,11 @@ AUTH_CSS = """
   .chip.off, .card.off { display: none !important; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .widget.account { align-self: stretch; align-items: center; background: #fff; color: #000; cursor: pointer;
-    font: inherit; font-size: 18px; font-weight: 600; }
+    font: inherit; font-size: 18px; font-weight: 600; display: block; max-width: 200px; overflow: hidden;
+    white-space: nowrap; text-overflow: ellipsis; line-height: 24px; }
   .auth-sheet .auth-body { margin: 0 18px 6px; font-size: 13px; line-height: 1.4; }
   .auth-sheet .auth-body label { display: flex; gap: 8px; text-align: left; margin-bottom: 12px; }
+  .auth-sheet .auth-body > div:not(.moderation) { margin-bottom: 12px; }
   .auth-sheet .auth-body input[type=checkbox] { width: auto; margin: 2px 0 0; }
   .auth-sheet .auth-body input[type=text] { width: 100%; margin: 0 0 6px; }
   .auth-sheet .auth-body > button { display: block; width: 100%; margin-bottom: 8px; padding: 11px; border: 0;
@@ -2083,7 +2085,7 @@ AUTH_CSS = """
   .auth-sheet .moderation span { flex: 1; overflow-wrap: anywhere; }
   .auth-sheet .moderation button { border: 0; background: transparent; font: inherit; color: #007AFF; cursor: pointer; }
   .auth-sheet .moderation button + button { color: #FF3B30; }
-  @media (max-width: 720px) { .widget.account { font-size: 12px; } }
+  @media (max-width: 720px) { .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; } }
 """
 
 AUTH_HTML = """<div class="sheet auth-sheet" hidden role="dialog" aria-modal="true">
@@ -2117,6 +2119,11 @@ AUTH_JS = """
   let shown = '';
   let onSubmit = null;
   const isOwner = () => !!me && me.role === 'owner';
+  // Имя хранится только в этом браузере: {first, full}
+  const person = () => {
+    try { return JSON.parse(localStorage.getItem('snName')) || {}; } catch (e) { return {}; }
+  };
+  const forget = () => { localStorage.removeItem('snSession'); localStorage.removeItem('snName'); };
 
   async function rpc(name, args) {
     const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {
@@ -2154,7 +2161,7 @@ AUTH_JS = """
     const picked = new Set(me ? me.builtins : CFG.defaults);
     const activeName = nav.querySelector('.chip.active')?.dataset.cat;
     document.body.classList.toggle('guest', !owner);
-    account.textContent = me ? 'Профиль' : 'Войти';
+    account.textContent = me ? person().first || 'Профиль' : 'Войти';
     builtinChips.forEach(chip => {
       chip.classList.toggle('off', !owner && !picked.has(chip.dataset.cat));
       withCross(chip, !owner);
@@ -2216,7 +2223,7 @@ AUTH_JS = """
       try {
         const data = await rpc('me', { p_token: token });
         if (data) me = data;
-        else { me = null; token = null; localStorage.removeItem('snSession'); }
+        else { me = null; token = null; forget(); }
       } catch (e) { return apply(); }
     }
     save();
@@ -2260,16 +2267,21 @@ AUTH_JS = """
 
   function openLogin(message) {
     open('Вход и регистрация', message || 'Войдите, чтобы настроить свои темы. Вход по телефону и коду или паролю — на стороне Яндекса или VK.');
-    const agree = make('input', { type: 'checkbox' });
-    const link = make('a', { href: 'privacy.html', target: '_blank', textContent: 'политикой обработки данных' });
-    body.append(make('label', {}, agree, make('span', {}, 'Я принимаю правила и согласие с ', link)));
+    // Согласие на обработку данных закон требует давать отдельно от всего остального
+    const link = (href, label) => make('a', { href: href, target: '_blank', textContent: label });
+    const checks = [make('input', { type: 'checkbox' }), make('input', { type: 'checkbox' })];
+    body.append(
+      make('label', {}, checks[0], make('span', {}, 'Даю ', link('consent.html', 'согласие на обработку персональных данных'))),
+      make('label', {}, checks[1], make('span', {}, 'Мне есть 18 лет, принимаю ', link('rules.html', 'правила сайта'))),
+      make('div', {}, link('privacy.html', 'Политика обработки данных')));
     const buttons = [['yandex', 'Войти с Яндекс ID', CFG.yandex], ['vk', 'Войти с VK ID', CFG.vk]]
       .filter(b => b[2]).map(([provider, label]) => {
         const button = make('button', { type: 'button', className: provider, textContent: label, disabled: true });
         button.addEventListener('click', () => startLogin(provider));
         return button;
       });
-    agree.addEventListener('change', () => buttons.forEach(b => { b.disabled = !agree.checked; }));
+    checks.forEach(check => check.addEventListener('change',
+      () => buttons.forEach(b => { b.disabled = !checks.every(c => c.checked); })));
     body.append(...buttons);
   }
 
@@ -2281,7 +2293,8 @@ AUTH_JS = """
 
   function openAdd() {
     const input = make('input', { type: 'text', maxLength: 40, placeholder: 'Например, космический туризм' });
-    open('Новая тема', 'Напишите тему. Свои темы проходят проверку правил и появляются после одобрения.', 'Добавить', async () => {
+    open('Новая тема', 'Тема проходит проверку правил и появляется после одобрения. Новости по ней видите только вы, '
+      + 'название видит владелец сайта. Не указывайте персональные данные.', 'Добавить', async () => {
       const name = input.value.split(' ').filter(Boolean).join(' ');
       if (name.length < 2) return fail('Напишите название темы.');
       const known = builtinChips.find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
@@ -2319,13 +2332,13 @@ AUTH_JS = """
     try { await rpc(call, { p_token: token }); } catch (e) { return fail('Нет связи с сервером.'); }
     token = null;
     me = null;
-    localStorage.removeItem('snSession');
+    forget();
     close();
     save();
   }
 
   async function openProfile() {
-    open('Профиль', 'ID аккаунта: ' + me.id, 'Выйти', () => leave('logout'));
+    open(person().full || 'Профиль', 'ID аккаунта: ' + me.id, 'Выйти', () => leave('logout'));
     if (!isOwner()) {
       const drop = make('button', { type: 'button', className: 'plain danger', textContent: 'Удалить аккаунт и данные' });
       drop.addEventListener('click', () => {
@@ -2392,8 +2405,10 @@ AUTH_JS = """
     }
     if (!call) return openLogin('Вход не завершён. Попробуйте ещё раз.');
     try {
-      token = (await rpc(call[0], call[1])).token;
+      const session = await rpc(call[0], call[1]);
+      token = session.token;
       localStorage.setItem('snSession', token);
+      localStorage.setItem('snName', JSON.stringify({ first: session.first, full: session.full }));
     } catch (e) { return openLogin('Войти не получилось. Попробуйте ещё раз.'); }
     await refresh();
   }
@@ -2430,6 +2445,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
     logo_svg = svg_uri("logo.svg", viewbox="0 0 425 99")
+    # в подвале тот же логотип белым на синем: буква в квадрате становится синей
+    white_logo = svg_uri("logo.svg", viewbox="0 0 425 99",
+                         recolor=[('fill="white"', 'fill="#2338CA"'), ('fill="black"', 'fill="white"')])
+    foot_logo = f'<img src="{white_logo}" alt="вкурсе.">' if white_logo else "вкурсе."
+    year = datetime.datetime.now(TZ).year
     arrows = ""
     if (ASSETS / "month-button.svg").exists():
         m = re.search(r'<path d="(M509\.705[^"]*)"', (ASSETS / "month-button.svg").read_text(encoding="utf-8"))
@@ -2446,13 +2466,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     day_blocks = [section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days)]
-    auth_css = auth_html = privacy_link = ""
+    auth_css = auth_html = ""
     if auth_enabled():
         config = json.dumps({"yandex": YANDEX_CLIENT_ID, "vk": VK_APP_ID, "site": SITE_URL, "defaults": DEFAULT_BUILTINS},
                             ensure_ascii=False)
         auth_css = AUTH_CSS
         auth_html = f"{AUTH_HTML}\n<script>window.SN_AUTH = {config};</script>\n<script>{AUTH_JS}</script>"
-        privacy_link = '<a href="privacy.html" style="color:inherit">Обработка данных</a> ·'
         widgets_html = widgets_html.replace('<div class="widgets">',
                                             '<div class="widgets"><button type="button" class="widget account">Войти</button>')
         # Лента личных тем пустая: её заполняет страница после входа
@@ -2541,8 +2560,18 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
-  .disclaimer {{ max-width: 1100px; margin: 0 auto 48px; padding: 0 24px; font-size: 13px; line-height: 1.5;
-                color: #8A8A8A; text-align: center; }}
+  .site-foot {{ max-width: 1840px; margin: 0 auto; padding: 0 80px 64px; zoom: var(--z, 1); }}
+  .foot-box {{ background: #2338CA; color: #fff; border-radius: 32px; min-height: 676px; padding: 184px 32px 44px;
+              display: flex; flex-direction: column; align-items: center; text-align: center; }}
+  .foot-box a {{ color: inherit; text-decoration: none; }}
+  .foot-box a:hover {{ text-decoration: underline; }}
+  .foot-logo {{ font-size: 56px; font-weight: 800; }}
+  .foot-logo img {{ display: block; width: 350px; max-width: 100%; height: auto; }}
+  .foot-links {{ display: flex; flex-direction: column; align-items: center; margin-top: 68px; font-size: 22px;
+                font-weight: 600; line-height: 1.5; }}
+  .foot-legal {{ max-width: 760px; margin-top: 56px; font-size: 13px; line-height: 1.5; opacity: .72; }}
+  .foot-legal p {{ margin: 0 0 6px; }}
+  .foot-copy {{ margin-top: auto; padding-top: 40px; font-size: 16px; font-weight: 600; }}
   .chip {{ position: relative; }}
   .chip-break {{ flex-basis: 100%; height: 0; margin: -12px 0; }}
   .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
@@ -2696,7 +2725,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .card.meme .src {{ height: 36px; padding: 0 14px; font-size: 14px; }}
     .more {{ font-size: 14px; gap: 12px; }}
     .nav {{ display: none; }}
-    .disclaimer {{ font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }}
+    .site-foot {{ zoom: 1; padding: 0 16px 24px; }}
+    .foot-box {{ min-height: 0; border-radius: 28px; padding: 56px 20px 28px; }}
+    .foot-logo img {{ width: 220px; }}
+    .foot-links {{ margin-top: 40px; font-size: 18px; line-height: 1.8; }}
+    .foot-legal {{ margin-top: 32px; font-size: 12px; }}
+    .foot-copy {{ padding-top: 32px; font-size: 14px; }}
   }}
 {TOPICS_CSS}{auth_css}</style>
 </head>
@@ -3039,11 +3073,23 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   window.addEventListener('resize', hideDigest);
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
-<footer class="disclaimer">
-  Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат их
-  правообладателям. Новости ведут на первоисточники. По запросу правообладателя материал будет удалён.
-  {privacy_link}
-  <a href="status.html" style="color:inherit">Для разработчика</a>
+<footer class="site-foot">
+  <div class="foot-box">
+    <a class="foot-logo" href="./">{foot_logo}</a>
+    <nav class="foot-links">
+      <a href="rules.html">Политики и правила</a>
+      <a href="privacy.html">Персональные данные</a>
+      <a href="rules.html#rights">Правообладателям</a>
+    </nav>
+    <div class="foot-legal">
+      <p>Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат их
+      правообладателям, по их запросу материал будет удалён. Сайт не является СМИ.</p>
+      <p>Заголовки, изложения и подборки составляются искусственным интеллектом и могут содержать ошибки: проверяйте
+      по первоисточнику. Позиция авторов материалов может не совпадать с позицией владельца сайта.</p>
+      <p>Meta Platforms (Facebook, Instagram) признана экстремистской организацией и запрещена в России.</p>
+    </div>
+    <div class="foot-copy">{year}. Все права защищены. · <a href="status.html">Для разработчика</a></div>
+  </div>
 </footer>
 {TOPICS_HTML}
 <script>{TOPICS_JS}</script>
@@ -3583,7 +3629,7 @@ def apply_topic_requests():
 
 YANDEX_CLIENT_ID = "822cc186749f404d8fc93af824b65c8a"      # ClientID приложения с oauth.yandex.ru (не секрет). Пусто — входа через Яндекс нет
 VK_APP_ID = ""             # ID приложения с id.vk.ru. Если пусты оба, регистрация выключена и сайт прежний
-SITE_URL = "https://maxteryaev.github.io/NewsService/"
+SITE_URL = "https://vkurse.space/"
 DEFAULT_BUILTINS = ["Искусственный интеллект", "Гаджеты", "Москва", "Недвижимость", "Афиша", "Авто", "Кино",
                     "Игры", "Музыка", "Хайп"]  # темы нового пользователя; тот же список в auth.sql
 USER_PREMODERATION = True  # личная тема выходит только после вашего одобрения в окне «Профиль»
