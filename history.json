@@ -12388,6 +12388,42 @@
    "image": "https://assets.newatlas.com/dims4/default/f77e735/2147483647/strip/true/crop/3840x2160+0+0/resize/1440x810!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F7d%2Ff2%2F5232ad084b818057d9fcd552c434%2Fmany-green-lithium-ion-batteries-depositphotos-313714100-xl.jpg",
    "image_query": "галогенная батарея новый электрод",
    "release": "2026-12-28T14:08:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Популярная механика",
+   "title": "Сайты Springer Nature и тысячи научных журналов перестали работать",
+   "summary": [
+    "С 24 декабря не работают сайты издательства Springer Nature",
+    "Издательство выпускает более 3000 журналов, включая Nature",
+    "За 2025 год опубликовано 539 тысяч статей"
+   ],
+   "digest": "С 24 декабря перестали работать сайты издательства Springer Nature, выпускающего более трёх тысяч научных журналов, в том числе Nature. Об этом сообщил портал Techinsider, уточнив, что неработающие ссылки не являются ошибкой на своей стороне. За 2025 год издательство опубликовало 539 тысяч статей. Nature является одним из главных научных журналов в мире. Доступ к тысячам научных публикаций ограничен.",
+   "url": "https://www.techinsider.ru/news/news-1752577-nature-i-tysyachi-nauchnyh-jurnalov-propali-iz-seti-ih-skachivali-15-millionov-raz-v-den/",
+   "importance": 7,
+   "time": "06:42",
+   "ts": "2026-12-27T23:42:00+00:00",
+   "image": "https://images.techinsider.ru/upload/img_cache/136/136693b364bf94f946ed8d64512033fe_ce_1536x808x0x28_cropped_1200x630.jpg",
+   "image_query": "Springer Nature website Nature journal",
+   "release": "2026-12-28T14:38:53.583954+00:00"
+  },
+  {
+   "category": "Fun-facts",
+   "source": "Kottke",
+   "title": "В Anthropic люди управляют теневой компанией из тысяч ИИ-агентов",
+   "summary": [
+    "В компании работают тысячи людей",
+    "Они управляют теневой компанией из ИИ-агентов, в 10 раз больше людей",
+    "ИИ-агенты работают существенно быстрее людей"
+   ],
+   "digest": "Издание Kottke привело характеристику компании Anthropic. По описанию, компанию следует представлять как тысячи людей, управляющих теневой компанией из ИИ-агентов. Число агентов в десять раз превышает количество сотрудников. ИИ-агенты работают существенно быстрее людей. Это описание соотношения человеческого и автоматизированного труда в компании.",
+   "url": "https://kottke.org/26/12/0050224-trying-to-wrangle-a-10x-l",
+   "importance": 6,
+   "time": "07:18",
+   "ts": "2026-12-28T00:18:00+00:00",
+   "image": "https://kottke.org/images/unfurls/thumb-50224-5b260cad.jpg",
+   "image_query": "Anthropic AI company office",
+   "release": "2026-12-28T15:08:53.583954+00:00"
   }
  ]
 }
