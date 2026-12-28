@@ -1,5 +1,5 @@
 {
- "last_id": 9,
+ "last_id": 10,
  "topics": [
   {
    "name": "Королевская семья Великобритании",
@@ -147,6 +147,9 @@
   },
   {
    "name": "Чернобыль"
+  },
+  {
+   "name": "Как работает ВВЭР"
   }
  ],
  "results": {
@@ -158,6 +161,7 @@
   "my6h2t1q26jk3r": "ready",
   "f_my6i6zxkajlx4z": "ready",
   "f_my6i77alnqpwq0": "ready",
-  "my6i867sgcrku1": "ready"
+  "my6i867sgcrku1": "ready",
+  "f_my6xkm6b4bpjl6": "ready"
  }
 }
