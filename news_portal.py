@@ -2056,14 +2056,14 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
-    logo_svg = svg_uri("logo.svg", viewbox="38 32 484 96")
+    logo_svg = svg_uri("logo.svg", viewbox="0 0 425 99")
     arrows = ""
     if (ASSETS / "month-button.svg").exists():
         m = re.search(r'<path d="(M509\.705[^"]*)"', (ASSETS / "month-button.svg").read_text(encoding="utf-8"))
         if m:
             arrows = f'<svg class="arrows" viewBox="493 113 38 30" aria-hidden="true"><path d="{m.group(1)}"/></svg>'
     icon_src = svg_uri("icon.svg")
-    logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="S.News"></a>' if logo_svg
+    logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="вкурсе."></a>' if logo_svg
                   else f'<a class="logo" href="./">{logo_img}S.News</a>')
     fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
                f'<span class="badge" hidden></span></button>')
@@ -2112,7 +2112,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn .arrows {{ height: 15px; width: auto; fill: #fff; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
-  .logo img {{ height: 63px; width: auto; display: block; }}
+  .logo img {{ height: 80px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }}
@@ -2272,7 +2272,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .widget .dot {{ width: 5px; height: 5px; }}
     .brand {{ order: -2; margin: 40px 0 0; gap: 8px; }}
     .logo {{ font-size: 26px; gap: 8px; }}
-    .logo img {{ height: 32px; }}
+    .logo img {{ height: 38px; }}
     .fun-btn {{ order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 40px; }}
     .updated {{ font-size: 13px; }}
     .chips {{ flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
@@ -2283,10 +2283,18 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     h2 {{ font-size: 28px; }}
     .section-head {{ margin-bottom: 20px; }}
     .row {{ margin-right: -16px; padding: 16px 0 8px; gap: 12px; scroll-padding-left: 16px; }}
-    .card {{ flex: 0 0 84vw; min-height: 460px; border-radius: 28px; padding: 26px 22px 28px 24px; }}
-    .card h3 {{ font-size: 20px; margin: 36px 0 0; }}
-    .points {{ margin: 24px 16px 0 0; font-size: 14px; }}
-    .points p {{ margin: 0 0 12px; padding-left: 20px; }}
+    .card {{ flex: 0 0 84vw; min-height: 460px; border-radius: 28px; padding: 30px 28px 132px 28px; }}
+    .card h3 {{ font-size: 18px; margin: 30px 0 0; line-height: 1.12; }}
+    .points {{ margin: 22px 0 0 0; font-size: 13px; line-height: 1.3; }}
+    .points p {{ margin: 0 0 12px; padding-left: 18px; }}
+    /* Кнопки реакций и «Читать полностью» в мобильной версии на разных строках, текст не заходит под кнопки */
+    .votes {{ left: 28px; bottom: 26px; height: 40px; }}
+    .votes button {{ width: 52px; }}
+    .votes svg {{ width: 20px; height: 20px; }}
+    .fav {{ left: 160px; bottom: 26px; width: 40px; height: 40px; }}
+    .more-wrap {{ position: absolute; right: 28px; bottom: 84px; z-index: 3; }}
+    /* Зерно мельче и чаще, при той же яркости: тот же шум, но плотнее и с меньшей непрозрачностью */
+    .card::after {{ background-size: 110px 110px; opacity: .085; }}
     .points p::before {{ left: 4px; }}
     .time, .src, .card .top .time {{ font-size: 14px; }}
     .src {{ padding: 6px 14px; font-size: 14px; }}
@@ -2296,7 +2304,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .card.meme .fav {{ left: 136px; }}
     .card.meme .top {{ right: 0; bottom: 0; }}
     .card.meme .src {{ height: 36px; padding: 0 14px; font-size: 14px; }}
-    .more {{ font-size: 15px; gap: 14px; }}
+    .more {{ font-size: 14px; gap: 12px; }}
     .nav {{ display: none; }}
     .disclaimer {{ font-size: 12px; padding: 0 8px; margin: 24px auto 24px; }}
   }}
@@ -2346,6 +2354,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     e.preventDefault(); e.stopPropagation();
     const card = btn.closest('.card');
     const url = card.dataset.url;
+    // Лайк, дизлайк или избранное тоже означают, что новость прочитана.
+    if (!seen.has(url)) {{
+      seen.add(url);
+      saveSeen();
+      card.classList.add('read');
+      updateBadges();
+    }}
     const st = decodeVote(myVotes[url] || 0);
     let s = st.s, f = st.f;
     if (btn.classList.contains('fav')) {{
@@ -2480,7 +2495,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     playIn();
   }});
 
-  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 2,5 секунды.
+  // Непросмотренные новости: карточка считается просмотренной, если она на экране не меньше 2 секунд.
   // Прочитанные ссылки запоминаем в localStorage, чтобы перезагрузка страницы не возвращала счётчики.
   const SEEN_KEY = 'snews-seen';
   const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
@@ -2524,7 +2539,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   }}
 
   // Прочитанной считается карточка, центр которой стоит в средней полосе экрана (30–70% ширины),
-  // и которая держится там 2,5 секунды. Карточки справа, которые просто попали в окно, не засчитываются.
+  // и которая держится там 2 секунды. Карточки справа, которые просто попали в окно, не засчитываются.
   // В каждом ряду считается только первая полностью видимая непрочитанная карточка слева:
   // её и читают первой. Карточки справа, которые просто попали в окно, не засчитываются.
   function readTarget(row) {{
@@ -2553,7 +2568,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
               if (c.dataset.url === url) c.classList.add('read');
             }});
             updateBadges();
-          }}, 2500));
+          }}, 2000));
         }} else if (dwell.has(url)) {{
           clearTimeout(dwell.get(url));
           dwell.delete(url);
