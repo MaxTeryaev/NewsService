@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-27T20:35:16.958722+07:00",
+ "built": "2026-12-28T17:20:19.314531+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -1591,6 +1591,222 @@
    "source_ts": "2026-12-26T14:20:00+00:00",
    "site_ts": "2026-12-27T08:28:42.197052+07:00",
    "day": "2026-12-27"
+  },
+  "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "ИИ-агенты компании Anthropic уже выполняют около половины ее собственных научных исследований",
+   "summary": [
+    "Внутренние данные Anthropic показывают, что агенты берут на себя 50% исследовательских задач",
+    "Выработка кода на одного сотрудника выросла в 150 раз",
+    "Лаборатория допускает начало рекурсивного самосовершенствования ИИ к следующему лету"
+   ],
+   "digest": "Согласно новым внутренним данным компании Anthropic, искусственный интеллект взял на себя около половины исследовательских работ лаборатории. Производительность сотрудников по написанию кода увеличилась в 150 раз. В компании отмечают возможность начала рекурсивного самосовершенствования ИИ уже к следующему лету. На этом фоне Anthropic замедляет проведение следующего крупного этапа обучения моделей.",
+   "url": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/",
+   "importance": 8,
+   "time": "02:28",
+   "ts": "2026-12-22T19:28:55+00:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/05/anthropic_logo_wall-1.png",
+   "image_query": "Anthropic AI research lab",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUkstRjBEcDdkOVZPNGZIb3pHRjJ3aUdBbHM1elp1SXVlLUNnQ0dPZXFOMVpTOGhiNTRSQ252QzFESWI0SVRkNTZrZEc0dlEzdWhFd01XdFNTY0NncmVBZUdFODNQLXgxTkRFdDdtc0hXU3g2MFBxbFpUUFM5dl9PSTFPNkNQaC1rNC1SNzR3WXFERjFNeFNKYi1UdTc5dWo2RXpuWVJ4Y0NURFNPR1kwbEpnN2pwdmJIT2JEeWpjbEYwN1YyZmc1N0syMnhISVMzVGNN?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "В Абу-Даби началось строительство курорта Bab Al Qasr Beach Resort – Residence 77",
+   "summary": [
+    "В Абу-Даби началось строительство курорта Bab Al Qasr Beach Resort – Residence 77",
+    "Застройщик: Burtville Developments",
+    "Проект представляет собой пляжный курорт и резиденции класса люкс"
+   ],
+   "digest": "Компания Burtville Developments приступила к строительству объекта Bab Al Qasr Beach Resort – Residence 77 в Абу-Даби. Это проект пляжного курорта с резиденциями, позиционируемый как дорогая и престижная недвижимость. Строительство начато в одном из ведущих курортных городов ОАЭ. Новость относится к категории значимых глобальных проектов в сегменте люкс-недвижимости. Источник не приводит точные сроки завершения строительства и стоимость проекта.",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUkstRjBEcDdkOVZPNGZIb3pHRjJ3aUdBbHM1elp1SXVlLUNnQ0dPZXFOMVpTOGhiNTRSQ252QzFESWI0SVRkNTZrZEc0dlEzdWhFd01XdFNTY0NncmVBZUdFODNQLXgxTkRFdDdtc0hXU3g2MFBxbFpUUFM5dl9PSTFPNkNQaC1rNC1SNzR3WXFERjFNeFNKYi1UdTc5dWo2RXpuWVJ4Y0NURFNPR1kwbEpnN2pwdmJIT2JEeWpjbEYwN1YyZmc1N0syMnhISVMzVGNN?oc=5",
+   "importance": 8,
+   "time": "20:37",
+   "ts": "2026-12-23T20:37:12.803673+07:00",
+   "image": "",
+   "image_query": "Bab Al Qasr Beach Resort Абу-Даби резиденции",
+   "source_ts": "2026-12-22T13:24:37+00:00",
+   "site_ts": "2026-12-23T20:37:12.803673+07:00",
+   "day": "2026-12-23"
+  },
+  "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkdXRnpEeUpnYVFLczZMTTlDalhTQTZZRUk3cDlLN3RkSGtJd0UzTmdyU2QxWkZMakROZUxfUVlPS1BfVEMtVVdfVklHMHFnUHNvbXdWTE9yLUYzYlRaamh4bzNCWkY3TnFLSE53Qll5aFRHczh1a0kzMkgtQndPbUkwTHJmVU5HY2VVTHBXeFBxV3RjQzhTSTB30gGfAUFVX3lxTE0yb1o1NXJhYVliRjlpOWwzV1FCSlJadWFja1F6Rm5TcnEwVzRaMl94ZjVUQlBpTG51ZXFNUGJwMkF3SXZzRlhhSmFTTXNkekZpN2s5VVFUODJDWVJnanBidURIbk5LbHdqY0J6NnBfZnI2MnNQSS05SUJES244dnd0VC1vTmU4c2lqY0RDUUNlVmJncVVkRmk1eFF3NkU1Yw?oc=5": {
+   "category": "Афиша",
+   "source": "Google News Москва",
+   "title": "Диджей Ван Дайк выступит в Москве и Сочи",
+   "summary": [
+    "Немецкий диджей Ван Дайк приедет в Россию с концертами",
+    "Выступления запланированы в Москве и Сочи",
+    "Точные даты и площадки в описании не указаны"
+   ],
+   "digest": "Немецкий диджей Ван Дайк планирует приехать в Россию с гастролями. Он выступит в Москве и Сочи. Концерт относится к событиям мирового уровня в сфере электронной музыки. В источнике не уточняются точные даты проведения и конкретные площадки. Новость представляет интерес для посетителей концертных площадок.",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkdXRnpEeUpnYVFLczZMTTlDalhTQTZZRUk3cDlLN3RkSGtJd0UzTmdyU2QxWkZMakROZUxfUVlPS1BfVEMtVVdfVklHMHFnUHNvbXdWTE9yLUYzYlRaamh4bzNCWkY3TnFLSE53Qll5aFRHczh1a0kzMkgtQndPbUkwTHJmVU5HY2VVTHBXeFBxV3RjQzhTSTB30gGfAUFVX3lxTE0yb1o1NXJhYVliRjlpOWwzV1FCSlJadWFja1F6Rm5TcnEwVzRaMl94ZjVUQlBpTG51ZXFNUGJwMkF3SXZzRlhhSmFTTXNkekZpN2s5VVFUODJDWVJnanBidURIbk5LbHdqY0J6NnBfZnI2MnNQSS05SUJES244dnd0VC1vTmU4c2lqY0RDUUNlVmJncVVkRmk1eFF3NkU1Yw?oc=5",
+   "importance": 7,
+   "time": "08:25",
+   "ts": "2026-12-25T08:25:44.768898+07:00",
+   "image": "",
+   "image_query": "Ван Дайк диджей концерт",
+   "source_ts": "2026-12-24T18:26:26+00:00",
+   "site_ts": "2026-12-25T08:25:44.768898+07:00",
+   "day": "2026-12-25"
+  },
+  "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "OpenAI заявила, что её ИИ доказал усиленную версию задачи тысячелетия по математике",
+   "summary": [
+    "OpenAI сообщила, что её ИИ за шесть дней доказал усиленную версию гипотезы Бёрча и Суиннертон-Дайера.",
+    "По оценке профессора математики Абхишека Сахи, модель разработала две новые теории, способные заполнить объёмные книги.",
+    "Учёный также указал на признаки явлений в OpenAI, напоминающих рекурсивное самоулучшение (RSI)."
+   ],
+   "digest": "Компания OpenAI объявила, что её система искусственного интеллекта решила усиленную версию одной из задач тысячелетия — гипотезы Бёрча и Суиннертон-Дайера. По данным разработчиков, на построение доказательства у нейросети ушло всего шесть дней. Профессор математики Абхишек Саха, комментируя результат, отметил, что модель создала две новые теории, объёма которых хватило бы на массивные научные труды. Кроме того, исследователь усмотрел в работе OpenAI признаки процесса, напоминающего рекурсивное самоулучшение искусственного интеллекта. В случае независимого подтверждения математическим сообществом это заявление станет одним из крупнейших научных достижений в истории ИИ.",
+   "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+   "importance": 10,
+   "time": "06:20",
+   "ts": "2026-12-28T06:20:45.457649+07:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions.png",
+   "image_query": "OpenAI mathematics research",
+   "source_ts": "2026-12-27T10:45:24+00:00",
+   "site_ts": "2026-12-28T06:20:45.457649+07:00",
+   "day": "2026-12-28"
+  },
+  "https://www.ixbt.com/news/2026/12/27/nvidia-meniaet-profil-kompaniia-stanet-polnocennym-razrabotcikom-ii-a-svoi-uskoriteli-budet-sdavat-v-arendu.html": {
+   "category": "Искусственный интеллект",
+   "source": "iXBT ИИ",
+   "title": "Nvidia станет разработчиком открытых ИИ-моделей и перейдёт к аренде ускорителей",
+   "summary": [
+    "Глава Nvidia Дженсен Хуанг заявил о планах компании разрабатывать собственные передовые ИИ-модели.",
+    "В отличие от OpenAI, Google и Anthropic, Nvidia намерена делать свои модели открытыми.",
+    "Одновременно компания перейдёт от прямой продажи части ускорителей к сдаче вычислительного оборудования в аренду."
+   ],
+   "digest": "Компания Nvidia меняет бизнес-профиль и планирует стать полноценным разработчиком искусственного интеллекта. Об этом в интервью подкасту сообщил глава компании Дженсен Хуанг. По его словам, Nvidia намерена создавать собственные передовые нейросети и, в отличие от OpenAI, Google и Anthropic, распространять их в открытом виде. Параллельно производитель откажется от продажи части своих ускорителей, перейдя к модели сдачи вычислительного оборудования в аренду. Такое решение меняет расстановку сил на рынке ИИ, где Nvidia ранее выступала главным поставщиком аппаратной базы для других лабораторий.",
+   "url": "https://www.ixbt.com/news/2026/12/27/nvidia-meniaet-profil-kompaniia-stanet-polnocennym-razrabotcikom-ii-a-svoi-uskoriteli-budet-sdavat-v-arendu.html",
+   "importance": 9,
+   "time": "06:20",
+   "ts": "2026-12-28T06:20:45.457649+07:00",
+   "image": "https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1849009/media-59be167a2c1372a093d0e23b9384b8c0b17b7fc30c2c8e8030339980b3468cde.jpg",
+   "image_query": "Jensen Huang Nvidia",
+   "source_ts": "2026-12-27T16:12:00+00:00",
+   "site_ts": "2026-12-28T06:20:45.457649+07:00",
+   "day": "2026-12-28"
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQnhSY1pSeHpjOEdRNTFFVENtVGRYNFNyLVBMOV9aYmU5NFh4MjVJdW93cnA3MGRkd1phcWdBMFljTzk3cnhEVmlWUkthc3dRdGxyZmxfVlhHNUotX1RIdjFsLV9nbkpkU3JZQlVMWjlkQTlMRWR3?oc=5": {
+   "category": "Кремниевая долина",
+   "source": "Google News Долина RU",
+   "title": "ИИ-гиганты Кремниевой долины начали строить собственные электростанции",
+   "summary": [
+    "Техногиганты Кремниевой долины инвестируют в собственную энергетику",
+    "Рост ИИ требует колоссальных объемов электроэнергии",
+    "Компании строят электростанции для автономного питания"
+   ],
+   "digest": "Искусственный интеллект требует огромных энергоресурсов, из-за чего IT-гиганты Кремниевой долины начали активно инвестировать в создание собственных электростанций. Существующие энергосети не справляются с растущими нагрузками центров обработки данных. Чтобы обеспечить бесперебойную работу ИИ-моделей, крупнейшие технологические компании строят автономные генерирующие мощности. Это знаменует масштабный переход IT-сектора в сферу энергетики.",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQnhSY1pSeHpjOEdRNTFFVENtVGRYNFNyLVBMOV9aYmU5NFh4MjVJdW93cnA3MGRkd1phcWdBMFljTzk3cnhEVmlWUkthc3dRdGxyZmxfVlhHNUotX1RIdjFsLV9nbkpkU3JZQlVMWjlkQTlMRWR3?oc=5",
+   "importance": 8,
+   "time": "06:20",
+   "ts": "2026-12-28T06:20:45.457649+07:00",
+   "image": "",
+   "image_query": "Data center power plant Silicon Valley",
+   "source_ts": "2026-12-27T10:41:00+00:00",
+   "site_ts": "2026-12-28T06:20:45.457649+07:00",
+   "day": "2026-12-28"
+  },
+  "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DYlFYZzlReXJobWhIMlhLLTlOMVNHLXBmeTlqM1hDT2NHV1FBYkJURlNBQmVubUJ5bUpoRzhXUjAxQUFvLW56QnJrMXd0TjBfZ0hCXzFZYnNhaDZndEE?oc=5": {
+   "category": "Атомная энергетика",
+   "source": "Google News атом EN",
+   "title": "Японский термоядерный стартап начнет испытания пилотного реактора в 2027 году",
+   "summary": [
+    "Японский стартап готовится к тестам термоядерного реактора",
+    "Испытания с подачей питания запланированы на 2027 год",
+    "Проект нацелен на коммерциализацию термоядерного синтеза"
+   ],
+   "digest": "Японский стартап в области управляемого термоядерного синтеза объявил о плане начать испытания с подачей питания на своем пилотном реакторе в 2027 году. Проект предназначен для проверки ключевых технологий удержания плазмы и получения энергии. Успешный запуск пилотной установки станет важным шагом к созданию коммерческих термоядерных электростанций. Японская компания рассчитывает продемонстрировать жизнеспособность технологии в ближайшие годы.",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1DYlFYZzlReXJobWhIMlhLLTlOMVNHLXBmeTlqM1hDT2NHV1FBYkJURlNBQmVubUJ5bUpoRzhXUjAxQUFvLW56QnJrMXd0TjBfZ0hCXzFZYnNhaDZndEE?oc=5",
+   "importance": 8,
+   "time": "06:20",
+   "ts": "2026-12-28T06:20:45.457649+07:00",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/EAST_Tokamak_plasma_image3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image_query": "Fusion energy reactor Japan",
+   "source_ts": "2026-12-27T10:06:59+00:00",
+   "site_ts": "2026-12-28T06:20:45.457649+07:00",
+   "day": "2026-12-28"
+  },
+  "https://news.google.com/rss/articles/CBMikwFBVV95cUxQME9XVklERjNFakVBZ1YyVjRhRHZXb0xrMjlsbXM3Zi1lTzBsM3F2aFZMMzZlVEt1VWhobVJZX2ZYUXNndGNPNkpDdmJ3R01JcHMxYjhmeHVBaHI2U0tlVUhDUFNiZ1pYY3lVamtadS13OThTakxkVkVJT0xqME5HdmFpTk9HdzNzNzE1VVFwOWQtcjQ?oc=5": {
+   "category": "Бали",
+   "source": "Google News EN",
+   "title": "Шеф-повар Хирофуми Имамура начинает новый кулинарный этап в Убуде на Бали",
+   "summary": [
+    "Шеф-повар Хирофуми Имамура открывает новую главу своей кулинарной карьеры в Убуде",
+    "О проекте на Бали сообщило издание epicure Magazine"
+   ],
+   "digest": "Шеф-повар Хирофуми Имамура начинает новый кулинарный этап в Убуде на острове Бали. Об этом сообщило издание epicure Magazine. Проект связан с гастрономической деятельностью шеф-повара в Убуде. Название заведения, детали концепции и сроки запуска в кратком описании публикации не уточняются.",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQME9XVklERjNFakVBZ1YyVjRhRHZXb0xrMjlsbXM3Zi1lTzBsM3F2aFZMMzZlVEt1VWhobVJZX2ZYUXNndGNPNkpDdmJ3R01JcHMxYjhmeHVBaHI2U0tlVUhDUFNiZ1pYY3lVamtadS13OThTakxkVkVJT0xqME5HdmFpTk9HdzNzNzE1VVFwOWQtcjQ?oc=5",
+   "importance": 6,
+   "time": "08:27",
+   "ts": "2026-12-28T08:27:28.722159+07:00",
+   "image": "",
+   "image_query": "Hirofumi Imamura Ubud Bali",
+   "source_ts": "2026-12-27T08:10:33+00:00",
+   "site_ts": "2026-12-28T08:27:28.722159+07:00",
+   "day": "2026-12-28"
+  },
+  "https://habr.com/ru/articles/1125924/?utm_campaign=1125924&utm_source=habrahabr&utm_medium=rss": {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "Математик доказал гипотезу Римана с помощью ИИ Claude, Lean и Mathlib подтвердили корректность",
+   "summary": [
+    "20 ноября 2026 года математик Левент Альпёге опубликовал доказательство гипотезы Римана, полученное с использованием Claude.",
+    "Уже на следующий день сообщество Lean и Mathlib официально подтвердило формальную корректность доказательства.",
+    "В публикации отмечается, что подтверждение ещё не означает окончательного завершения истории вокруг задачи."
+   ],
+   "digest": "20 ноября 2026 года математик Левент Альпёге опубликовал доказательство гипотезы Римана, полученное с использованием Claude. Уже на следующий день, 21 ноября, сообщество Lean и Mathlib официально подтвердило формальную корректность этой работы. Публикация на Хабре посвящена разбору того, что именно было доказано в рамках представленного исследования. Авторы материала также подчёркивают, почему, несмотря на подтверждение корректности, история вокруг известной математической задачи ещё не закончена. Иных подробностей о методах работы и реакции научного сообщества в исходном сообщении не приводится.",
+   "url": "https://habr.com/ru/articles/1125924/?utm_campaign=1125924&utm_source=habrahabr&utm_medium=rss",
+   "importance": 10,
+   "time": "15:31",
+   "ts": "2026-12-28T15:31:49.500103+07:00",
+   "image": "https://habr.com/share/publication/1125924/a6fb3d5e17e3d598fae57f2c25612aa2/",
+   "image_query": "гипотеза Римана",
+   "source_ts": "2026-12-28T07:17:21+00:00",
+   "site_ts": "2026-12-28T15:31:49.500103+07:00",
+   "day": "2026-12-28"
+  },
+  "https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/": {
+   "category": "Авто",
+   "source": "Carscoops",
+   "title": "Zeekr представила люксовый минивэн 009 Grand с бриллиантами, нефритом и более 900 л.с.",
+   "summary": [
+    "Китайский автопроизводитель электромобилей Zeekr показал самую роскошную версию минивэна 009 Grand",
+    "Отделка автомобиля украшена настоящими бриллиантами и нефритом",
+    "Мощность электрической силовой установки новинки превышает 900 лошадиных сил"
+   ],
+   "digest": "Китайский производитель электромобилей Zeekr представил новую версию флагманского минивэна 009 Grand, названную самой роскошной и экстравагантной в истории модели. Автомобиль получил отделку с использованием драгоценных камней — в оформлении применены настоящие бриллианты и нефрит. Помимо эксклюзивного декора, новинка выделяется техническими характеристиками. Силовая установка представленного минивэна развивает мощность свыше 900 лошадиных сил. Таким образом Zeekr сочетает демонстративную роскошь с высокими динамическими показателями в сегменте электрических минивэнов.",
+   "url": "https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/",
+   "importance": 7,
+   "time": "17:37",
+   "ts": "2026-12-28T17:37:01.088393+07:00",
+   "image": "https://www.carscoops.com/img/gallery/zeekrs-new-009-has-real-diamonds-and-jades/l-intro-1797878918.jpg",
+   "image_query": "Zeekr 009 Grand luxury minivan",
+   "source_ts": "2026-12-28T10:00:00+00:00",
+   "site_ts": "2026-12-28T17:37:01.088393+07:00",
+   "day": "2026-12-28"
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uN0ZoWU82QUU3b0dGZ3JVazBDSHJJTzJXTldkQzAtUmtuYmlMNzQwVThVRWxtYUpQOGtFc2RkcXl4QTBIX0gwcU5RczdyZXZMUjExQkZSU01vUk0yQWl4eTFpV21YMzF4U3A3Q24xVjZsMU4wMmlv?oc=5": {
+   "category": "Атомная энергетика",
+   "source": "Google News атом RU",
+   "title": "«Росатом» приступил к пусковым операциям первого энергоблока АЭС «Аккую»",
+   "summary": [
+    "тезис 1: «Росатом» начал этап физического пуска первого энергоблока турецкой АЭС «Аккую»",
+    "тезис 2: Строительство первой атомной станции в Турции вышло на завершающую стадию"
+   ],
+   "digest": "Российская госкорпорация «Росатом» официально начала пусковые операции на первом энергоблоке АЭС «Аккую» в Турции. В рамках этапа физического пуска специалисты приступили к загрузке свежего ядерного топлива в реактор ВВЭР-1200. Данное событие ознаменовало переход первой турецкой атомной электростанции к завершающей стадии перед выходом на проектную мощность. Реализация проекта продолжается, несмотря на ранее возникавшие сложности с логистикой и внешним давлением. Ввод объекта позволит Турции существенно нарастить долю чистой генерации в энергобалансе.",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uN0ZoWU82QUU3b0dGZ3JVazBDSHJJTzJXTldkQzAtUmtuYmlMNzQwVThVRWxtYUpQOGtFc2RkcXl4QTBIX0gwcU5RczdyZXZMUjExQkZSU01vUk0yQWl4eTFpV21YMzF4U3A3Q24xVjZsMU4wMmlv?oc=5",
+   "importance": 9,
+   "time": "17:37",
+   "ts": "2026-12-28T17:37:01.088393+07:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Akkuyu_Nuclear_Power_Plant.jpg/960px-Akkuyu_Nuclear_Power_Plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Akkuyu nuclear power plant Turkey Rosatom",
+   "source_ts": "2026-12-28T10:05:18+00:00",
+   "site_ts": "2026-12-28T17:37:01.088393+07:00",
+   "day": "2026-12-28"
   }
  }
 }
