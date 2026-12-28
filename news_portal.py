@@ -3983,7 +3983,7 @@ table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border-bottom:
 <script>
 const age = Math.round((Date.now() - new Date("{last['at']}")) / 60000);
 if (age > 75) {{ const a = document.getElementById('alert'); a.style.display = 'block';
-  a.textContent = 'Обновлений не было ' + age + ' мин. Проверьте запуск «Update fun facts» в GitHub Actions.'; }}
+  a.textContent = 'Обновлений не было ' + age + ' мин. Проверьте запуск «Update site» в GitHub Actions.'; }}
 </script>
 </body></html>"""
 
