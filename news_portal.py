@@ -2135,6 +2135,30 @@ AUTH_JS = """
     return r.json();
   }
 
+  // Карточки приходят готовой разметкой с нашего сервера, но всё равно пропускаем их через белый список:
+  // только знакомые теги и атрибуты, ссылки только http(s), без скриптов, обработчиков событий и url() в стилях
+  const OK_TAGS = new Set(['ARTICLE', 'DIV', 'SPAN', 'H3', 'P', 'A', 'BUTTON', 'I', 'SVG', 'PATH']);
+  const OK_ATTRS = new Set(['class', 'type', 'href', 'target', 'rel', 'style', 'viewbox', 'd']);
+  function safeCards(markup) {
+    const doc = new DOMParser().parseFromString(String(markup), 'text/html');
+    const walk = node => [...node.children].forEach(el => {
+      if (!OK_TAGS.has(el.tagName.toUpperCase())) return el.remove();
+      [...el.attributes].forEach(attr => {
+        const name = attr.name.toLowerCase();
+        const value = attr.value;
+        const fine = name.startsWith('data-') || name.startsWith('aria-') || OK_ATTRS.has(name);
+        const bad = (name === 'href' && !/^https?:[/][/]/i.test(value))
+          || (name === 'style' && !/^[\\w\\s\\-:;.,#%()]*$/.test(value))
+          || /url\\(|expression|javascript:/i.test(value);
+        if (!fine || bad) el.removeAttribute(attr.name);
+      });
+      if (el.tagName.toUpperCase() === 'A') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+      walk(el);
+    });
+    walk(doc.body);
+    return doc.body.innerHTML;
+  }
+
   function make(tag, props, ...children) {
     const el = Object.assign(document.createElement(tag), props || {});
     el.append(...children);
@@ -2199,7 +2223,7 @@ AUTH_JS = """
       nav.insertBefore(el, nav.querySelector('.chip-add'));
     });
     items.sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
-    mine.querySelector('.row').innerHTML = items.map(a => a.html).join('');  // разметку пишет только наш сервер
+    mine.querySelector('.row').innerHTML = safeCards(items.map(a => a.html).join(''));
     mine.hidden = !items.length;
     mine.querySelectorAll('.card').forEach(card => {
       card.classList.add('fresh');
@@ -2520,6 +2544,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://hlmmxkczocqwfmvlpcfi.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if (top !== self) top.location = self.location;</script>
 <script>document.documentElement.style.setProperty('--z', (innerWidth <= 720 ? 1 : Math.min(1, innerWidth / 2200)).toFixed(3));</script>
 <title>S.News — главное за день</title>
 <link rel="icon" type="image/svg+xml" href="{icon_src}">
@@ -2821,11 +2848,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     myVotes[url] = next;
     localStorage.setItem('snVotes', JSON.stringify(myVotes));
     paintVotes();
-    if (card.closest('section.mine')) return;  // оценки личных тем остаются в браузере: таблица голосов читается всеми
-    fetch(SB_URL + '/rest/v1/votes?on_conflict=url,client', {{
+    if (card.closest('section.mine')) return;  // оценки личных тем остаются только в браузере
+    fetch(SB_URL + '/rest/v1/rpc/cast_vote', {{
       method: 'POST',
-      headers: {{ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }},
-      body: JSON.stringify({{ url: url, client: clientId, category: card.dataset.category, title: card.querySelector('h3').textContent, vote: next }})
+      headers: {{ apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }},
+      body: JSON.stringify({{ p_url: url, p_client: clientId, p_category: card.dataset.category,
+                             p_title: card.querySelector('h3').textContent, p_vote: next }})
     }}).catch(() => {{}});
   }}, true);
   paintVotes();
