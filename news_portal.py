@@ -2426,6 +2426,19 @@ AUTH_JS = """
 """
 
 
+def hide_for_guests(markup):
+    """Для гостя ещё в HTML прячем чипы и карточки чужих тем, чтобы они не мелькали до скрипта."""
+    shown = set(DEFAULT_BUILTINS) | {FUN}  # Fun-facts открыт всем, остальное — только базовые темы
+    def chip(m):
+        name = html.unescape(m.group(2))
+        return m.group(0) if name in shown else m.group(0).replace('class="chip', 'class="chip off', 1)
+    def card(m):
+        name = html.unescape(m.group(1))
+        return m.group(0) if name in shown else m.group(0).replace('class="card"', 'class="card off"', 1)
+    markup = re.sub(r'<button class="chip((?: active| custom)*)" data-cat="([^"]*)"', chip, markup)
+    return re.sub(r'<article class="card" data-category="([^"]*)"', card, markup)
+
+
 def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     def chip(i, c):
@@ -2467,7 +2480,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     </div>"""
     day_blocks = [section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days)]
     auth_css = auth_html = ""
+    guest_class = ""
     if auth_enabled():
+        guest_class = ' class="guest"'
+        chips = hide_for_guests(chips)
+        day_blocks = [hide_for_guests(block) for block in day_blocks]
         config = json.dumps({"yandex": YANDEX_CLIENT_ID, "vk": VK_APP_ID, "site": SITE_URL, "defaults": DEFAULT_BUILTINS},
                             ensure_ascii=False)
         auth_css = AUTH_CSS
@@ -2489,6 +2506,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
             f'<section class="fun lane"><div class="section-head"><h2>{esc(name)}</h2></div>'
             '<p class="empty">Факты готовятся и появятся при следующем обновлении.</p></section>')
         body += block.replace('class="fun lane"', f'class="fun lane" data-topic="{esc(name)}"', 1)
+    if auth_enabled():
+        body = hide_for_guests(body)  # лента месяца тоже только для базовых тем
     fact_chips = "".join(
         f'<button class="chip custom fact" type="button" data-cat="{esc(n)}">{esc(n)}<span class="badge" hidden></span>'
         '<span class="chip-x" role="button" aria-label="Удалить тему">×</span></button>' for n, _ in lanes)
@@ -2500,6 +2519,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.style.setProperty('--z', (innerWidth <= 720 ? 1 : Math.min(1, innerWidth / 2200)).toFixed(3));</script>
 <title>S.News — главное за день</title>
 <link rel="icon" type="image/svg+xml" href="{icon_src}">
 <style>
@@ -2734,7 +2754,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   }}
 {TOPICS_CSS}{auth_css}</style>
 </head>
-<body>
+<body{guest_class}>
 <div class="wrap">
   <div class="topbar">
     {widgets_html}
