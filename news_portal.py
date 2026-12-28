@@ -853,6 +853,7 @@ CHIPS_PER_ROW = 99  # категорий много: переносятся по
 GEMINI_ATTEMPTS = 3
 # Бесплатный режим: оплата Gemini не подключена, сводка выходит 2–3 раза в день (расписание в run.yml).
 FREE_MODE = True
+NEWS_RESERVE = 30           # запросов Gemini в сутки, которые фан-факты не тратят: их ждут слоты 13, 15, 19, 22 НСК
 FREE_CALLS_PER_DAY = 60     # потолок запросов в сутки на все модели Gemini (квота у каждой модели своя)
 # Бюджет Gemini для платного режима. Цены за миллион токенов (вход, выход с «размышлениями»), прайс от 23.12.2026.
 PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.5-flash": (0.75, 3.75),
@@ -3804,6 +3805,9 @@ def main():
     candidates = fresh_candidates(raw, seen, published_urls, quota)
     if fun_only:
         candidates = {cat: items for cat, items in candidates.items() if cat == FUN}
+        if FREE_MODE and calls_today() >= FREE_CALLS_PER_DAY - NEWS_RESERVE:
+            print("Запросы Gemini берегутся для новостей: Fun-facts в этот запуск пропущены")
+            candidates = {}
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
     candidates = apply_learning(candidates, model)
