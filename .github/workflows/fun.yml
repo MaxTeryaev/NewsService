@@ -1,5 +1,5 @@
 # Положить в репозиторий как .github/workflows/fun.yml (заменить старый файл)
-name: Update fun facts
+name: Update site
 
 on:
   schedule:
@@ -52,7 +52,7 @@ jobs:
             slot=""
             if [ "$hour" -ge 22 ]; then slot=22; elif [ "$hour" -ge 19 ]; then slot=19; elif [ "$hour" -ge 15 ]; then slot=15; elif [ "$hour" -ge 13 ]; then slot=13; elif [ "$hour" -ge 8 ]; then slot=8; fi
             last=$(git log -E --grep='^Update (news|dashboard)' -1 --format=%ct)
-            mode="--fun"; msg="Update fun facts"
+            mode="--fun"; msg="Update site"
             if [ -n "$slot" ] && [ "${last:-0}" -lt "$(TZ=Asia/Novosibirsk date -d "today $slot:00" +%s)" ]; then
               mode=""; msg="Update news"
             fi
