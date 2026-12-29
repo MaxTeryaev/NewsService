@@ -2583,12 +2583,17 @@ AUTH_JS = """
   let shown = '';
   let onSubmit = null;
   const isOwner = () => !!me && me.role === 'owner';
+  // лента уже настроена: опрос пройден в этом браузере или набор тем отличается от стартового
+  const feedDone = () => !!me && (localStorage.getItem('snFeedDone') === '1' || me.topics.length > 0
+    || me.builtins.length !== CFG.defaults.length || !me.builtins.every(n => CFG.defaults.includes(n)));
+  const surveyUrl = () => 'survey.html' + (feedDone() ? '?edit=1' : '');
   // Имя хранится только в этом браузере: {first, full}
   const person = () => {
     try { return JSON.parse(localStorage.getItem('snName')) || {}; } catch (e) { return {}; }
   };
   const forget = () => {
     localStorage.removeItem('snSession'); localStorage.removeItem('snName'); localStorage.removeItem('snTopicsPending');
+    localStorage.removeItem('snFeedDone'); localStorage.removeItem('snPool');
   };
 
   async function rpc(name, args) {
@@ -2663,8 +2668,12 @@ AUTH_JS = """
       withCross(chip, picked.has(name));
     });
     if (feed) {
-      // кнопка для гостей и тех, кто ещё не добавил ни одной темы
-      feed.hidden = !(!me || isOwner() || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
+      // до опроса кнопка зовёт собрать ленту, после — изменить выбор
+      const done = feedDone();
+      feed.hidden = false;
+      feed.querySelector('button').textContent = done ? 'Изменить свою ленту' : 'Создайте свою ленту';
+      feed.querySelector('small').textContent = done ? 'Уберите лишнее, добавьте новое или пройдите опрос заново'
+                                                     : 'Опрос займёт 3–5 минут';
     }
     // золотая рамка только у тем, созданных через «+»
     ownerChips.forEach(chip => { chip.classList.toggle('off', !owner); chip.classList.add('gold'); });
@@ -2784,7 +2793,7 @@ AUTH_JS = """
     // вошли по кнопке «Создайте свою ленту»: сразу к опросу
     const toSurvey = sessionStorage.getItem('snIntent') === 'survey' && feed && !feed.hidden;
     sessionStorage.removeItem('snIntent');
-    if (toSurvey) location.assign('survey.html');
+    if (toSurvey) location.assign(surveyUrl());
   }
 
   function openLogin(message, fresh) {
@@ -2979,7 +2988,7 @@ AUTH_JS = """
       } else rows.push(make('h5', { textContent: me.num ? 'Загружаем сводку…' : 'Чтобы открыть сводку, выполните новый auth.sql в Supabase' }));
       rows.push(item('Центр управления', '', () => location.assign('center.html'), 'main'));
     }
-    if (feed) rows.push(item('Подобрать темы', 'опрос', () => location.assign('survey.html')));
+    if (feed) rows.push(item(feedDone() ? 'Изменить ленту' : 'Подобрать темы', feedDone() ? 'темы' : 'опрос', () => location.assign(surveyUrl())));
     if (!isOwner()) rows.push(item('Добавить свою тему', me.topics.length + ' из 2', () => { closeMenu(); openAdd(); }));
     rows.push(item('Выйти', '', () => leave('logout')));
     if (!isOwner()) rows.push(item('Удалить аккаунт и данные', '', () => {
@@ -3050,7 +3059,7 @@ AUTH_JS = """
   }
 
   if (feed) feed.querySelector('button').addEventListener('click', () => {
-    if (me) return location.assign('survey.html');
+    if (me) return location.assign(surveyUrl());
     openLogin('Сначала войдите: так мы сохраним вашу ленту. Затем откроется короткий опрос.');
     sessionStorage.setItem('snIntent', 'survey');
   });
@@ -3141,7 +3150,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                         '<span class="account-name">Войти</span><span class="notice" hidden></span></button>'
                         '<div class="menu" hidden></div></div>')
         if survey:
-            # вошедшим кнопку вернёт скрипт, если они ещё не добавляли своих тем
+            # вошедшим кнопку вернёт скрипт с нужной надписью: «Создайте…» до опроса, «Изменить…» после
             feed_button = ('<div class="build-feed"><button type="button">Создайте свою ленту</button>'
                            '<small>Опрос займёт 3–5 минут</small></div>'
                            "<script>if (localStorage.getItem('snSession')) "
@@ -3247,6 +3256,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                   margin-bottom: 64px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
   section {{ margin-bottom: 144px; }}
+  section.day.no-news {{ margin-bottom: 64px; }}
+  section.day.no-news .row, section.day.no-news .nav {{ display: none; }}
+  .empty-note {{ margin: 0; font-size: 22px; line-height: 1.4; color: #7D7D7D; }}
   .widgets {{ display: flex; gap: 14px; flex-wrap: wrap; }}
   .widget[hidden] {{ display: none; }}
   .widget {{ display: flex; align-items: center; justify-content: center; gap: 9px; height: 56px; box-sizing: border-box;
@@ -3404,7 +3416,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .step {{ width: 44px; height: 44px; padding: 0; border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer;
           display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease, opacity .25s ease; }}
   .step svg {{ width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}
-  .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }}
+  @media (hover: hover) {{ .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }} }}
   .step:disabled {{ opacity: .4; cursor: default; }}
   .card[data-slides] {{ cursor: pointer; }}
   @media (prefers-reduced-motion: reduce) {{ .deck, .bars {{ transition: none; }} .s-photo .pic {{ animation: none; }} }}
@@ -3453,6 +3465,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     h2 {{ font-size: 30px; }}
     .section-head {{ margin-bottom: 20px; }}
     section {{ margin-bottom: 64px; }}
+    section.day.no-news {{ margin-bottom: 40px; }}
+    .empty-note {{ font-size: 16px; }}
     .row {{ margin-right: -20px; margin-top: 0; padding: 0 0 4px; gap: 12px; scroll-padding-left: 20px; scroll-snap-type: x mandatory; }}
     .card {{ flex: 0 0 calc(100vw - 60px); height: min(128vw, 560px); border-radius: 30px; }}
     .bars {{ left: 24px; right: 24px; top: 16px; }}
@@ -3664,9 +3678,25 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     document.querySelectorAll('.row').forEach(r => r.scrollLeft = 0);
     document.querySelectorAll('section:not(.fun) .card').forEach(c => c.hidden = !!cat && c.dataset.category !== cat);
     document.querySelectorAll('section:not(.fun)').forEach(s => {{
-      s.style.opacity = s.querySelector('.card:not([hidden]):not(.off)') ? '' : '.35';
+      s.style.opacity = hasCards(s) ? '' : '.35';
     }});
+    markEmptyToday(cat);
     playIn();
+  }}
+  const hasCards = s => !!s && !!s.querySelector('.card:not([hidden]):not(.off)');
+
+  // За сегодня по теме пусто: вместо бледной пустой ленты — пояснение, а прошлые дни сразу под ним
+  function markEmptyToday(cat) {{
+    const today = document.querySelector('section.day.today:not(.mine)');
+    if (!today) return;
+    let note = today.querySelector('.empty-note');
+    const empty = !!cat && !hasCards(today) && !hasCards(document.querySelector('section.mine'));
+    today.classList.toggle('no-news', empty);
+    if (!empty) {{ if (note) note.remove(); return; }}
+    today.style.opacity = '';
+    if (!note) {{ note = document.createElement('p'); note.className = 'empty-note'; today.append(note); }}
+    const earlier = [...document.querySelectorAll('section.day:not(.today), section.month')].some(hasCards);
+    note.textContent = 'Сегодня по теме «' + cat + '» новостей пока нет.' + (earlier ? ' Ниже — самые свежие из прошлых.' : '');
   }}
 
   function bindChip(chip) {{
@@ -3675,7 +3705,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
       chips.forEach(c => c.classList.remove('active'));
       if (!wasActive) chip.classList.add('active');
       applyFilter(wasActive ? null : chip.dataset.cat);
-      if (!wasActive) glideToFeed();
+      glideToFeed();
     }});
   }}
   chips.forEach(bindChip);
@@ -3847,13 +3877,18 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     card.style.setProperty('--p', next + 1);
     card.classList.toggle('light', slides[next].dataset.light === '1');
     card.querySelector('.step[data-step="-1"]').disabled = next === 0;
-    card.querySelector('.step[data-step="1"]').disabled = next === slides.length - 1;
+    // на последнем слайде стрелка «вперёд» становится значком возврата к обложке
+    const forward = card.querySelector('.step[data-step="1"]');
+    const last = next === slides.length - 1;
+    forward.classList.toggle('home', last);
+    forward.setAttribute('aria-label', last ? 'К обложке' : 'Следующий слайд');
+    forward.querySelector('path').setAttribute('d', last ? 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5' : 'M5 12h14M13 6l6 6-6 6');
   }}
   document.addEventListener('click', e => {{
     const card = e.target.closest ? e.target.closest('.card[data-slides]') : null;
     if (!card || e.target.closest('a, .votes, .fav')) return;
     const button = e.target.closest('.step');
-    if (button) return turnSlide(card, Number(button.dataset.step));
+    if (button) return turnSlide(card, button.classList.contains('home') ? -Number(card.dataset.at || 0) : Number(button.dataset.step));
     // нажатие на саму карточку: левая треть — назад, остальное — вперёд, как в историях
     const r = card.getBoundingClientRect();
     turnSlide(card, e.clientX - r.left < r.width / 3 ? -1 : 1);
@@ -3862,17 +3897,18 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   // По нажатию на тему быстро и плавно подводим экран к ленте, если она не помещается целиком
   let gliding = 0;
   function glideToFeed() {{
-    const section = [...document.querySelectorAll('section.day')].find(s => s.querySelector('.card:not([hidden]):not(.off)') && s.offsetParent);
+    const shown = [...document.querySelectorAll('section.day')].filter(s => s.offsetParent);
+    const today = shown.find(s => s.matches('.today:not(.mine)'));
+    const mine = shown.find(s => s.matches('.mine'));
+    // своя тема из «+» живёт в ленте «Мои темы»; остальные показываем с «Сегодня»
+    const section = !hasCards(today) && hasCards(mine) ? mine : today || shown.find(hasCards);
     if (!section) return;
-    const row = section.querySelector('.row').getBoundingClientRect();
     const bar = document.querySelector('.chips');
     const top = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
-    if (row.top >= top && row.bottom <= innerHeight) return;
-    const headTop = section.getBoundingClientRect().top;
-    // заголовок виден, если вместе с ним лента помещается; иначе ставим саму ленту
-    const line = row.bottom - headTop + 32 <= innerHeight - top ? headTop - 24 : row.top - 12;
+    const line = section.getBoundingClientRect().top - (top ? 8 : 32);
     const from = scrollY;
     const to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, from + line - top));
+    if (Math.abs(to - from) < 2) return;
     const run = ++gliding;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, to);
     const start = performance.now();
