@@ -18,5 +18,83 @@
  "byd autonomous": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "airpods pro": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/AirPods_Pro_1_und_2_im_Lade-Beh%C3%A4lter.jpg/960px-AirPods_Pro_1_und_2_im_Lade-Beh%C3%A4lter.jpg",
+    "w": 960,
+    "h": 550,
+    "c": "Burkhard Mücke, CC BY-SA 4.0",
+    "n": "AirPods Pro"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Apple_airpods_pro_case.jpg/960px-Apple_airpods_pro_case.jpg",
+    "w": 960,
+    "h": 792,
+    "c": "Arne Müseler, CC BY-SA 3.0 de",
+    "n": "AirPods Pro"
+   }
+  ]
+ },
+ "iphone": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Size_comparison_of_iPhone_5C_5S_4S.jpg/960px-Size_comparison_of_iPhone_5C_5S_4S.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Janitors, CC BY 2.0",
+    "n": "IPhone"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/IPhone_6s_-_opened-92987.jpg/960px-IPhone_6s_-_opened-92987.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Raimond Spekking, CC BY-SA 4.0",
+    "n": "IPhone"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/IPhone_13_Pro_camera_lens_group.jpg/960px-IPhone_13_Pro_camera_lens_group.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "人工知能, CC BY-SA 4.0",
+    "n": "IPhone"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/First_iPhone_Macworld_2007_DSCF1286.agr.jpg/960px-First_iPhone_Macworld_2007_DSCF1286.agr.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "ArnoldReinhold, CC BY-SA 4.0",
+    "n": "IPhone"
+   }
+  ]
+ },
+ "apple": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Apple_Park_2022.jpg/960px-Apple_Park_2022.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "InvadingInvader, CC BY-SA 4.0",
+    "n": "Apple"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Moscow_TSUM_Apple_Store_03-2016.jpg/960px-Moscow_TSUM_Apple_Store_03-2016.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "A.Savin, FAL",
+    "n": "Apple"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/First_Apple_Center_shop_in_Russia.JPG/960px-First_Apple_Center_shop_in_Russia.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "ssr (talk), Public domain",
+    "n": "Apple"
+   }
+  ]
  }
 }
