@@ -1204,5 +1204,36 @@
     "n": "Адам Шифф"
    }
   ]
+ },
+ "deadpool wolverine": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Deadpool_%26_Wolverine_panel_by_Gage_Skidmore.jpg/960px-Deadpool_%26_Wolverine_panel_by_Gage_Skidmore.jpg",
+    "w": 960,
+    "h": 656,
+    "c": "Gage Skidmore, CC BY-SA 3.0",
+    "n": "Дэдпул и Росомаха"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Deadpool_%26_Wolverine_panel_%2853907354622%29.jpg/960px-Deadpool_%26_Wolverine_panel_%2853907354622%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Matt Boulton, CC BY-SA 2.0",
+    "n": "Дэдпул и Росомаха"
+   }
+  ]
+ },
+ "лерчек блогер": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "лерчек": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "twitch logo court": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
