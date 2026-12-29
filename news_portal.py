@@ -2495,8 +2495,8 @@ TOPICS_JS = """
 AUTH_CSS = """
   .chip.off, .card.off, .chip-pending.off { display: none !important; }
   .chip.gold, .chip.gold:hover, .chip-pending.gold, .chip.gold.active, .chip.gold.active:hover {
-    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: none; }
-  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -88px 0 144px; }
+    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: 0 0 16px rgba(255,194,51,.35), 0 0 22px rgba(246,181,234,.3); }
+  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -64px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
     font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .45s cubic-bezier(.16,1,.3,1); }
@@ -2587,7 +2587,7 @@ AUTH_CSS = """
     .account-name { max-width: 84px; }
     .notice { min-width: 22px; height: 22px; line-height: 22px; font-size: 12px; box-shadow: 0 0 0 2px #fff; }
     .menu { position: fixed; left: 12px; right: 12px; top: 66px; width: auto; max-height: calc(100dvh - 90px); }
-    .build-feed { margin: 0 0 56px; gap: 12px; }
+    .build-feed { margin: 62px 0 56px; gap: 12px; }
     .build-feed button { width: 100%; font-size: 16px; padding: 17px 30px; }
     .sheet { align-items: flex-end; padding: 8px; }
     .sheet form { padding: 30px 20px 20px; border-radius: 30px; }
@@ -3329,7 +3329,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .chip i {{ color: #ffb300; font-style: normal; }}
   /* «Хайп»: жёлтая рамка 3 px (граница + внутренняя тень), у выбранного ещё толще */
   .chip[data-cat="Хайп"], .chip[data-cat="Хайп"]:hover, .chip[data-cat="Хайп"].active, .chip[data-cat="Хайп"].active:hover {{
-    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: none; }}
+    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: 0 0 16px rgba(255,194,51,.35), 0 0 22px rgba(246,181,234,.3); }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 64px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
