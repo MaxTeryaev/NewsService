@@ -693,5 +693,46 @@
  "higgsfield": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "xuwei nuclear": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "xuwei": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "rosatom nuclear": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Moscow%2C_Bolshaya_Ordynka_24_-_Rosatom_building_%2822060662843%29.jpg/960px-Moscow%2C_Bolshaya_Ordynka_24_-_Rosatom_building_%2822060662843%29.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Росатом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Usina_Nuclear_em_Novovoronezh%2C_R%C3%BAssia_01.jpg/960px-Usina_Nuclear_em_Novovoronezh%2C_R%C3%BAssia_01.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Flávia Villela/Agência Brasil, CC BY 3.0 br",
+    "n": "Росатом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_second_phase_construction_of_Tianwan_Nuclear_Power_Plant.JPG/960px-The_second_phase_construction_of_Tianwan_Nuclear_Power_Plant.JPG",
+    "w": 960,
+    "h": 540,
+    "c": "风之清扬, CC BY-SA 3.0",
+    "n": "Росатом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/The_Kudankulam_Nuclear_Power_Plant_%28KKNPP%29.jpg/960px-The_Kudankulam_Nuclear_Power_Plant_%28KKNPP%29.jpg",
+    "w": 960,
+    "h": 607,
+    "c": "indiawaterportal.org from India, CC BY-SA 2.0",
+    "n": "Росатом"
+   }
+  ]
  }
 }
