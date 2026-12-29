@@ -206,5 +206,29 @@
  "столяров, алексей сергеевич": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "биткойн": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/De_Waag_Bitcoin.jpg/960px-De_Waag_Bitcoin.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Targaryen, CC BY-SA 3.0",
+    "n": "Биткоин"
+   }
+  ]
+ },
+ "ethereum": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ethereum_Merge_Party_in_San_Francisco_in_2022.jpg/960px-Ethereum_Merge_Party_in_San_Francisco_in_2022.jpg",
+    "w": 960,
+    "h": 1062,
+    "c": "Natecation, CC BY-SA 4.0",
+    "n": "Ethereum"
+   }
+  ]
  }
 }
