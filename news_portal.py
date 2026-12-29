@@ -3604,7 +3604,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   </div>
   <header class="brand">
     {logo_block}
-    <span class="slogan">только те новости, которые вы хотите видеть.</span>
+    <span class="slogan">только те новости, которые я хочу.</span>
     <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
