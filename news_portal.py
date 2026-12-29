@@ -3124,6 +3124,13 @@ def hide_for_guests(markup):
     return re.sub(r'<article class="card" data-category="([^"]*)"', card, markup)
 
 
+# Фирменная «к» из иконки логотипа: большой знак на синем слайде, залит цветами градиента сайта
+BLUE_MARK = ("data:image/svg+xml," + __import__("urllib.parse").parse.quote(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1428 1382 1420 1636"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#FFDC55"/><stop offset=".38" stop-color="#FFB41F"/><stop offset=".7" stop-color="#FF9C7A"/>'
+    '<stop offset="1" stop-color="#F29BE3"/></linearGradient></defs><path fill="url(#g)" d="' + "M2432.03 3016.74L1947.26 2280.97L1765.17 2460.61V3016.74H1428.05V1382.8H1765.17V2047.2L2390.2 1382.8H2833.14L2188.42 2027.52L2847.9 3016.74H2432.03Z" + '"/></svg>', safe=""))
+
+
 def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     def chip(i, c):
@@ -3427,8 +3434,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .s-line::before {{ content: ""; width: 56px; height: 6px; border-radius: 6px; background: #1C38D3; margin-bottom: 32px; flex: none; }}
   .s-ink::before {{ content: ""; position: absolute; z-index: -1; right: -120px; top: -120px; width: 380px; height: 380px;
     border-radius: 50%; background: radial-gradient(circle, rgba(28,56,211,.95), rgba(28,56,211,0) 70%); }}
-  .s-blue::before {{ content: ""; position: absolute; z-index: -1; right: -90px; top: 70px; width: 300px; height: 300px;
-    border-radius: 50%; border: 56px solid rgba(255,255,255,.09); box-sizing: border-box; }}
+  .s-blue::before {{ content: ""; position: absolute; z-index: -1; right: 34px; top: 96px; width: 250px; height: 288px;
+    background: url("{BLUE_MARK}") center / contain no-repeat; opacity: .9; pointer-events: none; }}
   .slide .count {{ position: absolute; left: 40px; top: 56px; font-size: 16px; font-weight: 600; opacity: .5; }}
   .slide .huge {{ margin: 0 0 22px; font-weight: 700; line-height: .95; letter-spacing: -.035em; font-size: 104px; white-space: nowrap; }}
   .slide .huge.m {{ font-size: 76px; }} .slide .huge.s {{ font-size: 54px; }}
@@ -3519,6 +3526,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .s-split .pic {{ height: 36%; }} .s-split .say {{ font-size: 15.5px; }}
     .s-paper {{ border-radius: 30px; }}
     .s-end a {{ font-size: 31px; }}
+    .s-blue::before {{ right: 22px; top: 60px; width: 150px; height: 173px; }}
     .votes, .fav, .steps {{ bottom: 24px; }}
     .votes {{ left: 24px; height: 44px; }} .votes button {{ width: 48px; }} .votes svg {{ width: 20px; height: 20px; }}
     .fav {{ left: 132px; }}
