@@ -432,5 +432,21 @@
     "n": "Анчоусы"
    }
   ]
+ },
+ "группа компаний «дело»": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "сергей николаевич шишкарёв": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sergey_Shishkarev_2023.jpg/960px-Sergey_Shishkarev_2023.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Semenforyou, CC BY-SA 4.0",
+    "n": "Сергей Николаевич Шишкарёв"
+   }
+  ]
  }
 }
