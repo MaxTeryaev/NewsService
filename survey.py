@@ -482,6 +482,8 @@ PAGE = """<!DOCTYPE html>
   .pick.on::after { content: ""; display: inline-block; width: 4px; height: 8px; margin-left: 10px; vertical-align: 1px;
     border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   .pick.off { color: #A8A8A8; }
+  .pick.on { background: #000; border-color: #000; color: #fff; }
+  .pick.on:hover { border-color: #000; background: #1F1F1F; }
   .pick.plus { min-width: 68px; color: #9A9A9A; font-size: 19px; line-height: 15px; }
   .own { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 460px;
     margin: 16px auto 0; }
