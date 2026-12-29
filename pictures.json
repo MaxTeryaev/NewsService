@@ -779,5 +779,64 @@
  "beshom": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "aida garifullina concert": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Aida_Garifullina.jpg/960px-Aida_Garifullina.jpg",
+    "w": 960,
+    "h": 1279,
+    "c": "Angeewiki, CC BY-SA 4.0",
+    "n": "Аида Эмилевна Гарифуллина"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Robbie_Williams_Aida_Garifullina_2018_FIFA_World_Cup.jpg/960px-Robbie_Williams_Aida_Garifullina_2018_FIFA_World_Cup.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Дмитрий Садовников, CC BY-SA 3.0",
+    "n": "Аида Эмилевна Гарифуллина"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Aida_Garifullina_Dec_2026.jpg/960px-Aida_Garifullina_Dec_2026.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "rewizor.ru, CC BY 4.0",
+    "n": "Аида Эмилевна Гарифуллина"
+   }
+  ]
+ },
+ "novosibirsk akademgorodok": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Novosibirsk_Technopark%2C_2_October_2014.jpg/960px-Novosibirsk_Technopark%2C_2_October_2014.jpg",
+    "w": 960,
+    "h": 601,
+    "c": "Minsvyaz.ru, CC BY 3.0",
+    "n": "Академгородок"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Budker_institut_akademgorodok.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Bergi, CC BY-SA 3.0",
+    "n": "Академгородок"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Akademgorodok_Morskoy_Prospekt.jpg/960px-Akademgorodok_Morskoy_Prospekt.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Академгородок"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Akademgorodok_House_of_Scientists.jpg/960px-Akademgorodok_House_of_Scientists.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Академгородок"
+   }
+  ]
  }
 }
