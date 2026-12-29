@@ -371,5 +371,50 @@
     "n": "Starship"
    }
   ]
+ },
+ "илон маск": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Elon_Musk_-_54820081119_%28cropped%29.jpg/960px-Elon_Musk_-_54820081119_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1262,
+    "c": "Gage Skidmore, CC BY-SA 4.0",
+    "n": "Илон Маск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/960px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Gage Skidmore, CC BY-SA 4.0",
+    "n": "Илон Маск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/X_%C3%86_A-Xii%2C_Elon_Musk_and_Donald_Trump_in_the_Oval_Office_-_P20250207DT-0103_%2854320797642%29.jpg/960px-X_%C3%86_A-Xii%2C_Elon_Musk_and_Donald_Trump_in_the_Oval_Office_-_P20250207DT-0103_%2854320797642%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "The White House, Public domain",
+    "n": "Илон Маск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/SpaceX_CEO_Elon_Musk_visits_N%26NC_and_AFSPC_%28190416-F-ZZ999-006%29_%28cropped%29.jpg/960px-SpaceX_CEO_Elon_Musk_visits_N%26NC_and_AFSPC_%28190416-F-ZZ999-006%29_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1399,
+    "c": "Public domain",
+    "n": "Илон Маск"
+   }
+  ]
+ },
+ "эль-ниньо": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/1997_El_Nino_TOPEX.jpg/960px-1997_El_Nino_TOPEX.jpg",
+    "w": 960,
+    "h": 959,
+    "c": "Public domain",
+    "n": "Эль-Ниньо"
+   }
+  ]
  }
 }
