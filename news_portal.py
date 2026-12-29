@@ -32,6 +32,13 @@ except Exception as e:  # без фильтра сайт собирается, �
     print(f"  ! censor.py не загружен, свои темы отключены: {e}", file=sys.stderr)
 
 
+try:
+    import survey  # каталог тем и страница опроса «Создайте свою ленту»
+except Exception as e:  # без него сайт собирается без опроса
+    survey = None
+    print(f"  ! survey.py не загружен, опрос отключён: {e}", file=sys.stderr)
+
+
 def forbidden(*texts):
     """Для всего, что появилось по запросу читателя (и владельца тоже). Нет фильтра — запрещено всё."""
     return censor is None or censor.check(" ".join(str(t) for t in texts if t)) is not None
@@ -1283,14 +1290,16 @@ def ask_by_category(candidates, published=None, limits=None):
     Возвращает (записи, кандидаты категорий, по которым получен ответ)."""
     result, answered, errors = [], {}, []
     own = [c for c in candidates if CATEGORIES[c].get("custom")]  # свои темы — по 4 в запросе
-    groups = NEWS_GROUPS + [own[i:i + 4] for i in range(0, len(own), 4)] if FREE_MODE else [[c] for c in candidates]
+    catalog = [c for c in candidates if CATEGORIES[c].get("catalog")]
+    groups = (NEWS_GROUPS + [own[i:i + 4] for i in range(0, len(own), 4)]
+              + [catalog[i:i + 10] for i in range(0, len(catalog), 10)]) if FREE_MODE else [[c] for c in candidates]
     rest = [c for c in candidates if not any(c in g for g in groups)]
     for i, group in enumerate(groups + [[c] for c in rest]):
         part = {}
         for cat in group:
             items = candidates.get(cat) or []
             batch = items[:FUN_BATCH] if CATEGORIES[cat].get("tab") else sorted(
-                items, key=lambda it: it.get("ts", ""), reverse=True)[:GEMINI_BATCH]
+                items, key=lambda it: it.get("ts", ""), reverse=True)[:10 if CATEGORIES[cat].get("catalog") else GEMINI_BATCH]
             if batch:
                 part[cat] = batch
         if not part:
@@ -1298,7 +1307,7 @@ def ask_by_category(candidates, published=None, limits=None):
         try:
             rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
                               limits=limits, prefix=f"c{i}_",
-                              prefer="openrouter" if all(CATEGORIES[c].get("tab") for c in part) else "gemini")
+                              prefer="openrouter" if all(CATEGORIES[c].get("tab") or CATEGORIES[c].get("catalog") for c in part) else "gemini")
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             errors.append(e)
             print(f"  ! {', '.join(part)}: {e}", file=sys.stderr)
@@ -2119,7 +2128,16 @@ TOPICS_JS = """
 # ---------- регистрация на странице (включается, когда вписаны идентификаторы приложений) ----------
 
 AUTH_CSS = """
-  .chip.off, .card.off { display: none !important; }
+  .chip.off, .card.off, .chip-pending.off { display: none !important; }
+  .chip.gold, .chip.gold:hover, .chip-pending.gold { border-color: #FEB200;
+    box-shadow: inset 0 0 0 .5px #FEB200, 0 0 16px rgba(254,178,0,.3); }
+  .chip.gold.active, .chip.gold.active:hover { border-color: #FEB200; box-shadow: inset 0 0 0 2px #FEB200, 0 0 18px rgba(254,178,0,.4); }
+  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: -80px 0 112px; }
+  .build-feed[hidden], body.fun-mode .build-feed { display: none; }
+  .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
+    font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .25s ease; }
+  .build-feed button:hover { transform: translateY(-2px); }
+  .build-feed small { font-size: 13px; color: #A8A8A8; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .widget.account { align-self: stretch; align-items: center; background: #fff; color: #000; cursor: pointer;
     font: inherit; font-size: 18px; font-weight: 600; display: block; max-width: 200px; overflow: hidden;
@@ -2140,7 +2158,11 @@ AUTH_CSS = """
   .auth-sheet .moderation span { flex: 1; overflow-wrap: anywhere; }
   .auth-sheet .moderation button { border: 0; background: transparent; font: inherit; color: #007AFF; cursor: pointer; }
   .auth-sheet .moderation button + button { color: #FF3B30; }
-  @media (max-width: 720px) { .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; } }
+  @media (max-width: 720px) {
+    .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; }
+    .build-feed { margin: -18px 0 36px; }
+    .build-feed button { font-size: 16px; padding: 15px 30px; }
+  }
 """
 
 AUTH_HTML = """<div class="sheet auth-sheet" hidden role="dialog" aria-modal="true">
@@ -2165,6 +2187,7 @@ AUTH_JS = """
   const mine = document.querySelector('section.mine');
   const account = document.querySelector('.account');
   const ownerChips = [...nav.querySelectorAll('.chip.custom')];
+  const feed = document.querySelector('.build-feed');
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.',
     limit: 'Лимит: две свои темы и пять попыток в день.', login: 'Войдите заново.' };
@@ -2242,12 +2265,21 @@ AUTH_JS = """
     document.body.classList.toggle('guest', !owner);
     account.textContent = me ? person().first || 'Профиль' : 'Войти';
     builtinChips.forEach(chip => {
-      chip.classList.toggle('off', !owner && !picked.has(chip.dataset.cat));
+      const name = chip.dataset.cat;
+      // темы каталога видит только тот, кто их добавил (и владелец тоже)
+      chip.classList.toggle('off', (!owner || !!chip.dataset.catalog) && !picked.has(name));
+      chip.classList.toggle('gold', !!me && picked.has(name) && !CFG.defaults.includes(name));
       withCross(chip, !owner);
     });
+    if (feed) {
+      // кнопка для гостей и тех, кто ещё не добавил ни одной темы
+      feed.hidden = !(!me || (!owner && !me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
+    }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
-    document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card =>
-      card.classList.toggle('off', !owner && !picked.has(card.dataset.category)));
+    document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
+      const name = card.dataset.category;
+      card.classList.toggle('off', (!owner || CFG.catalog.includes(name)) && !picked.has(name));
+    });
 
     nav.querySelectorAll('.chip-mine').forEach(el => {
       const i = chips.indexOf(el);
@@ -2274,6 +2306,14 @@ AUTH_JS = """
         el.append(make('button', { type: 'button', className: 'mine-del', textContent: '×' }));
       }
       el.dataset.id = topic.id;
+      nav.insertBefore(el, nav.querySelector('.chip-add'));
+    });
+    // темы из подборки, по которым сборщик ещё не успел принести новости
+    const present = new Set(builtinChips.map(c => c.dataset.cat));
+    (me ? me.builtins : []).filter(n => CFG.catalog.includes(n) && !present.has(n)).forEach(name => {
+      const el = make('div', { className: 'chip-pending chip-mine gold' }, name + ' · собираем');
+      el.append(make('span', { className: 'spinner' }), make('button', { type: 'button', className: 'mine-del', textContent: '×' }));
+      el.dataset.cat = name;
       nav.insertBefore(el, nav.querySelector('.chip-add'));
     });
     items.sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
@@ -2308,7 +2348,7 @@ AUTH_JS = """
     save();
   }
 
-  const close = () => { box.hidden = true; };
+  const close = () => { box.hidden = true; sessionStorage.removeItem('snIntent'); };
   const fail = message => { text.textContent = message; text.className = 'problem'; ok.disabled = false; };
 
   function open(heading, message, okText, submit) {
@@ -2376,9 +2416,10 @@ AUTH_JS = """
       + 'название видит владелец сайта. Не указывайте персональные данные.', 'Добавить', async () => {
       const name = input.value.split(' ').filter(Boolean).join(' ');
       if (name.length < 2) return fail('Напишите название темы.');
-      const known = builtinChips.find(c => c.dataset.cat.toLowerCase() === name.toLowerCase());
+      const lower = name.toLowerCase();
+      const known = builtinChips.map(c => c.dataset.cat).concat(CFG.catalog).find(n => n.toLowerCase() === lower);
       if (known) {
-        if (!me.builtins.includes(known.dataset.cat)) setBuiltins([...me.builtins, known.dataset.cat]);
+        if (!me.builtins.includes(known)) setBuiltins([...me.builtins, known]);
         return close();
       }
       ok.disabled = true;
@@ -2490,7 +2531,16 @@ AUTH_JS = """
       localStorage.setItem('snName', JSON.stringify({ first: session.first, full: session.full }));
     } catch (e) { return openLogin('Войти не получилось. Попробуйте ещё раз.'); }
     await refresh();
+    // вошли по кнопке «Создайте свою ленту»: сразу к опросу
+    if (sessionStorage.getItem('snIntent') === 'survey' && feed && !feed.hidden) location.assign('survey.html');
+    sessionStorage.removeItem('snIntent');
   }
+
+  if (feed) feed.querySelector('button').addEventListener('click', () => {
+    if (me) return location.assign('survey.html');
+    openLogin('Сначала войдите: так мы сохраним вашу ленту. Затем откроется короткий опрос.');
+    sessionStorage.setItem('snIntent', 'survey');
+  });
 
   apply();
   finishLogin();
@@ -2522,7 +2572,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     def chip(i, c):
         own = CATEGORIES[c].get("custom")
-        return (f'<button class="chip{" active" if i == 0 else ""}{" custom" if own else ""}" data-cat="{esc(c)}">{esc(c)}'
+        catalog = ' data-catalog="1"' if CATEGORIES[c].get("catalog") else ""
+        return (f'<button class="chip{" active" if i == 0 else ""}{" custom" if own else ""}" data-cat="{esc(c)}"{catalog}>{esc(c)}'
                 f'{" <i>⚡</i>" if c == "Хайп" else ""}{" <i>🏁</i>" if c == "AI модели" else ""}'
                 f'<span class="badge" hidden></span>'
                 + ('<span class="chip-x" role="button" aria-label="Удалить тему">×</span>' if own else "")
@@ -2558,18 +2609,24 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
       <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
     </div>"""
     day_blocks = [section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days)]
-    auth_css = auth_html = ""
+    auth_css = auth_html = feed_button = ""
     guest_class = ""
     if auth_enabled():
         guest_class = ' class="guest"'
         chips = hide_for_guests(chips)
         day_blocks = [hide_for_guests(block) for block in day_blocks]
-        config = json.dumps({"yandex": YANDEX_CLIENT_ID, "vk": VK_APP_ID, "site": SITE_URL, "defaults": DEFAULT_BUILTINS},
-                            ensure_ascii=False)
+        config = json.dumps({"yandex": YANDEX_CLIENT_ID, "vk": VK_APP_ID, "site": SITE_URL, "defaults": DEFAULT_BUILTINS,
+                             "catalog": list(survey.CATALOG) if survey else []}, ensure_ascii=False)
         auth_css = AUTH_CSS
         auth_html = f"{AUTH_HTML}\n<script>window.SN_AUTH = {config};</script>\n<script>{AUTH_JS}</script>"
         widgets_html = widgets_html.replace('<div class="widgets">',
                                             '<div class="widgets"><button type="button" class="widget account">Войти</button>')
+        if survey:
+            # вошедшим кнопку вернёт скрипт, если они ещё не добавляли своих тем
+            feed_button = ('<div class="build-feed"><button type="button">Создайте свою ленту</button>'
+                           '<small>Опрос займёт 3–5 минут</small></div>'
+                           "<script>if (localStorage.getItem('snSession')) "
+                           "document.querySelector('.build-feed').hidden = true;</script>")
         # Лента личных тем пустая: её заполняет страница после входа
         day_blocks.insert(1, """
   <section class="day today mine" hidden>
@@ -2849,6 +2906,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
+  {feed_button}
   <nav class="fact-chips">{fact_chips}</nav>
   {body or '<p class="empty">Новостей пока нет.</p>'}
 </div>
@@ -3191,6 +3249,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
       правообладателям, по их запросу материал будет удалён. Сайт не является СМИ.</p>
       <p>Заголовки, изложения и подборки составляются искусственным интеллектом и могут содержать ошибки: проверяйте
       по первоисточнику. Позиция авторов материалов может не совпадать с позицией владельца сайта.</p>
+      <p>На сайте применяются <a href="rules.html#reco">рекомендательные технологии</a>.</p>
       <p>Meta Platforms (Facebook, Instagram) признана экстремистской организацией и запрещена в России.</p>
     </div>
     <div class="foot-copy">{year}. Все права защищены. · <a href="status.html">Для разработчика</a></div>
@@ -3758,6 +3817,70 @@ def later(minutes):
     return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes)).isoformat()
 
 
+CATALOG_FILE = ROOT / "catalog.json"  # какие темы каталога сейчас собираются
+CATALOG_MAX = 20                      # столько тем каталога собирается за раз: сначала самые популярные
+
+
+def stored_catalog():
+    try:
+        return json.loads(CATALOG_FILE.read_text(encoding="utf-8")).get("names", [])
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def subscribed_catalog():
+    """Темы каталога, добавленные пользователями. None — спросить Supabase не получилось."""
+    key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not (survey and auth_enabled() and key):
+        return None
+    try:
+        resp = requests.get(f"{SUPABASE_URL}/rest/v1/app_users", timeout=15,
+                            params={"select": "builtins", "role": "neq.blocked", "limit": "1000"},
+                            headers={"apikey": key, "Authorization": f"Bearer {key}"})
+        resp.raise_for_status()
+        counts = Counter(n for row in resp.json() for n in row.get("builtins") or [] if n in survey.CATALOG)
+    except (requests.RequestException, ValueError, AttributeError, TypeError) as e:
+        print(f"  ! темы каталога: {type(e).__name__}", file=sys.stderr)
+        return None
+    return [name for name, _ in sorted(counts.items(), key=lambda x: (-x[1], x[0]))][:CATALOG_MAX]
+
+
+def add_catalog(names):
+    for name in names:
+        if survey and name in survey.CATALOG:
+            CATEGORIES.setdefault(name, survey.category(name, news_query))
+
+
+def load_catalog():
+    """Обновляет список собираемых тем каталога. Возвращает те, что появились впервые."""
+    before = stored_catalog()
+    names = subscribed_catalog()
+    if names is None:
+        add_catalog(before)
+        return []
+    for name in before:
+        if name not in names and CATEGORIES.get(name, {}).get("catalog"):
+            del CATEGORIES[name]
+    add_catalog(names)
+    if names != before:
+        CATALOG_FILE.write_text(json.dumps({"names": names}, ensure_ascii=False), encoding="utf-8")
+    return [n for n in names if n not in before]
+
+
+def moderated(cat):
+    """Темы, появившиеся по выбору читателей: их материалы проходят список запретов."""
+    info = CATEGORIES.get(cat, {})
+    return bool(info.get("custom") or info.get("catalog"))
+
+
+def write_survey_page():
+    if not (survey and auth_enabled()):
+        return
+    page = survey.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 425 99"),
+                         SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    (ROOT / "survey.html").write_text(page, encoding="utf-8")
+
+
 def user_topics_waiting(refresh=False):
     """Темы, которыми пора заняться: новые и одобренные, а в новостной сбор — и те, что пора обновить."""
     if not auth_enabled() or not os.environ.get("SUPABASE_SERVICE_KEY", "").strip():
@@ -3860,9 +3983,13 @@ def main():
     new_topics, new_facts = [], []
     if topics_mode:
         pending, new_topics, new_facts = apply_topic_requests()
-        if not pending:
+        added = load_catalog()
+        new_topics = new_topics + added
+        if not pending and not added:
             print("Новых заявок на категории нет")
             return
+    else:
+        load_catalog()
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
     today = now.date()
@@ -3882,7 +4009,7 @@ def main():
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
-    raw = collect(new_topics if topics_mode else None)
+    raw = collect(new_topics if topics_mode else [FUN] if "--fun" in sys.argv else None)
     if not demo and not fun_only and not topics_mode and os.environ.get("GEMINI_API_KEY") and optional_allowed():
         gaps = audit_gaps(raw, published, now)
         raw = add_gap_sources(raw, gaps, now)
@@ -3927,7 +4054,7 @@ def main():
     if fallback:
         articles = translate_articles(articles)
     # Свои темы проходят тот же фильтр и на выходе: сами новости тоже могут оказаться запрещёнными.
-    articles = [a for a in articles if not (CATEGORIES.get(a["category"], {}).get("custom") and forbidden_article(a))]
+    articles = [a for a in articles if not (moderated(a["category"]) and forbidden_article(a))]
     RUN["selected"] = dict(Counter(a["category"] for a in articles))
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = fill_images(articles)
@@ -3950,7 +4077,7 @@ def main():
 
     def plain(arts):
         return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")
-                and not (CATEGORIES[a["category"]].get("custom") and forbidden_article(a))
+                and not (moderated(a["category"]) and forbidden_article(a))
                 and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
                 and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
 
@@ -3964,19 +4091,20 @@ def main():
         days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(datetime.date.fromisoformat(d))}", arts))
 
     pool = [a for a in month_pool(history, today, backfill)
-            if a["category"] != MEME and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+            if a["category"] != MEME and not CATEGORIES.get(a["category"], {}).get("catalog") and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
             and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
     if not pool:  # пустая история (локальный просмотр): показываем то, что есть
         pool = month_pool({today.isoformat(): plain(articles)}, today)
     month = curate_month(pool, today, now, use_gemini=not fallback and not topics_mode)
     month = [a for a in month if a["category"] in CATEGORIES  # без удалённых тем
-             and not (CATEGORIES[a["category"]].get("custom") and forbidden_article(a))]
+             and not (moderated(a["category"]) and forbidden_article(a))]
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
 
     lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not demo)
     page = render(days, month_title, month, fun_feed(history, today, articles, now), widgets(),
                   now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
     OUTPUT_FILE.write_text(page, encoding="utf-8")
+    write_survey_page()
     print(f"Готово: {OUTPUT_FILE}")
 
 
@@ -4098,7 +4226,8 @@ if (age > 75) {{ const a = document.getElementById('alert'); a.style.display = '
 
 def run():
     if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
-        sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting() else 1)
+        sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting()
+                 or set(subscribed_catalog() or []) - set(stored_catalog()) else 1)
     sys.stderr = Collector(sys.stderr)
     mode = "темы" if "--topics" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
     started, error = datetime.datetime.now(TZ), ""

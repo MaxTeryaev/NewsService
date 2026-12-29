@@ -1,0 +1,487 @@
+"""Опрос «Создайте свою ленту»: каталог тем, вопросы и страница survey.html.
+
+Темы каталога составлены заранее и не требуют модерации. Новости по теме собираются, только когда её добавил хотя бы
+один пользователь (см. load_catalog в news_portal.py): так расход нейросетей не растёт впустую.
+"""
+import json
+
+# название: (правило отбора, запрос на русском, запрос на английском)
+CATALOG = {
+    # наука и технологии
+    "Космос": ("Запуски, миссии и открытия, которые расширяют представления о Вселенной.", "космос миссия открытие", "space mission discovery"),
+    "Роботы": ("Новые роботы и заметные прорывы робототехники.", "робот представили", "humanoid robot unveiled"),
+    "Электромобили": ("Новые электромобили и технологии батарей.", "электромобиль новинка", "new electric car unveiled"),
+    "Кибербезопасность": ("Крупные уязвимости и защита данных, которые касаются обычных людей. Без инструкций по взлому.", "защита данных уязвимость", "major security vulnerability patch"),
+    "Медицина": ("Прорывы в лечении и диагностике, подтверждённые исследованиями. Без советов по лечению.", "учёные новый метод лечения", "medical breakthrough study"),
+    "Физика и кванты": ("Открытия физики и квантовые технологии простым языком.", "физики открыли квантовый", "quantum physics breakthrough"),
+    "Мозг и биология": ("Открытия о мозге, генах и живой природе.", "учёные мозг гены открытие", "neuroscience genetics discovery"),
+    "Археология и история": ("Находки археологов и новое о прошлом.", "археологи нашли", "archaeologists discover"),
+    "Экология": ("Заметные новости о климате, природе и технологиях её сохранения.", "экология природа технология", "climate nature breakthrough"),
+    # работа и деньги
+    "Инвестиции": ("Крупные движения рынков и компаний. Без инвестиционных советов.", "биржа инвестиции рынок акций", "stock market record"),
+    "Криптовалюты": ("Значимые события крипторынка. Без рекламы и призывов покупать.", "биткоин криптовалюта рынок", "bitcoin crypto market"),
+    "Стартапы": ("Крупные раунды и необычные новые компании.", "стартап привлёк инвестиции", "startup raises funding round"),
+    "Малый бизнес": ("Полезные новости для предпринимателя.", "малый бизнес предприниматели", "small business trends"),
+    "Маркетинг": ("Заметные рекламные кампании и новые инструменты продвижения.", "маркетинг бренд кампания", "brand marketing campaign"),
+    "Карьера": ("Изменения на рынке труда и новые профессии.", "рынок труда профессии", "future of work careers"),
+    # экран и музыка
+    "Сериалы": ("Премьеры и продления заметных сериалов.", "сериал премьера сезон", "series premiere new season"),
+    "Аниме": ("Крупные аниме-премьеры и студии.", "аниме премьера", "anime premiere"),
+    "Театр": ("Заметные премьеры и гастроли.", "театр премьера спектакль", "theatre premiere broadway"),
+    "Электронная музыка": ("Релизы и фестивали электронной музыки.", "электронная музыка фестиваль альбом", "electronic music album festival"),
+    "Хип-хоп": ("Крупные релизы хип-хопа.", "рэпер новый альбом", "hip hop new album"),
+    "Рок": ("Релизы и туры рок-групп.", "рок-группа альбом тур", "rock band album tour"),
+    "Классическая музыка": ("Премьеры и выдающиеся исполнители.", "классическая музыка концерт премьера", "classical music premiere"),
+    "Виниловые пластинки": ("Переиздания, коллекции и аудиотехника.", "виниловые пластинки переиздание", "vinyl reissue record"),
+    # спорт
+    "Футбол": ("Главные матчи, трансферы и турниры.", "футбол трансфер финал", "football transfer champions league"),
+    "Хоккей": ("КХЛ, НХЛ и крупные турниры.", "хоккей КХЛ НХЛ", "NHL hockey"),
+    "Теннис": ("Турниры «Большого шлема» и лидеры рейтинга.", "теннис турнир финал", "tennis grand slam"),
+    "Баскетбол": ("Главное из НБА и крупных турниров.", "баскетбол НБА", "NBA basketball"),
+    "Формула-1": ("Гонки, команды и пилоты.", "Формула-1 гран-при", "Formula 1 grand prix"),
+    "Единоборства": ("Главные бои и турниры.", "бокс UFC бой", "UFC boxing fight"),
+    "Шахматы": ("Турниры и выдающиеся партии.", "шахматы турнир гроссмейстер", "chess tournament"),
+    "Киберспорт": ("Крупные турниры и команды.", "киберспорт турнир", "esports tournament"),
+    "Бег": ("Марафоны, рекорды и экипировка.", "марафон рекорд бег", "marathon record running"),
+    "Велоспорт": ("Крупные гонки и новые велосипеды.", "велосипед гонка новинка", "cycling race new bike"),
+    "Фитнес и йога": ("Исследования о тренировках и восстановлении.", "фитнес тренировки исследование", "fitness exercise study"),
+    "Горы и лыжи": ("Горные лыжи, сноуборд и альпинизм.", "горные лыжи альпинизм курорт", "ski resort mountaineering"),
+    "Серфинг": ("Турниры, волны и споты.", "серфинг соревнования", "surfing competition"),
+    # эстетика
+    "Архитектура": ("Знаковые здания и проекты.", "архитектура проект здание", "architecture new building"),
+    "Интерьер": ("Красивые интерьеры и предметы.", "интерьер дизайн проект", "interior design project"),
+    "Дизайн": ("Выдающиеся работы и тренды дизайна.", "дизайн проект премия", "design award project"),
+    "Искусство": ("Выставки, музеи и аукционы.", "выставка музей искусство", "art exhibition auction"),
+    "Фотография": ("Конкурсы, камеры и сильные снимки.", "фотография конкурс камера", "photography award camera"),
+    "Мода": ("Показы и коллекции ведущих домов.", "мода показ коллекция", "fashion show collection"),
+    "Часы": ("Новинки часовых домов.", "часы новинка мануфактура", "new watch release"),
+    "Парфюмерия": ("Новые ароматы и дома.", "аромат парфюм новинка", "new fragrance launch"),
+    "Яхты": ("Новые яхты и регаты.", "яхта регата новинка", "new yacht unveiled regatta"),
+    "Мотоциклы": ("Новые модели мотоциклов.", "мотоцикл новинка", "new motorcycle unveiled"),
+    # образ жизни
+    "Путешествия": ("Новые маршруты, отели и места.", "путешествия открылся отель маршрут", "travel destinations new hotel"),
+    "Рестораны": ("Открытия и награды заметных ресторанов.", "ресторан открытие шеф", "restaurant opening michelin"),
+    "Кофе": ("Новости кофейной культуры.", "кофе кофейня обжарка", "coffee culture roaster"),
+    "Кулинария": ("Интересные блюда и техники.", "кулинария шеф рецепт", "chef recipe food trend"),
+    "Природа и кемпинг": ("Национальные парки и походы.", "национальный парк поход кемпинг", "national park hiking camping"),
+    "Рыбалка": ("Снасти, места и трофеи.", "рыбалка улов", "fishing record catch"),
+    "Сад и дача": ("Растения и участок без бытовщины.", "сад растения дача идеи", "gardening plants ideas"),
+    "Домашние животные": ("Добрые и полезные новости о питомцах.", "питомцы собаки кошки исследование", "pets dogs cats study"),
+    "Книги": ("Новые книги и литературные премии.", "книги новинка литературная премия", "new book release literary prize"),
+    "Психология": ("Исследования о поведении и отношениях.", "психологи исследование", "psychology study"),
+    "Сон и продуктивность": ("Исследования о сне, внимании и привычках.", "сон продуктивность исследование", "sleep productivity research"),
+    "Здоровое питание": ("Исследования о питании без диет-рекламы.", "питание исследование учёные", "nutrition study"),
+    "Воспитание детей": ("Исследования о развитии и обучении детей.", "развитие детей образование исследование", "parenting child development research"),
+    # места
+    "Санкт-Петербург": ("Крупные городские события, стройки, культура.", "Петербург открытие фестиваль проект", "Saint Petersburg culture museum"),
+    "Сочи": ("Курорт: открытия и крупные события.", "Сочи открытие курорт фестиваль", "Sochi resort"),
+    "Дубай": ("Крупные проекты и события Дубая.", "Дубай открытие проект", "Dubai opens new project"),
+    "Япония": ("Технологии, культура и путешествия по Японии.", "Япония культура технологии", "Japan culture technology travel"),
+}
+
+# Темы, которые уже есть на сайте и тоже могут попасть в подборку
+BUILTIN_POOL = ["Искусственный интеллект", "AI модели", "Кремниевая долина", "Гаджеты", "Apple", "Игры",
+                "Игровая периферия", "Атомная энергетика", "Авто", "Кино", "Музыка", "Ютуб", "Хайп", "Планета",
+                "Новосибирск", "Москва", "Бали", "Недвижимость", "Афиша"]
+
+# чем добрать подборку, если ответов «да» было мало
+POPULAR = ["Планета", "Космос", "Путешествия", "Дизайн", "Архитектура", "Книги", "Медицина", "Рестораны",
+           "Хайп", "Искусственный интеллект", "Гаджеты", "Сериалы", "Археология и история", "Фотография",
+           "Кино", "Стартапы", "Психология", "Роботы", "Искусство", "Природа и кемпинг", "Экология", "Мозг и биология",
+           "Формула-1", "Интерьер", "Электромобили", "Кофе", "Ютуб", "AI модели", "Физика и кванты"]
+
+
+def _opt(text, add=(), also=()):
+    return {"t": text, "add": list(add), "also": list(also)}
+
+
+def _yes(add, also=()):
+    return [_opt("Да", add, also), _opt("Нет")]
+
+
+QUESTIONS = [
+    {"q": "Зачем вы открываете новости?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Быть в курсе технологий", ["Искусственный интеллект", "Гаджеты"], ["Роботы", "Кремниевая долина"]),
+        _opt("Для работы и денег", ["Инвестиции", "Стартапы"], ["Маркетинг", "Карьера"]),
+        _opt("Отдохнуть и отвлечься", ["Кино", "Хайп"], ["Ютуб", "Путешествия"]),
+        _opt("Узнавать новое о мире", ["Планета", "Космос"], ["Археология и история", "Мозг и биология"]),
+        _opt("Что происходит в городах", ["Афиша"], ["Недвижимость", "Москва"])]},
+    {"q": "Следите за искусственным интеллектом?", "options": _yes(["Искусственный интеллект"], ["AI модели", "Кремниевая долина", "Роботы"])},
+    {"q": "Создаёте ли вы что-то сами: видео, дизайн, фото, музыку?", "options": _yes(["AI модели"], ["Дизайн", "Фотография"])},
+    {"q": "Какая техника вам интересна?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Смартфоны и гаджеты", ["Гаджеты"]), _opt("Всё от Apple", ["Apple"]),
+        _opt("Мыши, клавиатуры, наушники", ["Игровая периферия"]), _opt("Роботы", ["Роботы"]),
+        _opt("Безопасность в интернете", ["Кибербезопасность"])]},
+    {"q": "Вы интересуетесь машинами?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Новые автомобили", ["Авто"]), _opt("Электромобили", ["Электромобили"]),
+        _opt("Мотоциклы", ["Мотоциклы"]), _opt("Гонки", ["Формула-1"])]},
+    {"q": "Играете в видеоигры?", "options": [
+        _opt("Да, регулярно", ["Игры", "Игровая периферия"]), _opt("Иногда", ["Игры"]),
+        _opt("Больше смотрю турниры", ["Киберспорт"], ["Игры"]), _opt("Нет")]},
+    {"q": "Что вы смотрите по вечерам?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Фильмы", ["Кино"]), _opt("Сериалы", ["Сериалы"]), _opt("Ютуб", ["Ютуб"]), _opt("Аниме", ["Аниме"]),
+        _opt("Хожу в театр", ["Театр"], ["Афиша"])]},
+    {"q": "Какую музыку вы слушаете?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Главные хиты", ["Музыка"]), _opt("Электронную", ["Электронная музыка"], ["Музыка"]),
+        _opt("Хип-хоп", ["Хип-хоп"]), _opt("Рок", ["Рок"]), _opt("Классику", ["Классическая музыка"]),
+        _opt("Собираю пластинки", ["Виниловые пластинки"])]},
+    {"q": "За каким спортом следите?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Футбол", ["Футбол"]), _opt("Хоккей", ["Хоккей"]), _opt("Теннис", ["Теннис"]),
+        _opt("Баскетбол", ["Баскетбол"]), _opt("Единоборства", ["Единоборства"]), _opt("Шахматы", ["Шахматы"])]},
+    {"q": "А сами чем занимаетесь?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Бег", ["Бег"]), _opt("Велосипед", ["Велоспорт"]), _opt("Зал или йога", ["Фитнес и йога"]),
+        _opt("Горы и лыжи", ["Горы и лыжи"]), _opt("Серфинг и вода", ["Серфинг"], ["Яхты"])]},
+    {"q": "Что вам важно в деньгах и работе?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Инвестиции", ["Инвестиции"]), _opt("Криптовалюты", ["Криптовалюты"]), _opt("Стартапы", ["Стартапы"], ["Кремниевая долина"]),
+        _opt("Своё дело", ["Малый бизнес"], ["Маркетинг"]), _opt("Карьерный рост", ["Карьера"]),
+        _opt("Недвижимость", ["Недвижимость"])]},
+    {"q": "Какая наука вас увлекает?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Космос", ["Космос"]), _opt("Медицина", ["Медицина"]), _opt("Физика и энергия", ["Физика и кванты", "Атомная энергетика"]),
+        _opt("Мозг и живая природа", ["Мозг и биология"], ["Экология"]), _opt("Прошлое человечества", ["Археология и история"])]},
+    {"q": "Какая красота вас притягивает?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Архитектура", ["Архитектура"]), _opt("Интерьеры", ["Интерьер"]), _opt("Дизайн и фото", ["Дизайн", "Фотография"]),
+        _opt("Искусство", ["Искусство"]), _opt("Мода", ["Мода"]), _opt("Часы и ароматы", ["Часы", "Парфюмерия"])]},
+    {"q": "Как вы любите проводить выходные?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Путешествия", ["Путешествия"]), _opt("Рестораны и кофе", ["Рестораны", "Кофе"]), _opt("Готовлю дома", ["Кулинария"]),
+        _opt("Природа и рыбалка", ["Природа и кемпинг", "Рыбалка"]), _opt("Дача и сад", ["Сад и дача"]),
+        _opt("Концерты и выставки", ["Афиша"], ["Искусство"])]},
+    {"q": "Что читаете для себя?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Книги", ["Книги"]), _opt("Про психологию", ["Психология"]), _opt("Про сон и продуктивность", ["Сон и продуктивность"]),
+        _opt("Про питание", ["Здоровое питание"])]},
+    {"q": "Кто есть у вас дома?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Дети", ["Воспитание детей"]), _opt("Питомцы", ["Домашние животные"])]},
+    {"q": "Какие места вам небезразличны?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Москва", ["Москва"]), _opt("Санкт-Петербург", ["Санкт-Петербург"]), _opt("Новосибирск", ["Новосибирск"]),
+        _opt("Сочи", ["Сочи"]), _opt("Дубай", ["Дубай"]), _opt("Бали", ["Бали"]), _opt("Япония", ["Япония"])]},
+    {"q": "Хотите видеть то, о чём сейчас говорит весь мир?", "options": _yes(["Планета", "Хайп"])},
+]
+
+MAX_PICK = 15  # столько тем из подборки можно добавить за раз: бесплатные лимиты нейросетей общие для всех
+
+
+def category(name, news_query):
+    """Описание темы каталога в том же виде, что и обычные категории сайта."""
+    brief, ru, en = CATALOG[name]
+    return {"brief": brief + " Значимость оценивай в масштабе темы. Рекламу, политику и происшествия не брать.",
+            "feeds": [("Google News", news_query(ru, "ru"), None), ("Google News", news_query(en, "en"), None)],
+            "hours": 96, "window": True, "per_feed": 12, "catalog": True}
+
+
+def render(font_src, logo_src, supabase_url, supabase_key):
+    config = json.dumps({"url": supabase_url, "key": supabase_key, "questions": QUESTIONS, "popular": POPULAR,
+                         "max": MAX_PICK}, ensure_ascii=False).replace("</", "<\\/")
+    font = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); font-weight: 100 900; '
+            f'font-display: block; }}') if font_src else ""
+    logo = f'<img src="{logo_src}" alt="вкурсе.">' if logo_src else "вкурсе."
+    return (PAGE.replace("__FONT__", font).replace("__LOGO__", logo)
+            .replace("__COUNT__", str(len(QUESTIONS))).replace("__CONFIG__", config))
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://hlmmxkczocqwfmvlpcfi.supabase.co; base-uri 'none'; form-action 'none'">
+<title>вкурсе.: создайте свою ленту</title>
+<style>
+  __FONT__
+  * { box-sizing: border-box; font-family: "Coolvetica", -apple-system, sans-serif; }
+  body { margin: 0; background: #fff; color: #000; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  header { display: flex; justify-content: center; padding: 40px 16px 0; position: relative; z-index: 2; }
+  header a { color: #000; text-decoration: none; font-size: 32px; font-weight: 800; }
+  header img { display: block; height: 46px; }
+  main { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 56px 20px 180px; text-align: center; }
+  section[hidden], button[hidden], .bar[hidden] { display: none !important; }
+  .step { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: 44px; line-height: 1.08; font-weight: 800; margin: 0 auto 18px; max-width: 760px; }
+  .lead { font-size: 19px; line-height: 1.45; color: #555; max-width: 560px; margin: 0 auto 36px; }
+  .small { font-size: 13px; color: #A8A8A8; margin-top: 16px; }
+  .black { border: 0; border-radius: 999px; background: #000; color: #fff; font-size: 20px; font-weight: 600;
+    padding: 19px 44px; cursor: pointer; transition: transform .25s ease, opacity .25s ease; }
+  .black:hover { transform: translateY(-2px); }
+  .black:disabled { opacity: .35; cursor: default; transform: none; }
+  .link { border: 0; background: transparent; color: #8A8A8A; font-size: 16px; font-weight: 600; cursor: pointer; padding: 10px 14px; }
+  .link:hover { color: #000; }
+  .track { max-width: 420px; height: 4px; margin: 0 auto 10px; border-radius: 4px; background: #EFEFEF; overflow: hidden; }
+  .track i { display: block; height: 100%; background: #000; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .num { font-size: 13px; color: #A8A8A8; margin-bottom: 44px; }
+  .hint { font-size: 14px; color: #A8A8A8; margin: 0 0 30px; }
+  .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 820px; margin: 32px auto 40px; }
+  .opt { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 19px; font-weight: 600;
+    padding: 18px 30px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .opt:hover { border-color: #7D7D7D; }
+  .opt.on { background: #000; border-color: #000; color: #fff; }
+  .nav { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  /* подборка: рамки спускаются сверху, медленнее и с большей высоты, чем новостные карточки */
+  .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 14px; margin: 56px auto 0; max-width: 1040px; }
+  .gold { position: relative; border: 2px solid #FEB200; border-radius: 999px; background: #fff; color: #000;
+    font-size: 20px; font-weight: 600; padding: 18px 30px; cursor: pointer; opacity: 0;
+    animation: descend 1.8s cubic-bezier(.16,.72,.2,1) forwards, glow 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 90ms), calc(1.8s + var(--g) * 1s);
+    transition: background .35s ease, transform .35s ease; }
+  @keyframes descend { from { opacity: 0; transform: translateY(-120px); filter: blur(6px); }
+                       60% { filter: blur(0); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 10px rgba(254,178,0,.28), 0 8px 26px rgba(255,140,0,.14); }
+    50%     { box-shadow: 0 0 24px rgba(255,205,40,.75), 0 12px 44px rgba(255,140,0,.38); } }
+  .gold:hover { background: #FFF8E2; }
+  .gold.on { background: linear-gradient(135deg, #FFE173, #FEB200 55%, #FF9416); border-color: #FF9E0B; }
+  .gold.on::after { content: "✓"; margin-left: 10px; }
+  .halo { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 2.4s ease;
+    background: radial-gradient(ellipse 60% 46% at 50% 52%, rgba(255,205,60,.30), rgba(255,160,20,.10) 45%, transparent 72%); }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .magic .halo { opacity: 1; animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.08); } }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; padding: 26px 16px 18px; background: linear-gradient(rgba(255,255,255,0), #fff 26px); }
+  .problem { color: #C62828; font-size: 14px; }
+  @media (max-width: 720px) {
+    header { padding-top: 24px; } header img { height: 32px; }
+    main { padding: 36px 16px 190px; }
+    h1 { font-size: 28px; } .lead { font-size: 16px; }
+    .opt { font-size: 16px; padding: 14px 20px; }
+    .pool { gap: 12px 8px; margin-top: 36px; } .gold { font-size: 15px; padding: 12px 18px; }
+    .black { font-size: 17px; padding: 16px 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step { animation: none; }
+    .gold { opacity: 1; animation: none; box-shadow: 0 0 14px rgba(254,178,0,.4); }
+    .magic .halo { animation: none; } canvas { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="halo"></div>
+<canvas></canvas>
+<header><a href="./">__LOGO__</a></header>
+<main>
+  <section id="start" class="step">
+    <h1>Соберём вашу ленту</h1>
+    <p class="lead">Ответьте на __COUNT__ коротких вопросов, и мы предложим темы, которые стоит читать именно вам.</p>
+    <button type="button" class="black" id="begin">Начать</button>
+    <p class="small">Опрос займёт 3–5 минут. Ответы не сохраняются: в вашем профиле останутся только выбранные темы.</p>
+    <p class="small">Подбор выполняют <a href="rules.html#reco" style="color:inherit">рекомендательные технологии</a>.</p>
+  </section>
+  <section id="quiz" hidden>
+    <div class="track"><i></i></div>
+    <div class="num"></div>
+    <div class="step" id="card">
+      <h1></h1>
+      <p class="hint"></p>
+      <div class="options"></div>
+    </div>
+    <div class="nav">
+      <button type="button" class="link" id="back">Назад</button>
+      <button type="button" class="black" id="next">Дальше</button>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <div class="step">
+      <h1>Ваша повестка</h1>
+      <p class="lead">Нажмите на темы, которые хотите добавить в ленту.</p>
+    </div>
+    <div class="pool"></div>
+  </section>
+</main>
+<div class="bar" hidden>
+  <button type="button" class="black" id="save" disabled>Выберите темы</button>
+  <div class="nav">
+    <button type="button" class="link" id="best"></button>
+    <button type="button" class="link" id="again">Пройти заново</button>
+  </div>
+  <div class="small" id="note"></div>
+</div>
+<script>window.SURVEY = __CONFIG__;</script>
+<script>
+(() => {
+  const CFG = window.SURVEY;
+  const token = localStorage.getItem('snSession');
+  if (!token) return location.replace('./');
+  const $ = s => document.querySelector(s);
+  const views = ['start', 'quiz', 'result'].map(id => document.getElementById(id));
+  let have = [];
+  let step = 0;
+  let answers = [];
+  let picked = new Set();
+  let pool = [];
+
+  async function rpc(name, args) {
+    const r = await fetch(CFG.url + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args) });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  rpc('me', { p_token: token }).then(me => {
+    if (!me) { localStorage.removeItem('snSession'); return location.replace('./'); }
+    have = me.builtins || [];
+  }).catch(() => {});
+
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  const show = id => {
+    views.forEach(v => { v.hidden = v.id !== id; });
+    $('.bar').hidden = id !== 'result';
+    document.body.classList.toggle('magic', id === 'result');
+    scrollTo(0, 0);
+  };
+  const restart = el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+
+  function question() {
+    const q = CFG.questions[step];
+    const chosen = answers[step] || (answers[step] = new Set());
+    $('.track i').style.width = (step / CFG.questions.length * 100) + '%';
+    $('.num').textContent = 'Вопрос ' + (step + 1) + ' из ' + CFG.questions.length;
+    $('#card h1').textContent = q.q;
+    $('#card .hint').textContent = q.hint || '';
+    $('.options').replaceChildren(...q.options.map((o, i) => {
+      const b = make('button', { type: 'button', className: 'opt' + (chosen.has(i) ? ' on' : ''), textContent: o.t });
+      b.addEventListener('click', () => {
+        if (!q.many) { chosen.clear(); chosen.add(i); b.classList.add('on'); setTimeout(forward, 220); return; }
+        if (chosen.has(i)) chosen.delete(i); else chosen.add(i);
+        b.classList.toggle('on', chosen.has(i));
+        label();
+      });
+      return b;
+    }));
+    const label = () => { $('#next').textContent = chosen.size ? 'Дальше' : 'Пропустить'; };
+    $('#next').hidden = !q.many;
+    label();
+    restart($('#card'));
+  }
+
+  let moving = false;
+  function forward() {
+    if (moving) return;
+    moving = true;
+    setTimeout(() => { moving = false; }, 250);
+    step += 1;
+    if (step < CFG.questions.length) return question();
+    step = CFG.questions.length - 1;
+    results();
+  }
+
+  function rank() {
+    const score = new Map();
+    const bump = (name, value) => score.set(name, (score.get(name) || 0) + value);
+    CFG.questions.forEach((q, n) => (answers[n] || new Set()).forEach(i => {
+      q.options[i].add.forEach(name => bump(name, 3));
+      q.options[i].also.forEach(name => bump(name, 1));
+    }));
+    CFG.popular.forEach(name => { if (score.size < 34 && !score.has(name)) score.set(name, 0.5); });
+    return [...score.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(n => !have.includes(n)).slice(0, 48);
+  }
+
+  function update() {
+    document.querySelectorAll('.gold').forEach(b => b.classList.toggle('on', picked.has(b.textContent)));
+    const save = $('#save');
+    save.disabled = !picked.size;
+    save.textContent = picked.size ? 'Добавить в ленту · ' + picked.size : 'Выберите темы';
+    $('#note').textContent = 'Можно добавить до ' + CFG.max + ' тем';
+    $('#note').className = 'small';
+  }
+
+  function results() {
+    pool = rank();
+    picked = new Set();
+    show('result');
+    $('#best').textContent = 'Выбрать лучшие ' + Math.min(CFG.max, pool.length);
+    $('.pool').replaceChildren(...pool.map((name, i) => {
+      const b = make('button', { type: 'button', className: 'gold', textContent: name });
+      b.style.setProperty('--i', i);
+      b.style.setProperty('--g', (i % 7) * 0.37);
+      // после спуска снимаем анимацию появления, чтобы она не повторялась при нажатиях
+      b.addEventListener('click', () => {
+        if (picked.has(name)) picked.delete(name);
+        else if (picked.size < CFG.max) picked.add(name);
+        else { $('#note').textContent = 'Уже выбрано ' + CFG.max + ' тем: снимите одну, чтобы добавить другую'; $('#note').className = 'problem'; return; }
+        update();
+      });
+      return b;
+    }));
+    update();
+    sparkle();
+  }
+
+  async function save() {
+    const button = $('#save');
+    button.disabled = true;
+    try {
+      const me = await rpc('me', { p_token: token });
+      if (!me) throw new Error('session');
+      const names = [...new Set([...me.builtins, ...picked])].slice(0, 60);
+      if (await rpc('set_builtins', { p_token: token, p_names: names }) !== 'ok') throw new Error('save');
+      me.builtins = names;
+      localStorage.setItem('snMe', JSON.stringify(me));
+      location.assign('./?feed=' + Date.now());
+    } catch (e) {
+      button.disabled = false;
+      $('#note').textContent = 'Не получилось сохранить. Проверьте связь и нажмите ещё раз.';
+      $('#note').className = 'problem';
+    }
+  }
+
+  // Золотые частицы: поднимаются из-под тем и мерцают
+  const canvas = $('canvas');
+  const ctx = canvas.getContext('2d');
+  let dots = [];
+  let running = false;
+  function size() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * r;
+    canvas.height = innerHeight * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+  }
+  function born(anywhere) {
+    const chips = document.querySelectorAll('.gold');
+    let x = Math.random() * innerWidth, y = anywhere ? Math.random() * innerHeight : innerHeight + 10;
+    if (chips.length && Math.random() < 0.7) {   // чаще всего рядом с темами и под ними
+      const r = chips[Math.floor(Math.random() * chips.length)].getBoundingClientRect();
+      x = r.left - 14 + Math.random() * (r.width + 28);
+      y = r.top + r.height * (0.4 + Math.random() * 0.9);
+    }
+    return { x: x, y: y, r: 0.6 + Math.random() * 2.2, vy: -(0.12 + Math.random() * 0.45), vx: (Math.random() - 0.5) * 0.25,
+             // при появлении подборки искры уже в разных фазах, чтобы свечение было видно сразу
+             life: anywhere ? Math.random() * 140 : 0, max: 140 + Math.random() * 220, hue: 34 + Math.random() * 18,
+             t: Math.random() * 6.3 };
+  }
+  function frame() {
+    if (!document.body.classList.contains('magic')) { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); return; }
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    dots.forEach((d, i) => {
+      d.life += 1; d.x += d.vx + Math.sin(d.t + d.life / 38) * 0.18; d.y += d.vy;
+      const a = Math.sin(Math.PI * d.life / d.max) * (0.55 + 0.45 * Math.sin(d.t + d.life / 9));
+      if (d.life >= d.max) { dots[i] = born(false); return; }
+      if (a <= 0) return;
+      const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4.5);
+      g.addColorStop(0, 'hsla(' + d.hue + ',100%,52%,' + a + ')');
+      g.addColorStop(1, 'hsla(' + d.hue + ',100%,60%,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 4.5, 0, 6.3); ctx.fill();
+      ctx.fillStyle = 'hsla(' + (d.hue - 4) + ',100%,50%,' + Math.min(1, a * 1.4) + ')';   // яркое ядро искры
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 0.9, 0, 6.3); ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  function sparkle() {
+    size();
+    dots = Array.from({ length: innerWidth <= 720 ? 110 : 240 }, () => born(true));
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  addEventListener('resize', size);
+
+  $('#begin').addEventListener('click', () => { show('quiz'); question(); });
+  $('#next').addEventListener('click', forward);
+  $('#back').addEventListener('click', () => { if (step === 0) return show('start'); step -= 1; question(); });
+  $('#best').addEventListener('click', () => { picked = new Set(pool.slice(0, CFG.max)); update(); });
+  $('#again').addEventListener('click', () => { step = 0; answers = []; show('quiz'); question(); });
+  $('#save').addEventListener('click', save);
+})();
+</script>
+</body>
+</html>
+"""
