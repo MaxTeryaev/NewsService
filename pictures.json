@@ -501,5 +501,50 @@
  "м.видео": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "неделя высокой моды в париже": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Magdalena_Frackowiak.jpg",
+    "w": 960,
+    "h": 1441,
+    "c": "Simon Ackerman, CC BY-SA 3.0",
+    "n": "Неделя моды в Париже"
+   }
+  ]
+ },
+ "париж": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "Yann Caradec from Paris, France, CC BY-SA 2.0",
+    "n": "Париж"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Eurostar_Paris_Gare_du_Nord_Station%2C_8_October_2011.jpg/960px-Eurostar_Paris_Gare_du_Nord_Station%2C_8_October_2011.jpg",
+    "w": 960,
+    "h": 541,
+    "c": "Ed Webster, CC BY 2.0",
+    "n": "Париж"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chateau%2C_HEC_Paris%2C_Jouy-en-Josas%2C_Southwest_view_20160501_2.jpg/960px-Chateau%2C_HEC_Paris%2C_Jouy-en-Josas%2C_Southwest_view_20160501_2.jpg",
+    "w": 960,
+    "h": 564,
+    "c": "DXR, CC BY-SA 4.0",
+    "n": "Париж"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Chapelle_Sainte-Ursule_de_la_Sorbonne%2C_Paris_001.jpg/960px-Chapelle_Sainte-Ursule_de_la_Sorbonne%2C_Paris_001.jpg",
+    "w": 960,
+    "h": 1409,
+    "c": "Moonik, CC BY-SA 3.0",
+    "n": "Париж"
+   }
+  ]
  }
 }
