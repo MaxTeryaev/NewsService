@@ -2048,6 +2048,7 @@ STEPS_HTML = '''<div class="steps"><button type="button" class="step" data-step=
 
 def card(a, i=0, hot=False):
     slides, image = make_slides(a)
+    bars = "".join('<i class="on"></i>' if k == 0 else "<i></i>" for k in range(len(slides) + 1))
     release = ""
     if a.get("release"):
         release = f' data-release="{int(datetime.datetime.fromisoformat(a["release"]).timestamp() * 1000)}"'
@@ -2058,7 +2059,7 @@ def card(a, i=0, hot=False):
     photo = f' data-photo="{esc(image)}"' if image else ""
     return f"""
       <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}"{release}{photo}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
-        <div class="bars"></div>
+        <div class="bars">{bars}</div>
         <div class="deck"><div class="slide cover">
           <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><a class="src" href="{esc(a['url'])}" target="_blank" rel="noopener noreferrer">{esc(shown_source(a['source']))}</a></div>
           <h3 class="t-{size}">{esc(a['title'])}</h3>
@@ -3445,12 +3446,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
          transition: background .4s ease, color .4s ease; }}
   .src:hover {{ background: #000; color: #fff; }}
   /* ---------- карточка-презентация ---------- */
-  .bars {{ position: absolute; z-index: 3; left: 40px; right: 40px; top: 24px; height: 3px; color: #000; pointer-events: none;
-    background: linear-gradient(currentColor 0 0) 0 0 / calc(100% * var(--p, 1) / var(--n)) 100% no-repeat, rgba(128,128,128,.28);
-    transition: background-size .8s cubic-bezier(.16,1,.3,1), color .5s ease;
-    -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 5px), transparent 0 calc(100% / var(--n)));
-    mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 5px), transparent 0 calc(100% / var(--n))); }}
-  .card.light .bars {{ color: #fff; }}
+  .bars {{ position: absolute; z-index: 3; left: 40px; top: 26px; display: flex; gap: 8px; pointer-events: none; }}
+  .bars i {{ flex: none; width: 30px; height: 7px; border-radius: 999px; background: rgba(0,0,0,.16); transition: background .4s ease; }}
+  .bars i.on {{ background: #000; }}
+  .card.light .bars i {{ background: rgba(255,255,255,.3); }}
+  .card.light .bars i.on {{ background: #fff; }}
   .deck {{ position: absolute; inset: 0; z-index: 1; display: flex; transform: translateX(calc(-100% * (var(--p, 1) - 1)));
           transition: transform .9s cubic-bezier(.16,1,.3,1); }}
   .slide {{ position: relative; flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 56px 40px 124px; overflow: hidden;
@@ -3497,7 +3497,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @media (hover: hover) {{ .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }} }}
   .step:disabled {{ opacity: .4; cursor: default; }}
   .card[data-slides] {{ cursor: pointer; }}
-  @media (prefers-reduced-motion: reduce) {{ .deck, .bars {{ transition: none; }} .s-photo .pic {{ animation: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .deck, .bars i {{ transition: none; }} .s-photo .pic {{ animation: none; }} }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 16px; margin-top: 44px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -3547,7 +3547,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .empty-note {{ font-size: 16px; }}
     .row {{ margin-right: -20px; margin-top: 0; padding: 0 0 4px; gap: 12px; scroll-padding-left: 20px; scroll-snap-type: x mandatory; }}
     .card {{ flex: 0 0 calc(100vw - 60px); height: min(128vw, 560px); border-radius: 30px; }}
-    .bars {{ left: 24px; right: 24px; top: 16px; }}
+    .bars {{ left: 24px; top: 18px; }} .bars i {{ width: 24px; height: 6px; }}
     .slide {{ padding: 38px 24px 92px; }}
     .cover h3 {{ margin-top: 20px; }}
     .cover .t-l {{ font-size: min(32px, 8.2vw); }} .cover .t-m {{ font-size: min(28px, 7.2vw); }} .cover .t-s {{ font-size: min(24px, 6.2vw); }}
@@ -3972,6 +3972,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     if (next === now) return;
     card.dataset.at = next;
     card.style.setProperty('--p', next + 1);
+    card.querySelectorAll('.bars i').forEach((bar, k) => bar.classList.toggle('on', k <= next));
     card.classList.toggle('light', slides[next].dataset.light === '1');
     card.querySelector('.step[data-step="-1"]').disabled = next === 0;
     // на последнем слайде стрелка «вперёд» становится значком возврата к обложке
