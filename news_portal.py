@@ -1953,6 +1953,64 @@ TOPICS_CSS = """
   }
 """
 
+# Город посетителя определяется по IP (без запроса геолокации), погода и воздух — по его координатам.
+# Ответ хранится в браузере час; при любой ошибке остаются значения Новосибирска из сборки.
+GEO_JS = """
+(async () => {
+  const box = document.querySelector('.widgets');
+  if (!box) return;
+  const svg = body => '<svg viewBox="0 0 32 32" aria-hidden="true">' + body + '</svg>';
+  const CLOUD = '<path d="M9 24h13a5.500 5.500 0 0 0 .5-11 7.500 7.500 0 0 0-14.500 1.500A4.800 4.800 0 0 0 9 24z"/>';
+  const HIGH = '<path d="M7 19h12a5 5 0 0 0 .4-10 6.500 6.500 0 0 0-12.600 1.400A4.300 4.300 0 0 0 7 19z"/>';
+  const icon = (code, day) => {
+    if (code === 0 || code === 1) return svg(day
+      ? '<circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M7 7l2 2M23 23l2 2M7 25l2-2M23 9l2-2"/>'
+      : '<path d="M25 20A10 10 0 0 1 12 7a10 10 0 1 0 13 13z"/>');
+    if (code >= 95) return svg(HIGH + '<path d="M16 19l-3 5h5l-3 5"/>');
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return svg(HIGH + '<path d="M9 24v.1M16 26v.1M23 24v.1M12 29v.1M20 29v.1"/>');
+    if (code >= 51) return svg(HIGH + '<path d="M10 23l-2 5M17 23l-2 5M24 23l-2 5"/>');
+    if (code === 45 || code === 48) return svg(HIGH + '<path d="M6 24h20M9 28h14"/>');
+    return svg(CLOUD);
+  };
+  const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const show = d => {
+    box.querySelector('.w-city').textContent = d.city;
+    box.querySelector('.w-icon').innerHTML = icon(d.code, d.day);
+    const t = Math.round(d.temp);
+    box.querySelector('.w-deg').textContent = (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
+    if (d.aqi === null) return;
+    const levels = [[50, 'хорошо', '#1BA84A'], [100, 'умеренно', '#E8A800'], [150, 'вредно для чувствительных', '#F07C00'],
+                    [1000, 'вредно', '#D93025']];
+    const level = levels.find(l => d.aqi <= l[0]) || levels[3];
+    box.querySelector('.w-aqi').textContent = d.aqi;
+    box.querySelector('.w-air small').textContent = 'AQI';
+    box.querySelector('.w-air .dot').style.background = level[2];
+    box.querySelector('.w-air').title = 'Уровень: ' + level[1];
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem('snGeo') || 'null');
+    if (saved && Date.now() - saved.at < 3600000) return show(saved);
+    const place = await get('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=ru');
+    const city = place.city || place.locality;
+    if (!city || typeof place.latitude !== 'number') return;
+    const at = 'latitude=' + place.latitude.toFixed(2) + '&longitude=' + place.longitude.toFixed(2);
+    const now = (await get('https://api.open-meteo.com/v1/forecast?' + at + '&current=temperature_2m,weather_code,is_day')).current;
+    // в Новосибирске оставляем показания из сборки (IQAir), в других городах берём Open-Meteo
+    let aqi = null;
+    if (city !== 'Новосибирск') {
+      try {
+        const air = await get('https://air-quality-api.open-meteo.com/v1/air-quality?' + at + '&current=us_aqi');
+        if (typeof air.current.us_aqi === 'number') aqi = Math.round(air.current.us_aqi);
+      } catch (e) {}
+      if (aqi === null) box.querySelector('.w-air').hidden = true;
+    }
+    const data = { at: Date.now(), city: city, temp: now.temperature_2m, code: now.weather_code, day: !!now.is_day, aqi: aqi };
+    localStorage.setItem('snGeo', JSON.stringify(data));
+    show(data);
+  } catch (e) {}
+})();
+"""
+
 TOPICS_HTML = """<div class="sheet" hidden role="dialog" aria-modal="true">
   <form autocomplete="off">
     <h4></h4>
@@ -2144,9 +2202,9 @@ AUTH_CSS = """
   .build-feed button:hover { transform: translateY(-2px); }
   .build-feed small { font-size: 13px; color: #A8A8A8; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
-  .widget.account { align-self: stretch; align-items: center; background: #fff; color: #000; cursor: pointer;
+  .widget.account { background: #F4F4F4; color: #000; cursor: pointer;
     font: inherit; font-size: 18px; font-weight: 600; display: block; max-width: 200px; overflow: hidden;
-    white-space: nowrap; text-overflow: ellipsis; line-height: 24px; }
+    text-overflow: ellipsis; line-height: 56px; }
   .auth-sheet .auth-body { font-size: 14px; line-height: 1.45; }
   .auth-sheet .auth-body label { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-bottom: 14px;
     cursor: pointer; }
@@ -2166,7 +2224,7 @@ AUTH_CSS = """
     cursor: pointer; }
   .auth-sheet .moderation button + button { color: #8A8A8A; }
   @media (max-width: 720px) {
-    .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; }
+    .widget.account { font-size: 12px; max-width: 90px; line-height: 36px; }
     .build-feed { margin: -24px 0 64px; gap: 14px; }
     .build-feed button { font-size: 16px; padding: 15px 30px; }
   }
@@ -2610,10 +2668,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                   else f'<a class="logo" href="./">{logo_img}S.News</a>')
     fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
                f'<span class="badge" hidden></span></button>')
+    temp = w["temp"].replace(" ", "").replace("-", "−")
+    temp = temp + "°" if temp != "—" else temp
     widgets_html = f"""<div class="widgets">
-      <div class="widget" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><strong>{esc(w['pm25'])}</strong><sup>{esc(w.get('aq_label', 'PM 2.5'))}</sup></div>
-      <div class="widget"><strong>{esc(w['temp'])}</strong><sup>°C<small>НСК</small></sup></div>
-      <div class="widget"><strong>$ = {esc(w['usd'])}</strong><sup>RUB</sup></div>
+      <div class="widget w-city">Новосибирск</div>
+      <div class="widget w-temp"><span class="w-icon"></span><span class="w-deg">{esc(temp)}</span></div>
+      <div class="widget w-air" title="Уровень: {esc(w['pm25_level'])}"><b class="dot" style="background:{esc(w['pm25_color'])}"></b><span class="w-aqi">{esc(w['pm25'])}</span><small>{esc(w.get('aq_label', 'PM 2.5'))}</small></div>
+      <div class="widget w-usd"><b>USD</b><span>{esc(w['usd'])}</span></div>
     </div>"""
     day_blocks = [section(title, arts, cls="day today" if i == 0 else "day") for i, (title, arts) in enumerate(days)]
     auth_css = auth_html = feed_button = ""
@@ -2662,7 +2723,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://hlmmxkczocqwfmvlpcfi.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://hlmmxkczocqwfmvlpcfi.supabase.co https://api.bigdatacloud.net https://api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if (top !== self) top.location = self.location;</script>
 <script>document.documentElement.style.setProperty('--z', (innerWidth <= 720 ? 1 : Math.min(1, innerWidth / 2200)).toFixed(3));</script>
@@ -2722,12 +2783,19 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                   margin-bottom: 64px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
   section {{ margin-bottom: 144px; }}
-  .widgets {{ display: flex; gap: 20px; }}
-  .widget {{ display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
-            padding: 14px 24px; }}
-  .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
-  .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
-  .widget small {{ font-size: 6px; font-weight: 500; }}
+  .widgets {{ display: flex; gap: 14px; flex-wrap: wrap; }}
+  .widget[hidden] {{ display: none; }}
+  .widget {{ display: flex; align-items: center; justify-content: center; gap: 9px; height: 56px; box-sizing: border-box;
+            padding: 0 26px; border: 0; border-radius: 999px; background: #F4F4F4; color: #6E6E6E; font-size: 20px;
+            font-weight: 600; line-height: 1; white-space: nowrap; }}
+  .widget b:not(.dot) {{ font-weight: 700; }}
+  .w-usd span {{ font-weight: 400; }}
+  .w-air small {{ font-size: 11px; font-weight: 600; align-self: center; opacity: .75; }}
+  .w-air .dot {{ width: 8px; height: 8px; border-radius: 50%; }}
+  .w-icon {{ display: flex; }}
+  .w-icon:empty {{ display: none; }}
+  .w-icon svg {{ width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+                stroke-linejoin: round; }}
   .site-foot {{ padding: 0 20px 20px; zoom: var(--z, 1); }}
   .foot-box {{ background: #2338CA; color: #fff; border-radius: 40px; padding: 80px 76px 40px; }}
   .foot-box a, .foot-box button {{ color: inherit; text-decoration: none; }}
@@ -2859,11 +2927,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     /* Порядок на телефоне: виджеты, логотип, Fun-facts под логотипом */
     .topbar {{ display: contents; }}
     .widgets {{ order: -3; flex-wrap: wrap; justify-content: center; gap: 8px; }}
-    .widget {{ padding: 6px 12px; gap: 3px; border-width: 1px; }}
-    .widget strong {{ font-size: 12px; }}
-    .widget sup {{ font-size: 5px; }}
-    .widget small {{ font-size: 3px; }}
-    .widget .dot {{ width: 5px; height: 5px; }}
+    .widget {{ height: 36px; padding: 0 13px; gap: 5px; font-size: 13px; }}
+    .w-air small {{ font-size: 8px; }}
+    .w-air .dot {{ width: 6px; height: 6px; }}
+    .w-icon svg {{ width: 20px; height: 20px; }}
     .brand {{ order: -2; margin: 56px 0 0; gap: 14px; }}
     .logo {{ font-size: 26px; gap: 8px; }}
     .logo img {{ height: 38px; }}
@@ -3313,6 +3380,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     else window.scrollTo({{ top: 0, behavior: 'smooth' }});
   }});
 </script>
+<script>{GEO_JS}</script>
 {TOPICS_HTML}
 <script>{TOPICS_JS}</script>
 {auth_html}
