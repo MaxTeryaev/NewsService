@@ -156,6 +156,109 @@ QUESTIONS = [
     {"q": "Хотите видеть то, о чём сейчас говорит весь мир?", "options": _yes(["Планета", "Хайп"])},
 ]
 
+# Кнопка «Ещё»: для каждого вопроса порции по 3–7 вариантов (не больше 10 порций).
+# Вариант = тема каталога «название=английский запрос»; русский запрос — само название плюс уточнение из первой строки.
+MORE = {
+    "Зачем вы открываете новости?": ("главное", [
+        "Изобретения=new invention; Добрые новости=good news uplifting; Рекорды=world record",
+        "Открытия недели=scientific discovery this week; Тренды=consumer trends; Люди и истории=inspiring people stories"]),
+    "Какая техника вам интересна?": ("новинка", [
+        "Ноутбуки=new laptop; Телевизоры=new TV; Умный дом=smart home; Фотоаппараты=new camera",
+        "Наушники=new headphones; Умные часы=smartwatch launch; Планшеты=new tablet; VR и AR=VR AR headset",
+        "Дроны=new drone; Электросамокаты=electric scooter; Бытовая техника=home appliance innovation",
+        "Процессоры и чипы=new chip processor; Видеокарты=new graphics card; 3D-печать=3D printing"]),
+    "Вы интересуетесь машинами?": ("новости", [
+        "Суперкары=supercar unveiled; Внедорожники=new SUV off-road; Классические авто=classic car auction",
+        "Китайские автомобили=Chinese car brand new model; Беспилотные авто=self-driving car; Тюнинг=car tuning",
+        "Ралли=WRC rally; MotoGP=MotoGP race; Кемперы=camper van motorhome",
+        "Porsche=Porsche new; BMW=BMW new model; Mercedes-Benz=Mercedes-Benz new model; Tesla=Tesla new"]),
+    "Что вы смотрите по вечерам?": ("премьера", [
+        "Документальное кино=documentary film; Мультфильмы=animated movie; Кинофестивали=film festival award",
+        "Российское кино=Russian film premiere; Корейские дорамы=K-drama; Стендап=stand-up comedy special",
+        "Netflix=Netflix new release; Marvel=Marvel Studios; Звёздные войны=Star Wars; Фантастика=sci-fi movie",
+        "Балет=ballet premiere; Опера=opera premiere; Мюзиклы=musical premiere"]),
+    "Какую музыку вы слушаете?": ("альбом концерт", [
+        "Поп-музыка=pop album release; Инди=indie music album; Джаз=jazz album; Метал=metal band album",
+        "K-pop=K-pop comeback; R&B и соул=R&B soul album; Русский рок=Russian rock band; Музыка из кино=film soundtrack",
+        "Музыкальные фестивали=music festival lineup; Музыкальные инструменты=new musical instrument; Диджеинг=DJ gear",
+        "Блюз=blues album; Фолк=folk music album; Эмбиент=ambient album"]),
+    "За каким спортом следите?": ("турнир", [
+        "Волейбол=volleyball tournament; Биатлон=biathlon world cup; Фигурное катание=figure skating; Гандбол=handball",
+        "Лёгкая атлетика=athletics championship; Плавание=swimming championship; Гимнастика=gymnastics championship",
+        "Гольф=golf tournament; Падел=padel; Настольный теннис=table tennis; Бадминтон=badminton",
+        "Регби=rugby; Бейсбол=MLB baseball; Американский футбол=NFL",
+        "Лыжные гонки=cross-country skiing; Конный спорт=equestrian; Парусный спорт=sailing race",
+        "Дартс=darts championship; Снукер=snooker; Бильярд=billiards tournament"]),
+    "А сами чем занимаетесь?": ("новости", [
+        "Плавание на открытой воде=open water swimming; Триатлон=triathlon; Трейлраннинг=trail running",
+        "Скалолазание=climbing; Скейтбординг=skateboarding; Сноуборд=snowboard; Коньки=ice skating",
+        "Танцы=dance; Бокс для себя=boxing fitness; Пилатес=pilates; Гиревой спорт=strength training",
+        "Дайвинг=scuba diving; Сапсёрфинг=stand up paddleboarding; Кайтсёрфинг=kitesurfing",
+        "Мототуризм=motorcycle touring; Альпинизм=mountaineering expedition; Охота за полярным сиянием=aurora forecast"]),
+    "Что вам важно в деньгах и работе?": ("рынок", [
+        "Личные финансы=personal finance; Налоги и вычеты=tax changes; Банки и карты=banking fintech",
+        "Нефть и газ=oil gas market; Золото=gold price; IPO=IPO listing",
+        "Удалённая работа=remote work; Фриланс=freelance economy; Менеджмент=management leadership",
+        "E-commerce=e-commerce marketplace; Франшизы=franchise business; Продажи=sales strategy",
+        "IT-индустрия=tech industry jobs; Логистика=logistics industry; Ритейл=retail industry"]),
+    "Какая наука вас увлекает?": ("учёные открытие", [
+        "Астрономия=astronomy telescope; Марс=Mars mission; Луна=Moon mission",
+        "Океан=deep sea discovery; Палеонтология=dinosaur fossil; Вулканы и Земля=volcano geology",
+        "Химия и материалы=new material chemistry; Математика=mathematics breakthrough; Генетика=genetics CRISPR",
+        "Животный мир=wildlife animals discovery; Арктика и Антарктика=Antarctic Arctic research; Лингвистика=linguistics language"]),
+    "Какая красота вас притягивает?": ("выставка новинка", [
+        "Уличное искусство=street art mural; Скульптура=sculpture installation; Керамика=ceramics craft",
+        "Ювелирные изделия=high jewelry collection; Кроссовки=sneaker release; Красота и уход=beauty skincare launch",
+        "Типографика=typography design; Иллюстрация=illustration art; Ландшафтный дизайн=landscape architecture",
+        "Антиквариат=antiques auction; Музеи=museum opening; Коллекционирование=collectibles auction"]),
+    "Как вы любите проводить выходные?": ("идеи новости", [
+        "Настольные игры=board games; Квесты и парки=theme park new attraction; Гастрофестивали=food festival",
+        "Выпечка и десерты=pastry dessert chef; Чай=tea culture; Гриль и барбекю=barbecue grilling",
+        "Рукоделие=knitting crafts; Ремонт своими руками=DIY home renovation; Модели и конструкторы=LEGO new set",
+        "Пешие маршруты=hiking trail; Круизы=cruise travel; Железные дороги=train travel",
+        "Зоопарки=zoo newborn; Ботанические сады=botanical garden; Ярмарки и рынки=market fair"]),
+    "Что читаете для себя?": ("новое", [
+        "Фантастика и фэнтези=fantasy sci-fi book; Детективы=crime novel; Комиксы и манга=comics manga",
+        "Нон-фикшн=nonfiction book; Биографии=biography book; Поэзия=poetry prize",
+        "Иностранные языки=language learning; Онлайн-образование=online education; Философия=philosophy",
+        "Саморазвитие=self improvement research; Осознанность=mindfulness meditation study; Этикет и общение=communication skills"]),
+    "Кто есть у вас дома?": ("советы исследование", [
+        "Собаки=dogs; Кошки=cats; Аквариум=aquarium fish; Комнатные растения=houseplants",
+        "Подростки=teenagers research; Малыши=baby development research; Пожилые родители=healthy aging research",
+        "Птицы дома=pet birds; Грызуны и кролики=pet rabbits hamsters; Рептилии=pet reptiles"]),
+    "Какие места вам небезразличны?": ("город открытие", [
+        "Казань=Kazan; Екатеринбург=Yekaterinburg; Нижний Новгород=Nizhny Novgorod; Красноярск=Krasnoyarsk",
+        "Калининград=Kaliningrad; Владивосток=Vladivostok; Алтай=Altai mountains; Байкал=Lake Baikal",
+        "Краснодар=Krasnodar; Самара=Samara Russia; Омск=Omsk; Томск=Tomsk; Тюмень=Tyumen",
+        "Уфа=Ufa; Пермь=Perm Russia; Воронеж=Voronezh; Ростов-на-Дону=Rostov-on-Don; Иркутск=Irkutsk",
+        "Камчатка=Kamchatka; Карелия=Karelia; Мурманск=Murmansk; Ярославль=Yaroslavl",
+        "Таиланд=Thailand travel; Вьетнам=Vietnam travel; Турция=Turkey travel; Египет=Egypt travel; Мальдивы=Maldives",
+        "Грузия=Georgia Tbilisi travel; Армения=Armenia Yerevan; Казахстан=Kazakhstan; Узбекистан=Uzbekistan travel",
+        "Китай=China travel culture; Южная Корея=South Korea culture; Сингапур=Singapore; Индия=India travel culture",
+        "Италия=Italy travel culture; Франция=France travel culture; Испания=Spain travel culture; Швейцария=Switzerland",
+        "Лондон=London new opening; Нью-Йорк=New York City opening; Стамбул=Istanbul; Австралия=Australia travel"]),
+}
+
+
+def _more():
+    """Разбирает MORE: добавляет темы в каталог и возвращает порции названий по вопросам."""
+    result = {}
+    for question, (hint, batches) in MORE.items():
+        result[question] = []
+        for batch in batches:
+            names = []
+            for item in batch.split("; "):
+                name, en = item.split("=")
+                CATALOG.setdefault(name, (f"Главные и интересные новости по теме «{name}».", f"{name} {hint}", en))
+                names.append(name)
+            result[question].append(names)
+    return result
+
+
+EXTRA = _more()
+for _question in QUESTIONS:
+    _question["more"] = EXTRA.get(_question["q"], [])
+
 MAX_PICK = 15  # столько тем из подборки можно добавить за раз: бесплатные лимиты нейросетей общие для всех
 
 
@@ -191,10 +294,9 @@ PAGE = """<!DOCTYPE html>
   body { margin: 0; background: #fff; color: #000; -webkit-font-smoothing: antialiased; min-height: 100vh;
     min-height: 100dvh; display: flex; flex-direction: column; }
   /* первый экран — целиком по центру окна; вопросы — по центру под логотипом */
-  body.intro { justify-content: center; }
-  body.intro header { padding-top: 24px; }
-  body.quizzing main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 64px; }
-  body.quizzing main > section { width: 100%; }
+  body.intro, body.quizzing { justify-content: center; }
+  body.intro header, body.quizzing header { padding-top: 24px; }
+  body.quizzing main { padding-bottom: 48px; }
   header { display: flex; justify-content: center; padding: 40px 16px 0; position: relative; z-index: 2; }
   header a { color: #000; text-decoration: none; font-size: 32px; font-weight: 800; }
   header img { display: block; height: 46px; }
@@ -213,12 +315,14 @@ PAGE = """<!DOCTYPE html>
   .link:hover { color: #000; }
   .track { max-width: 420px; height: 4px; margin: 0 auto 10px; border-radius: 4px; background: #EFEFEF; overflow: hidden; }
   .track i { display: block; height: 100%; background: #000; transition: width .5s cubic-bezier(.2,.7,.2,1); }
-  .num { font-size: 13px; color: #A8A8A8; margin-bottom: 44px; }
-  .hint { font-size: 14px; color: #A8A8A8; margin: 0 0 30px; }
-  .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 820px; margin: 32px auto 40px; }
+  .num { font-size: 13px; color: #A8A8A8; margin-bottom: 40px; }
+  .hint { font-size: 14px; color: #A8A8A8; margin: 0; }
+  .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 820px; margin: 36px auto 48px; }
   .opt { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 19px; font-weight: 600;
     padding: 18px 30px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
   .opt:hover { border-color: #7D7D7D; }
+  .opt.extra { border-style: dashed; color: #6E6E6E; }
+  .opt.fresh { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
   .opt.on { background: #000; border-color: #000; color: #fff; }
   .nav { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -256,7 +360,7 @@ PAGE = """<!DOCTYPE html>
     .black { font-size: 17px; padding: 16px 30px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .step { animation: none; }
+    .step, .opt.fresh { animation: none; }
     .gold { opacity: 1; animation: none; box-shadow: 0 0 14px rgba(254,178,0,.4); }
     .magic .halo { animation: none; } canvas { display: none; }
   }
@@ -314,6 +418,7 @@ PAGE = """<!DOCTYPE html>
   let have = [];
   let step = 0;
   let answers = [];
+  let shown = [];   // сколько порций «Ещё» открыто в каждом вопросе
   let picked = new Set();
   let pool = [];
 
@@ -348,8 +453,8 @@ PAGE = """<!DOCTYPE html>
     $('.num').textContent = 'Вопрос ' + (step + 1) + ' из ' + CFG.questions.length;
     $('#card h1').textContent = q.q;
     $('#card .hint').textContent = q.hint || '';
-    $('.options').replaceChildren(...q.options.map((o, i) => {
-      const b = make('button', { type: 'button', className: 'opt' + (chosen.has(i) ? ' on' : ''), textContent: o.t });
+    const option = (text, i) => {
+      const b = make('button', { type: 'button', className: 'opt' + (chosen.has(i) ? ' on' : ''), textContent: text });
       b.addEventListener('click', () => {
         if (!q.many) { chosen.clear(); chosen.add(i); b.classList.add('on'); setTimeout(forward, 220); return; }
         if (chosen.has(i)) chosen.delete(i); else chosen.add(i);
@@ -357,11 +462,47 @@ PAGE = """<!DOCTYPE html>
         label();
       });
       return b;
-    }));
+    };
+    const texts = () => q.options.map(o => o.t).concat(q.more.slice(0, shown[step] || 0).flat());
+    $('.options').replaceChildren(...texts().map(option));
+    const batches = Math.min(q.more.length, 10);
+    if ((shown[step] || 0) < batches) {
+      const extra = make('button', { type: 'button', className: 'opt extra', textContent: '+ Ещё' });
+      extra.addEventListener('click', () => {
+        const from = texts().length;
+        shown[step] = (shown[step] || 0) + 1;
+        const fresh = texts().slice(from).map((text, n) => {
+          const b = option(text, from + n);
+          b.classList.add('fresh');
+          b.style.setProperty('--i', n);
+          return b;
+        });
+        fresh.forEach(b => extra.before(b));
+        if (shown[step] >= batches) extra.remove();
+        balance();
+      });
+      $('.options').append(extra);
+    }
     const label = () => { $('#next').textContent = chosen.size ? 'Дальше' : 'Пропустить'; };
     $('#next').hidden = !q.many;
     label();
     restart($('#card'));
+    balance();
+  }
+
+  // ряды вариантов одинаковой ширины: сужаем блок, пока не добавляется новый ряд
+  function balance() {
+    const box = $('.options');
+    box.style.maxWidth = '';
+    const height = box.offsetHeight;
+    if (!height) return;
+    let low = 240, high = box.offsetWidth;
+    while (high - low > 4) {
+      const middle = (low + high) / 2;
+      box.style.maxWidth = middle + 'px';
+      if (box.offsetHeight > height) low = middle; else high = middle;
+    }
+    box.style.maxWidth = Math.ceil(high) + 'px';
   }
 
   let moving = false;
@@ -379,8 +520,11 @@ PAGE = """<!DOCTYPE html>
     const score = new Map();
     const bump = (name, value) => score.set(name, (score.get(name) || 0) + value);
     CFG.questions.forEach((q, n) => (answers[n] || new Set()).forEach(i => {
-      q.options[i].add.forEach(name => bump(name, 3));
-      q.options[i].also.forEach(name => bump(name, 1));
+      const option = q.options[i];
+      // вариант из «Ещё» — это и есть название темы
+      if (!option) return bump(q.more.flat()[i - q.options.length], 4);
+      option.add.forEach(name => bump(name, 3));
+      option.also.forEach(name => bump(name, 1));
     }));
     CFG.popular.forEach(name => { if (score.size < 34 && !score.has(name)) score.set(name, 0.5); });
     return [...score.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(n => !have.includes(n)).slice(0, 48);
@@ -482,13 +626,13 @@ PAGE = """<!DOCTYPE html>
     dots = Array.from({ length: innerWidth <= 720 ? 110 : 240 }, () => born(true));
     if (!running) { running = true; requestAnimationFrame(frame); }
   }
-  addEventListener('resize', size);
+  addEventListener('resize', () => { size(); balance(); });
 
   $('#begin').addEventListener('click', () => { show('quiz'); question(); });
   $('#next').addEventListener('click', forward);
   $('#back').addEventListener('click', () => { if (step === 0) return show('start'); step -= 1; question(); });
   $('#best').addEventListener('click', () => { picked = new Set(pool.slice(0, CFG.max)); update(); });
-  $('#again').addEventListener('click', () => { step = 0; answers = []; show('quiz'); question(); });
+  $('#again').addEventListener('click', () => { step = 0; answers = []; shown = []; show('quiz'); question(); });
   $('#save').addEventListener('click', save);
 })();
 </script>

@@ -2050,7 +2050,8 @@ TOPICS_JS = """
   }
 
   function paintTopics() {
-    document.querySelectorAll('.chip-pending').forEach(el => el.remove());
+    // темы из опроса и аккаунта (chip-mine) рисует скрипт входа: их не трогаем
+    document.querySelectorAll('.chip-pending:not(.chip-mine)').forEach(el => el.remove());
     ['news', 'fact'].forEach(kind => navOf(kind).querySelectorAll('.chip').forEach(c => {
       c.hidden = removed.some(r => same(r, c.dataset.cat, kind));
       if (c.hidden && c.classList.contains('active')) { c.classList.remove('active'); applyFilter(null); }
@@ -2062,7 +2063,7 @@ TOPICS_JS = """
       const el = document.createElement('div');
       el.className = 'chip-pending' + (item.error ? ' error' : '');
       const slow = !item.error && Date.now() - item.at > 20 * 60000;
-      el.append(item.error ? item.name + ': ' + ERRORS[item.error] : item.name + (slow ? ' · ждёт сервер' : ''));
+      el.append(item.error ? item.name + ': ' + ERRORS[item.error] : item.name + (slow ? ' · ждёт сервер' : ' · собираем'));
       const tail = document.createElement(item.error || slow ? 'button' : 'span');
       if (item.error || slow) {
         tail.type = 'button';
@@ -2553,7 +2554,8 @@ AUTH_JS = """
 
   // Кресты и плюс у всех, кроме владельца, работают через аккаунт: перехватываем раньше кода владельца
   document.addEventListener('click', e => {
-    if (isOwner()) return;
+    // у владельца «+» и крестики работают по-своему; здесь для него только крестик у темы из опроса
+    if (isOwner() && !e.target.closest('.chips .chip-mine .mine-del')) return;
     const cross = e.target.closest('.chips .chip-x, .chips .mine-del');
     const add = e.target.closest('.chips .chip-add');
     if (!cross && !add) return;
