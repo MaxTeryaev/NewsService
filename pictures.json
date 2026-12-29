@@ -974,5 +974,75 @@
  "diriyah luxury": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "diriyah": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/c5/%EC%82%AC%EC%9A%B0%EB%94%94_%EB%A6%AC%EC%95%BC%EB%93%9C_%EC%9C%A0%EC%A0%81%28Old_diriyah%29_-_panoramio_-_%EC%9A%B0%ED%95%9C%EA%B8%B8%28HK_Woo%29_%283%29.jpg",
+    "w": 960,
+    "h": 1424,
+    "c": "우한길(HK Woo), CC BY 3.0",
+    "n": "Эд-Диръия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Diriyyah2.JPG/960px-Diriyyah2.JPG",
+    "w": 960,
+    "h": 718,
+    "c": "Xristoph, CC BY-SA 3.0",
+    "n": "Эд-Диръия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Diriyahpic.jpg/960px-Diriyahpic.jpg",
+    "w": 960,
+    "h": 528,
+    "c": "CC BY 2.5",
+    "n": "Эд-Диръия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Diriyah_8.jpg/960px-Diriyah_8.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Matti&Keti, CC0",
+    "n": "Эд-Диръия"
+   }
+  ]
+ },
+ "mumbai luxury": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Marine_Lines_Mumbai_2021.jpg/960px-Marine_Lines_Mumbai_2021.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Dr Vikramjit Kakati, CC BY-SA 4.0",
+    "n": "Мумбаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Lodha_Altamount_-_An_epitome_of_luxury.jpg/960px-Lodha_Altamount_-_An_epitome_of_luxury.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Lodha Luxury, CC BY-SA 4.0",
+    "n": "Мумбаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ikea_mumbai_backside.jpg/960px-Ikea_mumbai_backside.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Creater903a, CC BY 4.0",
+    "n": "Мумбаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Great_Indian_Pennunsula_Railways_Exhibition_%40CST%2CMumbai_-_panoramio_%2889%29.jpg/960px-Great_Indian_Pennunsula_Railways_Exhibition_%40CST%2CMumbai_-_panoramio_%2889%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Udaykumar PR, CC BY 3.0",
+    "n": "Мумбаи"
+   }
+  ]
+ },
+ "exuma tropical": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
