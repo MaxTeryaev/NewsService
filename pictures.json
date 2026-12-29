@@ -1089,5 +1089,120 @@
     "n": "Петровский остров"
    }
   ]
+ },
+ "vdnh moscow": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Moscow_1152_%2814384525084%29.jpg/960px-Moscow_1152_%2814384525084%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Moscow_09-13_img11_Tretyakovsky_Passage.jpg/960px-Moscow_09-13_img11_Tretyakovsky_Passage.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "A.Savin, CC BY-SA 3.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Moscow_05-2017_img48_Olimpiysky_Arena.jpg/960px-Moscow_05-2017_img48_Olimpiysky_Arena.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Moscow_05-2017_img41_Conservatory.jpg/960px-Moscow_05-2017_img41_Conservatory.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   }
+  ]
+ },
+ "michael jackson": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg/960px-Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg",
+    "w": 960,
+    "h": 1276,
+    "c": "Public domain",
+    "n": "Майкл Джексон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/The_Jackson_5_1972.JPG/960px-The_Jackson_5_1972.JPG",
+    "w": 960,
+    "h": 730,
+    "c": "CBS Television, Public domain",
+    "n": "Майкл Джексон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/President_Bush_greets_Michael_Jackson_in_the_Oval_Office_%28P11547-02A%29.jpg/960px-President_Bush_greets_Michael_Jackson_in_the_Oval_Office_%28P11547-02A%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Public domain",
+    "n": "Майкл Джексон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Michael_Jackson_with_Grammy_Awards_in_1984.jpg/960px-Michael_Jackson_with_Grammy_Awards_in_1984.jpg",
+    "w": 960,
+    "h": 1331,
+    "c": "United Press International, Public domain",
+    "n": "Майкл Джексон"
+   }
+  ]
+ },
+ "jeff deutchman": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "jeff": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Jeff_Bridges_by_Gage_Skidmore_4.jpg/960px-Jeff_Bridges_by_Gage_Skidmore_4.jpg",
+    "w": 960,
+    "h": 1212,
+    "c": "Gage Skidmore, CC BY-SA 3.0",
+    "n": "Jeff"
+   }
+  ]
+ },
+ "adam schiff": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Schiff_Adam_119th_Congress.jpg/960px-Schiff_Adam_119th_Congress.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "U.S. Senate Photographic Studio, Public domain",
+    "n": "Адам Шифф"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rep._Adam_Schiff_with_Ehud_Barak_at_HISF2014_%2815232331943%29.jpg/960px-Rep._Adam_Schiff_with_Ehud_Barak_at_HISF2014_%2815232331943%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "US Embassy Canada, CC BY 2.0",
+    "n": "Адам Шифф"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Hatice_Cengiz_and_Adam_Schiff.jpg",
+    "w": 960,
+    "h": 838,
+    "c": "Adam Schiff, Public domain",
+    "n": "Адам Шифф"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Adam_and_Eve_Schiff.jpg/960px-Adam_and_Eve_Schiff.jpg",
+    "w": 960,
+    "h": 1078,
+    "c": "Adam Schiff, Public domain",
+    "n": "Адам Шифф"
+   }
+  ]
  }
 }
