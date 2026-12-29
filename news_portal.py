@@ -2061,7 +2061,7 @@ TOPICS_JS = """
     });
     pending.forEach(item => {
       const el = document.createElement('div');
-      el.className = 'chip-pending' + (item.error ? ' error' : '');
+      el.className = 'chip-pending gold' + (item.error ? ' error' : '');  // создано через «+»
       const slow = !item.error && Date.now() - item.at > 20 * 60000;
       el.append(item.error ? item.name + ': ' + ERRORS[item.error] : item.name + (slow ? ' · ждёт сервер' : ' · собираем'));
       const tail = document.createElement(item.error || slow ? 'button' : 'span');
@@ -2333,22 +2333,21 @@ AUTH_JS = """
     builtinChips.forEach(chip => {
       const name = chip.dataset.cat;
       // темы каталога видит только тот, кто их добавил (и владелец тоже)
-      // своя лента у всех одинаковая: что не выбрано — скрыто (владелец видит только свой набор)
-      chip.classList.toggle('off', !picked.has(name));
-      chip.classList.toggle('gold', !!me && picked.has(name) && !CFG.defaults.includes(name));
+      chip.classList.toggle('off', (!owner || !!chip.dataset.catalog) && !picked.has(name));
+      // золотая рамка только у тем, которые создаёт пользователь через «+»; из опроса и стартовые — обычные
+      chip.classList.remove('gold');
       // владелец может удалять любые темы сверх стартового набора (их видно всем)
-      withCross(chip, !owner || !CFG.defaults.includes(name));
+      // крестик: у всех на выбранных темах; владелец не удаляет стартовый набор
+      withCross(chip, !owner || (picked.has(name) && !CFG.defaults.includes(name)));
     });
     if (feed) {
       // кнопка для гостей и тех, кто ещё не добавил ни одной темы
       feed.hidden = !(!me || isOwner() || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
     }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
-    // владелец: скрыты только темы из стартового набора/каталога, которые он убрал; свои категории не трогаем
-    const builtinNames = new Set(builtinChips.map(c => c.dataset.cat));
     document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
       const name = card.dataset.category;
-      card.classList.toggle('off', (!owner || CFG.catalog.includes(name) || builtinNames.has(name)) && !picked.has(name));
+      card.classList.toggle('off', (!owner || CFG.catalog.includes(name)) && !picked.has(name));
     });
 
     nav.querySelectorAll('.chip-mine').forEach(el => {
@@ -2360,7 +2359,7 @@ AUTH_JS = """
     (owner || !me ? [] : me.topics).forEach(topic => {
       let el;
       if (topic.status === 'ready') {
-        el = make('button', { type: 'button', className: 'chip chip-mine', textContent: topic.name },
+        el = make('button', { type: 'button', className: 'chip chip-mine gold', textContent: topic.name },
           make('span', { className: 'badge', hidden: true }));
         el.dataset.cat = topic.name;
         withCross(el, true);
@@ -2371,7 +2370,7 @@ AUTH_JS = """
         const bad = topic.status === 'forbidden' || topic.status === 'failed';
         const note = topic.status === 'forbidden' ? ': запрещена правилами' : topic.status === 'failed' ? ': не получилось'
           : topic.status === 'approved' ? ' · собираем' : ' · на проверке';
-        el = make('div', { className: 'chip-pending chip-mine' + (bad ? ' error' : '') }, topic.name + note);
+        el = make('div', { className: 'chip-pending chip-mine gold' + (bad ? ' error' : '') }, topic.name + note);
         if (!bad) el.append(make('span', { className: 'spinner' }));
         el.append(make('button', { type: 'button', className: 'mine-del', textContent: '×' }));
       }
@@ -2381,7 +2380,7 @@ AUTH_JS = """
     // темы из подборки, по которым сборщик ещё не успел принести новости
     const present = new Set(builtinChips.map(c => c.dataset.cat));
     (me ? me.builtins : []).filter(n => CFG.catalog.includes(n) && !present.has(n)).forEach(name => {
-      const el = make('div', { className: 'chip-pending chip-mine gold' }, name + ' · собираем');
+      const el = make('div', { className: 'chip-pending chip-mine' }, name + ' · собираем');
       el.append(make('span', { className: 'spinner' }), make('button', { type: 'button', className: 'mine-del', textContent: '×' }));
       el.dataset.cat = name;
       nav.insertBefore(el, nav.querySelector('.chip-add'));
