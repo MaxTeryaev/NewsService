@@ -2333,18 +2333,22 @@ AUTH_JS = """
     builtinChips.forEach(chip => {
       const name = chip.dataset.cat;
       // темы каталога видит только тот, кто их добавил (и владелец тоже)
-      chip.classList.toggle('off', (!owner || !!chip.dataset.catalog) && !picked.has(name));
+      // своя лента у всех одинаковая: что не выбрано — скрыто (владелец видит только свой набор)
+      chip.classList.toggle('off', !picked.has(name));
       chip.classList.toggle('gold', !!me && picked.has(name) && !CFG.defaults.includes(name));
-      withCross(chip, !owner);
+      // владелец может удалять любые темы сверх стартового набора (их видно всем)
+      withCross(chip, !owner || !CFG.defaults.includes(name));
     });
     if (feed) {
       // кнопка для гостей и тех, кто ещё не добавил ни одной темы
       feed.hidden = !(!me || isOwner() || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
     }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
+    // владелец: скрыты только темы из стартового набора/каталога, которые он убрал; свои категории не трогаем
+    const builtinNames = new Set(builtinChips.map(c => c.dataset.cat));
     document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
       const name = card.dataset.category;
-      card.classList.toggle('off', (!owner || CFG.catalog.includes(name)) && !picked.has(name));
+      card.classList.toggle('off', (!owner || CFG.catalog.includes(name) || builtinNames.has(name)) && !picked.has(name));
     });
 
     nav.querySelectorAll('.chip-mine').forEach(el => {
@@ -2554,15 +2558,18 @@ AUTH_JS = """
 
   // Кресты и плюс у всех, кроме владельца, работают через аккаунт: перехватываем раньше кода владельца
   document.addEventListener('click', e => {
-    // у владельца «+» и крестики работают по-своему; здесь для него только крестик у темы из опроса
-    if (isOwner() && !e.target.closest('.chips .chip-mine .mine-del')) return;
     const cross = e.target.closest('.chips .chip-x, .chips .mine-del');
     const add = e.target.closest('.chips .chip-add');
+    // владелец: «+» и свои категории работают по-старому; здесь только удаление тем сверх стартового набора
+    const target = cross && cross.closest('.chip, .chip-pending');
+    const ownerDelete = isOwner() && !add && target && !ownerChips.includes(target)
+      && !CFG.defaults.includes(target.dataset.cat || '');
+    if (isOwner() && !ownerDelete) return;
     if (!cross && !add) return;
     e.preventDefault();
     e.stopPropagation();
     if (!me) return openLogin();
-    if (add) openAdd(); else openRemove(cross.closest('.chip, .chip-pending'));
+    if (add) openAdd(); else openRemove(target);
   }, true);
   account.addEventListener('click', () => (me ? openProfile() : openLogin()));
   form.addEventListener('submit', e => { e.preventDefault(); if (onSubmit) onSubmit(); });
