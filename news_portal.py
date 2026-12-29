@@ -2494,9 +2494,8 @@ TOPICS_JS = """
 
 AUTH_CSS = """
   .chip.off, .card.off, .chip-pending.off { display: none !important; }
-  .chip.gold, .chip.gold:hover, .chip-pending.gold { border-color: #FEB200;
-    box-shadow: inset 0 0 0 .5px #FEB200, 0 0 16px rgba(254,178,0,.3); }
-  .chip.gold.active, .chip.gold.active:hover { border-color: #FEB200; box-shadow: inset 0 0 0 2px #FEB200, 0 0 18px rgba(254,178,0,.4); }
+  .chip.gold, .chip.gold:hover, .chip-pending.gold, .chip.gold.active, .chip.gold.active:hover {
+    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: none; }
   .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -88px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
@@ -3280,8 +3279,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
   .updated {{ color: #E4E4E4; font-size: 18px; letter-spacing: 0; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
-              background: #F59A12; border: 1px solid rgba(255, 150, 60, .35); color: #fff; cursor: pointer; font-family: inherit;
-              text-shadow: 0 1px 2px rgba(120, 50, 0, .22);
+              background: #FFF1CC; border: 1px solid rgba(0, 0, 0, .06); color: #000; cursor: pointer; font-family: inherit;
               font-size: 21px; font-weight: 600; line-height: 1; transition: background .6s ease, border-color .6s ease; }}
   .fun-btn {{ position: relative; isolation: isolate; }}
   /* живой фон: мягкие цветовые пятна медленно плывут (кнопка Fun-facts и самые важные новости) */
@@ -3305,10 +3303,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     66% {{ --ax: 90%; --ay: 0%; --bx: 20%; --by: 90%; --cx: 10%; --cy: 10%; --dx: 100%; --dy: 45%; }}
     100% {{ --ax: 30%; --ay: 80%; --bx: 0%; --by: 10%; --cx: 80%; --cy: 30%; --dx: 75%; --dy: 100%; }} }}
   /* на маленькой кнопке пятна насыщеннее, иначе выглядит бледно */
-  .fun-btn::before {{ background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FF9A1F, rgba(255,154,31,0)),
-      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FF7A3D, rgba(255,122,61,0)),
-      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFB020, rgba(255,176,32,0)),
-      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #E8782E, rgba(232,120,46,0)), #F59A12;
+  .fun-btn::before {{ background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
+      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FFAE8C, rgba(255,174,140,0)),
+      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFE27A, rgba(255,226,122,0)),
+      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #F6B5EA, rgba(246,181,234,0)), #FFF1CC;
     animation-duration: 8s; }}
   @media (prefers-reduced-motion: reduce) {{ .fun-btn::before, .card[data-hot] .cover::before {{ animation: none; }} }}
   .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; text-shadow: none; }}
@@ -3330,9 +3328,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .chip.active:hover {{ border-color: #F6C2EE; box-shadow: inset 0 0 0 var(--chip-ring-active-hover) #F6C2EE; }}
   .chip i {{ color: #ffb300; font-style: normal; }}
   /* «Хайп»: жёлтая рамка 3 px (граница + внутренняя тень), у выбранного ещё толще */
-  .chip[data-cat="Хайп"], .chip[data-cat="Хайп"]:hover {{ border-color: #FEB200; box-shadow: inset 0 0 0 1.5px #FEB200; }}
-  .chip[data-cat="Хайп"].active, .chip[data-cat="Хайп"].active:hover {{ border-color: #FEB200;
-                                                  box-shadow: inset 0 0 0 3px #FEB200; }}
+  .chip[data-cat="Хайп"], .chip[data-cat="Хайп"]:hover, .chip[data-cat="Хайп"].active, .chip[data-cat="Хайп"].active:hover {{
+    border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: none; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
                   margin-bottom: 64px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
