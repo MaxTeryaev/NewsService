@@ -56,25 +56,25 @@ PAGE = """<!DOCTYPE html>
   .line > div { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
   .line small { display: block; font-weight: 500; font-size: 14px; color: #8A8A8A; }
   .line a { color: inherit; }
-  .mark { flex: none; font-size: 14px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #fff; color: #1C38D3; }
+  .mark { flex: none; font-size: 14px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: #fff; color: #000; }
   .count { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
   /* столбики по дням: одна серия, один цвет, подпись — в заголовке */
   .chart { position: relative; height: 210px; padding: 24px 0; }
   .bars { display: flex; align-items: flex-end; gap: 2px; height: 100%; border-bottom: 1px solid #CFCFCF; }
   .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 0; background: transparent; cursor: default; }
-  .bar i { display: block; width: 100%; max-width: 22px; min-height: 0; border-radius: 4px 4px 0 0; background: #1C38D3; }
+  .bar i { display: block; width: 100%; max-width: 22px; min-height: 0; border-radius: 4px 4px 0 0; background: #000; }
   .bar:hover i, .bar:focus-visible i { background: #0B1F8F; }
-  .bar:focus-visible { outline: 2px solid #1C38D3; outline-offset: 1px; }
+  .bar:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
   .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 13px; color: #8A8A8A; }
   .peak { position: absolute; left: 0; top: -4px; font-size: 13px; color: #8A8A8A; }
   #tip { position: fixed; z-index: 9; padding: 9px 13px; border-radius: 12px; background: #000; color: #fff; font-size: 14px; pointer-events: none; transform: translate(-50%, -100%); white-space: nowrap; }
   .rank { display: grid; grid-template-columns: minmax(0, 1fr) 96px 30px; align-items: center; gap: 12px; padding: 7px 0; font-weight: 600; }
-  .rank i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: #1C38D3; }
+  .rank i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: #000; }
   .rank span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
   .meter { margin-bottom: 18px; }
   .meter p { display: flex; justify-content: space-between; margin: 0 0 8px; font-weight: 600; }
   .meter div { height: 8px; border-radius: 8px; background: #DEDEDE; overflow: hidden; }
-  .meter i { display: block; height: 100%; border-radius: 8px; background: #1C38D3; }
+  .meter i { display: block; height: 100%; border-radius: 8px; background: #000; }
   .scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   th { position: sticky; top: 0; background: #F4F4F4; text-align: left; font-size: 13px; font-weight: 600; color: #8A8A8A; }

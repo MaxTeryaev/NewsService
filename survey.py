@@ -433,27 +433,27 @@ PAGE = """<!DOCTYPE html>
   header img { display: block; height: 46px; }
   main { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: 56px 20px 180px; text-align: center; }
   [hidden] { display: none !important; }
-  .step { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  .step { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
   h1 { font-size: 44px; line-height: 1.08; font-weight: 800; margin: 0 auto 18px; max-width: 760px; }
   .lead { font-size: 19px; line-height: 1.45; color: #555; max-width: 560px; margin: 0 auto 36px; }
   .small { font-size: 13px; color: #A8A8A8; margin-top: 16px; }
   .black { border: 0; border-radius: 999px; background: #000; color: #fff; font-size: 20px; font-weight: 600;
-    padding: 19px 44px; cursor: pointer; transition: transform .25s ease, opacity .25s ease; }
+    padding: 19px 44px; cursor: pointer; transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .45s ease; }
   .black:hover { transform: translateY(-2px); }
   .black:disabled { opacity: .35; cursor: default; transform: none; }
   .link { border: 0; background: transparent; color: #8A8A8A; font-size: 16px; font-weight: 600; cursor: pointer; padding: 10px 14px; }
   .link:hover { color: #000; }
   .track { max-width: 420px; height: 4px; margin: 0 auto 10px; border-radius: 4px; background: #EFEFEF; overflow: hidden; }
-  .track i { display: block; height: 100%; background: #000; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .track i { display: block; height: 100%; background: #000; transition: width .9s cubic-bezier(.16,1,.3,1); }
   .num { font-size: 13px; color: #A8A8A8; margin-bottom: 40px; }
   .hint { font-size: 14px; color: #A8A8A8; margin: 0; }
   .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 820px; margin: 36px auto 48px; }
   .opt { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 19px; font-weight: 600;
-    padding: 18px 30px; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+    padding: 18px 30px; cursor: pointer; transition: background .45s ease, color .45s ease, border-color .45s ease; }
   .opt:hover { border-color: #7D7D7D; }
   .opt.extra { border-style: dashed; color: #6E6E6E; }
-  .opt.fresh { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
+  .opt.fresh { animation: rise .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 90ms); }
   .opt.on { background: #000; border-color: #000; color: #fff; }
   .nav { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -475,8 +475,8 @@ PAGE = """<!DOCTYPE html>
   .group + .pool { margin-top: 18px; }
   /* такие же таблетки с серой обводкой, как темы на главной */
   .pick { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 600;
-    padding: 11px 19px; cursor: pointer; animation: arrive .6s cubic-bezier(.2,.7,.2,1) backwards;
-    animation-delay: calc(min(var(--i), 44) * 18ms); transition: border-color .25s ease, color .25s ease; }
+    padding: 11px 19px; cursor: pointer; animation: arrive .9s cubic-bezier(.16,1,.3,1) backwards;
+    animation-delay: calc(min(var(--i), 44) * 18ms); transition: border-color .45s ease, color .45s ease; }
   @keyframes arrive { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
   .pick:hover { border-color: #7D7D7D; }
   .pick.on::after { content: ""; display: inline-block; width: 4px; height: 8px; margin-left: 10px; vertical-align: 1px;
@@ -493,7 +493,7 @@ PAGE = """<!DOCTYPE html>
     padding: 12px 22px; cursor: pointer; }
   .own p { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #9A9A9A; }
   .redo { border: 1.5px solid #000; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px;
-    font-weight: 600; padding: 13px 26px; cursor: pointer; transition: background .25s ease, color .25s ease; }
+    font-weight: 600; padding: 13px 26px; cursor: pointer; transition: background .45s ease, color .45s ease; }
   .redo:hover { background: #000; color: #fff; }
   .halo { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1.8s ease;
     background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
@@ -505,7 +505,7 @@ PAGE = """<!DOCTYPE html>
   .magic .halo { opacity: .7; animation: mesh 16s ease-in-out infinite alternate; }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; align-items: center;
     gap: 2px; padding: 26px 16px 18px; background: linear-gradient(rgba(255,255,255,0), #fff 26px); }
-  .problem { color: #1C38D3; font-size: 14px; }
+  .problem { color: #000; font-size: 14px; }
   body.intro main { padding-bottom: 64px; }
   @media (max-width: 720px) {
     header { padding-top: 24px; } header img { height: 32px; }

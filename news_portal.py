@@ -1962,7 +1962,7 @@ def make_slides(a):
     texts = slide_texts(a)
     seed = zlib.crc32(a["url"].encode("utf-8"))
     image = a.get("image", "") if usable_image(a.get("image", "")) else ""
-    looks = ["blue", "paper", "ink", "line"]
+    looks = ["ink", "paper", "line"]
     turn = seed % len(looks)
     out, number_used = [], False
     for i, x in enumerate(texts):
@@ -2096,16 +2096,16 @@ TOPICS_CSS = """
   .sheet[hidden] { display: none; }
   .sheet form { width: min(440px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box;
     padding: 40px 32px 24px; background: #fff; border-radius: 36px; box-shadow: 0 30px 90px rgba(0,0,0,.2);
-    text-align: center; color: #000; animation: sheetIn .5s cubic-bezier(.2,.7,.2,1) both; }
+    text-align: center; color: #000; animation: sheetIn .85s cubic-bezier(.16,1,.3,1) both; }
   @keyframes sheetIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
   .sheet h4 { margin: 0 0 14px; font-size: 28px; line-height: 1.12; font-weight: 800; }
   .sheet p { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: #555; }
-  .sheet p.problem { color: #1C38D3; font-weight: 600; }
-  .sheet a { color: #1C38D3; }
+  .sheet p.problem { color: #000; font-weight: 600; }
+  .sheet a { color: #000; }
   .sheet input { display: block; box-sizing: border-box; width: 100%; margin: 0 0 12px; padding: 16px 22px;
     border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; font: inherit; font-size: 16px; color: #000;
-    outline: none; transition: border-color .2s ease; }
-  .sheet input:focus { border-color: #1C38D3; box-shadow: inset 0 0 0 .5px #1C38D3; }
+    outline: none; transition: border-color .4s ease, box-shadow .4s ease; }
+  .sheet input:focus { border-color: #000; box-shadow: inset 0 0 0 .5px #000; }
   .sheet input[hidden] { display: none; }
   .sheet input.secret { -webkit-text-security: disc; }
   .sheet .actions { display: flex; gap: 10px; margin-top: 16px; }
@@ -2454,22 +2454,22 @@ AUTH_CSS = """
   .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -88px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
-    font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .25s ease; }
+    font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .45s cubic-bezier(.16,1,.3,1); }
   .build-feed button:hover { transform: translateY(-2px); }
   .build-feed small { font-size: 13px; color: #A8A8A8; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .account-box { position: relative; }
   .account { position: relative; display: flex; align-items: center; height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
-    background: #000; color: #fff; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer; transition: background .25s ease; }
+    background: #000; color: #fff; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer; transition: background .4s ease; }
   .account:hover, .account[aria-expanded=true] { background: #2B2B2B; }
   .account-name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
   .notice { position: absolute; top: -8px; right: -6px; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box;
-    border-radius: 999px; background: #1C38D3; color: #fff; font-size: 14px; font-weight: 700; line-height: 26px; text-align: center;
+    border-radius: 999px; background: #000; color: #fff; font-size: 14px; font-weight: 700; line-height: 26px; text-align: center;
     box-shadow: 0 0 0 3px #fff; }
   .notice[hidden], .menu[hidden] { display: none; }
   .menu { position: absolute; right: 0; top: calc(100% + 14px); z-index: 60; width: 430px; max-height: 76vh; overflow-y: auto;
     padding: 14px; box-sizing: border-box; border-radius: 32px; background: #fff; color: #000; text-align: left;
-    box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); animation: menuIn .3s cubic-bezier(.2,.7,.2,1) both; }
+    box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); animation: menuIn .6s cubic-bezier(.16,1,.3,1) both; }
   @keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
   .menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 16px 16px; }
   .menu-head b { font-size: 25px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2492,7 +2492,7 @@ AUTH_CSS = """
   .menu-row button { height: 38px; padding: 0 15px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000;
     font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .menu-row button.yes { border-color: #000; background: #000; color: #fff; }
-  .menu-row .mark { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #1C38D3; }
+  .menu-row .mark { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #000; }
   .auth-tabs { display: flex; gap: 4px; margin-bottom: 14px !important; padding: 4px; border-radius: 999px; background: #F4F4F4; }
   .auth-tabs button { flex: 1; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #6E6E6E; font: inherit;
     font-size: 16px; font-weight: 600; cursor: pointer; }
@@ -2515,7 +2515,7 @@ AUTH_CSS = """
   .auth-sheet h4 { padding: 0 40px; }
   .auth-sheet .x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: flex; align-items: center;
     justify-content: center; padding: 0; border: 0; border-radius: 50%; background: #F4F4F4; color: #000; cursor: pointer;
-    transition: background .2s ease, color .2s ease; }
+    transition: background .4s ease, color .4s ease; }
   .auth-sheet .x:hover { background: #000; color: #fff; }
   .auth-sheet .x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .auth-sheet .actions button.ok { border-color: #000; background: #000; color: #fff; }
@@ -3124,13 +3124,6 @@ def hide_for_guests(markup):
     return re.sub(r'<article class="card" data-category="([^"]*)"', card, markup)
 
 
-# Фирменная «к» из иконки логотипа: большой знак на синем слайде, залит цветами градиента сайта
-BLUE_MARK = ("data:image/svg+xml," + __import__("urllib.parse").parse.quote(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="1428 1382 1420 1636"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0" stop-color="#FFDC55"/><stop offset=".38" stop-color="#FFB41F"/><stop offset=".7" stop-color="#FF9C7A"/>'
-    '<stop offset="1" stop-color="#F29BE3"/></linearGradient></defs><path fill="url(#g)" d="' + "M2432.03 3016.74L1947.26 2280.97L1765.17 2460.61V3016.74H1428.05V1382.8H1765.17V2047.2L2390.2 1382.8H2833.14L2188.42 2027.52L2847.9 3016.74H2432.03Z" + '"/></svg>', safe=""))
-
-
 def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
     def chip(i, c):
@@ -3243,7 +3236,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #F59A12; border: 1px solid rgba(255, 150, 60, .35); color: #fff; cursor: pointer; font-family: inherit;
               text-shadow: 0 1px 2px rgba(120, 50, 0, .22);
-              font-size: 21px; font-weight: 600; line-height: 1; transition: background .3s ease, border-color .3s ease; }}
+              font-size: 21px; font-weight: 600; line-height: 1; transition: background .6s ease, border-color .6s ease; }}
   .fun-btn {{ position: relative; isolation: isolate; }}
   /* живой фон: мягкие цветовые пятна медленно плывут (кнопка Fun-facts и самые важные новости) */
   @property --ax {{ syntax: "<percentage>"; inherits: false; initial-value: 0%; }}
@@ -3275,7 +3268,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; text-shadow: none; }}
   .fun-btn.on::before {{ display: none; }}
   .card.pending {{ display: none; }}
-  .fun-btn .arrows {{ height: 15px; width: auto; fill: currentColor; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
+  .fun-btn .arrows {{ height: 15px; width: auto; fill: currentColor; transition: transform .9s cubic-bezier(.16,1,.3,1); }}
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 80px; width: auto; display: block; }}
@@ -3305,7 +3298,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .widget {{ display: flex; align-items: center; justify-content: center; gap: 9px; height: 56px; box-sizing: border-box;
             padding: 0 26px; border: 0; border-radius: 999px; background: #F4F4F4; color: #6E6E6E; font-size: 20px;
             font-weight: 600; line-height: 1; white-space: nowrap; }}
-  .w-city {{ font-family: inherit; cursor: pointer; transition: color .25s ease; }}
+  .w-city {{ font-family: inherit; cursor: pointer; transition: color .4s ease; }}
   .w-city:hover {{ color: #000; }}
   .widget b:not(.dot) {{ font-weight: 700; }}
   .w-usd span {{ font-weight: 400; }}
@@ -3376,23 +3369,23 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .when {{ display: flex; align-items: center; gap: 12px; }}
   .votes {{ position: absolute; left: 40px; bottom: 40px; z-index: 3; display: inline-flex; align-items: center;
            height: 44px; border: 1.5px solid #D7D7D7; border-radius: 999px; overflow: hidden; background: #fff;
-           transition: background .2s ease, border-color .2s ease; }}
+           transition: background .4s ease, border-color .4s ease; }}
   .votes:hover {{ background: #EFEFEF; border-color: #C9C9C9; }}
   .votes button {{ height: 100%; width: 58px; padding: 0; border: 0; background: transparent; cursor: pointer;
                   display: flex; align-items: center; justify-content: center; color: #000; }}
   .votes button:hover {{ background: rgba(0, 0, 0, .06); }}
   .votes svg {{ width: 22px; height: 22px; }}
   .votes svg path {{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-                    transition: fill .2s ease; }}
+                    transition: fill .4s ease; }}
   .votes button.on svg path {{ fill: currentColor; }}
-  .votes button.on svg {{ animation: votePop .35s cubic-bezier(.2, .7, .2, 1); }}
+  .votes button.on svg {{ animation: votePop .6s cubic-bezier(.16,1,.3,1); }}
   .votes .vdiv {{ width: 1px; height: 22px; background: #D7D7D7; }}
   .fav {{ position: absolute; left: 172px; bottom: 40px; z-index: 3; width: 44px; height: 44px; padding: 0; box-sizing: border-box;
          border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer;
          display: flex; align-items: center; justify-content: center;
-         transition: background .4s ease, border-color .4s ease, color .4s ease; }}
+         transition: background .6s ease, border-color .6s ease, color .6s ease; }}
   .fav:hover {{ background: #EFEFEF; }}
-  .fav.pop {{ animation: favPop .5s cubic-bezier(.2, .7, .2, 1); }}
+  .fav.pop {{ animation: favPop .85s cubic-bezier(.16,1,.3,1); }}
   @keyframes favPop {{ 0% {{ transform: scale(1); }} 40% {{ transform: scale(1.14); }} 100% {{ transform: scale(1); }} }}
   .fav svg {{ width: 20px; height: 20px; }}
   .fav svg path {{ fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }}
@@ -3404,17 +3397,17 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .time {{ font-size: 16px; font-weight: 600; }}
   .src {{ border: 1px solid rgba(0, 0, 0, .35); border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 600;
          color: inherit; text-decoration: none; max-width: 270px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-         transition: background .25s ease, color .25s ease; }}
+         transition: background .4s ease, color .4s ease; }}
   .src:hover {{ background: #000; color: #fff; }}
   /* ---------- карточка-презентация ---------- */
   .bars {{ position: absolute; z-index: 3; left: 40px; right: 40px; top: 24px; height: 3px; color: #000; pointer-events: none;
     background: linear-gradient(currentColor 0 0) 0 0 / calc(100% * var(--p, 1) / var(--n)) 100% no-repeat, rgba(128,128,128,.28);
-    transition: background-size .45s cubic-bezier(.2,.7,.2,1), color .3s ease;
+    transition: background-size .8s cubic-bezier(.16,1,.3,1), color .5s ease;
     -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 5px), transparent 0 calc(100% / var(--n)));
     mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--n) - 5px), transparent 0 calc(100% / var(--n))); }}
   .card.light .bars {{ color: #fff; }}
   .deck {{ position: absolute; inset: 0; z-index: 1; display: flex; transform: translateX(calc(-100% * (var(--p, 1) - 1)));
-          transition: transform .5s cubic-bezier(.3,.75,.2,1); }}
+          transition: transform .9s cubic-bezier(.16,1,.3,1); }}
   .slide {{ position: relative; flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 56px 40px 124px; overflow: hidden;
            display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; overflow-wrap: anywhere; }}
   .cover .top {{ margin-bottom: auto; }}
@@ -3427,15 +3420,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .slide .say {{ margin: 0; font-size: 21px; line-height: 1.42; font-weight: 500; }}
   .slide.solo .say {{ font-size: 31px; line-height: 1.24; font-weight: 600; letter-spacing: -.005em; }}
   .slide.solo.long .say {{ font-size: 25px; line-height: 1.32; }}
-  .s-blue {{ background: #1C38D3; color: #fff; }}
   .s-ink {{ background: #0B0B0B; color: #fff; }}
   .s-paper {{ background: #fff; box-shadow: inset 0 0 0 1.5px #E6E6E6; border-radius: 40px; }}
   .s-line {{ background: #F4F4F4; justify-content: flex-start; padding-top: 92px; }}
-  .s-line::before {{ content: ""; width: 56px; height: 6px; border-radius: 6px; background: #1C38D3; margin-bottom: 32px; flex: none; }}
+  .s-line::before {{ content: ""; width: 56px; height: 6px; border-radius: 6px; background: #000; margin-bottom: 32px; flex: none; }}
   .s-ink::before {{ content: ""; position: absolute; z-index: -1; right: -120px; top: -120px; width: 380px; height: 380px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(28,56,211,.95), rgba(28,56,211,0) 70%); }}
-  .s-blue::before {{ content: ""; position: absolute; z-index: -1; right: 34px; top: 96px; width: 250px; height: 288px;
-    background: url("{BLUE_MARK}") center / contain no-repeat; opacity: .9; pointer-events: none; }}
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.10), rgba(255,255,255,0) 70%); }}
   .slide .count {{ position: absolute; left: 40px; top: 56px; font-size: 16px; font-weight: 600; opacity: .5; }}
   .slide .huge {{ margin: 0 0 22px; font-weight: 700; line-height: .95; letter-spacing: -.035em; font-size: 104px; white-space: nowrap; }}
   .slide .huge.m {{ font-size: 76px; }} .slide .huge.s {{ font-size: 54px; }}
@@ -3451,11 +3441,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     border-radius: 999px; padding: 5px 11px; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
   .s-end {{ background: #F4F4F4; }}
   .s-end small {{ font-size: 16px; font-weight: 600; color: #6A6A6A; margin-bottom: 12px; }}
-  .s-end a {{ color: #1C38D3; font-size: 42px; line-height: 1.06; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }}
+  .s-end a {{ color: #000; font-size: 42px; line-height: 1.06; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }}
   .s-end a:hover {{ text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }}
   .steps {{ position: absolute; z-index: 3; right: 40px; bottom: 40px; display: flex; gap: 8px; }}
   .step {{ width: 44px; height: 44px; padding: 0; border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer;
-          display: flex; align-items: center; justify-content: center; transition: background .25s ease, color .25s ease, opacity .25s ease; }}
+          display: flex; align-items: center; justify-content: center; transition: background .4s ease, color .4s ease, opacity .4s ease; }}
   .step svg {{ width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}
   @media (hover: hover) {{ .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }} }}
   .step:disabled {{ opacity: .4; cursor: default; }}
@@ -3526,7 +3516,6 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .s-split .pic {{ height: 36%; }} .s-split .say {{ font-size: 15.5px; }}
     .s-paper {{ border-radius: 30px; }}
     .s-end a {{ font-size: 31px; }}
-    .s-blue::before {{ right: 22px; top: 60px; width: 150px; height: 173px; }}
     .votes, .fav, .steps {{ bottom: 24px; }}
     .votes {{ left: 24px; height: 44px; }} .votes button {{ width: 48px; }} .votes svg {{ width: 20px; height: 20px; }}
     .fav {{ left: 132px; }}
@@ -3884,8 +3873,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     const photo = /^https:[/][/][^\\s"'()<>]+$/.test(card.dataset.photo || '') ? card.dataset.photo : '';
     const deck = card.querySelector('.deck');
     list.forEach((x, i) => {{
-      const kind = ['photo', 'split', 'num', 'blue', 'ink', 'paper', 'line', 'end'].includes(x.k) ? x.k : 'line';
-      const look = kind === 'num' ? (['blue', 'ink', 'paper', 'line'].includes(x.c) ? x.c : 'blue') : kind;
+      const kind = ['photo', 'split', 'num', 'ink', 'paper', 'line', 'end'].includes(x.k) ? x.k : (x.k === 'blue' ? 'ink' : 'line');
+      const look = kind === 'num' ? (['ink', 'paper', 'line'].includes(x.c) ? x.c : 'ink') : kind;
       const slide = el('div', 'slide s-' + look);
       if (kind === 'end') {{
         const a = el('a', '', link ? link.textContent : 'Источник');
@@ -3905,7 +3894,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         else if (kind !== 'num' && kind !== 'split' && kind !== 'photo') slide.classList.add('solo', ...(x.t.length > 150 ? ['long'] : []));
         if (x.t) slide.append(el('p', 'say', x.t));
       }}
-      slide.dataset.light = ['photo', 'blue', 'ink', 'split'].includes(look) ? '1' : '';
+      slide.dataset.light = ['photo', 'ink', 'split'].includes(look) ? '1' : '';
       deck.append(slide);
     }});
   }}
@@ -3954,7 +3943,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     const run = ++gliding;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, to);
     const start = performance.now();
-    const time = 480;
+    const time = 800;
     const frame = now => {{
       if (run !== gliding) return;
       const t = Math.min(1, (now - start) / time);
