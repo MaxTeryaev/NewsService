@@ -3459,6 +3459,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .cover .lead {{ margin: 22px 0 0; max-width: 380px; font-size: 18px; line-height: 1.4; font-weight: 500; color: #6A6A6A; }}
   .card[data-hot] {{ box-shadow: inset 0 0 0 1px rgba(255, 150, 60, .4); }}
   .card[data-hot] .cover .lead {{ color: rgba(0, 0, 0, .68); }}
+  /* на градиентной карточке кнопки лайков, избранного и стрелок — чёрные с белыми символами */
+  .card[data-hot] .votes, .card[data-hot] .fav, .card[data-hot] .step {{ background: #000; border-color: #000; color: #fff; }}
+  .card[data-hot] .votes button {{ color: #fff; }}
+  .card[data-hot] .votes .vdiv {{ background: rgba(255, 255, 255, .35); }}
+  .card[data-hot] .votes:hover, .card[data-hot] .fav:hover {{ background: #222; border-color: #222; }}
+  @media (hover: hover) {{ .card[data-hot] .step:hover:not(:disabled) {{ background: #222; border-color: #222; color: #fff; }} }}
+  .card[data-hot] .fav.on {{ background: #000; color: #FFD400; }}
   .slide h4 {{ margin: 0 0 18px; font-size: 38px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; }}
   .slide .say {{ margin: 0; font-size: 21px; line-height: 1.42; font-weight: 500; }}
   .slide.solo .say {{ font-size: 31px; line-height: 1.24; font-weight: 600; letter-spacing: -.005em; }}
