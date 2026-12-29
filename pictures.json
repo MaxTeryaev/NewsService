@@ -638,5 +638,44 @@
     "n": "IPhone Duo"
    }
   ]
+ },
+ "apple openai court": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "apple openai": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/960px-1515_Third_Street.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Coolcaesar, CC BY 4.0",
+    "n": "OpenAI"
+   }
+  ]
+ },
+ "lenovo legion": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg/960px-Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "HuangWending18072009, CC0",
+    "n": "Lenovo Legion"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lenovo_Legion_Y520_%281%29.jpg/960px-Lenovo_Legion_Y520_%281%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "TAKA@P.P.R.S, CC BY-SA 2.0",
+    "n": "Lenovo Legion"
+   }
+  ]
+ },
+ "thunderobot fighting": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
