@@ -400,9 +400,10 @@ def category(name, news_query):
             "hours": 96, "window": True, "per_feed": 12, "catalog": True}
 
 
-def render(font_src, logo_src, supabase_url, supabase_key):
+def render(font_src, logo_src, supabase_url, supabase_key, site=(), own=()):
     config = json.dumps({"url": supabase_url, "key": supabase_key, "questions": QUESTIONS, "popular": POPULAR,
-                         "max": MAX_PICK}, ensure_ascii=False).replace("</", "<\\/")
+                         "max": MAX_PICK,
+                         "site": list(site), "own": list(own), "catalog": list(CATALOG)}, ensure_ascii=False).replace("</", "<\\/")
     font = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); font-weight: 100 900; '
             f'font-display: block; }}') if font_src else ""
     logo = f'<img src="{logo_src}" alt="вкурсе.">' if logo_src else "вкурсе."
@@ -469,25 +470,31 @@ PAGE = """<!DOCTYPE html>
     33% { --ax: 60%; --ay: 25%; --bx: 85%; --by: 75%; --cx: 0%; --cy: 65%; --dx: 45%; --dy: 100%; }
     66% { --ax: 90%; --ay: 0%; --bx: 20%; --by: 90%; --cx: 10%; --cy: 10%; --dx: 100%; --dy: 45%; }
     100% { --ax: 30%; --ay: 80%; --bx: 0%; --by: 10%; --cx: 80%; --cy: 30%; --dx: 75%; --dy: 100%; } }
-  .group { margin: 52px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9A9A9A; }
-  .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; margin: 56px auto 0; max-width: 1040px; }
-  .group + .pool { margin-top: 22px; }
-  .pick { position: relative; isolation: isolate; overflow: hidden; border: 1px solid rgba(0,0,0,.1); border-radius: 999px;
-    background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #000;
-    font-size: 20px; font-weight: 600; padding: 18px 30px; cursor: pointer;
-    animation: arrive .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(min(var(--i), 44) * 26ms);
-    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-  @keyframes arrive { from { opacity: 0; transform: translateY(16px) scale(.96); filter: blur(6px); } }
-  .pick:hover { transform: translateY(-2px); border-color: rgba(0,0,0,.2); box-shadow: 0 10px 28px rgba(255,150,60,.16); }
-  .pick::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
-    transition: opacity .4s ease;
-    background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FFB41F, rgba(255,180,31,0)),
-      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FF9C7A, rgba(255,156,122,0)),
-      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFDC55, rgba(255,220,85,0)),
-      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #F29BE3, rgba(242,155,227,0)), #FFCF66; }
-  .pick.on { border-color: rgba(255,150,60,.42); box-shadow: 0 6px 22px rgba(255,150,60,.2); }
-  .pick.on::before { opacity: 1; animation: mesh 8s ease-in-out infinite alternate; }
-  .pick.on::after { content: "✓"; margin-left: 10px; }
+  .group { margin: 44px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9A9A9A; }
+  .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin: 40px auto 0; max-width: 860px; }
+  .group + .pool { margin-top: 18px; }
+  /* такие же таблетки с серой обводкой, как темы на главной */
+  .pick { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 600;
+    padding: 11px 19px; cursor: pointer; animation: arrive .6s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay: calc(min(var(--i), 44) * 18ms); transition: border-color .25s ease, color .25s ease; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+  .pick:hover { border-color: #7D7D7D; }
+  .pick.on::after { content: ""; display: inline-block; width: 4px; height: 8px; margin-left: 10px; vertical-align: 1px;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .pick.off { color: #A8A8A8; }
+  .pick.plus { min-width: 68px; color: #9A9A9A; font-size: 19px; line-height: 15px; }
+  .own { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 460px;
+    margin: 16px auto 0; }
+  .own input { flex: 1 1 200px; min-width: 0; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000;
+    font: inherit; font-size: 16px; padding: 11px 18px; outline: none; }
+  .own input:focus { border-color: #000; }
+  .own input.secret { -webkit-text-security: disc; }
+  .own button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 15px; font-weight: 600;
+    padding: 12px 22px; cursor: pointer; }
+  .own p { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #9A9A9A; }
+  .redo { border: 1.5px solid #000; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px;
+    font-weight: 600; padding: 13px 26px; cursor: pointer; transition: background .25s ease, color .25s ease; }
+  .redo:hover { background: #000; color: #fff; }
   .halo { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1.8s ease;
     background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
       radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FFAE8C, rgba(255,174,140,0)),
@@ -506,13 +513,13 @@ PAGE = """<!DOCTYPE html>
     body.intro main { padding-bottom: 40px; }
     h1 { font-size: 28px; } .lead { font-size: 16px; }
     .opt { font-size: 16px; padding: 14px 20px; }
-    .pool { gap: 10px 8px; margin-top: 36px; } .pick { font-size: 15px; padding: 12px 18px; }
-    .group { margin-top: 36px; font-size: 12px; } .group + .pool { margin-top: 16px; }
+    .pool { gap: 8px 6px; margin-top: 28px; } .pick { font-size: 14px; padding: 9px 14px; }
+    .group { margin-top: 32px; } .group + .pool { margin-top: 14px; } .own input { font-size: 16px; }
     .black { font-size: 17px; padding: 16px 30px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .step, .opt.fresh { animation: none; }
-    .pick, .pick.on::before, .magic .halo { animation: none; }
+    .pick, .magic .halo { animation: none; }
   }
 </style>
 </head>
@@ -544,19 +551,23 @@ PAGE = """<!DOCTYPE html>
     <div class="step">
       <h1 id="title">Ваша повестка</h1>
       <p class="lead" id="sub"></p>
+      <button type="button" class="redo" id="again">&#8635;&ensp;Пройти опрос заново</button>
     </div>
-    <p class="group" id="keep-title" hidden>В вашей ленте</p>
     <div class="pool" id="keep" hidden></div>
+    <p class="group">Мои темы</p>
+    <div class="pool" id="mine"></div>
+    <form class="own" id="own" hidden autocomplete="off">
+      <input id="own-name" type="text" maxlength="40" placeholder="Например, космический туризм">
+      <input id="own-code" type="text" class="secret" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="Код владельца" hidden>
+      <button type="submit">Добавить</button>
+      <p id="own-note"></p>
+    </form>
     <p class="group" id="more-title" hidden>Можно добавить</p>
     <div class="pool" id="more"></div>
   </section>
 </main>
 <div class="bar" hidden>
   <button type="button" class="black" id="save" disabled>Выберите темы</button>
-  <div class="nav">
-    <button type="button" class="link" id="best"></button>
-    <button type="button" class="link" id="again">Пройти заново</button>
-  </div>
   <div class="small" id="note"></div>
 </div>
 <script>window.SURVEY = __CONFIG__;</script>
@@ -575,6 +586,11 @@ PAGE = """<!DOCTYPE html>
   let keep = new Set();     // темы, которые уже в ленте и остаются в ней
   let pool = [];
   let editing = false;      // лента уже собрана: меняем выбор, а не добавляем
+  let topics = [];          // свои темы аккаунта (созданы через «+»)
+  let drop = new Set();     // номера своих тем, отмеченных на удаление
+  let owner = false;
+  let added = false;
+  let fromAnswers = new Set();
   const wantEdit = /[?&]edit=/.test(location.search) || localStorage.getItem('snFeedDone') === '1';
 
   async function rpc(name, args) {
@@ -588,6 +604,8 @@ PAGE = """<!DOCTYPE html>
   rpc('me', { p_token: token }).then(me => {
     if (!me) { localStorage.removeItem('snSession'); return location.replace('./'); }
     have = me.builtins || [];
+    topics = me.topics || [];
+    owner = me.role === 'owner';
     if (wantEdit) edit();
   }).catch(() => { if (wantEdit) show('start'); });
 
@@ -683,6 +701,7 @@ PAGE = """<!DOCTYPE html>
       option.add.forEach(name => bump(name, 3));
       option.also.forEach(name => bump(name, 1));
     }));
+    fromAnswers = new Set(score.keys());
     CFG.popular.forEach(name => { if (score.size < 34 && !score.has(name)) score.set(name, 0.5); });
     return [...score.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(n => !have.includes(n)).slice(0, 48);
   }
@@ -695,54 +714,165 @@ PAGE = """<!DOCTYPE html>
     return true;
   };
 
+  // темы из аккаунта и «+»: всё, что добавлено не из предложений опроса
+  const lastPool = () => {
+    try { const x = JSON.parse(localStorage.getItem('snPool')); return Array.isArray(x) ? x : []; } catch (e) { return []; }
+  };
+  const pendingOwn = () => {
+    try { return (JSON.parse(localStorage.getItem('snTopicsPending')) || []).filter(p => p.kind !== 'fact'); }
+    catch (e) { return []; }
+  };
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+
   function update() {
-    document.querySelectorAll('#keep .pick').forEach(b => b.classList.toggle('on', keep.has(b.textContent)));
-    document.querySelectorAll('#more .pick').forEach(b => b.classList.toggle('on', picked.has(b.textContent)));
+    document.querySelectorAll('.pick[data-set]').forEach(b => {
+      const on = b.dataset.set === 'keep' ? keep.has(b.dataset.name)
+        : b.dataset.set === 'new' ? picked.has(b.dataset.name) : !drop.has(b.dataset.name);
+      b.classList.toggle('on', on);
+      b.classList.toggle('off', !on && b.dataset.set !== 'new');
+    });
     const save = $('#save');
     const total = keep.size + picked.size;
     if (editing) {
-      save.disabled = !total;
-      save.textContent = total ? 'Сохранить ленту · ' + total : 'Оставьте хотя бы одну тему';
+      save.disabled = !total && !topics.length && !CFG.own.length;
+      save.textContent = total ? 'Сохранить ленту · ' + total : 'Сохранить ленту';
     } else {
-      save.disabled = !picked.size;
-      save.textContent = picked.size ? 'Добавить в ленту · ' + picked.size : 'Выберите темы';
+      save.disabled = !picked.size && !drop.size && !added;
+      save.textContent = picked.size ? 'Добавить в ленту · ' + picked.size : save.disabled ? 'Выберите темы' : 'Готово';
     }
     $('#note').textContent = pool.length ? 'За раз можно добавить до ' + CFG.max + ' тем' : '';
     $('#note').className = 'small';
   }
 
-  function chip(name, i, set, fresh) {
+  function chip(name, i, set, id) {
     const b = make('button', { type: 'button', className: 'pick', textContent: name });
+    b.dataset.set = set;
+    b.dataset.name = id || name;
     b.style.setProperty('--i', i);
     b.addEventListener('click', () => {
-      if (set.has(name)) set.delete(name);
-      else if (!room(fresh)) return;
-      else set.add(name);
+      const list = set === 'keep' ? keep : set === 'new' ? picked : drop;
+      const key = b.dataset.name;
+      if (list.has(key)) {
+        if (set === 'topic' && !room(false)) return;
+        list.delete(key);
+      } else if (set === 'topic' || room(set === 'new')) list.add(key);
+      else return;
       update();
     });
     return b;
   }
 
-  // экран выбора: после опроса — предложенные темы, при изменении ленты — ещё и те, что уже в ней
-  function board() {
-    show('result');
-    $('#title').textContent = editing ? 'Ваша лента' : 'Ваша повестка';
-    $('#sub').textContent = editing ? 'Снимите лишнее и отметьте новое: в ленте останутся только выделенные темы.'
+  function fixed(name, i, hint) {   // тема владельца: удаляется только крестиком на главной
+    const b = make('button', { type: 'button', className: 'pick on', textContent: name });
+    b.style.setProperty('--i', i);
+    b.addEventListener('click', () => { $('#note').textContent = hint; $('#note').className = 'small'; });
+    return b;
+  }
+
+  function paintMine() {
+    const fromSurvey = lastPool();
+    let i = 0;
+    const list = [];
+    if (editing) have.filter(n => !fromSurvey.includes(n)).forEach(n => list.push(chip(n, i++, 'keep')));
+    const words = { new: 'проверяется', approved: 'собираем', moderation: 'на проверке', forbidden: 'запрещена', failed: 'не получилось' };
+    topics.forEach(t => {
+      const b = chip(t.name, i++, 'topic', String(t.id));
+      if (words[t.status]) b.textContent += ' · ' + words[t.status];
+      list.push(b);
+    });
+    if (owner) {
+      CFG.own.forEach(n => list.push(fixed(n, i++, 'Эту тему можно удалить крестиком на главной.')));
+      pendingOwn().filter(p => !CFG.own.includes(p.name))
+        .forEach(p => list.push(fixed(p.name + ' · ' + (p.error ? 'не получилось' : 'собираем'), i++, 'Состояние темы видно на главной.')));
+    }
+    const plus = make('button', { type: 'button', className: 'pick plus', textContent: '+', title: 'Добавить свою тему' });
+    plus.setAttribute('aria-label', 'Добавить свою тему');
+    plus.addEventListener('click', openOwn);
+    $('#mine').replaceChildren(...list, plus);
+  }
+
+  function openOwn() {
+    $('#own').hidden = !$('#own').hidden;
+    if ($('#own').hidden) return;
+    $('#own-code').hidden = !owner || !!localStorage.getItem('snTopicsCode');
+    tell(owner ? 'ИИ составит правило отбора и подберёт источники.'
+      : 'Тема проходит проверку правил и появляется после одобрения. Новости по ней видите только вы, название видит '
+        + 'владелец сайта. Не указывайте персональные данные.');
+    $('#own-name').focus();
+  }
+  const tell = (text, bad) => { $('#own-note').textContent = text; $('#own-note').className = bad ? 'problem' : ''; };
+  const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.',
+    limit: 'Лимит: две свои темы и пять попыток в день.', login: 'Войдите заново.' };
+
+  let adding = false;
+  async function addOwn() {
+    const name = $('#own-name').value.split(' ').filter(Boolean).join(' ');
+    if (adding) return;
+    if (name.length < 2) return tell('Напишите название темы.', true);
+    const known = have.concat(CFG.site, CFG.catalog).find(n => same(n, name));
+    if (known) {   // такая тема на сайте уже есть: просто включаем её в ленту
+      if (keep.has(known) || picked.has(known)) return tell('Эта тема уже выбрана.', true);
+      if (!room(false)) return;
+      if (have.includes(known)) keep.add(known);
+      else { picked.add(known); if (!pool.includes(known)) pool.unshift(known); }
+      $('#own-name').value = '';
+      $('#own').hidden = true;
+      return board(true);
+    }
+    adding = true;
+    try {
+      if (owner) {
+        if (CFG.own.concat(pendingOwn().map(p => p.name)).some(n => same(n, name))) return tell(ERRORS.exists, true);
+        const code = localStorage.getItem('snTopicsCode') || $('#own-code').value.trim();
+        if (!code) { $('#own-code').hidden = false; return tell('Введите код владельца.', true); }
+        const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const r = await fetch(CFG.url + '/rest/v1/topic_requests', { method: 'POST',
+          headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ rid: rid, action: 'add', name: name, code: code }) });
+        if (!r.ok) return tell('Не отправилось (' + r.status + ').', true);
+        localStorage.setItem('snTopicsCode', code);
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('snTopicsPending')) || []; } catch (e) {}
+        list.push({ rid: rid, name: name, kind: 'news', at: Date.now() });
+        localStorage.setItem('snTopicsPending', JSON.stringify(list));
+      } else {
+        const result = await rpc('add_topic', { p_token: token, p_name: name });
+        if (result !== 'ok') return tell(ERRORS[result] || 'Не получилось.', true);
+        const me = await rpc('me', { p_token: token });
+        topics = me && me.topics || topics;
+        if (me) localStorage.setItem('snMe', JSON.stringify(me));
+      }
+      added = true;
+      $('#own-name').value = '';
+      $('#own').hidden = true;
+      paintMine();
+      update();
+    } catch (e) { tell('Нет связи с сервером.', true); }
+    finally { adding = false; }
+  }
+
+  // экран выбора: сверху предложенное опросом, затем свои темы, затем что ещё можно добавить
+  function board(stay) {
+    if (!stay) show('result');
+    $('#title').hidden = editing;
+    $('#sub').textContent = editing ? 'Снимите лишнее и отметьте новое: в ленте останутся только отмеченные темы.'
                                     : 'Нажмите на темы, которые хотите добавить в ленту.';
-    $('#keep-title').hidden = $('#keep').hidden = !editing;
-    $('#more-title').hidden = !editing || !pool.length;
-    $('#keep').replaceChildren(...(editing ? have : []).map((name, i) => chip(name, i, keep, false)));
-    const from = editing ? have.length : 0;
-    $('#more').replaceChildren(...pool.map((name, i) => chip(name, from + i, picked, true)));
-    $('#best').hidden = !pool.length;
-    $('#best').textContent = 'Выбрать лучшие ' + Math.min(CFG.max, pool.length);
-    $('#again').textContent = editing ? 'Пройти опрос заново' : 'Пройти заново';
+    const fromSurvey = lastPool();
+    const kept = editing ? have.filter(n => fromSurvey.includes(n)) : [];
+    $('#keep').hidden = !kept.length;
+    $('#keep').replaceChildren(...kept.map((name, i) => chip(name, i, 'keep')));
+    paintMine();
+    const taken = owner ? CFG.own.concat(pendingOwn().map(p => p.name)) : [];   // уже есть среди своих
+    const offer = pool.filter(n => !taken.some(t => same(t, n)));
+    $('#more-title').hidden = !offer.length;
+    $('#more').replaceChildren(...offer.map((name, i) => chip(name, kept.length + i, 'new')));
     update();
   }
 
   function results() {
     pool = rank();
-    try { localStorage.setItem('snPool', JSON.stringify(pool)); } catch (e) {}
+    // «предложенные опросом» — только то, что следует из ответов, без добавленных для полноты популярных
+    try { localStorage.setItem('snPool', JSON.stringify(pool.filter(n => fromAnswers.has(n)))); } catch (e) {}
     picked = new Set();
     board();
   }
@@ -751,11 +881,8 @@ PAGE = """<!DOCTYPE html>
   function edit() {
     editing = true;
     keep = new Set(have);
-    let last = [];
-    try { last = JSON.parse(localStorage.getItem('snPool')) || []; } catch (e) {}
-    if (!Array.isArray(last)) last = [];
-    pool = last.concat(CFG.popular).filter((n, i, all) => typeof n === 'string' && all.indexOf(n) === i && !have.includes(n))
-               .slice(0, 48);
+    pool = lastPool().concat(CFG.popular).filter((n, i, all) => typeof n === 'string' && all.indexOf(n) === i && !have.includes(n))
+                     .slice(0, 48);
     picked = new Set();
     board();
   }
@@ -768,7 +895,9 @@ PAGE = """<!DOCTYPE html>
       if (!me) throw new Error('session');
       const names = (editing ? [...keep, ...picked] : [...new Set([...me.builtins, ...picked])]).slice(0, 60);
       if (await rpc('set_builtins', { p_token: token, p_names: names }) !== 'ok') throw new Error('save');
+      for (const id of drop) await rpc('delete_topic', { p_token: token, p_id: Number(id) });
       me.builtins = names;
+      me.topics = (me.topics || []).filter(t => !drop.has(String(t.id)));
       localStorage.setItem('snMe', JSON.stringify(me));
       localStorage.setItem('snFeedDone', '1');
       location.assign('./?feed=' + Date.now());
@@ -783,10 +912,7 @@ PAGE = """<!DOCTYPE html>
   $('#begin').addEventListener('click', () => { show('quiz'); question(); });
   $('#next').addEventListener('click', forward);
   $('#back').addEventListener('click', () => { if (step === 0) return editing ? board() : show('start'); step -= 1; question(); });
-  $('#best').addEventListener('click', () => {
-    picked = new Set(pool.slice(0, Math.max(0, Math.min(CFG.max, 60 - keep.size))));
-    update();
-  });
+  $('#own').addEventListener('submit', e => { e.preventDefault(); addOwn(); });
   $('#again').addEventListener('click', () => { step = 0; answers = []; shown = []; show('quiz'); question(); });
   $('#save').addEventListener('click', save);
 })();

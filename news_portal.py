@@ -2107,6 +2107,7 @@ TOPICS_CSS = """
     outline: none; transition: border-color .2s ease; }
   .sheet input:focus { border-color: #1C38D3; box-shadow: inset 0 0 0 .5px #1C38D3; }
   .sheet input[hidden] { display: none; }
+  .sheet input.secret { -webkit-text-security: disc; }
   .sheet .actions { display: flex; gap: 10px; margin-top: 16px; }
   .sheet .actions button { flex: 1; height: 56px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff;
     color: #000; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
@@ -2267,7 +2268,7 @@ TOPICS_HTML = """<div class="sheet" hidden role="dialog" aria-modal="true">
     <h4></h4>
     <p></p>
     <input name="topic" type="text" maxlength="40" placeholder="Например, космический туризм">
-    <input name="code" type="password" maxlength="100" placeholder="Код владельца">
+    <input name="code" type="text" class="secret" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="Код владельца">
     <div class="actions"><button type="button" class="cancel">Отмена</button><button type="submit" class="ok"></button></div>
   </form>
 </div>"""
@@ -2504,8 +2505,33 @@ AUTH_CSS = """
   .auth-sheet .auth-body label { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-bottom: 14px;
     cursor: pointer; }
   .auth-sheet .auth-body > div:not(.moderation) { margin-bottom: 18px; }
-  .auth-sheet .auth-body input[type=checkbox] { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; padding: 0;
-    accent-color: #1C38D3; }
+  /* окно входа: живой градиент вместо серой подложки, крестик, точки вместо галочек */
+  .sheet.auth-sheet { background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), rgba(255,194,51,.85), transparent),
+      radial-gradient(ellipse 60% 60% at var(--bx) var(--by), rgba(255,174,140,.85), transparent),
+      radial-gradient(ellipse 60% 60% at var(--cx) var(--cy), rgba(255,226,122,.85), transparent),
+      radial-gradient(ellipse 60% 60% at var(--dx) var(--dy), rgba(246,181,234,.8), transparent), rgba(255,241,204,.78);
+    animation: mesh 12s ease-in-out infinite alternate; }
+  .auth-sheet form { position: relative; }
+  .auth-sheet h4 { padding: 0 40px; }
+  .auth-sheet .x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: flex; align-items: center;
+    justify-content: center; padding: 0; border: 0; border-radius: 50%; background: #F4F4F4; color: #000; cursor: pointer;
+    transition: background .2s ease, color .2s ease; }
+  .auth-sheet .x:hover { background: #000; color: #fff; }
+  .auth-sheet .x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .auth-sheet .actions button.ok { border-color: #000; background: #000; color: #fff; }
+  .auth-sheet .actions button.ok[hidden] { display: none; }
+  .auth-sheet .auth-body input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: 0 0 20px; width: 20px;
+    height: 20px; margin: 0; padding: 0; border: 1.5px solid #C4C4C4; border-radius: 50%; background: #fff; box-shadow: none;
+    cursor: pointer; }
+  .auth-sheet .auth-body input[type=checkbox]:checked { border-color: transparent;
+    background: radial-gradient(circle, #000 0 3.5px, transparent 4.5px), radial-gradient(ellipse 90% 90% at var(--ax) var(--ay), #FFB41F, transparent),
+      radial-gradient(ellipse 90% 90% at var(--bx) var(--by), #FF9C7A, transparent),
+      radial-gradient(ellipse 90% 90% at var(--cx) var(--cy), #FFDC55, transparent),
+      radial-gradient(ellipse 90% 90% at var(--dx) var(--dy), #F29BE3, transparent), #FFCF66;
+    animation: mesh 6s ease-in-out infinite alternate; }
+  .auth-sheet .auth-body input[type=checkbox]:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet.auth-sheet, .auth-sheet .auth-body input[type=checkbox]:checked { animation: none; } }
   .auth-sheet .auth-body input[type=text], .auth-sheet .auth-body input[type=password] { margin: 0 0 10px; }
   .auth-sheet .auth-body label { margin-top: 4px; }
   .auth-sheet .auth-body > button { display: block; width: 100%; height: 56px; margin-bottom: 10px; border: 0;
@@ -2534,7 +2560,8 @@ AUTH_HTML = """<div class="sheet auth-sheet" hidden role="dialog" aria-modal="tr
     <h4></h4>
     <p></p>
     <div class="auth-body"></div>
-    <div class="actions"><button type="button" class="cancel">Отмена</button><button type="submit" class="ok"></button></div>
+    <div class="actions"><button type="submit" class="ok"></button></div>
+    <button type="button" class="cancel x" aria-label="Закрыть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
   </form>
 </div>"""
 
@@ -2790,10 +2817,21 @@ AUTH_JS = """
     localStorage.setItem('snName', JSON.stringify(name));
     localStorage.setItem('snConsent', '1');
     await refresh();
-    // вошли по кнопке «Создайте свою ленту»: сразу к опросу
-    const toSurvey = sessionStorage.getItem('snIntent') === 'survey' && feed && !feed.hidden;
+    // вошли по кнопке «Создайте свою ленту»: без внезапного перехода, спрашиваем, начинать ли опрос.
+    // У кого лента уже настроена, просто остаётся на своей ленте
+    const wanted = sessionStorage.getItem('snIntent') === 'survey';
     sessionStorage.removeItem('snIntent');
-    if (toSurvey) location.assign(surveyUrl());
+    if (wanted && me && feed && !feedDone()) welcome();
+  }
+
+  function welcome() {
+    open('Вы вошли', 'Теперь можно собрать свою ленту: ответьте на несколько вопросов, и мы предложим темы. Это 3–5 минут.');
+    const start = make('button', { type: 'button', textContent: 'Начать опрос' });
+    start.addEventListener('click', () => location.assign('survey.html'));
+    const later = make('button', { type: 'button', className: 'plain', textContent: 'Позже' });
+    later.addEventListener('click', close);
+    onSubmit = () => start.click();
+    body.append(start, later);
   }
 
   function openLogin(message, fresh) {
@@ -3060,7 +3098,7 @@ AUTH_JS = """
 
   if (feed) feed.querySelector('button').addEventListener('click', () => {
     if (me) return location.assign(surveyUrl());
-    openLogin('Сначала войдите: так мы сохраним вашу ленту. Затем откроется короткий опрос.');
+    openLogin('Сначала войдите: так мы сохраним вашу ленту.');
     sessionStorage.setItem('snIntent', 'survey');
   });
 
@@ -4604,7 +4642,9 @@ def write_survey_page():
     if not (survey and auth_enabled()):
         return
     page = survey.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 425 99"),
-                         SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+                         SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY,
+                         site=[c for c, v in CATEGORIES.items() if not (v.get("custom") or v.get("tab") or v.get("catalog"))],
+                         own=[c for c, v in CATEGORIES.items() if v.get("custom")])
     (ROOT / "survey.html").write_text(page, encoding="utf-8")
 
 
