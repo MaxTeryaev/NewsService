@@ -734,5 +734,50 @@
     "n": "Росатом"
    }
   ]
+ },
+ "балаковская аэс": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/BalakovoNPP1.jpg/960px-BalakovoNPP1.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY-SA 3.0",
+    "n": "Балаковская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Balakovo_NPP_u_5_6.jpg/960px-Balakovo_NPP_u_5_6.jpg",
+    "w": 960,
+    "h": 649,
+    "c": "CC BY-SA 3.0",
+    "n": "Балаковская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/BalakovoNPP_sw.jpg/960px-BalakovoNPP_sw.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY-SA 3.0",
+    "n": "Балаковская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/BalakovoNPP_bv.jpg/960px-BalakovoNPP_bv.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "CC BY-SA 3.0",
+    "n": "Балаковская АЭС"
+   }
+  ]
+ },
+ "beshom retail profit": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "beshom retail": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "beshom": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
