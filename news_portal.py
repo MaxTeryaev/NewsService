@@ -1035,8 +1035,28 @@ def or_record():
     path.write_text(json.dumps(data, indent=1), encoding="utf-8")
 
 
+NEWS_OR_RESERVE = 25     # запросов OpenRouter в сутки только для новостей: фан-факты и ленты фактов их не тратят
+LOW_PRIORITY = False     # True, пока собираются фан-факты и факты: им не достаётся запас, оставленный новостям
+
+
+@contextlib.contextmanager
+def low_priority(on=True):
+    global LOW_PRIORITY
+    before, LOW_PRIORITY = LOW_PRIORITY, on or LOW_PRIORITY
+    try:
+        yield
+    finally:
+        LOW_PRIORITY = before
+
+
 def or_available():
-    return bool(os.environ.get("OPENROUTER_API_KEY", "").strip()) and or_calls_today() < OR_DAILY_CAP
+    cap = OR_DAILY_CAP - (NEWS_OR_RESERVE if LOW_PRIORITY else 0)
+    return bool(os.environ.get("OPENROUTER_API_KEY", "").strip()) and or_calls_today() < cap
+
+
+def gemini_spare():
+    """Есть ли запросы Gemini сверх запаса, оставленного новостям."""
+    return bool(os.environ.get("GEMINI_API_KEY")) and calls_today() < FREE_CALLS_PER_DAY - NEWS_RESERVE
 
 
 def to_openai_parts(parts):
@@ -1065,7 +1085,11 @@ def openrouter_text(parts):
         or_record()
         if resp.status_code == 200:
             try:
-                return resp.json()["choices"][0]["message"]["content"]
+                text = resp.json()["choices"][0]["message"]["content"]
+                if isinstance(text, str) and text.strip():
+                    return text
+                print(f"  ! OpenRouter {model}: пустой ответ", file=sys.stderr)  # бывает content: null
+                continue
             except (KeyError, IndexError, TypeError, ValueError) as e:
                 print(f"  ! OpenRouter {model}: неожиданный ответ: {e}", file=sys.stderr)
                 continue
@@ -1085,6 +1109,8 @@ def llm_text(parts, prefer="gemini", model_order=None):
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
     try:
+        if FREE_MODE and LOW_PRIORITY and calls_today() >= FREE_CALLS_PER_DAY - NEWS_RESERVE:
+            raise RuntimeError("запросы Gemini берегутся для новостей")
         if FREE_MODE and calls_today() >= FREE_CALLS_PER_DAY:
             raise RuntimeError("дневной лимит запросов Gemini израсходован")
         res = call_gemini(body, model_order)
@@ -1314,28 +1340,38 @@ def ask_by_category(candidates, published=None, limits=None):
                 part[cat] = batch
         if not part:
             continue
+        extra = all(CATEGORIES[c].get("tab") for c in part)  # фан-факты: уступают новостям
+        if extra and errors:
+            continue
         try:
-            rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
-                              limits=limits, prefix=f"c{i}_",
-                              prefer="openrouter" if all(CATEGORIES[c].get("tab") or CATEGORIES[c].get("catalog") for c in part) else "gemini")
-        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            with low_priority(extra):
+                rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
+                                  limits=limits, prefix=f"c{i}_",
+                                  prefer="openrouter" if all(CATEGORIES[c].get("tab") or CATEGORIES[c].get("catalog") for c in part) else "gemini")
+        except Exception as e:  # сбой одной группы не должен оставлять сайт без остальных новостей
+            print(f"  ! {', '.join(part)}: {type(e).__name__}: {e}", file=sys.stderr)
+            if extra:
+                continue
             errors.append(e)
-            print(f"  ! {', '.join(part)}: {e}", file=sys.stderr)
+            if len(errors) >= 3 and not answered:
+                break  # модели лежат: не ждём по каждой группе, сбор повторится через полчаса
             continue
         total = sum(map(len, part.values()))
         if not rows and total >= 5 and not all(CATEGORIES[c].get("tab") for c in part):
             # ноль из многих кандидатов похож на сбой ответа: показываем его в логе и спрашиваем другую модель
             print(f"  ! пустой отбор, ответ модели: {json.dumps(gemini_last, ensure_ascii=False)[:400]}", file=sys.stderr)
-            if or_available():
+            if or_available() and not extra:
                 try:
                     rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
                                       limits=limits, prefix=f"c{i}_", prefer="openrouter")
-                except (RuntimeError, ValueError, KeyError, TypeError) as e:
-                    print(f"  ! повторный запрос не удался: {e}", file=sys.stderr)
+                except Exception as e:
+                    print(f"  ! повторный запрос не удался: {type(e).__name__}: {e}", file=sys.stderr)
         print(f"  {', '.join(part)}: отобрано {len(rows)} из {total}")
         if rows:
             result += rows
             answered.update(part)
+    if len(errors) > len(answered) / 4:  # в группе около 4 тем: потеряна заметная часть новостей
+        RUN["retry"] = True
     if errors and not answered:
         raise RuntimeError(f"Gemini не ответил ни по одной категории: {errors[-1]}")
     return result, answered
@@ -2485,8 +2521,8 @@ AUTH_CSS = """
     .account-name { max-width: 84px; }
     .notice { min-width: 22px; height: 22px; line-height: 22px; font-size: 12px; box-shadow: 0 0 0 2px #fff; }
     .menu { position: fixed; left: 12px; right: 12px; top: 66px; width: auto; max-height: calc(100dvh - 90px); }
-    .build-feed { margin: 0 0 44px; gap: 10px; }
-    .build-feed button { width: 100%; font-size: 17px; padding: 18px 30px; }
+    .build-feed { margin: 0 0 56px; gap: 12px; }
+    .build-feed button { width: 100%; font-size: 16px; padding: 17px 30px; }
     .sheet { align-items: flex-end; padding: 8px; }
     .sheet form { padding: 30px 20px 20px; border-radius: 30px; }
     .sheet h4 { font-size: 25px; }
@@ -3156,24 +3192,40 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
-              background: #FEB200; border: 2px solid #FFD676; color: #fff; cursor: pointer; font-family: inherit;
+              background: #FFD27A; border: 1px solid rgba(255, 150, 60, .35); color: #111; cursor: pointer; font-family: inherit;
               font-size: 21px; font-weight: 600; line-height: 1; transition: background .3s ease, border-color .3s ease; }}
   .fun-btn {{ position: relative; isolation: isolate; }}
-  /* живой золотой фон: переливающийся градиент и проходящий блик (кнопка Fun-facts и самые важные новости) */
+  /* живой фон: мягкие цветовые пятна медленно плывут (кнопка Fun-facts и самые важные новости) */
+  @property --ax {{ syntax: "<percentage>"; inherits: false; initial-value: 0%; }}
+  @property --ay {{ syntax: "<percentage>"; inherits: false; initial-value: 0%; }}
+  @property --bx {{ syntax: "<percentage>"; inherits: false; initial-value: 100%; }}
+  @property --by {{ syntax: "<percentage>"; inherits: false; initial-value: 15%; }}
+  @property --cx {{ syntax: "<percentage>"; inherits: false; initial-value: 30%; }}
+  @property --cy {{ syntax: "<percentage>"; inherits: false; initial-value: 100%; }}
+  @property --dx {{ syntax: "<percentage>"; inherits: false; initial-value: 100%; }}
+  @property --dy {{ syntax: "<percentage>"; inherits: false; initial-value: 100%; }}
   .fun-btn::before, .card[data-hot] .cover::before {{ content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.6) 50%, transparent 60%) 0 0 / 300% 100% no-repeat,
-      linear-gradient(115deg, #FFD04D 0%, #FEB200 26%, #FF9A1F 48%, #FFDB7A 70%, #FEB200 100%) 0 50% / 260% 100%;
-    animation: goldFlow 7s ease-in-out infinite; }}
-  @keyframes goldFlow {{ 0% {{ background-position: 100% 0, 0% 50%; }} 45% {{ background-position: 0% 0, 100% 50%; }}
-    100% {{ background-position: 0% 0, 0% 50%; }} }}
+    background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
+      radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FFAE8C, rgba(255,174,140,0)),
+      radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFE27A, rgba(255,226,122,0)),
+      radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F6B5EA, rgba(246,181,234,0)), #FFF1CC;
+    animation: mesh 14s ease-in-out infinite alternate; }}
+  @keyframes mesh {{
+    33% {{ --ax: 60%; --ay: 25%; --bx: 85%; --by: 75%; --cx: 0%; --cy: 65%; --dx: 45%; --dy: 100%; }}
+    66% {{ --ax: 90%; --ay: 0%; --bx: 20%; --by: 90%; --cx: 10%; --cy: 10%; --dx: 100%; --dy: 45%; }}
+    100% {{ --ax: 30%; --ay: 80%; --bx: 0%; --by: 10%; --cx: 80%; --cy: 30%; --dx: 75%; --dy: 100%; }} }}
+  /* на маленькой кнопке пятна насыщеннее, иначе выглядит бледно */
+  .fun-btn::before {{ background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FFB41F, rgba(255,180,31,0)),
+      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FF9C7A, rgba(255,156,122,0)),
+      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFDC55, rgba(255,220,85,0)),
+      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #F29BE3, rgba(242,155,227,0)), #FFCF66;
+    animation-duration: 8s; }}
   @media (prefers-reduced-motion: reduce) {{ .fun-btn::before, .card[data-hot] .cover::before {{ animation: none; }} }}
-  .fun-btn.on {{ background: #000; border-color: #2A2A2A; }}
-  .fun-btn::before {{ background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.38) 50%, transparent 58%) 0 0 / 300% 100% no-repeat,
-      linear-gradient(115deg, #FFBE1A 0%, #FEA800 30%, #FF8A00 52%, #FFB31A 76%, #FEA800 100%) 0 50% / 260% 100%; }}
+  .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; }}
   .fun-btn.on::before {{ display: none; }}
   .card.pending {{ display: none; }}
-  .fun-btn .arrows {{ height: 15px; width: auto; fill: #fff; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
+  .fun-btn .arrows {{ height: 15px; width: auto; fill: currentColor; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 80px; width: auto; display: block; }}
@@ -3316,7 +3368,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .cover h3 {{ margin: 32px 0 0; font-weight: 700; letter-spacing: -.01em; line-height: 1.06; }}
   .cover .t-l {{ font-size: 50px; }} .cover .t-m {{ font-size: 42px; }} .cover .t-s {{ font-size: 35px; line-height: 1.1; }}
   .cover .lead {{ margin: 22px 0 0; max-width: 380px; font-size: 18px; line-height: 1.4; font-weight: 500; color: #6A6A6A; }}
-  .card[data-hot] {{ box-shadow: inset 0 0 0 1.5px rgba(255, 154, 31, .55); }}
+  .card[data-hot] {{ box-shadow: inset 0 0 0 1px rgba(255, 150, 60, .4); }}
   .card[data-hot] .cover .lead {{ color: rgba(0, 0, 0, .68); }}
   .slide h4 {{ margin: 0 0 18px; font-size: 38px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; }}
   .slide .say {{ margin: 0; font-size: 21px; line-height: 1.42; font-weight: 500; }}
@@ -3371,43 +3423,43 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   }}
   @media (max-width: 720px) {{
     html {{ -webkit-text-size-adjust: 100%; }}
-    .wrap {{ max-width: none; padding: 16px 16px 48px; zoom: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    .wrap {{ max-width: none; padding: 24px 20px 56px; zoom: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto;
             align-items: center; }}
     .wrap > * {{ grid-column: 1 / -1; min-width: 0; }}
     .topbar {{ display: contents; }}
     /* первая строка: логотип слева, Fun-facts и аккаунт справа */
-    .brand {{ grid-row: 1; grid-column: 1; align-items: flex-start; margin: 0; gap: 5px; }}
+    .brand {{ grid-row: 1; grid-column: 1; align-items: flex-start; margin: 0; gap: 8px; }}
     .logo {{ font-size: 24px; gap: 8px; }}
     .logo img {{ height: 29px; }}
     .updated {{ font-size: min(10px, 2.55vw); white-space: nowrap; }}
-    .top-actions {{ grid-row: 1; grid-column: 2; gap: 8px; }}
+    .top-actions {{ grid-row: 1; grid-column: 2; gap: 10px; }}
     .fun-btn {{ height: 40px; font-size: 14px; padding: 0 14px; gap: 8px; }}
     .fun-btn .arrows {{ height: 10px; }}
     .badge {{ min-width: 22px; height: 22px; line-height: 22px; font-size: 12px; padding: 0 6px; top: -8px; right: -6px; }}
     /* вторая строка: виджеты одной лентой */
-    .widgets {{ grid-row: 2; grid-column: 1 / -1; flex-wrap: nowrap; gap: 6px; margin: 18px -16px 0; padding: 0 16px; overflow-x: auto;
+    .widgets {{ grid-row: 2; grid-column: 1 / -1; flex-wrap: nowrap; gap: 8px; margin: 32px -20px 0; padding: 0 20px; overflow-x: auto;
                scrollbar-width: none; }}
     .widgets::-webkit-scrollbar, .chips::-webkit-scrollbar {{ display: none; }}
-    .widget {{ flex: 0 0 auto; height: 34px; padding: 0 13px; gap: 5px; font-size: 13px; }}
+    .widget {{ flex: 1 0 auto; height: 42px; padding: 0 10px; gap: 5px; font-size: 13px; border-radius: 14px; }}
     .w-air small {{ font-size: 9px; }}
     .w-air .dot {{ width: 6px; height: 6px; }}
     .w-icon svg {{ width: 19px; height: 19px; }}
     /* темы прилипают к верху: переключать можно из любого места страницы */
     .chips {{ position: sticky; top: 0; z-index: 20; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
-             margin: 14px -16px 14px; gap: 8px; padding: 14px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+             margin: 16px -20px 28px; gap: 10px; padding: 12px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
              background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }}
     .chip {{ flex: 0 0 auto; padding: 12px 17px; font-size: 14px; }}
     .chip-break {{ display: none; }}
     h2 {{ font-size: 30px; }}
-    .section-head {{ margin-bottom: 18px; }}
-    section {{ margin-bottom: 60px; }}
-    .row {{ margin-right: -16px; margin-top: 0; padding: 0 0 4px; gap: 10px; scroll-padding-left: 16px; scroll-snap-type: x mandatory; }}
-    .card {{ flex: 0 0 calc(100vw - 52px); height: min(128vw, 560px); border-radius: 30px; }}
+    .section-head {{ margin-bottom: 20px; }}
+    section {{ margin-bottom: 64px; }}
+    .row {{ margin-right: -20px; margin-top: 0; padding: 0 0 4px; gap: 12px; scroll-padding-left: 20px; scroll-snap-type: x mandatory; }}
+    .card {{ flex: 0 0 calc(100vw - 60px); height: min(128vw, 560px); border-radius: 30px; }}
     .bars {{ left: 24px; right: 24px; top: 16px; }}
     .slide {{ padding: 38px 24px 92px; }}
     .cover h3 {{ margin-top: 20px; }}
-    .cover .t-l {{ font-size: min(36px, 9.2vw); }} .cover .t-m {{ font-size: min(31px, 7.9vw); }} .cover .t-s {{ font-size: min(26px, 6.6vw); }}
-    .cover .lead {{ margin-top: 14px; font-size: min(15px, 3.9vw); }}
+    .cover .t-l {{ font-size: min(32px, 8.2vw); }} .cover .t-m {{ font-size: min(28px, 7.2vw); }} .cover .t-s {{ font-size: min(24px, 6.2vw); }}
+    .cover .lead {{ margin-top: 16px; font-size: min(15px, 3.9vw); }}
     .slide h4 {{ font-size: 28px; margin-bottom: 12px; }}
     .slide .say {{ font-size: 16.5px; }}
     .slide.solo .say {{ font-size: 23px; }} .slide.solo.long .say {{ font-size: 19px; }}
@@ -3439,7 +3491,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @media (max-width: 350px) {{ .fun-btn .arrows {{ display: none; }} .logo img {{ height: 24px; }}
     .slide .say {{ font-size: 14px; line-height: 1.36; }} .slide.solo .say {{ font-size: 19px; }} .slide.solo.long .say {{ font-size: 15.5px; }}
     .slide h4 {{ font-size: 23px; }} .slide .huge {{ font-size: 56px; }} .s-split .say {{ font-size: 14px; }}
-    .cover h3 {{ margin-top: 12px; }} .cover .t-s {{ font-size: 19px; }} .cover .t-m {{ font-size: 23px; }} .cover .lead {{ margin-top: 10px; }} }}
+    .cover h3 {{ margin-top: 12px; }} .cover .t-s {{ font-size: 19px; }} .cover .t-m {{ font-size: 23px; }} .cover .lead {{ margin-top: 10px; }}
+    .s-line {{ padding-top: 48px; }} .s-split {{ padding-top: calc(min(128vw, 560px) * .31 + 16px); }} .s-split .pic {{ height: 31%; }} }}
 {TOPICS_CSS}{auth_css}</style>
 </head>
 <body{guest_class}>
@@ -4665,8 +4718,13 @@ def main():
     candidates = fresh_candidates(raw, seen, published_urls, quota)
     if fun_only:
         candidates = {cat: items for cat, items in candidates.items() if cat == FUN}
-        if FREE_MODE and calls_today() >= FREE_CALLS_PER_DAY - NEWS_RESERVE:
-            print("Запросы Gemini берегутся для новостей: Fun-facts в этот запуск пропущены")
+        with low_priority():
+            spare = or_available() or gemini_spare()
+        if news_failures():
+            print("Новости пока не собираются: Fun-facts на паузе")
+            candidates = {}
+        elif FREE_MODE and not spare:
+            print("Запросы берегутся для новостей: Fun-facts в этот запуск пропущены")
             candidates = {}
     disliked, FEEDBACK["text"], model = load_feedback()
     candidates = {cat: [it for it in items if it["link"] not in disliked] for cat, items in candidates.items()}
@@ -4749,7 +4807,10 @@ def main():
              and not (moderated(a["category"]) and forbidden_article(a))]
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
 
-    lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not demo)
+    # после сорвавшегося сбора запросы не тратим на факты: ленты показываются из очереди
+    broken = RUN.get("retry") or (fun_only and news_failures())
+    with low_priority():
+        lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not (demo or broken))
     page = render(days, month_title, month, fun_feed(history, today, articles, now), widgets(),
                   now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
     OUTPUT_FILE.write_text(page, encoding="utf-8")
@@ -4874,11 +4935,38 @@ if (age > 75) {{ const a = document.getElementById('alert'); a.style.display = '
 </body></html>"""
 
 
+NEWS_RETRIES = 6    # столько раз подряд повторяем сорвавшийся сбор новостей
+
+
+def news_failures():
+    """Сколько сборов новостей подряд сорвалось за последние 6 часов."""
+    try:
+        runs = [r for r in json.loads(STATUS_FILE.read_text(encoding="utf-8")) if r.get("mode") == "новости"]
+        failed = 0
+        for r in reversed(runs):
+            if not (r.get("error") or r.get("retry")):
+                break
+            failed += 1
+        if failed and datetime.datetime.now(TZ) - datetime.datetime.fromisoformat(runs[-1]["at"]) >= datetime.timedelta(hours=6):
+            return 0
+        return failed
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0
+
+
+def news_retry_due():
+    """Последний сбор новостей сорвался: ближайший запуск фан-фактов соберёт новости вместо ожидания слота."""
+    return 0 < news_failures() <= NEWS_RETRIES and within_pace()
+
+
 def run():
     if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
         sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting()
                  or set(subscribed_catalog() or []) - set(stored_catalog()) else 1)
     sys.stderr = Collector(sys.stderr)
+    if "--fun" in sys.argv and news_retry_due():
+        print("Прошлый сбор новостей сорвался, повторяем его")
+        sys.argv.remove("--fun")
     mode = "темы" if "--topics" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
     started, error = datetime.datetime.now(TZ), ""
     try:
