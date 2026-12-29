@@ -286,5 +286,90 @@
  "космический телескоп «джеймс уэбб»": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "сверхмассивная чёрная дыра": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/960px-Black_hole_-_Messier_87.jpg",
+    "w": 960,
+    "h": 559,
+    "c": "Event Horizon Telescope, CC BY 4.0",
+    "n": "Сверхмассивная чёрная дыра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Runaway_Black_Holes.jpg/960px-Runaway_Black_Holes.jpg",
+    "w": 960,
+    "h": 921,
+    "c": "Meli thev, CC BY-SA 4.0",
+    "n": "Сверхмассивная чёрная дыра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Artist%E2%80%99s_impression_of_stars_born_in_winds_from_supermassive_black_holes.jpg/960px-Artist%E2%80%99s_impression_of_stars_born_in_winds_from_supermassive_black_holes.jpg",
+    "w": 960,
+    "h": 588,
+    "c": "ESO/M. Kornmesser, CC BY 4.0",
+    "n": "Сверхмассивная чёрная дыра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Artist%E2%80%99s_illustration_of_galaxy_with_jets_from_a_supermassive_black_hole.jpg/960px-Artist%E2%80%99s_illustration_of_galaxy_with_jets_from_a_supermassive_black_hole.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "ESA/Hubble, L. Calçada (ESO), CC BY 4.0",
+    "n": "Сверхмассивная чёрная дыра"
+   }
+  ]
+ },
+ "spacex": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/The_SpaceX_Factory.jpg/960px-The_SpaceX_Factory.jpg",
+    "w": 960,
+    "h": 677,
+    "c": "Steve Jurvetson, CC BY 2.0",
+    "n": "SpaceX"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_%2816789102495%29.jpg/960px-SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_%2816789102495%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "SpaceX, CC0",
+    "n": "SpaceX"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/SpaceX_Crew_Dragon.jpg/960px-SpaceX_Crew_Dragon.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "NASA/SpaceX, Public domain",
+    "n": "SpaceX"
+   }
+  ]
+ },
+ "starship": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Starship-IFT2-ascent_%28close_cropped%29.jpg/960px-Starship-IFT2-ascent_%28close_cropped%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Osunpokeh, CC BY-SA 4.0",
+    "n": "Starship"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/SpaceX_Starship_SN8_launch_as_viewed_from_South_Padre_Island_%28cropped%29.jpg/960px-SpaceX_Starship_SN8_launch_as_viewed_from_South_Padre_Island_%28cropped%29.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Forest Katsch, CC BY-SA 4.0",
+    "n": "Starship"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Full_Stack_starship.jpg/960px-Full_Stack_starship.jpg",
+    "w": 960,
+    "h": 1712,
+    "c": "Jenny Hautmann, CC BY-SA 4.0",
+    "n": "Starship"
+   }
+  ]
  }
 }
