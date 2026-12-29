@@ -1,5 +1,5 @@
 {
- "last_id": 13,
+ "last_id": 14,
  "topics": [
   {
    "name": "Королевская семья Великобритании",
@@ -262,6 +262,37 @@
      null
     ]
    ]
+  },
+  {
+   "name": "ESL",
+   "brief": "Отбирать значимые новости о киберспортивном турнирном операторе ESL (ESL FACEIT Group): анонсы, изменения форматов и календаря, итоги крупных стадий, кадровые и организационные решения, скандалы, а также деловые сделки и спонсорские контракты вокруг серий IEM, ESL Pro League, ESL One и DreamLeague (прежде всего в CS2 и Dota 2). Приоритет отдавать официальным заявлениям, крупным сенсациям, финалам и событиям, влияющим на экосистему киберспорта и правила Valve. Не брать рядовые протоколы матчей и статистику отдельных карт, прогнозы и коэффициенты букмекеров, рекламные посты, а также любые омонимы аббревиатуры ESL — материалы об изучении английского языка (English as a Second Language), электронных ценниках и Европейской футбольной Суперлиге. Значимость оценивай в масштабе этой темы. Рекламу не брать.",
+   "feeds": [
+    [
+     "Google News",
+     "https://news.google.com/rss/search?q=%22ESL%22%20%28%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D1%81%D0%BF%D0%BE%D1%80%D1%82%20OR%20CS2%20OR%20%22Dota%202%22%20OR%20IEM%20OR%20%22ESL%20Pro%20League%22%20OR%20%22ESL%20One%22%29+when:7d&hl=ru&gl=RU&ceid=RU:ru",
+     null
+    ],
+    [
+     "Google News",
+     "https://news.google.com/rss/search?q=%28%22ESL%20Pro%20League%22%20OR%20%22ESL%20One%22%20OR%20%22ESL%20FACEIT%22%20OR%20%22Intel%20Extreme%20Masters%22%29%20%D0%BA%D0%B8%D0%B1%D0%B5%D1%80%D1%81%D0%BF%D0%BE%D1%80%D1%82+when:7d&hl=ru&gl=RU&ceid=RU:ru",
+     null
+    ],
+    [
+     "Google News",
+     "https://news.google.com/rss/search?q=%22ESL%22%20%28esports%20OR%20CS2%20OR%20%22Dota%202%22%20OR%20IEM%20OR%20%22ESL%20Pro%20League%22%20OR%20%22ESL%20One%22%29+when:7d&hl=en-US&gl=US&ceid=US:en",
+     null
+    ],
+    [
+     "Google News",
+     "https://news.google.com/rss/search?q=%22ESL%20FACEIT%20Group%22%20OR%20%22ESL%20Pro%20League%22%20OR%20%22ESL%20One%22%20OR%20%22Intel%20Extreme%20Masters%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+     null
+    ],
+    [
+     "Esports Insider",
+     "https://esportsinsider.com/feed",
+     "ESL|ESL\\ Pro\\ League|ESL\\ One|ESL\\ FACEIT|Intel\\ Extreme\\ Masters|IEM|DreamLeague|EFG|CS2|киберспорт"
+    ]
+   ]
   }
  ],
  "facts": [
@@ -288,6 +319,7 @@
   "f_my6xkm6b4bpjl6": "ready",
   "my6yuojcpmgib9": "ready",
   "my7q5kpxnom8rx": "ready",
-  "my88vu9b3ff994": "ready"
+  "my88vu9b3ff994": "ready",
+  "my8rpizu4wbojt": "ready"
  }
 }
