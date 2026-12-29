@@ -230,5 +230,61 @@
     "n": "Ethereum"
    }
   ]
+ },
+ "денисовский человек": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/9/95/Homo_longi_holotype.jpg",
+    "w": 960,
+    "h": 1042,
+    "c": "Fu et al. (2025), CC BY 4.0",
+    "n": "Денисовский человек"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Spread_and_evolution_of_Denisovans.jpg/960px-Spread_and_evolution_of_Denisovans.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "John D. Croft, CC BY-SA 3.0",
+    "n": "Денисовский человек"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Denisova_Phalanx_distalis.jpg/960px-Denisova_Phalanx_distalis.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Thilo Parg, CC BY-SA 3.0",
+    "n": "Денисовский человек"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Denisova_Molar.jpg/960px-Denisova_Molar.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Thilo Parg, CC BY-SA 3.0",
+    "n": "Денисовский человек"
+   }
+  ]
+ },
+ "китай": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Chinese_Islamic_food_stall_in_Xi%27an.jpg/960px-Chinese_Islamic_food_stall_in_Xi%27an.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "shankar s, CC BY 2.0",
+    "n": "Китай"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/China_ethnolinguistic_1967.jpg/960px-China_ethnolinguistic_1967.jpg",
+    "w": 960,
+    "h": 806,
+    "c": "Public domain",
+    "n": "Китай"
+   }
+  ]
+ },
+ "космический телескоп «джеймс уэбб»": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
