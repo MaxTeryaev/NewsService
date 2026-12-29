@@ -96,5 +96,55 @@
     "n": "Apple"
    }
   ]
+ },
+ "киргизия": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D1%87%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BA%D0%B8%D1%80%D0%B3%D0%B8%D0%B7%D0%BE%D0%B2.jpg/960px-%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D1%87%D0%B5%D0%B2%D0%BA%D0%B0_%D0%BA%D0%B8%D1%80%D0%B3%D0%B8%D0%B7%D0%BE%D0%B2.jpg",
+    "w": 960,
+    "h": 688,
+    "c": "Василий Васильевич Верещагин, Public domain",
+    "n": "Киргизы"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/%D0%9A%D0%B8%D1%80%D0%B3%D0%B8%D0%B7%D1%81%D0%BA%D0%B8%D0%B5_%D0%BA%D0%B8%D0%B1%D0%B8%D1%82%D0%BA%D0%B8_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A7%D1%83.jpg/960px-%D0%9A%D0%B8%D1%80%D0%B3%D0%B8%D0%B7%D1%81%D0%BA%D0%B8%D0%B5_%D0%BA%D0%B8%D0%B1%D0%B8%D1%82%D0%BA%D0%B8_%D0%BD%D0%B0_%D1%80%D0%B5%D0%BA%D0%B5_%D0%A7%D1%83.jpg",
+    "w": 960,
+    "h": 591,
+    "c": "Василий Васильевич Верещагин, Public domain",
+    "n": "Киргизы"
+   }
+  ]
+ },
+ "росатом": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Atomagentur1.jpg/960px-Atomagentur1.jpg",
+    "w": 960,
+    "h": 1345,
+    "c": "Public domain",
+    "n": "Росатом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Moscow%2C_Bolshaya_Ordynka_24_-_Rosatom_building_%2822060662843%29.jpg/960px-Moscow%2C_Bolshaya_Ordynka_24_-_Rosatom_building_%2822060662843%29.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Росатом"
+   }
+  ]
+ },
+ "человек-паук": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Barack_Obama_with_Spider-Man.jpg/960px-Barack_Obama_with_Spider-Man.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Pete Souza, Public domain",
+    "n": "Человек-паук"
+   }
+  ]
  }
 }
