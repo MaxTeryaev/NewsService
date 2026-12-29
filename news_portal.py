@@ -2496,6 +2496,9 @@ AUTH_CSS = """
   .chip.off, .card.off, .chip-pending.off { display: none !important; }
   .chip.gold, .chip.gold:hover, .chip-pending.gold, .chip.gold.active, .chip.gold.active:hover {
     border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) border-box; box-shadow: 0 0 16px rgba(255,194,51,.35), 0 0 22px rgba(246,181,234,.3); }
+  .chip.gold, .chip[data-cat="Хайп"] { transition: transform .4s ease, box-shadow .4s ease; }
+  .chip.gold:hover, .chip[data-cat="Хайп"]:hover { transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(255,194,51,.55), 0 0 34px rgba(246,181,234,.5); }
   .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -64px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
