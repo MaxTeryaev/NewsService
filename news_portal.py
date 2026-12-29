@@ -1919,26 +1919,31 @@ TOPICS_CSS = """
   .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #E0E0E0; border-top-color: #7D7D7D;
     animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  /* Окна в стиле сайта: белая панель, круглые кнопки, чёрный + один акцентный синий */
   .sheet { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    padding: 16px; box-sizing: border-box; background: rgba(0,0,0,.32); -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px); }
   .sheet[hidden] { display: none; }
-  .sheet form { width: min(340px, calc(100vw - 48px)); background: rgba(246,246,246,.94); border-radius: 16px;
-    box-shadow: 0 24px 70px rgba(0,0,0,.28); overflow: hidden; text-align: center; color: #000; }
-  .sheet h4 { margin: 22px 18px 6px; font-size: 17px; font-weight: 600; }
-  .sheet p { margin: 0 18px 14px; font-size: 13px; line-height: 1.4; color: #3C3C43; }
-  .sheet p.problem { color: #FF3B30; }
-  .sheet input { display: block; box-sizing: border-box; width: calc(100% - 36px); margin: 0 18px 10px;
-    padding: 10px 12px; border: 1px solid rgba(60,60,67,.2); border-radius: 10px; background: #fff;
-    font: inherit; font-size: 16px; }
-  .sheet input:focus { outline: 3px solid rgba(0,122,255,.35); border-color: #007AFF; }
+  .sheet form { width: min(440px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box;
+    padding: 40px 32px 24px; background: #fff; border-radius: 36px; box-shadow: 0 30px 90px rgba(0,0,0,.2);
+    text-align: center; color: #000; animation: sheetIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes sheetIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  .sheet h4 { margin: 0 0 14px; font-size: 28px; line-height: 1.12; font-weight: 800; }
+  .sheet p { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: #555; }
+  .sheet p.problem { color: #1C38D3; font-weight: 600; }
+  .sheet a { color: #1C38D3; }
+  .sheet input { display: block; box-sizing: border-box; width: 100%; margin: 0 0 12px; padding: 16px 22px;
+    border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; font: inherit; font-size: 16px; color: #000;
+    outline: none; transition: border-color .2s ease; }
+  .sheet input:focus { border-color: #1C38D3; box-shadow: inset 0 0 0 .5px #1C38D3; }
   .sheet input[hidden] { display: none; }
-  .sheet .actions { display: flex; margin-top: 8px; border-top: 1px solid rgba(60,60,67,.2); }
-  .sheet .actions button { flex: 1; height: 48px; border: 0; background: transparent; font: inherit; font-size: 17px;
-    color: #007AFF; cursor: pointer; }
-  .sheet .actions button + button { border-left: 1px solid rgba(60,60,67,.2); font-weight: 600; }
-  .sheet .actions button.danger { color: #FF3B30; }
-  .sheet .actions button:disabled { opacity: .4; }
+  .sheet .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .sheet .actions button { flex: 1; height: 56px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff;
+    color: #000; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .sheet .actions button:hover { border-color: #7D7D7D; }
+  .sheet .actions button + button, .sheet .actions button + button:hover { border-color: #000; background: #000;
+    color: #fff; }
+  .sheet .actions button:disabled { opacity: .35; cursor: default; }
   @media (max-width: 720px) {
     .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
     .chip.custom { padding-right: 40px; }
@@ -2142,22 +2147,24 @@ AUTH_CSS = """
   .widget.account { align-self: stretch; align-items: center; background: #fff; color: #000; cursor: pointer;
     font: inherit; font-size: 18px; font-weight: 600; display: block; max-width: 200px; overflow: hidden;
     white-space: nowrap; text-overflow: ellipsis; line-height: 24px; }
-  .auth-sheet .auth-body { margin: 0 18px 6px; font-size: 13px; line-height: 1.4; }
-  .auth-sheet .auth-body label { display: flex; gap: 8px; text-align: left; margin-bottom: 12px; }
-  .auth-sheet .auth-body > div:not(.moderation) { margin-bottom: 12px; }
-  .auth-sheet .auth-body input[type=checkbox] { width: auto; margin: 2px 0 0; }
-  .auth-sheet .auth-body input[type=text] { width: 100%; margin: 0 0 6px; }
-  .auth-sheet .auth-body > button { display: block; width: 100%; margin-bottom: 8px; padding: 11px; border: 0;
-    border-radius: 10px; font: inherit; font-size: 16px; font-weight: 600; color: #fff; cursor: pointer; }
+  .auth-sheet .auth-body { font-size: 14px; line-height: 1.45; }
+  .auth-sheet .auth-body label { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin-bottom: 14px;
+    cursor: pointer; }
+  .auth-sheet .auth-body > div:not(.moderation) { margin-bottom: 18px; }
+  .auth-sheet .auth-body input[type=checkbox] { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; padding: 0;
+    accent-color: #1C38D3; }
+  .auth-sheet .auth-body input[type=text] { margin: 0; }
+  .auth-sheet .auth-body > button { display: block; width: 100%; height: 56px; margin-bottom: 10px; border: 0;
+    border-radius: 999px; background: #000; font: inherit; font-size: 17px; font-weight: 600; color: #fff; cursor: pointer; }
   .auth-sheet .auth-body > button:disabled { opacity: .35; cursor: default; }
-  .auth-sheet .yandex { background: #FC3F1D; }
-  .auth-sheet .vk { background: #07F; }
-  .auth-sheet .auth-body > button.plain { background: transparent; color: #007AFF; }
-  .auth-sheet .auth-body > button.plain.danger { color: #FF3B30; }
-  .auth-sheet .moderation { display: flex; align-items: center; gap: 10px; padding: 6px 0; text-align: left; }
+  .auth-sheet .auth-body > button.plain { height: auto; padding: 8px; background: transparent; color: #8A8A8A;
+    font-size: 15px; }
+  .auth-sheet .auth-body > button.plain:hover { color: #000; }
+  .auth-sheet .moderation { display: flex; align-items: center; gap: 12px; padding: 8px 0; text-align: left; }
   .auth-sheet .moderation span { flex: 1; overflow-wrap: anywhere; }
-  .auth-sheet .moderation button { border: 0; background: transparent; font: inherit; color: #007AFF; cursor: pointer; }
-  .auth-sheet .moderation button + button { color: #FF3B30; }
+  .auth-sheet .moderation button { border: 0; background: transparent; font: inherit; font-weight: 600; color: #1C38D3;
+    cursor: pointer; }
+  .auth-sheet .moderation button + button { color: #8A8A8A; }
   @media (max-width: 720px) {
     .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; }
     .build-feed { margin: -24px 0 64px; gap: 14px; }
@@ -2721,18 +2728,25 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
-  .site-foot {{ max-width: 1840px; margin: 0 auto; padding: 0 96px 80px; zoom: var(--z, 1); }}
-  .foot-box {{ background: #2338CA; color: #fff; border-radius: 32px; min-height: 676px; padding: 184px 32px 44px;
-              display: flex; flex-direction: column; align-items: center; text-align: center; }}
-  .foot-box a {{ color: inherit; text-decoration: none; }}
-  .foot-box a:hover {{ text-decoration: underline; }}
-  .foot-logo {{ font-size: 56px; font-weight: 800; }}
-  .foot-logo img {{ display: block; width: 350px; max-width: 100%; height: auto; }}
-  .foot-links {{ display: flex; flex-direction: column; align-items: center; margin-top: 68px; font-size: 22px;
-                font-weight: 600; line-height: 1.5; }}
-  .foot-legal {{ max-width: 760px; margin-top: 56px; font-size: 13px; line-height: 1.5; opacity: .72; }}
-  .foot-legal p {{ margin: 0 0 6px; }}
-  .foot-copy {{ margin-top: auto; padding-top: 40px; font-size: 16px; font-weight: 600; }}
+  .site-foot {{ padding: 0 20px 20px; zoom: var(--z, 1); }}
+  .foot-box {{ background: #2338CA; color: #fff; border-radius: 40px; padding: 80px 76px 40px; }}
+  .foot-box a, .foot-box button {{ color: inherit; text-decoration: none; }}
+  .foot-box a:hover, .foot-box button:hover {{ text-decoration: underline; }}
+  .foot-grid {{ display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 48px; align-items: start; }}
+  .foot-logo {{ font-size: 40px; font-weight: 800; }}
+  .foot-logo img {{ display: block; width: 240px; max-width: 100%; height: auto; }}
+  .foot-about {{ margin: 24px 0 0; max-width: 300px; font-size: 16px; line-height: 1.5; opacity: .75; }}
+  .foot-col h3 {{ margin: 0 0 20px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+                 opacity: .6; }}
+  .foot-col ul {{ list-style: none; margin: 0; padding: 0; font-size: 18px; font-weight: 600; line-height: 1.3; }}
+  .foot-col li {{ margin-bottom: 14px; }}
+  .foot-col li small {{ display: block; margin-top: 3px; font-size: 14px; font-weight: 400; opacity: .7; }}
+  .foot-col button {{ border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer; }}
+  .foot-legal {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 72px; padding-top: 28px;
+                border-top: 1px solid rgba(255,255,255,.22); font-size: 12px; line-height: 1.55; opacity: .65; }}
+  .foot-legal p {{ margin: 0 0 8px; }}
+  .foot-copy {{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px;
+               font-size: 14px; font-weight: 600; }}
   .chip {{ position: relative; }}
   .chip-break {{ flex-basis: 100%; height: 0; margin: -12px 0; }}
   .badge {{ position: absolute; top: -12px; right: -10px; min-width: 28px; height: 28px; padding: 0 7px;
@@ -2887,12 +2901,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .card.meme .src {{ height: 36px; padding: 0 14px; font-size: 14px; }}
     .more {{ font-size: 14px; gap: 12px; }}
     .nav {{ display: none; }}
-    .site-foot {{ zoom: 1; padding: 0 16px 24px; }}
-    .foot-box {{ min-height: 0; border-radius: 28px; padding: 56px 20px 28px; }}
-    .foot-logo img {{ width: 220px; }}
-    .foot-links {{ margin-top: 40px; font-size: 18px; line-height: 1.8; }}
-    .foot-legal {{ margin-top: 32px; font-size: 12px; }}
-    .foot-copy {{ padding-top: 32px; font-size: 14px; }}
+    .site-foot {{ zoom: 1; padding: 0 8px 8px; }}
+    .foot-box {{ border-radius: 28px; padding: 44px 24px 28px; }}
+    .foot-grid {{ grid-template-columns: 1fr 1fr; gap: 36px 20px; }}
+    .foot-brand, .foot-col.wide {{ grid-column: 1 / -1; }}
+    .foot-logo img {{ width: 190px; }}
+    .foot-col ul {{ font-size: 16px; }}
+    .foot-legal {{ grid-template-columns: 1fr; margin-top: 40px; }}
   }}
 {TOPICS_CSS}{auth_css}</style>
 </head>
@@ -3239,23 +3254,65 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 </script>
 <footer class="site-foot">
   <div class="foot-box">
-    <a class="foot-logo" href="./">{foot_logo}</a>
-    <nav class="foot-links">
-      <a href="rules.html">Политики и правила</a>
-      <a href="privacy.html">Персональные данные</a>
-      <a href="rules.html#rights">Правообладателям</a>
-    </nav>
-    <div class="foot-legal">
-      <p>Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат их
-      правообладателям, по их запросу материал будет удалён. Сайт не является СМИ.</p>
-      <p>Заголовки, изложения и подборки составляются искусственным интеллектом и могут содержать ошибки: проверяйте
-      по первоисточнику. Позиция авторов материалов может не совпадать с позицией владельца сайта.</p>
-      <p>На сайте применяются <a href="rules.html#reco">рекомендательные технологии</a>.</p>
-      <p>Meta Platforms (Facebook, Instagram) признана экстремистской организацией и запрещена в России.</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-logo" href="./">{foot_logo}</a>
+        <p class="foot-about">Главные новости и интересные факты по темам, которые выбираете вы.</p>
+      </div>
+      <nav class="foot-col">
+        <h3>Разделы</h3>
+        <ul>
+          <li><button type="button" data-go="today">Сегодня</button></li>
+          <li><button type="button" data-go="month">Главное за месяц</button></li>
+          <li><button type="button" data-go="fun">Fun-facts</button></li>
+          <li><button type="button" data-go="top">Наверх ↑</button></li>
+        </ul>
+      </nav>
+      <div class="foot-col wide">
+        <h3>Как это работает</h3>
+        <ul>
+          <li>Новости 5 раз в день<small>около 8, 13, 15, 19 и 22 часов по Новосибирску</small></li>
+          <li>Своя лента<small>добавляйте темы кнопкой «+» и убирайте крестиком</small></li>
+          <li>Избранное и оценки<small>звёздочка сохраняет новость, пальцы оценивают её</small></li>
+        </ul>
+      </div>
+      <nav class="foot-col wide">
+        <h3>Документы</h3>
+        <ul>
+          <li><a href="rules.html">Политики и правила</a></li>
+          <li><a href="privacy.html">Персональные данные</a></li>
+          <li><a href="rules.html#rights">Правообладателям</a></li>
+          <li><a href="rules.html#reco">Рекомендательные технологии</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="foot-copy">{year}. Все права защищены. · <a href="status.html">Для разработчика</a></div>
+    <div class="foot-legal">
+      <div>
+        <p>Сайт собирает ссылки на материалы сторонних изданий и авторов. Права на тексты и изображения принадлежат
+        их правообладателям, по их запросу материал будет удалён. Сайт не является СМИ.</p>
+        <p>Meta Platforms (Facebook, Instagram) признана экстремистской организацией и запрещена в России.</p>
+      </div>
+      <div>
+        <p>Заголовки, изложения и подборки составляются искусственным интеллектом и могут содержать ошибки:
+        проверяйте по первоисточнику. Позиция авторов материалов может не совпадать с позицией владельца сайта.</p>
+        <p>На сайте применяются <a href="rules.html#reco">рекомендательные технологии</a>.</p>
+      </div>
+    </div>
+    <div class="foot-copy"><span>{year}. Все права защищены.</span><a href="status.html">Для разработчика</a></div>
   </div>
 </footer>
+<script>
+  document.querySelector('.site-foot').addEventListener('click', e => {{
+    const go = e.target.closest('[data-go]')?.dataset.go;
+    if (!go) return;
+    const fun = document.querySelector('.fun-btn');
+    const inFun = document.body.classList.contains('fun-mode');
+    if (fun && go !== 'top' && inFun !== (go === 'fun')) fun.click();
+    const target = go === 'month' ? [...document.querySelectorAll('section.month')].find(el => el.offsetParent) : null;
+    if (target) target.scrollIntoView({{ behavior: 'smooth' }});
+    else window.scrollTo({{ top: 0, behavior: 'smooth' }});
+  }});
+</script>
 {TOPICS_HTML}
 <script>{TOPICS_JS}</script>
 {auth_html}

@@ -188,11 +188,17 @@ PAGE = """<!DOCTYPE html>
 <style>
   __FONT__
   * { box-sizing: border-box; font-family: "Coolvetica", -apple-system, sans-serif; }
-  body { margin: 0; background: #fff; color: #000; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  body { margin: 0; background: #fff; color: #000; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    min-height: 100dvh; display: flex; flex-direction: column; }
+  /* первый экран — целиком по центру окна; вопросы — по центру под логотипом */
+  body.intro { justify-content: center; }
+  body.intro header { padding-top: 24px; }
+  body.quizzing main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 64px; }
+  body.quizzing main > section { width: 100%; }
   header { display: flex; justify-content: center; padding: 40px 16px 0; position: relative; z-index: 2; }
   header a { color: #000; text-decoration: none; font-size: 32px; font-weight: 800; }
   header img { display: block; height: 46px; }
-  main { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 56px 20px 180px; text-align: center; }
+  main { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: 56px 20px 180px; text-align: center; }
   section[hidden], button[hidden], .bar[hidden] { display: none !important; }
   .step { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
@@ -238,10 +244,12 @@ PAGE = """<!DOCTYPE html>
   @keyframes breathe { 50% { transform: scale(1.08); } }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; align-items: center;
     gap: 2px; padding: 26px 16px 18px; background: linear-gradient(rgba(255,255,255,0), #fff 26px); }
-  .problem { color: #C62828; font-size: 14px; }
+  .problem { color: #1C38D3; font-size: 14px; }
+  body.intro main { padding-bottom: 64px; }
   @media (max-width: 720px) {
     header { padding-top: 24px; } header img { height: 32px; }
     main { padding: 36px 16px 190px; }
+    body.intro main { padding-bottom: 40px; }
     h1 { font-size: 28px; } .lead { font-size: 16px; }
     .opt { font-size: 16px; padding: 14px 20px; }
     .pool { gap: 12px 8px; margin-top: 36px; } .gold { font-size: 15px; padding: 12px 18px; }
@@ -254,7 +262,7 @@ PAGE = """<!DOCTYPE html>
   }
 </style>
 </head>
-<body>
+<body class="intro">
 <div class="halo"></div>
 <canvas></canvas>
 <header><a href="./">__LOGO__</a></header>
@@ -327,6 +335,8 @@ PAGE = """<!DOCTYPE html>
     views.forEach(v => { v.hidden = v.id !== id; });
     $('.bar').hidden = id !== 'result';
     document.body.classList.toggle('magic', id === 'result');
+    document.body.classList.toggle('intro', id === 'start');
+    document.body.classList.toggle('quizzing', id === 'quiz');
     scrollTo(0, 0);
   };
   const restart = el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
