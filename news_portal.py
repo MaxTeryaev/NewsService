@@ -3146,7 +3146,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     logo_svg = svg_uri("logo.svg", viewbox="0 0 425 99")
     # в подвале тот же логотип белым на синем: буква в квадрате становится синей
     white_logo = svg_uri("logo.svg", viewbox="0 0 425 99",
-                         recolor=[('fill="white"', 'fill="#2338CA"'), ('fill="black"', 'fill="white"')])
+                         recolor=[('fill="white"', 'fill="#000000"'), ('fill="black"', 'fill="white"')])
     foot_logo = f'<img src="{white_logo}" alt="вкурсе.">' if white_logo else "вкурсе."
     year = datetime.datetime.now(TZ).year
     arrows = ""
@@ -3279,8 +3279,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
   /* Толщина меняется внутренней тенью, а не border: размер чипа не прыгает */
   .chip:hover {{ border-color: #7D7D7D; box-shadow: inset 0 0 0 var(--chip-ring-hover) #7D7D7D; }}
-  .chip.active {{ border-color: #1C38D3; box-shadow: inset 0 0 0 var(--chip-ring-active) #1C38D3; }}
-  .chip.active:hover {{ border-color: #A1ADF2; box-shadow: inset 0 0 0 var(--chip-ring-active-hover) #A1ADF2; }}
+  .chip.active {{ border-color: #F29BE3; box-shadow: inset 0 0 0 var(--chip-ring-active) #F29BE3; }}
+  .chip.active:hover {{ border-color: #F6C2EE; box-shadow: inset 0 0 0 var(--chip-ring-active-hover) #F6C2EE; }}
   .chip i {{ color: #ffb300; font-style: normal; }}
   /* «Хайп»: жёлтая рамка 3 px (граница + внутренняя тень), у выбранного ещё толще */
   .chip[data-cat="Хайп"], .chip[data-cat="Хайп"]:hover {{ border-color: #FEB200; box-shadow: inset 0 0 0 1.5px #FEB200; }}
@@ -3309,7 +3309,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .w-icon svg {{ width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
                 stroke-linejoin: round; }}
   .site-foot {{ padding: 0 20px 20px; zoom: var(--z, 1); }}
-  .foot-box {{ background: #2338CA; color: #fff; border-radius: 40px; padding: 80px 76px 40px; }}
+  .foot-box {{ background: #000; color: #fff; border-radius: 40px; padding: 80px 76px 40px; }}
   .foot-box a, .foot-box button {{ color: inherit; text-decoration: none; }}
   .foot-box a:hover, .foot-box button:hover {{ text-decoration: underline; }}
   .foot-grid {{ display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 48px; align-items: start; }}
