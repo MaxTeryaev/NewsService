@@ -2523,15 +2523,10 @@ AUTH_CSS = """
   .auth-sheet .auth-body input[type=checkbox] { -webkit-appearance: none; appearance: none; flex: 0 0 20px; width: 20px;
     height: 20px; margin: 0; padding: 0; border: 1.5px solid #C4C4C4; border-radius: 50%; background: #fff; box-shadow: none;
     cursor: pointer; }
-  .auth-sheet .auth-body input[type=checkbox]:checked { border-color: transparent;
-    background: radial-gradient(circle, #000 0 3.5px, transparent 4.5px), radial-gradient(ellipse 90% 90% at var(--ax) var(--ay), #FFB41F, transparent),
-      radial-gradient(ellipse 90% 90% at var(--bx) var(--by), #FF9C7A, transparent),
-      radial-gradient(ellipse 90% 90% at var(--cx) var(--cy), #FFDC55, transparent),
-      radial-gradient(ellipse 90% 90% at var(--dx) var(--dy), #F29BE3, transparent), #FFCF66;
-    animation: mesh 6s ease-in-out infinite alternate; }
+  .auth-sheet .auth-body input[type=checkbox]:checked { border-color: #000; background: radial-gradient(circle, #000 0 4px, transparent 4.5px); }
   .auth-sheet .auth-body input[type=checkbox]:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    .sheet.auth-sheet, .auth-sheet .auth-body input[type=checkbox]:checked { animation: none; } }
+    .sheet.auth-sheet { animation: none; } }
   .auth-sheet .auth-body input[type=text], .auth-sheet .auth-body input[type=password] { margin: 0 0 10px; }
   .auth-sheet .auth-body label { margin-top: 4px; }
   .auth-sheet .auth-body > button { display: block; width: 100%; height: 56px; margin-bottom: 10px; border: 0;
@@ -3239,7 +3234,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
-              background: #FFD27A; border: 1px solid rgba(255, 150, 60, .35); color: #111; cursor: pointer; font-family: inherit;
+              background: #F59A12; border: 1px solid rgba(255, 150, 60, .35); color: #fff; cursor: pointer; font-family: inherit;
+              text-shadow: 0 1px 2px rgba(120, 50, 0, .22);
               font-size: 21px; font-weight: 600; line-height: 1; transition: background .3s ease, border-color .3s ease; }}
   .fun-btn {{ position: relative; isolation: isolate; }}
   /* живой фон: мягкие цветовые пятна медленно плывут (кнопка Fun-facts и самые важные новости) */
@@ -3263,13 +3259,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     66% {{ --ax: 90%; --ay: 0%; --bx: 20%; --by: 90%; --cx: 10%; --cy: 10%; --dx: 100%; --dy: 45%; }}
     100% {{ --ax: 30%; --ay: 80%; --bx: 0%; --by: 10%; --cx: 80%; --cy: 30%; --dx: 75%; --dy: 100%; }} }}
   /* на маленькой кнопке пятна насыщеннее, иначе выглядит бледно */
-  .fun-btn::before {{ background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FFB41F, rgba(255,180,31,0)),
-      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FF9C7A, rgba(255,156,122,0)),
-      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFDC55, rgba(255,220,85,0)),
-      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #F29BE3, rgba(242,155,227,0)), #FFCF66;
+  .fun-btn::before {{ background: radial-gradient(ellipse 75% 120% at var(--ax) var(--ay), #FF9A1F, rgba(255,154,31,0)),
+      radial-gradient(ellipse 70% 120% at var(--bx) var(--by), #FF7A3D, rgba(255,122,61,0)),
+      radial-gradient(ellipse 70% 120% at var(--cx) var(--cy), #FFB020, rgba(255,176,32,0)),
+      radial-gradient(ellipse 60% 110% at var(--dx) var(--dy), #E8782E, rgba(232,120,46,0)), #F59A12;
     animation-duration: 8s; }}
   @media (prefers-reduced-motion: reduce) {{ .fun-btn::before, .card[data-hot] .cover::before {{ animation: none; }} }}
-  .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; }}
+  .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; text-shadow: none; }}
   .fun-btn.on::before {{ display: none; }}
   .card.pending {{ display: none; }}
   .fun-btn .arrows {{ height: 15px; width: auto; fill: currentColor; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }}
