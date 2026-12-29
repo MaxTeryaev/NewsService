@@ -904,5 +904,75 @@
     "n": "Москва"
    }
   ]
+ },
+ "bali business": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pura_Bratan_Bali.jpg/960px-Pura_Bratan_Bali.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Konstantinos Trovas, CC BY-SA 3.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nyepifest_auf_Bali.jpg/960px-Nyepifest_auf_Bali.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Micnae1965, Public domain",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg/960px-Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg",
+    "w": 960,
+    "h": 686,
+    "c": "CEphoto, Uwe Aranas, CC BY-SA 3.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Dolphins_and_Sunrise_in_Lovina%2C_Indonesia_Bali_-_panoramio.jpg/960px-Dolphins_and_Sunrise_in_Lovina%2C_Indonesia_Bali_-_panoramio.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Michelle Maria, CC BY 3.0",
+    "n": "Бали"
+   }
+  ]
+ },
+ "the laguna": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Laguna_Provincial_Capitol%2C_Dec_2023_%281%29.jpg/960px-Laguna_Provincial_Capitol%2C_Dec_2023_%281%29.jpg",
+    "w": 960,
+    "h": 723,
+    "c": "Ralff Nestor Nacor, CC BY-SA 4.0",
+    "n": "Лагуна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Southwoods_Mall%2C_Bi%C3%B1an%2C_Laguna%2C_Jul_2024_%281%29.jpg/960px-Southwoods_Mall%2C_Bi%C3%B1an%2C_Laguna%2C_Jul_2024_%281%29.jpg",
+    "w": 960,
+    "h": 723,
+    "c": "Ralff Nestor Nacor, CC BY-SA 4.0",
+    "n": "Лагуна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/SLEX_-_Turbina_%28Calamba%2C_Laguna%29%282018-08-21%29.jpg/960px-SLEX_-_Turbina_%28Calamba%2C_Laguna%29%282018-08-21%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Patrick Roque (talk) (Uploads), CC BY-SA 4.0",
+    "n": "Лагуна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Rizal_Shrine_%28left_side_view%29_%28Calamba%2C_Laguna%3B_2017-02-16%29.jpg/960px-Rizal_Shrine_%28left_side_view%29_%28Calamba%2C_Laguna%3B_2017-02-16%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Patrick Roque, CC BY-SA 4.0",
+    "n": "Лагуна"
+   }
+  ]
+ },
+ "diriyah luxury": {
+  "at": "2026-12-29",
+  "pics": []
  }
 }
