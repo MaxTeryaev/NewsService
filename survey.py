@@ -161,71 +161,138 @@ QUESTIONS = [
 MORE = {
     "Зачем вы открываете новости?": ("главное", [
         "Изобретения=new invention; Добрые новости=good news uplifting; Рекорды=world record",
-        "Открытия недели=scientific discovery this week; Тренды=consumer trends; Люди и истории=inspiring people stories"]),
+        "Открытия недели=scientific discovery this week; Тренды=consumer trends; Люди и истории=inspiring people stories",
+        "Технологии будущего=future technology; Наука простым языком=science explained; Большие стройки=megaproject construction",
+        "Знаменитости=celebrity news; Королевские семьи=royal family; Награды и премии=awards ceremony winner",
+        "Полезные сервисы=useful new app; Законы для жизни=consumer rights; Безопасные покупки=consumer product recall",
+        "Необычные профессии=unusual jobs; Выдающиеся женщины=women achievements; Молодые таланты=young talent prodigy",
+        "Благотворительность=charity donation; Волонтёры=volunteers community; Спасение животных=animal rescue"]),
     "Какая техника вам интересна?": ("новинка", [
         "Ноутбуки=new laptop; Телевизоры=new TV; Умный дом=smart home; Фотоаппараты=new camera",
         "Наушники=new headphones; Умные часы=smartwatch launch; Планшеты=new tablet; VR и AR=VR AR headset",
         "Дроны=new drone; Электросамокаты=electric scooter; Бытовая техника=home appliance innovation",
-        "Процессоры и чипы=new chip processor; Видеокарты=new graphics card; 3D-печать=3D printing"]),
+        "Процессоры и чипы=new chip processor; Видеокарты=new graphics card; 3D-печать=3D printing",
+        "Google Pixel=Google Pixel; Samsung Galaxy=Samsung Galaxy; Xiaomi=Xiaomi new; Huawei=Huawei new device",
+        "Умные очки=smart glasses; Электронные книги=e-reader; Складные смартфоны=foldable phone",
+        "Колонки и аудио=speaker hi-fi audio; Проекторы=home projector; Игровые консоли=game console",
+        "Роботы-пылесосы=robot vacuum; Кофемашины=coffee machine; Климатическая техника=air purifier air conditioner",
+        "Зарядки и батареи=battery charging technology; Мониторы=new monitor display; Микрофоны и свет=creator microphone lighting",
+        "Ретротехника=retro computers; Гаджеты для спорта=fitness gadget; Гаджеты для путешествий=travel gadget"]),
     "Вы интересуетесь машинами?": ("новости", [
         "Суперкары=supercar unveiled; Внедорожники=new SUV off-road; Классические авто=classic car auction",
         "Китайские автомобили=Chinese car brand new model; Беспилотные авто=self-driving car; Тюнинг=car tuning",
         "Ралли=WRC rally; MotoGP=MotoGP race; Кемперы=camper van motorhome",
-        "Porsche=Porsche new; BMW=BMW new model; Mercedes-Benz=Mercedes-Benz new model; Tesla=Tesla new"]),
+        "Porsche=Porsche new; BMW=BMW new model; Mercedes-Benz=Mercedes-Benz new model; Tesla=Tesla new",
+        "Audi=Audi new model; Lexus=Lexus new; Toyota=Toyota new model; Volvo=Volvo new",
+        "Ferrari=Ferrari new; Lamborghini=Lamborghini new; Rolls-Royce=Rolls-Royce car; Bugatti=Bugatti",
+        "Российские автомобили=Russian car Lada; Корейские автомобили=Hyundai Kia Genesis new; Японская классика=JDM classic",
+        "Пикапы=new pickup truck; Грузовики=electric truck; Автобусы=new bus electric",
+        "Автодизайн=car design concept; Автовыставки=auto show; Ретромобили=vintage car restoration",
+        "24 часа Ле-Мана=24 Hours of Le Mans WEC; Дрифт=drifting championship; Картинг=karting; NASCAR=NASCAR"]),
     "Что вы смотрите по вечерам?": ("премьера", [
         "Документальное кино=documentary film; Мультфильмы=animated movie; Кинофестивали=film festival award",
         "Российское кино=Russian film premiere; Корейские дорамы=K-drama; Стендап=stand-up comedy special",
         "Netflix=Netflix new release; Marvel=Marvel Studios; Звёздные войны=Star Wars; Фантастика=sci-fi movie",
-        "Балет=ballet premiere; Опера=opera premiere; Мюзиклы=musical premiere"]),
+        "Балет=ballet premiere; Опера=opera premiere; Мюзиклы=musical premiere",
+        "Оскар=Oscars; Каннский фестиваль=Cannes film festival; Золотой глобус=Golden Globes; Венецианский фестиваль=Venice film festival",
+        "HBO=HBO series; Disney=Disney movie; Pixar=Pixar; Studio Ghibli=Studio Ghibli",
+        "DC и Бэтмен=DC Batman movie; Гарри Поттер=Harry Potter series; Властелин колец=Lord of the Rings; Джеймс Бонд=James Bond film",
+        "Триллеры=thriller movie; Комедии=comedy film; Исторические фильмы=historical drama film; Мистика=mystery supernatural series",
+        "Авторское кино=arthouse film; Короткий метр=short film award; Классика кино=classic film restoration",
+        "Шоу и конкурсы=talent show TV; Подкасты=podcast; Стриминг=streaming platform; Видеоэссе=video essay"]),
     "Какую музыку вы слушаете?": ("альбом концерт", [
         "Поп-музыка=pop album release; Инди=indie music album; Джаз=jazz album; Метал=metal band album",
         "K-pop=K-pop comeback; R&B и соул=R&B soul album; Русский рок=Russian rock band; Музыка из кино=film soundtrack",
         "Музыкальные фестивали=music festival lineup; Музыкальные инструменты=new musical instrument; Диджеинг=DJ gear",
-        "Блюз=blues album; Фолк=folk music album; Эмбиент=ambient album"]),
+        "Блюз=blues album; Фолк=folk music album; Эмбиент=ambient album",
+        "Техно=techno music; Хаус=house music; Драм-н-бейс=drum and bass; Транс=trance music",
+        "Альтернатива=alternative rock album; Панк=punk rock band; Постпанк=post-punk; Шугейз=shoegaze",
+        "Русский рэп=Russian rapper; Русская поп-музыка=Russian pop singer; Инди на русском=Russian indie band",
+        "Латино=latin music reggaeton; Афробит=afrobeats; Регги=reggae; Кантри=country music album",
+        "Лоу-фай=lo-fi music; Саундтреки игр=video game soundtrack; Неоклассика=neoclassical composer; Хоровая музыка=choir concert",
+        "Грэмми=Grammy awards; Евровидение=Eurovision; Музыкальные чарты=Billboard chart record"]),
     "За каким спортом следите?": ("турнир", [
         "Волейбол=volleyball tournament; Биатлон=biathlon world cup; Фигурное катание=figure skating; Гандбол=handball",
         "Лёгкая атлетика=athletics championship; Плавание=swimming championship; Гимнастика=gymnastics championship",
         "Гольф=golf tournament; Падел=padel; Настольный теннис=table tennis; Бадминтон=badminton",
         "Регби=rugby; Бейсбол=MLB baseball; Американский футбол=NFL",
         "Лыжные гонки=cross-country skiing; Конный спорт=equestrian; Парусный спорт=sailing race",
-        "Дартс=darts championship; Снукер=snooker; Бильярд=billiards tournament"]),
+        "Дартс=darts championship; Снукер=snooker; Бильярд=billiards tournament",
+        "Лига чемпионов=Champions League; РПЛ=Russian Premier League football; Английская премьер-лига=Premier League; Ла Лига=La Liga",
+        "НХЛ=NHL; НБА=NBA; UFC=UFC; Бокс=boxing title fight",
+        "Олимпийские игры=Olympic Games; Чемпионат мира по футболу=FIFA World Cup; Паралимпийский спорт=Paralympic",
+        "Горнолыжный спорт=alpine skiing World Cup; Прыжки с трамплина=ski jumping; Сноубординг=snowboarding World Cup; Бобслей и сани=bobsleigh luge"]),
     "А сами чем занимаетесь?": ("новости", [
         "Плавание на открытой воде=open water swimming; Триатлон=triathlon; Трейлраннинг=trail running",
         "Скалолазание=climbing; Скейтбординг=skateboarding; Сноуборд=snowboard; Коньки=ice skating",
         "Танцы=dance; Бокс для себя=boxing fitness; Пилатес=pilates; Гиревой спорт=strength training",
         "Дайвинг=scuba diving; Сапсёрфинг=stand up paddleboarding; Кайтсёрфинг=kitesurfing",
-        "Мототуризм=motorcycle touring; Альпинизм=mountaineering expedition; Охота за полярным сиянием=aurora forecast"]),
+        "Мототуризм=motorcycle touring; Альпинизм=mountaineering expedition; Охота за полярным сиянием=aurora forecast",
+        "Марафоны=marathon; Ходьба и хайкинг=walking hiking health; Горный велосипед=mountain bike; Самокат и ролики=inline skating scooter",
+        "Йога=yoga; Растяжка=stretching mobility study; Калистеника=calisthenics; CrossFit=CrossFit Games",
+        "Теннис для себя=recreational tennis; Гольф для себя=golf equipment; Футбол во дворе=grassroots football",
+        "Парусные прогулки=sailing cruise; Каякинг=kayaking; Вейкбординг=wakeboarding; Фридайвинг=freediving record",
+        "Парашютный спорт=skydiving; Параплан=paragliding; Воздушные шары=hot air balloon"]),
     "Что вам важно в деньгах и работе?": ("рынок", [
         "Личные финансы=personal finance; Налоги и вычеты=tax changes; Банки и карты=banking fintech",
         "Нефть и газ=oil gas market; Золото=gold price; IPO=IPO listing",
         "Удалённая работа=remote work; Фриланс=freelance economy; Менеджмент=management leadership",
         "E-commerce=e-commerce marketplace; Франшизы=franchise business; Продажи=sales strategy",
-        "IT-индустрия=tech industry jobs; Логистика=logistics industry; Ритейл=retail industry"]),
+        "IT-индустрия=tech industry jobs; Логистика=logistics industry; Ритейл=retail industry",
+        "Технологические компании=big tech company; Крупные сделки=merger acquisition; Венчурный рынок=venture capital",
+        "Акции США=US stocks S&P 500; Российские акции=Moscow exchange stocks; Облигации=bond market; Дивиденды=dividend",
+        "Экономика Китая=China economy; Мировая экономика=global economy; Валюты=currency exchange rate",
+        "Дизайн-карьера=design jobs industry; Программирование=programming languages; Работа с ИИ=AI at work productivity",
+        "Ресторанный бизнес=restaurant business; Гостиничный бизнес=hotel industry; Стройка и девелопмент=real estate development"]),
     "Какая наука вас увлекает?": ("учёные открытие", [
         "Астрономия=astronomy telescope; Марс=Mars mission; Луна=Moon mission",
         "Океан=deep sea discovery; Палеонтология=dinosaur fossil; Вулканы и Земля=volcano geology",
         "Химия и материалы=new material chemistry; Математика=mathematics breakthrough; Генетика=genetics CRISPR",
-        "Животный мир=wildlife animals discovery; Арктика и Антарктика=Antarctic Arctic research; Лингвистика=linguistics language"]),
+        "Животный мир=wildlife animals discovery; Арктика и Антарктика=Antarctic Arctic research; Лингвистика=linguistics language",
+        "Чёрные дыры=black hole; Экзопланеты=exoplanet; Телескоп Джеймса Уэбба=James Webb telescope; Астероиды=asteroid mission",
+        "Долголетие=longevity research; Вакцины и вирусы=vaccine research; Нейроинтерфейсы=brain computer interface",
+        "Термоядерный синтез=nuclear fusion; Солнечная энергия=solar energy breakthrough; Водород=hydrogen energy; Батареи будущего=battery breakthrough",
+        "Эволюция=evolution fossil study; Динозавры=dinosaur discovery; Древние люди=ancient humans Neanderthal",
+        "Погода и климат=extreme weather climate; Леса и растения=forest plants study; Птицы=birds study; Насекомые=insects study",
+        "Социология=sociology study; Экономические исследования=economics research study; Нобелевская премия=Nobel Prize"]),
     "Какая красота вас притягивает?": ("выставка новинка", [
         "Уличное искусство=street art mural; Скульптура=sculpture installation; Керамика=ceramics craft",
         "Ювелирные изделия=high jewelry collection; Кроссовки=sneaker release; Красота и уход=beauty skincare launch",
         "Типографика=typography design; Иллюстрация=illustration art; Ландшафтный дизайн=landscape architecture",
-        "Антиквариат=antiques auction; Музеи=museum opening; Коллекционирование=collectibles auction"]),
+        "Антиквариат=antiques auction; Музеи=museum opening; Коллекционирование=collectibles auction",
+        "Сумки и аксессуары=luxury handbag; Очки=eyewear collection; Уличная мода=streetwear; Свадебная мода=bridal fashion",
+        "Chanel=Chanel; Dior=Dior; Gucci=Gucci; Louis Vuitton=Louis Vuitton",
+        "Мебель=furniture design; Свет и лампы=lighting design; Посуда=tableware design; Текстиль=textile design",
+        "Современное искусство=contemporary art; Импрессионисты=impressionist painting; Цифровое искусство=digital art; Стекло=glass art",
+        "Дворцы и усадьбы=palace restoration; Небоскрёбы=skyscraper; Частные дома=private house architecture; Сады мира=famous garden",
+        "Макияж=makeup launch; Причёски=hair trends; Татуировки=tattoo art"]),
     "Как вы любите проводить выходные?": ("идеи новости", [
         "Настольные игры=board games; Квесты и парки=theme park new attraction; Гастрофестивали=food festival",
         "Выпечка и десерты=pastry dessert chef; Чай=tea culture; Гриль и барбекю=barbecue grilling",
         "Рукоделие=knitting crafts; Ремонт своими руками=DIY home renovation; Модели и конструкторы=LEGO new set",
         "Пешие маршруты=hiking trail; Круизы=cruise travel; Железные дороги=train travel",
-        "Зоопарки=zoo newborn; Ботанические сады=botanical garden; Ярмарки и рынки=market fair"]),
+        "Зоопарки=zoo newborn; Ботанические сады=botanical garden; Ярмарки и рынки=market fair",
+        "Бани и спа=spa wellness; Глэмпинг=glamping; Загородные отели=country hotel; Термальные источники=hot springs",
+        "Аквапарки=water park; Парки развлечений=amusement park; Цирк=circus show; Планетарии=planetarium",
+        "Букинистика=rare books; Блошиные рынки=flea market vintage; Аукционы=auction record",
+        "Фотопрогулки=photo walk city; Экскурсии=walking tour; Замки=castle; Маяки=lighthouse",
+        "Пикники=picnic park; Наблюдение за звёздами=stargazing meteor shower; Грибы и ягоды=mushroom foraging"]),
     "Что читаете для себя?": ("новое", [
         "Фантастика и фэнтези=fantasy sci-fi book; Детективы=crime novel; Комиксы и манга=comics manga",
         "Нон-фикшн=nonfiction book; Биографии=biography book; Поэзия=poetry prize",
         "Иностранные языки=language learning; Онлайн-образование=online education; Философия=philosophy",
-        "Саморазвитие=self improvement research; Осознанность=mindfulness meditation study; Этикет и общение=communication skills"]),
+        "Саморазвитие=self improvement research; Осознанность=mindfulness meditation study; Этикет и общение=communication skills",
+        "Букеровская премия=Booker Prize; Русская литература=Russian literature; Скандинавские детективы=Nordic noir; Романы=new novel",
+        "Бизнес-книги=business book; Научпоп=popular science book; Мемуары=memoir; Детские книги=children's book",
+        "Привычки=habits study; Память и внимание=memory attention study; Мотивация=motivation research; Стресс=stress research",
+        "Английский язык=learning English; Китайский язык=learning Chinese; Университеты=university ranking; Школы будущего=education innovation"]),
     "Кто есть у вас дома?": ("советы исследование", [
         "Собаки=dogs; Кошки=cats; Аквариум=aquarium fish; Комнатные растения=houseplants",
         "Подростки=teenagers research; Малыши=baby development research; Пожилые родители=healthy aging research",
-        "Птицы дома=pet birds; Грызуны и кролики=pet rabbits hamsters; Рептилии=pet reptiles"]),
+        "Птицы дома=pet birds; Грызуны и кролики=pet rabbits hamsters; Рептилии=pet reptiles",
+        "Игрушки=new toys; Детское здоровье=children health study; Семейные поездки=family travel; Детские развивающие игры=educational games",
+        "Породы собак=dog breeds; Породы кошек=cat breeds; Дрессировка=dog training; Приюты для животных=animal shelter",
+        "Лошади=horses; Необычные питомцы=exotic pets; Пчёлы и пасека=beekeeping"]),
     "Какие места вам небезразличны?": ("город открытие", [
         "Казань=Kazan; Екатеринбург=Yekaterinburg; Нижний Новгород=Nizhny Novgorod; Красноярск=Krasnoyarsk",
         "Калининград=Kaliningrad; Владивосток=Vladivostok; Алтай=Altai mountains; Байкал=Lake Baikal",
@@ -238,6 +305,68 @@ MORE = {
         "Италия=Italy travel culture; Франция=France travel culture; Испания=Spain travel culture; Швейцария=Switzerland",
         "Лондон=London new opening; Нью-Йорк=New York City opening; Стамбул=Istanbul; Австралия=Australia travel"]),
 }
+
+
+# Вопросы, у которых варианты — сразу темы: первая порция видна сразу, остальные открывает «Ещё»
+TOPIC_QUESTIONS = [
+    ("О каких компаниях хотите узнавать первым?", "новости", [
+        "Google=Google; Microsoft=Microsoft; Samsung=Samsung; OpenAI=OpenAI; Яндекс=Yandex",
+        "Tesla=Tesla new; SpaceX=SpaceX; NVIDIA=NVIDIA; Amazon=Amazon company",
+        "Сбер=Sber; Т-Банк=T-Bank Russia; Ozon=Ozon marketplace; Wildberries=Wildberries",
+        "Sony=Sony; Nintendo=Nintendo; Xiaomi=Xiaomi new; Huawei=Huawei new device",
+        "IKEA=IKEA; LEGO=LEGO new set; Nike=Nike; Adidas=Adidas",
+        "Airbus=Airbus; Boeing=Boeing; Росатом=Rosatom; Роскосмос=Roscosmos",
+        "Netflix=Netflix new release; Spotify=Spotify; Telegram=Telegram app; YouTube=YouTube platform"]),
+    ("Какие истории вас цепляют?", "история", [
+        "Научные загадки=scientific mystery; Клады и находки=treasure found; Невероятные спасения=incredible rescue; Рекорды Гиннесса=Guinness World Record",
+        "Экспедиции=expedition explorers; Затонувшие корабли=shipwreck discovery; Заброшенные места=abandoned places",
+        "Истории успеха=success story founder; Второй шанс=life changing story; Долгожители=oldest person centenarian",
+        "Тайны искусства=lost painting found; Старинные карты=ancient map manuscript; Легенды и мифы=myth legend study",
+        "Необычные законы=unusual law; Странные находки=strange discovery; Удивительные совпадения=amazing coincidence",
+        "Животные-герои=hero dog animal; Дружба людей и животных=human animal friendship; Редкие животные=rare animal spotted"]),
+    ("Что любите пробовать?", "вкус новинка", [
+        "Шоколад=chocolate; Сыр=cheese award; Выпечка=bakery bread; Мороженое=ice cream; Уличная еда=street food",
+        "Итальянская кухня=Italian cuisine; Японская кухня=Japanese cuisine sushi; Грузинская кухня=Georgian cuisine; Французская кухня=French cuisine",
+        "Азиатская кухня=Asian cuisine; Мексиканская кухня=Mexican cuisine; Русская кухня=Russian cuisine; Индийская кухня=Indian cuisine",
+        "Мишленовские рестораны=Michelin star restaurant; Знаменитые шефы=celebrity chef; Молекулярная кухня=molecular gastronomy",
+        "Веганская еда=vegan food; Морепродукты=seafood; Бургеры=burger; Пицца=pizza championship",
+        "Матча=matcha; Специи=spices; Мёд=honey; Оливковое масло=olive oil"]),
+    ("Какое будущее вам интересно?", "технологии будущего", [
+        "Города будущего=future city; Полёты на Марс=Mars mission crew; Роботы-помощники=home robot assistant; Летающие такси=flying taxi eVTOL",
+        "Продление жизни=longevity research; Искусственные органы=artificial organ; Экзоскелеты=exoskeleton; Бионические протезы=bionic prosthesis",
+        "Квантовые компьютеры=quantum computer; Нейросети в медицине=AI medicine diagnosis; Цифровые двойники=digital twin",
+        "Чистая энергия=clean energy breakthrough; Искусственное мясо=cultivated meat; Вертикальные фермы=vertical farming; Переработка пластика=plastic recycling technology",
+        "Космический туризм=space tourism; Лунная база=lunar base; Спутниковый интернет=satellite internet",
+        "Умная одежда=smart clothing; Голограммы=hologram display; Дома из 3D-принтера=3D printed house"]),
+    ("Какая эпоха вам ближе?", "история находка", [
+        "Древний Египет=ancient Egypt discovery; Древний Рим=ancient Rome discovery; Средневековье=medieval discovery; Викинги=Viking discovery",
+        "Древняя Греция=ancient Greece discovery; Майя и ацтеки=Maya Aztec discovery; Древний Китай=ancient China archaeology",
+        "Эпоха Возрождения=Renaissance art discovery; Российская империя=Russian Empire history; Эпоха открытий=age of exploration",
+        "Советская эстетика=Soviet design architecture; Ретро 80-х=1980s nostalgia; Девяностые=1990s nostalgia; Двухтысячные=Y2K nostalgia",
+        "Каменный век=Stone Age discovery; Золото скифов=Scythian gold; Шёлковый путь=Silk Road archaeology"]),
+    ("Какой транспорт вас восхищает?", "новинка", [
+        "Авиация=aviation new aircraft; Скоростные поезда=high-speed train; Корабли=new ship; Метро мира=metro opening",
+        "Круизные лайнеры=new cruise ship; Частные самолёты=private jet; Вертолёты=helicopter new",
+        "Парусники=tall ship; Подводные аппараты=submersible; Суда на подводных крыльях=hydrofoil boat",
+        "Авиакомпании=airline new route; Аэропорты=new airport terminal; Мосты и тоннели=bridge tunnel opening",
+        "Электробайки=electric bike; Мопеды и скутеры=scooter moped new; Снегоходы=snowmobile"]),
+]
+
+
+def _topic_questions():
+    ready = []
+    for question, hint, batches in TOPIC_QUESTIONS:
+        MORE[question] = (hint, batches)
+        names = [item.split("=")[0] for item in batches[0].split("; ")]
+        ready.append({"q": question, "hint": "Можно выбрать несколько", "many": True,
+                      "options": [_opt(name, [name]) for name in names]})
+    return ready
+
+
+_ready = _topic_questions()
+# новые вопросы идут вперемешку с прежними, чтобы опрос не казался однообразным
+for _place, _item in zip((4, 8, 12, 16, 19, 21), _ready):
+    QUESTIONS.insert(_place, _item)
 
 
 def _more():
@@ -257,7 +386,8 @@ def _more():
 
 EXTRA = _more()
 for _question in QUESTIONS:
-    _question["more"] = EXTRA.get(_question["q"], [])
+    _shown = {_o["t"] for _o in _question["options"]}  # первая порция новых вопросов уже показана
+    _question["more"] = [_b for _b in EXTRA.get(_question["q"], []) if not _shown & set(_b)][:10]
 
 MAX_PICK = 15  # столько тем из подборки можно добавить за раз: бесплатные лимиты нейросетей общие для всех
 
