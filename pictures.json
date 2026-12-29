@@ -838,5 +838,71 @@
     "n": "Академгородок"
    }
   ]
+ },
+ "moscow historic": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Moscow_1152_%2814384525084%29.jpg/960px-Moscow_1152_%2814384525084%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Moscow_09-13_img11_Tretyakovsky_Passage.jpg/960px-Moscow_09-13_img11_Tretyakovsky_Passage.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "A.Savin, CC BY-SA 3.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Moscow_05-2017_img48_Olimpiysky_Arena.jpg/960px-Moscow_05-2017_img48_Olimpiysky_Arena.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Moscow_05-2017_img41_Conservatory.jpg/960px-Moscow_05-2017_img41_Conservatory.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   }
+  ]
+ },
+ "moscow construction": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Moscow_1152_%2814384525084%29.jpg/960px-Moscow_1152_%2814384525084%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Moscow_09-13_img11_Tretyakovsky_Passage.jpg/960px-Moscow_09-13_img11_Tretyakovsky_Passage.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "A.Savin, CC BY-SA 3.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Moscow_05-2017_img48_Olimpiysky_Arena.jpg/960px-Moscow_05-2017_img48_Olimpiysky_Arena.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Moscow_05-2017_img41_Conservatory.jpg/960px-Moscow_05-2017_img41_Conservatory.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   }
+  ]
  }
 }
