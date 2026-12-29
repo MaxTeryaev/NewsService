@@ -1901,7 +1901,7 @@ def svg_uri(name, viewbox=None, recolor=None):  # recolor: список пар (
 
 TOPICS_CSS = """
   .chip[hidden], section.lane[hidden] { display: none; }
-  .fact-chips { display: none; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }
+  .fact-chips { display: none; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }
   body.fun-mode .fact-chips { display: flex; }
   .chip.custom { padding-right: 48px; }
   .chip-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
@@ -1943,8 +1943,8 @@ TOPICS_CSS = """
     .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
     .chip.custom { padding-right: 40px; }
     .chip-x { right: 8px; }
-    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
-      padding: 12px 16px; }
+    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 40px -20px 56px;
+      gap: 12px; padding: 14px 20px; }
   }
 """
 
@@ -2132,7 +2132,7 @@ AUTH_CSS = """
   .chip.gold, .chip.gold:hover, .chip-pending.gold { border-color: #FEB200;
     box-shadow: inset 0 0 0 .5px #FEB200, 0 0 16px rgba(254,178,0,.3); }
   .chip.gold.active, .chip.gold.active:hover { border-color: #FEB200; box-shadow: inset 0 0 0 2px #FEB200, 0 0 18px rgba(254,178,0,.4); }
-  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: -80px 0 112px; }
+  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -88px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
     font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .25s ease; }
@@ -2160,7 +2160,7 @@ AUTH_CSS = """
   .auth-sheet .moderation button + button { color: #FF3B30; }
   @media (max-width: 720px) {
     .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; }
-    .build-feed { margin: -18px 0 36px; }
+    .build-feed { margin: -24px 0 64px; gap: 14px; }
     .build-feed button { font-size: 16px; padding: 15px 30px; }
   }
 """
@@ -2273,7 +2273,7 @@ AUTH_JS = """
     });
     if (feed) {
       // кнопка для гостей и тех, кто ещё не добавил ни одной темы
-      feed.hidden = !(!me || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
+      feed.hidden = !(!me || isOwner() || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
     }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
     document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
@@ -2667,9 +2667,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   * {{ box-sizing: border-box; font-family: "Coolvetica", sans-serif; }}
   body {{ margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }}
-  .wrap {{ max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; zoom: var(--z, 1); }}
+  .wrap {{ max-width: 1840px; margin: 0 auto; padding: 72px 96px 128px; zoom: var(--z, 1); }}
   .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
-  .brand {{ display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 110px 0 0; }}
+  .brand {{ display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 128px 0 0; }}
   .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #FEB200; border: 2px solid #FFD676; color: #fff; cursor: pointer; font-family: inherit;
@@ -2683,7 +2683,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .logo img {{ height: 80px; width: auto; display: block; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
-  .chips {{ display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }}
+  .chips {{ display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }}
   .chip {{ background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }}
   /* Толщина меняется внутренней тенью, а не border: размер чипа не прыгает */
@@ -2712,16 +2712,16 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .card.meme .src {{ background: #000; border: 0; color: #fff; text-decoration: none; height: 44px; box-sizing: border-box;
                     display: inline-flex; align-items: center; padding: 0 20px; }}
   .section-head {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-                  margin-bottom: 56px; }}
+                  margin-bottom: 64px; }}
   h2 {{ font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }}
-  section {{ margin-bottom: 104px; }}
-  .widgets {{ display: flex; gap: 16px; }}
+  section {{ margin-bottom: 144px; }}
+  .widgets {{ display: flex; gap: 20px; }}
   .widget {{ display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
             padding: 14px 24px; }}
   .widget strong {{ font-size: 24px; font-weight: 600; letter-spacing: 0; }}
   .widget sup {{ font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }}
   .widget small {{ font-size: 6px; font-weight: 500; }}
-  .site-foot {{ max-width: 1840px; margin: 0 auto; padding: 0 80px 64px; zoom: var(--z, 1); }}
+  .site-foot {{ max-width: 1840px; margin: 0 auto; padding: 0 96px 80px; zoom: var(--z, 1); }}
   .foot-box {{ background: #2338CA; color: #fff; border-radius: 32px; min-height: 676px; padding: 184px 32px 44px;
               display: flex; flex-direction: column; align-items: center; text-align: center; }}
   .foot-box a {{ color: inherit; text-decoration: none; }}
@@ -2749,12 +2749,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
   @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
-  .row {{ display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
+  .row {{ display: flex; gap: 28px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
   .row.grabbing {{ cursor: grabbing; user-select: none; }}
   @keyframes cardIn {{ from {{ opacity: 0; transform: translateY(-14px); }} to {{ opacity: 1; transform: none; }} }}
   .row::-webkit-scrollbar {{ display: none; }}
-  .card {{ flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
+  .card {{ flex: 0 0 500px; min-height: 700px; scroll-snap-align: start; border-radius: 40px; padding: 48px 48px 56px 64px;
           background: #F4F4F4; color: #000; position: relative;
           overflow: hidden; isolation: isolate;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
@@ -2812,9 +2812,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .time {{ font-size: 16px; font-weight: 600; }}
   .src {{ border: 1px solid rgba(0, 0, 0, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }}
-  .card h3 {{ font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 96px 24px 0 0; }}
-  .points {{ margin: 72px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }}
-  .points p {{ margin: 0 0 18px; position: relative; padding-left: 26px; }}
+  .card h3 {{ font-size: 24px; line-height: 1.16; letter-spacing: 0; font-weight: 700; margin: 88px 16px 0 0; }}
+  .points {{ margin: 56px 24px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; }}
+  .points p {{ margin: 0 0 20px; position: relative; padding-left: 26px; }}
   .points p::before {{ content: "•"; position: absolute; left: 6px; top: 0; }}
   .more {{ margin-top: auto; align-self: flex-end; color: #000; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }}
@@ -2830,7 +2830,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   #dpop p {{ margin: 0 0 14px; }}
   #dpop p:last-child {{ margin-bottom: 0; }}
   .empty {{ color: #999; font-size: 18px; }}
-  .nav {{ display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }}
+  .nav {{ display: flex; justify-content: flex-end; gap: 16px; margin-top: 44px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
          font-size: 24px; cursor: pointer; }}
   .arr:hover {{ border-color: #7D7D7D; }}
@@ -2841,38 +2841,39 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .month .card {{ background: #F4F4F4; }}
   @media (prefers-reduced-motion: reduce) {{ .card {{ animation: none; }} .card::after {{ animation: none; }} }}
   @media (max-width: 720px) {{
-    .wrap {{ max-width: none; padding: 24px 16px 40px; zoom: 1; display: flex; flex-direction: column; }}
+    .wrap {{ max-width: none; padding: 28px 20px 56px; zoom: 1; display: flex; flex-direction: column; }}
     /* Порядок на телефоне: виджеты, логотип, Fun-facts под логотипом */
     .topbar {{ display: contents; }}
-    .widgets {{ order: -3; flex-wrap: wrap; justify-content: center; gap: 6px; }}
+    .widgets {{ order: -3; flex-wrap: wrap; justify-content: center; gap: 8px; }}
     .widget {{ padding: 6px 12px; gap: 3px; border-width: 1px; }}
     .widget strong {{ font-size: 12px; }}
     .widget sup {{ font-size: 5px; }}
     .widget small {{ font-size: 3px; }}
     .widget .dot {{ width: 5px; height: 5px; }}
-    .brand {{ order: -2; margin: 40px 0 0; gap: 8px; }}
+    .brand {{ order: -2; margin: 56px 0 0; gap: 14px; }}
     .logo {{ font-size: 26px; gap: 8px; }}
     .logo img {{ height: 38px; }}
-    .fun-btn {{ order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 40px; }}
+    .fun-btn {{ order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 48px; }}
     .updated {{ font-size: 13px; }}
-    .chips {{ flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
-             padding: 12px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
+    .chips {{ flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 40px -20px 56px;
+             gap: 12px; padding: 14px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }}
     .chips::-webkit-scrollbar {{ display: none; }}
-    .chip {{ flex: 0 0 auto; padding: 10px 16px; font-size: 14px; }}
+    .chip {{ flex: 0 0 auto; padding: 12px 18px; font-size: 14px; }}
     .chip-break {{ display: none; }}
     h2 {{ font-size: 28px; }}
-    .section-head {{ margin-bottom: 20px; }}
-    .row {{ margin-right: -16px; padding: 16px 0 8px; gap: 12px; scroll-padding-left: 16px; }}
-    .card {{ flex: 0 0 84vw; min-height: 460px; border-radius: 28px; padding: 30px 28px 132px 28px; }}
-    .card h3 {{ font-size: 18px; margin: 30px 0 0; line-height: 1.12; }}
-    .points {{ margin: 22px 0 0 0; font-size: 13px; line-height: 1.3; }}
-    .points p {{ margin: 0 0 12px; padding-left: 18px; }}
+    .section-head {{ margin-bottom: 28px; }}
+    section {{ margin-bottom: 88px; }}
+    .row {{ margin-right: -20px; padding: 16px 0 8px; gap: 16px; scroll-padding-left: 20px; }}
+    .card {{ flex: 0 0 84vw; min-height: 520px; border-radius: 28px; padding: 32px 28px 152px 28px; }}
+    .card h3 {{ font-size: 19px; margin: 36px 0 0; line-height: 1.22; }}
+    .points {{ margin: 28px 0 0 0; font-size: 13.5px; line-height: 1.45; }}
+    .points p {{ margin: 0 0 14px; padding-left: 18px; }}
     /* Кнопки реакций и «Читать полностью» в мобильной версии на разных строках, текст не заходит под кнопки */
     .votes {{ left: 28px; bottom: 26px; height: 40px; }}
     .votes button {{ width: 52px; }}
     .votes svg {{ width: 20px; height: 20px; }}
     .fav {{ left: 160px; bottom: 26px; width: 40px; height: 40px; }}
-    .more-wrap {{ position: absolute; right: 28px; bottom: 84px; z-index: 3; }}
+    .more-wrap {{ position: absolute; right: 28px; bottom: 94px; z-index: 3; }}
     /* Зерно мельче и чаще, при той же яркости: тот же шум, но плотнее и с меньшей непрозрачностью */
     .card::after {{ background-size: 110px 110px; opacity: .085; }}
     .points p::before {{ left: 4px; }}
@@ -3794,8 +3795,7 @@ def apply_topic_requests():
 YANDEX_CLIENT_ID = "822cc186749f404d8fc93af824b65c8a"      # ClientID приложения с oauth.yandex.ru (не секрет). Пусто — входа через Яндекс нет
 VK_APP_ID = ""             # ID приложения с id.vk.ru. Если пусты оба, регистрация выключена и сайт прежний
 SITE_URL = "https://vkurse.space/"
-DEFAULT_BUILTINS = ["Искусственный интеллект", "Гаджеты", "Москва", "Недвижимость", "Афиша", "Авто", "Кино",
-                    "Игры", "Музыка", "Планета", "Хайп"]  # темы нового пользователя; тот же список в auth.sql
+DEFAULT_BUILTINS = ["Искусственный интеллект", "Гаджеты", "Москва", "Кино", "Планета", "Хайп"]  # темы нового пользователя; тот же список в auth.sql
 USER_PREMODERATION = True  # личная тема выходит только после вашего одобрения в окне «Профиль»
 USER_TOPICS_PER_RUN = 4    # личных тем за один запуск: бесплатные лимиты нейросетей общие с сайтом
 USER_REFRESH_HOURS = 6
