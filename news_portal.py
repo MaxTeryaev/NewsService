@@ -2059,6 +2059,9 @@ TOPICS_JS = """
     document.querySelectorAll('section.lane').forEach(lane => {
       lane.hidden = removed.some(r => same(r, lane.dataset.topic, 'fact'));
     });
+    // «собираем» видно только вошедшему: гостю плашки из старой сессии не показываем
+    const signedIn = !!localStorage.getItem('snSession');
+    if (!signedIn) { pending = []; localStorage.removeItem('snTopicsPending'); }
     pending.forEach(item => {
       const el = document.createElement('div');
       el.className = 'chip-pending gold' + (item.error ? ' error' : '');  // создано через «+»
@@ -2267,7 +2270,9 @@ AUTH_JS = """
   const person = () => {
     try { return JSON.parse(localStorage.getItem('snName')) || {}; } catch (e) { return {}; }
   };
-  const forget = () => { localStorage.removeItem('snSession'); localStorage.removeItem('snName'); };
+  const forget = () => {
+    localStorage.removeItem('snSession'); localStorage.removeItem('snName'); localStorage.removeItem('snTopicsPending');
+  };
 
   async function rpc(name, args) {
     const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {
