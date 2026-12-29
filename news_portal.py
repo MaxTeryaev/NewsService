@@ -3189,7 +3189,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     font_face = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); '
                  f'font-weight: 100 900; font-display: block; }}') if font_src else ""
     logo_img = f'<img class="logo-icon" src="{logo_src}" alt="">' if logo_src else ""
-    logo_svg = svg_uri("logo.svg", viewbox="0 0 425 99")
+    logo_svg = svg_uri("logo.svg", viewbox="0 0 345 99")
     # в подвале тот же логотип белым на синем: буква в квадрате становится синей
     white_logo = svg_uri("logo.svg", viewbox="0 0 425 99",
                          recolor=[('fill="white"', 'fill="#000000"'), ('fill="black"', 'fill="white"')])
@@ -3318,6 +3318,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 80px; width: auto; display: block; }}
+  .slogan {{ font-size: 15px; font-weight: 500; color: #7D7D7D; letter-spacing: 0; margin-top: -14px; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }}
@@ -3520,6 +3521,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     /* первая строка: логотип слева, Fun-facts и аккаунт справа */
     .brand {{ grid-row: 1; grid-column: 1; align-items: flex-start; margin: 0; gap: 8px; }}
     .logo {{ font-size: 24px; gap: 8px; }}
+    .slogan {{ font-size: 12px; margin-top: -4px; max-width: 165px; line-height: 1.3; }}
     .logo img {{ height: 29px; }}
     .updated {{ font-size: min(10px, 2.55vw); white-space: nowrap; }}
     .top-actions {{ grid-row: 1; grid-column: 2; gap: 10px; }}
@@ -3595,6 +3597,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   </div>
   <header class="brand">
     {logo_block}
+    <span class="slogan">только те новости, которые вы хотите видеть.</span>
     <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
@@ -4942,7 +4945,7 @@ def moderated(cat):
 def write_survey_page():
     if not (survey and auth_enabled()):
         return
-    page = survey.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 425 99"),
+    page = survey.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 345 99"),
                          SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY,
                          site=[c for c, v in CATEGORIES.items() if not (v.get("custom") or v.get("tab") or v.get("catalog"))],
                          own=[c for c, v in CATEGORIES.items() if v.get("custom")])
@@ -4952,7 +4955,7 @@ def write_survey_page():
 def write_center_page():
     if not (center and auth_enabled()):
         return
-    page = center.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 425 99"),
+    page = center.render(asset_uri("coolvetica-rg.ttf", "font/ttf"), svg_uri("logo.svg", viewbox="0 0 345 99"),
                          SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, FREE_CALLS_PER_DAY, OR_DAILY_CAP)
     (ROOT / "center.html").write_text(page, encoding="utf-8")
 
