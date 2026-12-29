@@ -2273,7 +2273,7 @@ AUTH_JS = """
     });
     if (feed) {
       // кнопка для гостей и тех, кто ещё не добавил ни одной темы
-      feed.hidden = !(!me || (!owner && !me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
+      feed.hidden = !(!me || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
     }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
     document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
