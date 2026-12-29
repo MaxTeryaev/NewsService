@@ -3278,7 +3278,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
   .brand {{ display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 128px 0 0; }}
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
-  .updated {{ color: #c8c8c8; font-size: 18px; letter-spacing: 0; }}
+  .updated {{ color: #E4E4E4; font-size: 18px; letter-spacing: 0; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #F59A12; border: 1px solid rgba(255, 150, 60, .35); color: #fff; cursor: pointer; font-family: inherit;
               text-shadow: 0 1px 2px rgba(120, 50, 0, .22);
@@ -3318,7 +3318,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn.on .arrows {{ transform: scaleX(-1); }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 80px; width: auto; display: block; }}
-  .slogan {{ font-size: 15px; font-weight: 500; color: #7D7D7D; letter-spacing: 0; margin-top: -14px; }}
+  .slogan {{ font-size: 15px; font-weight: 500; color: #000; letter-spacing: 0; margin-top: -14px; }}
   .logo .logo-icon {{ height: 28px; width: auto; }}  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon {{ height: 64px; width: auto; display: block; }}
   .chips {{ display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }}
