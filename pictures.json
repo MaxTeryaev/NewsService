@@ -416,5 +416,21 @@
     "n": "Эль-Ниньо"
    }
   ]
+ },
+ "тихий океан": {
+  "at": "2026-12-29",
+  "pics": []
+ },
+ "анчоусы": {
+  "at": "2026-12-29",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Californian_anchovies.jpg/960px-Californian_anchovies.jpg",
+    "w": 960,
+    "h": 606,
+    "c": "Public domain",
+    "n": "Анчоусы"
+   }
+  ]
  }
 }
