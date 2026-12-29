@@ -15,9 +15,9 @@
   * { box-sizing: border-box; font-family: "Coolvetica", sans-serif; }
   body { margin: 0; background: #fff; color: #000;
          -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1840px; margin: 0 auto; padding: 64px 80px 96px; zoom: var(--z, 1); }
+  .wrap { max-width: 1840px; margin: 0 auto; padding: 72px 96px 128px; zoom: var(--z, 1); }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .brand { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 110px 0 0; }
+  .brand { display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 128px 0 0; }
   .updated { color: #c8c8c8; font-size: 18px; letter-spacing: 0; }
   .fun-btn { display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #FEB200; border: 2px solid #FFD676; color: #fff; cursor: pointer; font-family: inherit;
@@ -31,7 +31,7 @@
   .logo img { height: 80px; width: auto; display: block; }
   .logo .logo-icon { height: 28px; width: auto; }  /* иконка ≈ половина высоты надписи, как в макете */
   .logo-icon { height: 64px; width: auto; display: block; }
-  .chips { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }
+  .chips { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }
   .chip { background: #fff; border: var(--chip-w) solid #D7D7D7; border-radius: 999px; padding: 14px 28px;
           font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; color: #000; cursor: pointer; }
   /* Толщина меняется внутренней тенью, а не border: размер чипа не прыгает */
@@ -60,16 +60,16 @@
   .card.meme .src { background: #000; border: 0; color: #fff; text-decoration: none; height: 44px; box-sizing: border-box;
                     display: inline-flex; align-items: center; padding: 0 20px; }
   .section-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-                  margin-bottom: 56px; }
+                  margin-bottom: 64px; }
   h2 { font-size: 48px; font-weight: 800; letter-spacing: 0; margin: 0; }
-  section { margin-bottom: 104px; }
-  .widgets { display: flex; gap: 16px; }
+  section { margin-bottom: 144px; }
+  .widgets { display: flex; gap: 20px; }
   .widget { display: flex; align-items: flex-start; gap: 6px; border: 1.5px solid #ececec; border-radius: 999px;
             padding: 14px 24px; }
   .widget strong { font-size: 24px; font-weight: 600; letter-spacing: 0; }
   .widget sup { font-size: 10px; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; }
   .widget small { font-size: 6px; font-weight: 500; }
-  .site-foot { max-width: 1840px; margin: 0 auto; padding: 0 80px 64px; zoom: var(--z, 1); }
+  .site-foot { max-width: 1840px; margin: 0 auto; padding: 0 96px 80px; zoom: var(--z, 1); }
   .foot-box { background: #2338CA; color: #fff; border-radius: 32px; min-height: 676px; padding: 184px 32px 44px;
               display: flex; flex-direction: column; align-items: center; text-align: center; }
   .foot-box a { color: inherit; text-decoration: none; }
@@ -97,12 +97,12 @@
   @keyframes unreadPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .card .unread i { animation: none; opacity: .8; } }
   .dot { width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }
-  .row { display: flex; gap: 16px; overflow-x: auto; padding: 24px 0 8px;
+  .row { display: flex; gap: 28px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }
   .row.grabbing { cursor: grabbing; user-select: none; }
   @keyframes cardIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
   .row::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 500px; min-height: 660px; scroll-snap-align: start; border-radius: 40px; padding: 40px 40px 56px 64px;
+  .card { flex: 0 0 500px; min-height: 700px; scroll-snap-align: start; border-radius: 40px; padding: 48px 48px 56px 64px;
           background: #F4F4F4; color: #000; position: relative;
           overflow: hidden; isolation: isolate;
           display: flex; flex-direction: column; animation: cardIn .7s cubic-bezier(.2, .7, .2, 1) both;
@@ -160,9 +160,9 @@
   .time { font-size: 16px; font-weight: 600; }
   .src { border: 1px solid rgba(0, 0, 0, .35); border-radius: 999px; padding: 8px 18px;
          font-size: 16px; font-weight: 600; }
-  .card h3 { font-size: 24px; line-height: 1.02; letter-spacing: 0; font-weight: 700; margin: 96px 24px 0 0; }
-  .points { margin: 72px 40px 0 0; font-size: 16px; line-height: 1.25; font-weight: 600; }
-  .points p { margin: 0 0 18px; position: relative; padding-left: 26px; }
+  .card h3 { font-size: 24px; line-height: 1.16; letter-spacing: 0; font-weight: 700; margin: 88px 16px 0 0; }
+  .points { margin: 56px 24px 0 0; font-size: 16px; line-height: 1.45; font-weight: 600; }
+  .points p { margin: 0 0 20px; position: relative; padding-left: 26px; }
   .points p::before { content: "•"; position: absolute; left: 6px; top: 0; }
   .more { margin-top: auto; align-self: flex-end; color: #000; text-decoration: none; font-size: 17px; font-weight: 600;
           display: flex; gap: 24px; align-items: center; }
@@ -178,7 +178,7 @@
   #dpop p { margin: 0 0 14px; }
   #dpop p:last-child { margin-bottom: 0; }
   .empty { color: #999; font-size: 18px; }
-  .nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
+  .nav { display: flex; justify-content: flex-end; gap: 16px; margin-top: 44px; }
   .arr { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
          font-size: 24px; cursor: pointer; }
   .arr:hover { border-color: #7D7D7D; }
@@ -189,38 +189,39 @@
   .month .card { background: #F4F4F4; }
   @media (prefers-reduced-motion: reduce) { .card { animation: none; } .card::after { animation: none; } }
   @media (max-width: 720px) {
-    .wrap { max-width: none; padding: 24px 16px 40px; zoom: 1; display: flex; flex-direction: column; }
+    .wrap { max-width: none; padding: 28px 20px 56px; zoom: 1; display: flex; flex-direction: column; }
     /* Порядок на телефоне: виджеты, логотип, Fun-facts под логотипом */
     .topbar { display: contents; }
-    .widgets { order: -3; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .widgets { order: -3; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .widget { padding: 6px 12px; gap: 3px; border-width: 1px; }
     .widget strong { font-size: 12px; }
     .widget sup { font-size: 5px; }
     .widget small { font-size: 3px; }
     .widget .dot { width: 5px; height: 5px; }
-    .brand { order: -2; margin: 40px 0 0; gap: 8px; }
+    .brand { order: -2; margin: 56px 0 0; gap: 14px; }
     .logo { font-size: 26px; gap: 8px; }
     .logo img { height: 38px; }
-    .fun-btn { order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 40px; }
+    .fun-btn { order: -1; align-self: center; height: 42px; font-size: 15px; padding: 0 16px 0 18px; margin-top: 48px; }
     .updated { font-size: 13px; }
-    .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
-             padding: 12px 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 40px -20px 56px;
+             gap: 12px; padding: 14px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: 0 0 auto; padding: 10px 16px; font-size: 14px; }
+    .chip { flex: 0 0 auto; padding: 12px 18px; font-size: 14px; }
     .chip-break { display: none; }
     h2 { font-size: 28px; }
-    .section-head { margin-bottom: 20px; }
-    .row { margin-right: -16px; padding: 16px 0 8px; gap: 12px; scroll-padding-left: 16px; }
-    .card { flex: 0 0 84vw; min-height: 460px; border-radius: 28px; padding: 30px 28px 132px 28px; }
-    .card h3 { font-size: 18px; margin: 30px 0 0; line-height: 1.12; }
-    .points { margin: 22px 0 0 0; font-size: 13px; line-height: 1.3; }
-    .points p { margin: 0 0 12px; padding-left: 18px; }
+    .section-head { margin-bottom: 28px; }
+    section { margin-bottom: 88px; }
+    .row { margin-right: -20px; padding: 16px 0 8px; gap: 16px; scroll-padding-left: 20px; }
+    .card { flex: 0 0 84vw; min-height: 520px; border-radius: 28px; padding: 32px 28px 152px 28px; }
+    .card h3 { font-size: 19px; margin: 36px 0 0; line-height: 1.22; }
+    .points { margin: 28px 0 0 0; font-size: 13.5px; line-height: 1.45; }
+    .points p { margin: 0 0 14px; padding-left: 18px; }
     /* Кнопки реакций и «Читать полностью» в мобильной версии на разных строках, текст не заходит под кнопки */
     .votes { left: 28px; bottom: 26px; height: 40px; }
     .votes button { width: 52px; }
     .votes svg { width: 20px; height: 20px; }
     .fav { left: 160px; bottom: 26px; width: 40px; height: 40px; }
-    .more-wrap { position: absolute; right: 28px; bottom: 84px; z-index: 3; }
+    .more-wrap { position: absolute; right: 28px; bottom: 94px; z-index: 3; }
     /* Зерно мельче и чаще, при той же яркости: тот же шум, но плотнее и с меньшей непрозрачностью */
     .card::after { background-size: 110px 110px; opacity: .085; }
     .points p::before { left: 4px; }
@@ -243,7 +244,7 @@
   }
 
   .chip[hidden], section.lane[hidden] { display: none; }
-  .fact-chips { display: none; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 64px 0 120px; }
+  .fact-chips { display: none; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 80px 0 144px; }
   body.fun-mode .fact-chips { display: flex; }
   .chip.custom { padding-right: 48px; }
   .chip-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px;
@@ -285,15 +286,15 @@
     .chip-add, .chip-pending { flex: 0 0 auto; min-height: 40px; min-width: 72px; padding: 0 16px; }
     .chip.custom { padding-right: 40px; }
     .chip-x { right: 8px; }
-    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 28px -16px 40px;
-      padding: 12px 16px; }
+    .fact-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 40px -20px 56px;
+      gap: 12px; padding: 14px 20px; }
   }
 
   .chip.off, .card.off, .chip-pending.off { display: none !important; }
   .chip.gold, .chip.gold:hover, .chip-pending.gold { border-color: #FEB200;
     box-shadow: inset 0 0 0 .5px #FEB200, 0 0 16px rgba(254,178,0,.3); }
   .chip.gold.active, .chip.gold.active:hover { border-color: #FEB200; box-shadow: inset 0 0 0 2px #FEB200, 0 0 18px rgba(254,178,0,.4); }
-  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: -80px 0 112px; }
+  .build-feed { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: -88px 0 144px; }
   .build-feed[hidden], body.fun-mode .build-feed { display: none; }
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
     font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .25s ease; }
@@ -321,7 +322,7 @@
   .auth-sheet .moderation button + button { color: #FF3B30; }
   @media (max-width: 720px) {
     .widget.account { font-size: 12px; max-width: 90px; line-height: 14px; }
-    .build-feed { margin: -18px 0 36px; }
+    .build-feed { margin: -24px 0 64px; gap: 14px; }
     .build-feed button { font-size: 16px; padding: 15px 30px; }
   }
 </style>
@@ -330,17 +331,17 @@
 <div class="wrap">
   <div class="topbar">
     <div class="widgets"><button type="button" class="widget account">Войти</button>
-      <div class="widget" title="Уровень: Умеренно"><b class="dot" style="background:#F5C400"></b><strong>56</strong><sup>AQI</sup></div>
-      <div class="widget"><strong>- 10</strong><sup>°C<small>НСК</small></sup></div>
+      <div class="widget" title="Уровень: Умеренно"><b class="dot" style="background:#F5C400"></b><strong>58</strong><sup>AQI</sup></div>
+      <div class="widget"><strong>- 9</strong><sup>°C<small>НСК</small></sup></div>
       <div class="widget"><strong>$ = 82,0</strong><sup>RUB</sup></div>
     </div>
     <button class="fun-btn" type="button"><span>Fun-facts</span><svg class="arrows" viewBox="493 113 38 30" aria-hidden="true"><path d="M509.705 114.75C508.21 114.807 506.427 116.228 502.849 119.058L499.864 121.416C496.097 124.395 494.211 125.885 494.032 127.858C494.007 128.133 494.007 128.41 494.032 128.686C494.205 130.653 496.103 132.143 499.864 135.128L502.849 137.486C506.421 140.316 508.21 141.725 509.705 141.788C510.462 141.82 511.215 141.664 511.897 141.335C512.58 141.006 513.17 140.514 513.616 139.902C514.186 139.114 514.387 137.871 514.456 135.847C514.459 135.715 514.499 135.586 514.57 135.475C514.642 135.364 514.742 135.275 514.861 135.217C514.98 135.159 515.112 135.135 515.244 135.148C515.375 135.161 515.501 135.209 515.606 135.289L518.235 137.233C522.307 140.252 524.343 141.765 526.046 141.644C527.263 141.555 528.394 140.986 529.192 140.063C530.313 138.768 530.308 136.232 530.308 131.159V125.379C530.308 120.312 530.308 117.775 529.192 116.481C528.797 116.023 528.316 115.647 527.777 115.374C527.237 115.102 526.649 114.938 526.046 114.894C524.343 114.767 522.307 116.28 518.235 119.305L515.612 121.249C515.506 121.327 515.38 121.373 515.249 121.385C515.117 121.396 514.986 121.372 514.867 121.314C514.749 121.256 514.649 121.167 514.577 121.056C514.506 120.945 514.466 120.817 514.462 120.685C514.387 118.661 514.186 117.424 513.611 116.636C513.165 116.025 512.575 115.534 511.894 115.205C511.213 114.876 510.461 114.719 509.705 114.75Z"/></svg><span class="badge" hidden></span></button>
   </div>
   <header class="brand">
     <a class="logo" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDI1IDk5IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMy4zNjYzMSA3NVYyNS43OTU4SDMyLjY2ODhDMzUuNjAyNCAyNS43OTU4IDM4LjA2OTMgMjYuMTI5MiA0MC4wNjk0IDI2Ljc5NTlDNDIuMDY5NiAyNy4zOTYgNDMuNzAzMSAyOC4yMjk0IDQ0Ljk2OTggMjkuMjk2MUM0Ni4yMzY2IDMwLjM2MjkgNDcuMTM2NyAzMS42Mjk3IDQ3LjY3MDEgMzMuMDk2NEM0OC4yMDM0IDM0LjU2MzIgNDguNDcwMSAzNi4wOTY3IDQ4LjQ3MDEgMzcuNjk2OEM0OC40NzAxIDQwLjYzMDQgNDcuNzAzNCA0Mi45OTczIDQ2LjE2OTkgNDQuNzk3NEM0NC43MDMyIDQ2LjUzMDkgNDIuODAzIDQ3LjczMSA0MC40Njk1IDQ4LjM5NzdDNDEuNjY5NiA0OC42NjQ0IDQyLjgzNjMgNDkuMTMxMSA0My45Njk4IDQ5Ljc5NzlDNDUuMTAzMiA1MC4zOTc5IDQ2LjEwMzMgNTEuMTk4IDQ2Ljk3IDUyLjE5ODFDNDcuOTAzNCA1My4xOTgyIDQ4LjYzNjggNTQuNDMxNiA0OS4xNzAyIDU1Ljg5ODRDNDkuNzAzNiA1Ny4yOTg1IDQ5Ljk3MDMgNTguOTY1MyA0OS45NzAzIDYwLjg5ODhDNDkuOTcwMyA2Mi45NjU2IDQ5LjYwMzYgNjQuODY1OCA0OC44NzAyIDY2LjU5OTNDNDguMTM2OCA2OC4zMzI4IDQ3LjAwMzMgNjkuODMyOSA0NS40Njk5IDcxLjA5OTdDNDMuOTM2NCA3Mi4yOTk4IDQxLjkwMjkgNzMuMjY2NSAzOS4zNjk0IDczLjk5OTlDMzYuOTAyNSA3NC42NjY2IDMzLjkzNTYgNzUgMzAuNDY4NiA3NUgzLjM2NjMxWk0yOC41Njg0IDY1Ljc5OTJDMzQuMjM1NiA2NS43OTkyIDM3LjA2OTIgNjMuNTY1NyAzNy4wNjkyIDU5LjA5ODdDMzcuMDY5MiA1NC42OTgzIDM0LjUwMjMgNTIuNDk4MSAyOS4zNjg1IDUyLjQ5ODFIMTUuNzY3NFY2NS43OTkySDI4LjU2ODRaTTI4Ljg2ODUgNDUuNjk3NUMzMS4wMDIgNDUuNjk3NSAzMi42Njg4IDQ1LjI2NDEgMzMuODY4OSA0NC4zOTc0QzM1LjA2OSA0My40NjQgMzUuNjY5MSA0Mi4wNjM5IDM1LjY2OTEgNDAuMTk3QzM1LjY2OTEgMzYuNDYzNCAzMy4zMDIyIDM0LjU5NjYgMjguNTY4NCAzNC41OTY2SDE1Ljc2NzRWNDUuNjk3NUgyOC44Njg1Wk0xMDcuNzg3IDc1TDk2Ljk4NiA1Mi44OTgxTDkwLjY4NTQgNTkuMzk4N1Y3NUg3Ny41ODQzVjI1Ljc5NThIOTAuNjg1NFY0NC40OTc0TDEwNi44ODcgMjUuNzk1OEgxMjIuNzg4TDEwNi4yODcgNDMuODk3NEwxMjIuMzg4IDc1SDEwNy43ODdaTTE1Ny4yMzEgNjguNDk5NUMxNTYuMjk4IDcwLjY5OTYgMTU0LjU5NyA3Mi40MzMxIDE1Mi4xMyA3My42OTk5QzE0OS43MyA3NC45IDE0Ni45OTcgNzUuNSAxNDMuOTMgNzUuNUMxNDEuMzMgNzUuNSAxMzguOTI5IDc1LjEgMTM2LjcyOSA3NC4yOTk5QzEzNC41MjkgNzMuNDMzMiAxMzIuNjI5IDcyLjIzMzEgMTMxLjAyOSA3MC42OTk2QzEyOS40MjkgNjkuMDk5NSAxMjguMTYyIDY3LjIzMjcgMTI3LjIyOCA2NS4wOTkyQzEyNi4zNjIgNjIuODk5IDEyNS45MjggNjAuNDMyMSAxMjUuOTI4IDU3LjY5ODVWMjUuNzk1OEgxMzguOTI5VjU1Ljc5ODRDMTM4LjkyOSA2MS45MzIyIDE0MS42OTYgNjQuOTk5MiAxNDcuMjMgNjQuOTk5MkMxNTAuMjMgNjQuOTk5MiAxNTIuNjMxIDY0LjEzMjQgMTU0LjQzMSA2Mi4zOTg5QzE1Ni4yOTggNjAuNjY1NSAxNTcuMjMxIDU4LjQ2NTMgMTU3LjIzMSA1NS43OTg0VjI1Ljc5NThIMTcwLjIzMlY3Ni4zMDAxQzE3MC4yMzIgNzkuNzY3MSAxNjkuNjMyIDgyLjg2NzMgMTY4LjQzMiA4NS42MDA5QzE2Ny4yOTggODguMzM0NSAxNjUuNjk4IDkwLjYzNDcgMTYzLjYzMSA5Mi41MDE1QzE2MS42MzEgOTQuMzY4MyAxNTkuMjMxIDk1LjgwMTggMTU2LjQzMSA5Ni44MDE4QzE1My42OTcgOTcuODAxOSAxNTAuNzY0IDk4LjMwMiAxNDcuNjMgOTguMzAyQzE0MC4zNjMgOTguMzAyIDEzNC45MjkgOTYuNDY4NSAxMzEuMzI5IDkyLjgwMTVDMTI3LjcyOCA4OS4xMzQ1IDEyNS45MjggODQuMTAwOCAxMjUuOTI4IDc3LjcwMDJIMTM4LjAyOUMxMzguMDI5IDgwLjYzMzggMTM4Ljg2MyA4Mi45MzQgMTQwLjUyOSA4NC42MDA4QzE0Mi4yNjMgODYuMjY3NiAxNDQuODMgODcuMTAxIDE0OC4yMyA4Ny4xMDFDMTQ5LjQzIDg3LjEwMSAxNTAuNTY0IDg2LjgzNDMgMTUxLjYzIDg2LjMwMUMxNTIuNjk3IDg1LjgzNDMgMTUzLjYzMSA4NS4xMzQyIDE1NC40MzEgODQuMjAwOEMxNTUuMjk3IDgzLjMzNCAxNTUuOTY0IDgyLjIzMzkgMTU2LjQzMSA4MC45MDA1QzE1Ni45NjQgNzkuNTY3MSAxNTcuMjMxIDc4LjEwMDMgMTU3LjIzMSA3Ni41MDAxVjY4LjQ5OTVaTTE5OS4zMyA2NS4xOTkyQzIwNi43OTcgNjUuMTk5MiAyMTAuNTMxIDYwLjEzMjEgMjEwLjUzMSA0OS45OTc5QzIxMC41MzEgNDUuNTk3NSAyMDkuNDk3IDQyLjAzMDUgMjA3LjQzIDM5LjI5N0MyMDUuMzY0IDM2LjQ5NjcgMjAyLjY5NyAzNS4wOTY2IDE5OS40MyAzNS4wOTY2QzE5Ni4yOTYgMzUuMDk2NiAxOTMuNjYzIDM2LjM5NjcgMTkxLjUyOSAzOC45OTY5QzE4OS40NjIgNDEuNTk3MiAxODguNDI5IDQ0Ljk5NzUgMTg4LjQyOSA0OS4xOTc4QzE4OC40MjkgNTkuODY1NCAxOTIuMDYzIDY1LjE5OTIgMTk5LjMzIDY1LjE5OTJaTTE3Ni4xMjggOTguMzAyVjI1Ljc5NThIMTg4LjYyOUwxODguNzI5IDMxLjc5NjNDMTkxLjcyOSAyNi45MjkzIDE5Ni4yOTYgMjQuNDk1NyAyMDIuNDMgMjQuNDk1N0MyMDUuNDk3IDI0LjQ5NTcgMjA4LjMzMSAyNS4wOTU4IDIxMC45MzEgMjYuMjk1OUMyMTMuNTk4IDI3LjQ5NiAyMTUuODY1IDI5LjIyOTUgMjE3LjczMSAzMS40OTYzQzIxOS41OTggMzMuNzYzMiAyMjEuMDY1IDM2LjUzMDEgMjIyLjEzMiAzOS43OTdDMjIzLjE5OCA0My4wNjQgMjIzLjczMiA0Ni43NjQzIDIyMy43MzIgNTAuODk4QzIyMy43MzIgNTQuNjMxNiAyMjMuMjY1IDU4LjA2NTIgMjIyLjMzMiA2MS4xOTg4QzIyMS40NjUgNjQuMjY1OCAyMjAuMTY1IDY2LjkzMjYgMjE4LjQzMSA2OS4xOTk1QzIxNi42OTggNzEuNDY2NCAyMTQuNTY0IDczLjIzMzIgMjEyLjAzMSA3NC41QzIwOS41NjQgNzUuNzAwMSAyMDYuNzMgNzYuMzAwMSAyMDMuNTMgNzYuMzAwMUMxOTcuNDYzIDc2LjMwMDEgMTkyLjU5NiA3My43MzMyIDE4OC45MjkgNjguNTk5NVY5OC4zMDJIMTc2LjEyOFpNMjcyLjc4IDU3LjE5ODVDMjcyLjQ0NiA2MC4wNjU0IDI3MS42MTMgNjIuNjY1NiAyNzAuMjggNjQuOTk5MkMyNjkuMDEzIDY3LjMzMjcgMjY3LjM3OSA2OS4zMzI5IDI2NS4zNzkgNzAuOTk5N0MyNjMuMzc5IDcyLjY2NjUgMjYxLjA3OSA3My45NjY2IDI1OC40NzkgNzQuOUMyNTUuOTQ1IDc1LjgzMzQgMjUzLjE3OCA3Ni4zMDAxIDI1MC4xNzggNzYuMzAwMUMyNDYuODQ0IDc2LjMwMDEgMjQzLjc3NyA3NS43NjY3IDI0MC45NzcgNzQuN0MyMzguMjQ0IDczLjU2NjUgMjM1Ljg3NyA3MS44OTk3IDIzMy44NzYgNjkuNjk5NUMyMzEuODc2IDY3LjQzMjcgMjMwLjMxIDY0LjY2NTggMjI5LjE3NiA2MS4zOTg4QzIyOC4xMDkgNTguMDY1MiAyMjcuNTc2IDU0LjE5ODIgMjI3LjU3NiA0OS43OTc5QzIyNy41NzYgNDUuMzk3NSAyMjguMTA5IDQxLjU5NzIgMjI5LjE3NiAzOC4zOTY5QzIzMC4zMSAzNS4xOTY2IDIzMS44NzYgMzIuNTk2NCAyMzMuODc2IDMwLjU5NjJDMjM1Ljg3NyAyOC41Mjk0IDIzOC4yNzcgMjYuOTk1OSAyNDEuMDc3IDI1Ljk5NThDMjQzLjk0NCAyNC45OTU4IDI0Ny4xMTEgMjQuNDk1NyAyNTAuNTc4IDI0LjQ5NTdDMjUzLjc3OCAyNC40OTU3IDI1Ni42NzggMjQuOTI5MSAyNTkuMjc5IDI1Ljc5NThDMjYxLjk0NiAyNi42NjI2IDI2NC4yNDYgMjcuOTI5MyAyNjYuMTc5IDI5LjU5NjFDMjY4LjE3OSAzMS4yNjMgMjY5Ljc0NiAzMy4yNjMxIDI3MC44OCAzNS41OTY3QzI3Mi4wMTMgMzcuOTMwMiAyNzIuNjggNDAuNTMwNCAyNzIuODggNDMuMzk3M0gyNTkuNzc5QzI1OS40NDUgNDAuODYzOCAyNTguNDEyIDM4Ljg5NjkgMjU2LjY3OCAzNy40OTY4QzI1NS4wMTIgMzYuMDMgMjUyLjk0NSAzNS4yOTY2IDI1MC40NzggMzUuMjk2NkMyNDkuMDc4IDM1LjI5NjYgMjQ3Ljc3OCAzNS41MyAyNDYuNTc4IDM1Ljk5NjdDMjQ1LjM3NyAzNi40NjM0IDI0NC4zMTEgMzcuMjYzNSAyNDMuMzc3IDM4LjM5NjlDMjQyLjUxMSAzOS40NjM3IDI0MS44MSA0MC45MzA0IDI0MS4yNzcgNDIuNzk3M0MyNDAuNzQ0IDQ0LjU5NzQgMjQwLjQ3NyA0Ni44MzA5IDI0MC40NzcgNDkuNDk3OEMyNDAuNDc3IDU0Ljg5ODMgMjQxLjQ0NCA1OC44OTg2IDI0My4zNzcgNjEuNDk4OUMyNDUuMzExIDY0LjA5OTEgMjQ3LjU0NCA2NS4zOTkyIDI1MC4wNzggNjUuMzk5MkMyNTIuNjExIDY1LjM5OTIgMjU0Ljc3OCA2NC42OTkxIDI1Ni41NzggNjMuMjk5QzI1OC4zNzkgNjEuODk4OSAyNTkuNDEyIDU5Ljg2NTQgMjU5LjY3OSA1Ny4xOTg1SDI3Mi43OFpNMzA5LjAyNyA0NS41OTc1QzMwOC45NjEgNDMuNzk3NCAzMDguNjI3IDQyLjIzMDYgMzA4LjAyNyA0MC44OTcxQzMwNy40OTQgMzkuNDk3IDMwNi43NjEgMzguMzYzNiAzMDUuODI3IDM3LjQ5NjhDMzA0Ljg5NCAzNi41NjM0IDMwMy44MjcgMzUuODk2NyAzMDIuNjI3IDM1LjQ5NjdDMzAxLjQyNyAzNS4wMjk5IDMwMC4xOTMgMzQuNzk2NiAyOTguOTI3IDM0Ljc5NjZDMjk2LjMyNiAzNC43OTY2IDI5NC4wNTkgMzUuNzYzMyAyOTIuMTI2IDM3LjY5NjhDMjkwLjI1OSAzOS41NjM3IDI4OS4xOTIgNDIuMTk3MiAyODguOTI2IDQ1LjU5NzVIMzA5LjAyN1pNMjg4LjUyNiA1My43OTgyQzI4OC43MjYgNTcuNTMxOSAyODkuNzkyIDYwLjQ5ODggMjkxLjcyNiA2Mi42OTlDMjkzLjcyNiA2NC44OTkxIDI5Ni4zMjYgNjUuOTk5MiAyOTkuNTI3IDY1Ljk5OTJDMzAxLjY2IDY1Ljk5OTIgMzAzLjUyNyA2NS41MzI1IDMwNS4xMjcgNjQuNTk5MUMzMDYuNzk0IDYzLjU5OSAzMDcuODYxIDYyLjIzMjMgMzA4LjMyNyA2MC40OTg4SDMyMS43MjhDMzIwLjE5NSA2NS41NjU5IDMxNy41MjggNjkuNDY2MiAzMTMuNzI4IDcyLjE5OThDMzA5LjkyNyA3NC45MzMzIDMwNS4zOTQgNzYuMzAwMSAzMDAuMTI3IDc2LjMwMDFDMjgzLjcyNSA3Ni4zMDAxIDI3NS41MjUgNjcuMzY2IDI3NS41MjUgNDkuNDk3OEMyNzUuNTI1IDQ1LjY5NzUgMjc2LjA1OCA0Mi4yNjM5IDI3Ny4xMjUgMzkuMTk3QzI3OC4xOTEgMzYuMTMgMjc5LjcyNSAzMy40OTY1IDI4MS43MjUgMzEuMjk2M0MyODMuNzkyIDI5LjA5NjEgMjg2LjI5MiAyNy40MjkzIDI4OS4yMjYgMjYuMjk1OUMyOTIuMTU5IDI1LjA5NTggMjk1LjUyNiAyNC40OTU3IDI5OS4zMjcgMjQuNDk1N0MzMDYuOTI3IDI0LjQ5NTcgMzEyLjY2MSAyNi45MjkzIDMxNi41MjggMzEuNzk2M0MzMjAuNDYyIDM2LjY2MzQgMzIyLjQyOSA0My45OTc0IDMyMi40MjkgNTMuNzk4MkgyODguNTI2Wk0zMjQuMTggNzVWNjEuNDk4OUgzMzguMDgxVjc1SDMyNC4xOFoiIGZpbGw9ImJsYWNrIi8+CjxyZWN0IHg9IjM2OC4xMDIiIHk9IjE5LjAxNTYiIHdpZHRoPSI1Ni4yNzY1IiBoZWlnaHQ9IjU2LjI3NjUiIHJ4PSIxNy45MDYyIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNDAxLjM3NiA1OC4wMDc4TDM5NC45MjIgNDguMjEyMkwzOTIuNDk3IDUwLjYwMzdWNTguMDA3OEgzODguMDA5VjM2LjI1NDJIMzkyLjQ5N1Y0NS4wOTk4TDQwMC44MTkgMzYuMjU0Mkg0MDYuNzE2TDM5OC4xMzIgNDQuODM3N0w0MDYuOTEyIDU4LjAwNzhINDAxLjM3NloiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=" alt="вкурсе."></a>
-    <span class="updated">Обновлено: 29.12.2026 11:11 НСК</span>
+    <span class="updated">Обновлено: 29.12.2026 11:38 НСК</span>
   </header>
-  <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект<span class="badge" hidden></span></button><button class="chip off" data-cat="AI модели">AI модели <i>🏁</i><span class="badge" hidden></span></button><button class="chip off" data-cat="Кремниевая долина">Кремниевая долина<span class="badge" hidden></span></button><button class="chip" data-cat="Гаджеты">Гаджеты<span class="badge" hidden></span></button><button class="chip off" data-cat="Новосибирск">Новосибирск<span class="badge" hidden></span></button><button class="chip off" data-cat="СГУГиТ">СГУГиТ<span class="badge" hidden></span></button><button class="chip off" data-cat="ЖК Ричмонд">ЖК Ричмонд<span class="badge" hidden></span></button><button class="chip off" data-cat="ЖК Европейский берег">ЖК Европейский берег<span class="badge" hidden></span></button><button class="chip off" data-cat="Красноглинное">Красноглинное<span class="badge" hidden></span></button><button class="chip" data-cat="Москва">Москва<span class="badge" hidden></span></button><button class="chip off" data-cat="Бали">Бали<span class="badge" hidden></span></button><button class="chip" data-cat="Недвижимость">Недвижимость<span class="badge" hidden></span></button><button class="chip" data-cat="Афиша">Афиша<span class="badge" hidden></span></button><button class="chip off" data-cat="Атомная энергетика">Атомная энергетика<span class="badge" hidden></span></button><button class="chip off" data-cat="МЛМ">МЛМ<span class="badge" hidden></span></button><button class="chip" data-cat="Авто">Авто<span class="badge" hidden></span></button><button class="chip off" data-cat="Apple">Apple<span class="badge" hidden></span></button><button class="chip" data-cat="Игры">Игры<span class="badge" hidden></span></button><button class="chip off" data-cat="Игровая периферия">Игровая периферия<span class="badge" hidden></span></button><button class="chip" data-cat="Кино">Кино<span class="badge" hidden></span></button><button class="chip" data-cat="Музыка">Музыка<span class="badge" hidden></span></button><button class="chip off" data-cat="Ютуб">Ютуб<span class="badge" hidden></span></button><button class="chip" data-cat="Планета">Планета<span class="badge" hidden></span></button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i><span class="badge" hidden></span></button><button class="chip off custom" data-cat="Королевская семья Великобритании">Королевская семья Великобритании<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Чернобыль">Чернобыль<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Космос">Космос<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Альпинизм">Альпинизм<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Эль-Ниньо">Эль-Ниньо<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip-add" type="button" aria-label="Добавить свою тему" title="Добавить свою тему">+</button></nav>
+  <nav class="chips"><button class="chip active" data-cat="Искусственный интеллект">Искусственный интеллект<span class="badge" hidden></span></button><button class="chip off" data-cat="AI модели">AI модели <i>🏁</i><span class="badge" hidden></span></button><button class="chip off" data-cat="Кремниевая долина">Кремниевая долина<span class="badge" hidden></span></button><button class="chip" data-cat="Гаджеты">Гаджеты<span class="badge" hidden></span></button><button class="chip off" data-cat="Новосибирск">Новосибирск<span class="badge" hidden></span></button><button class="chip off" data-cat="СГУГиТ">СГУГиТ<span class="badge" hidden></span></button><button class="chip off" data-cat="ЖК Ричмонд">ЖК Ричмонд<span class="badge" hidden></span></button><button class="chip off" data-cat="ЖК Европейский берег">ЖК Европейский берег<span class="badge" hidden></span></button><button class="chip off" data-cat="Красноглинное">Красноглинное<span class="badge" hidden></span></button><button class="chip" data-cat="Москва">Москва<span class="badge" hidden></span></button><button class="chip off" data-cat="Бали">Бали<span class="badge" hidden></span></button><button class="chip off" data-cat="Недвижимость">Недвижимость<span class="badge" hidden></span></button><button class="chip off" data-cat="Афиша">Афиша<span class="badge" hidden></span></button><button class="chip off" data-cat="Атомная энергетика">Атомная энергетика<span class="badge" hidden></span></button><button class="chip off" data-cat="МЛМ">МЛМ<span class="badge" hidden></span></button><button class="chip off" data-cat="Авто">Авто<span class="badge" hidden></span></button><button class="chip off" data-cat="Apple">Apple<span class="badge" hidden></span></button><button class="chip off" data-cat="Игры">Игры<span class="badge" hidden></span></button><button class="chip off" data-cat="Игровая периферия">Игровая периферия<span class="badge" hidden></span></button><button class="chip" data-cat="Кино">Кино<span class="badge" hidden></span></button><button class="chip off" data-cat="Музыка">Музыка<span class="badge" hidden></span></button><button class="chip off" data-cat="Ютуб">Ютуб<span class="badge" hidden></span></button><button class="chip" data-cat="Планета">Планета<span class="badge" hidden></span></button><button class="chip" data-cat="Хайп">Хайп <i>⚡</i><span class="badge" hidden></span></button><button class="chip off custom" data-cat="Королевская семья Великобритании">Королевская семья Великобритании<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Чернобыль">Чернобыль<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Космос">Космос<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Альпинизм">Альпинизм<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip off custom" data-cat="Эль-Ниньо">Эль-Ниньо<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip-add" type="button" aria-label="Добавить свою тему" title="Добавить свою тему">+</button></nav>
   <div class="build-feed"><button type="button">Создайте свою ленту</button><small>Опрос займёт 3–5 минут</small></div><script>if (localStorage.getItem('snSession')) document.querySelector('.build-feed').hidden = true;</script>
   <nav class="fact-chips"><button class="chip custom fact" type="button" data-cat="Ядерные испытания">Ядерные испытания<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip custom fact" type="button" data-cat="Чернобыль">Чернобыль<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip custom fact" type="button" data-cat="Как работает ВВЭР">Как работает ВВЭР<span class="badge" hidden></span><span class="chip-x" role="button" aria-label="Удалить тему">×</span></button><button class="chip-add fact-add" type="button" aria-label="Добавить тему фактов" title="Добавить тему фактов">+</button></nav>
   
@@ -357,7 +358,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/28/nvidia-stala-ucreditelnym-investorom-indiiskoi-ii-platformy-kotoraia-stroit-data-centr-moshhnostiu-1-gvt.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Авто" data-url="https://www.carscoops.com/2353928/e39-bmw-m5-touring-prototype/" data-day="2026-12-29" style="--i:1;--seed:0.628;--gdur:0.4s">
+      <article class="card off" data-category="Авто" data-url="https://www.carscoops.com/2353928/e39-bmw-m5-touring-prototype/" data-day="2026-12-29" style="--i:1;--seed:0.628;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">08:19</span><span class="unread"><i></i></span></span><span class="src">Carscoops</span></div>
         <h3>BMW впервые показала секретный архивный прототип из линейки подразделения M</h3>
@@ -447,7 +448,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQTVpMREN0N1N5djBLSy1VUDRFS25UTHZMRHRrQkJsYklCMmdXdEY0Rmk2bTBHcVZ2M1FYLWhBQ1JZQlR6S0JmNGQ0cnN3Q2JVcW9iampBM3JiVHp0cWgySWhDTTdNd1ltMFdJaE01Z1BfU2IzRkNxdVhJLWUtUHNVX3ZLVFVVWnRaRS12cWZTM09xWkJfYk1SZ3kzRnFJNzlHblBLVi1B0gGrAUFVX3lxTE9pRUYxYzRqZ1Z2eTEwSGFwT3Y2aWp0Mnh2Q0RsOE5vN0VfMERZNXRvV1dweER2UWVsWmNvcUJzV0lPbEVLc0ZtZWMxekJKTVhUOUVBdk5UQS1JWXlvRDItLUdmc2w5eTQ1OWpzMHo2RjAtajFxQVJFcUVrd3JCOE53b1ZYcDFfb1Y1SE9XaG5ZZTlpWW1ZbHg2Y3d4dnN3VnV3NkdYX3FxX2tiaw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiekFVX3lxTE5UcVl4dURLbnJUSlJNeTJYR183a2dScU9sd2NBNG90MnVTUnFzOERHb2lnei0waDdSUkJfUW9wcGd1bHhveFczYUxOSnVnTTUyb0U4Z2ZVZVpsM1R4S3JYY080bGw1NHh3YXJxNEFub3FUb0hZVG4tQjBB?oc=5" data-day="2026-12-29" style="--i:10;--seed:0.7942;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiekFVX3lxTE5UcVl4dURLbnJUSlJNeTJYR183a2dScU9sd2NBNG90MnVTUnFzOERHb2lnei0waDdSUkJfUW9wcGd1bHhveFczYUxOSnVnTTUyb0U4Z2ZVZVpsM1R4S3JYY080bGw1NHh3YXJxNEFub3FUb0hZVG4tQjBB?oc=5" data-day="2026-12-29" style="--i:10;--seed:0.7942;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">08:19</span><span class="unread"><i></i></span></span><span class="src">Люкс-проекты мира</span></div>
         <h3>Mandarin Oriental анонсировал строительство брендированных элитных резиденций в Абу-Даби</h3>
@@ -457,7 +458,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE5UcVl4dURLbnJUSlJNeTJYR183a2dScU9sd2NBNG90MnVTUnFzOERHb2lnei0waDdSUkJfUW9wcGd1bHhveFczYUxOSnVnTTUyb0U4Z2ZVZVpsM1R4S3JYY080bGw1NHh3YXJxNEFub3FUb0hZVG4tQjBB?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwJBVV95cUxQUlRMcDdTekhaYVlfakpjYzVCcHBVeDBzdjd1NGYzRkhKeU1LZGZHX3U5b2FuM2hwN0xxTGV4aFl6OEt2dGg4TnFrWUhzOFIxa1hIV1dpbDE4WU1oQUVXcGdjU0pwdllnN2cxelFDVlpVaENVVVd2Mm4xbElGRElnNi1CaHdmS25HRC1iOGs4MUZPa3JsUUhHUHhsUFhRekpwSmN4NEZHbmVSY19FSXJMUGFFNDRwb0VSRDcwTUdxcTFNY1hJbWFBQlo0LVpxcHQ0eGR2UkNiZ2VFdGY4NVV5T21uS0hETm16UDk0bU5iRW1YYURrOXVIa2JZektObWY0V2hnanlWVkFDQlhkUm9R?oc=5" data-day="2026-12-29" style="--i:11;--seed:0.5621;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwJBVV95cUxQUlRMcDdTekhaYVlfakpjYzVCcHBVeDBzdjd1NGYzRkhKeU1LZGZHX3U5b2FuM2hwN0xxTGV4aFl6OEt2dGg4TnFrWUhzOFIxa1hIV1dpbDE4WU1oQUVXcGdjU0pwdllnN2cxelFDVlpVaENVVVd2Mm4xbElGRElnNi1CaHdmS25HRC1iOGs4MUZPa3JsUUhHUHhsUFhRekpwSmN4NEZHbmVSY19FSXJMUGFFNDRwb0VSRDcwTUdxcTFNY1hJbWFBQlo0LVpxcHQ0eGR2UkNiZ2VFdGY4NVV5T21uS0hETm16UDk0bU5iRW1YYURrOXVIa2JZektObWY0V2hnanlWVkFDQlhkUm9R?oc=5" data-day="2026-12-29" style="--i:11;--seed:0.5621;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:19</span><span class="unread"><i></i></span></span><span class="src">Google News Дубай</span></div>
         <h3>В Дубае вручили премию Globe Soccer Awards: Роналду признан величайшим, Мбаппе — игроком года</h3>
@@ -467,7 +468,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMijwJBVV95cUxQUlRMcDdTekhaYVlfakpjYzVCcHBVeDBzdjd1NGYzRkhKeU1LZGZHX3U5b2FuM2hwN0xxTGV4aFl6OEt2dGg4TnFrWUhzOFIxa1hIV1dpbDE4WU1oQUVXcGdjU0pwdllnN2cxelFDVlpVaENVVVd2Mm4xbElGRElnNi1CaHdmS25HRC1iOGs4MUZPa3JsUUhHUHhsUFhRekpwSmN4NEZHbmVSY19FSXJMUGFFNDRwb0VSRDcwTUdxcTFNY1hJbWFBQlo0LVpxcHQ0eGR2UkNiZ2VFdGY4NVV5T21uS0hETm16UDk0bU5iRW1YYURrOXVIa2JZektObWY0V2hnanlWVkFDQlhkUm9R?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMia0FVX3lxTE5TT2lpWUtLM0t0M1MzeW1Ja3NQSjVteXhXNG5abHhoWFA1N2VrZkdlNzl3TVB4V3FnejJUQ3IxaWE0TWZnWVZqNWtqU0NnRGI4MHA5dHBoTHpMS3JpQjEydWdhOE91VlZYdTh3?oc=5" data-day="2026-12-29" style="--i:12;--seed:0.4155;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMia0FVX3lxTE5TT2lpWUtLM0t0M1MzeW1Ja3NQSjVteXhXNG5abHhoWFA1N2VrZkdlNzl3TVB4V3FnejJUQ3IxaWE0TWZnWVZqNWtqU0NnRGI4MHA5dHBoTHpMS3JpQjEydWdhOE91VlZYdTh3?oc=5" data-day="2026-12-29" style="--i:12;--seed:0.4155;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:19</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве 3 января 2027 года состоится праздничный концерт «Джаз под Рождество»</h3>
@@ -657,7 +658,7 @@
           <a class="more" href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/valve-obiazali-zaplatit-igrokam-kompensaciiu-za-vysokie-ceny-na-igry-i-175-tysiac-za-sudebnye-rasxody-iuristy-obvinili-arbitra-v-sviazi-s-epic-games.html" data-day="2026-12-28" style="--i:3;--seed:0.0918;--gdur:0.4s">
+      <article class="card off" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/valve-obiazali-zaplatit-igrokam-kompensaciiu-za-vysokie-ceny-na-igry-i-175-tysiac-za-sudebnye-rasxody-iuristy-obvinili-arbitra-v-sviazi-s-epic-games.html" data-day="2026-12-28" style="--i:3;--seed:0.0918;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
         <h3>Valve обязали выплатить компенсацию игрокам и $175 тысяч за судебные расходы</h3>
@@ -667,7 +668,7 @@
           <a class="more" href="https://ixbt.games/news/2026/12/28/valve-obiazali-zaplatit-igrokam-kompensaciiu-za-vysokie-ceny-na-igry-i-175-tysiac-za-sudebnye-rasxody-iuristy-obvinili-arbitra-v-sviazi-s-epic-games.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue" data-day="2026-12-28" style="--i:4;--seed:0.7244;--gdur:0.5s">
+      <article class="card off" data-category="Игры" data-url="https://www.eurogamer.net/kingdom-hearts-4-2027-gold-master-yasue" data-day="2026-12-28" style="--i:4;--seed:0.7244;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Eurogamer</span></div>
         <h3>Соруководитель разработки Kingdom Hearts 4 подтвердил выход игры в 2027 году</h3>
@@ -687,7 +688,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPbFZyZlVja0ZVQkh6T3R4OFlRQldFZnF0WGVNVlR5WnI3cXlSTmdPa254WjIxMGE1MGhDWnNfWmYxbDNGUk9RdU5oQXF5TG00bVBkdklvSXZjdmgyMzd3Y1dYdzRRVzZ1dmx3d3Q5bFhaZjM5WjdqTXk0aUd0bEtGMXc4Um5Qelh0eXVUZVNTTG9rVXNibkJkVjh3UFM5UHB5WnVWUV9JMW1DVjU1cWswYXRWa2tXekVSRVJ5eUh3ZVlrOW9WSTQzaUFBaDI1T0dkZW01TGRfRDlpUjFkZ1Fz?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMigwJBVV95cUxOSlBna1FHeWVMc3FXNkVRbmdFX0pJZVZnU3pvb0RRMUpkQWdJVVRFeTVuZnZUQmdLakdrMFZMbHVKenhNenU0alptYXN0dkRDZzZkRC1GTTJZOG9aMk1TTUlfN2tKVi0xcHg3U2NfcU1qS3dPU19zbTd2b1hWbjRuZ3pLRDNpbUZQdEhtMzUwY0taQ0xsaDhGZDRLdFJySzk2UHlFVUtMcGpTdzBnYjNWakJQeldCNGEyWUwxZ3NiQlN6MkJTVW12Ull3NzR4RHhpTFcwYi1WNEp0d3NLUUE1anFaQllXQVJ0cWJNbWw1TXNHOHo1Q1o3VTFBZDM5ektucXRz0gGIAkFVX3lxTE15SmdRTmJGeXpaT0R3eUhoRlFYa2lyOGhlZnV6U29WNUZLaTA3Yy1aNkhUWFJOYlV5MHdWa2V3eWtXZFNLQXdCWUpHLXV5WkZzMmN2N1hnV2xYcjIydnMtTmhrdlpyRzZZcWlKT0hlSTMyNlkyLWhnQlVGX2N6eFlMejl6T3hiUFE1R29ZQmdEUmRWc0Q2RUhrWk15cUd4c0h0NkNhZHFIcVdzdlgxbFpqTDdWYVlndUJpWVhiV3JTdEYtZnVfaXRtdXk2bWJBbXh6aTcxNWtCLVVzLXZ2bkNOM1VLaGpoRXhjdENjNVF6Y0E0WjFaZUI4U0lxU3Y5elAxa2s0Nld5OA?oc=5" data-day="2026-12-28" style="--i:6;--seed:0.4104;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMigwJBVV95cUxOSlBna1FHeWVMc3FXNkVRbmdFX0pJZVZnU3pvb0RRMUpkQWdJVVRFeTVuZnZUQmdLakdrMFZMbHVKenhNenU0alptYXN0dkRDZzZkRC1GTTJZOG9aMk1TTUlfN2tKVi0xcHg3U2NfcU1qS3dPU19zbTd2b1hWbjRuZ3pLRDNpbUZQdEhtMzUwY0taQ0xsaDhGZDRLdFJySzk2UHlFVUtMcGpTdzBnYjNWakJQeldCNGEyWUwxZ3NiQlN6MkJTVW12Ull3NzR4RHhpTFcwYi1WNEp0d3NLUUE1anFaQllXQVJ0cWJNbWw1TXNHOHo1Q1o3VTFBZDM5ektucXRz0gGIAkFVX3lxTE15SmdRTmJGeXpaT0R3eUhoRlFYa2lyOGhlZnV6U29WNUZLaTA3Yy1aNkhUWFJOYlV5MHdWa2V3eWtXZFNLQXdCWUpHLXV5WkZzMmN2N1hnV2xYcjIydnMtTmhrdlpyRzZZcWlKT0hlSTMyNlkyLWhnQlVGX2N6eFlMejl6T3hiUFE1R29ZQmdEUmRWc0Q2RUhrWk15cUd4c0h0NkNhZHFIcVdzdlgxbFpqTDdWYVlndUJpWVhiV3JTdEYtZnVfaXRtdXk2bWJBbXh6aTcxNWtCLVVzLXZ2bkNOM1VLaGpoRXhjdENjNVF6Y0E0WjFaZUI4U0lxU3Y5elAxa2s0Nld5OA?oc=5" data-day="2026-12-28" style="--i:6;--seed:0.4104;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>В петербургском «Невском Центре» открылся фудхолл «Фударена» с первым корнером «Азбуки вкуса»</h3>
@@ -697,7 +698,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMigwJBVV95cUxOSlBna1FHeWVMc3FXNkVRbmdFX0pJZVZnU3pvb0RRMUpkQWdJVVRFeTVuZnZUQmdLakdrMFZMbHVKenhNenU0alptYXN0dkRDZzZkRC1GTTJZOG9aMk1TTUlfN2tKVi0xcHg3U2NfcU1qS3dPU19zbTd2b1hWbjRuZ3pLRDNpbUZQdEhtMzUwY0taQ0xsaDhGZDRLdFJySzk2UHlFVUtMcGpTdzBnYjNWakJQeldCNGEyWUwxZ3NiQlN6MkJTVW12Ull3NzR4RHhpTFcwYi1WNEp0d3NLUUE1anFaQllXQVJ0cWJNbWw1TXNHOHo1Q1o3VTFBZDM5ektucXRz0gGIAkFVX3lxTE15SmdRTmJGeXpaT0R3eUhoRlFYa2lyOGhlZnV6U29WNUZLaTA3Yy1aNkhUWFJOYlV5MHdWa2V3eWtXZFNLQXdCWUpHLXV5WkZzMmN2N1hnV2xYcjIydnMtTmhrdlpyRzZZcWlKT0hlSTMyNlkyLWhnQlVGX2N6eFlMejl6T3hiUFE1R29ZQmdEUmRWc0Q2RUhrWk15cUd4c0h0NkNhZHFIcVdzdlgxbFpqTDdWYVlndUJpWVhiV3JTdEYtZnVfaXRtdXk2bWJBbXh6aTcxNWtCLVVzLXZ2bkNOM1VLaGpoRXhjdENjNVF6Y0E0WjFaZUI4U0lxU3Y5elAxa2s0Nld5OA?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMidEFVX3lxTFB0cHczc3BvU3NTdEgwRExFWmUwNnh6UHNqdU1ObUMwRkFjWEFMVTRodlFDN2VETnRqS3FvQTlKaEhhNjM4bXp1SURIZ09kSGY1a3piZ3RQU1Vod3o1N2Zud2FXdW5NcGRUZHNhTFpwX0pFZUk4?oc=5" data-day="2026-12-28" style="--i:7;--seed:0.6736;--gdur:0.6s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMidEFVX3lxTFB0cHczc3BvU3NTdEgwRExFWmUwNnh6UHNqdU1ObUMwRkFjWEFMVTRodlFDN2VETnRqS3FvQTlKaEhhNjM4bXp1SURIZ09kSGY1a3piZ3RQU1Vod3o1N2Zud2FXdW5NcGRUZHNhTFpwX0pFZUk4?oc=5" data-day="2026-12-28" style="--i:7;--seed:0.6736;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>Сеть AZIMUT Hotels открыла новый отель в Тюмени</h3>
@@ -707,7 +708,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFB0cHczc3BvU3NTdEgwRExFWmUwNnh6UHNqdU1ObUMwRkFjWEFMVTRodlFDN2VETnRqS3FvQTlKaEhhNjM4bXp1SURIZ09kSGY1a3piZ3RQU1Vod3o1N2Zud2FXdW5NcGRUZHNhTFpwX0pFZUk4?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WZzJkMlRsTTlfT2RDdmpCdkdYcnN4TTBkT0lybTZDRlRqcHdBUHhsWmRpZW1ad1hXRURtMVR6Y2pLZzBqeHNZQ3FhWXFTUWxiRWd3dUJRcEh1QjZZX3lfbWtJNVpRZmRv?oc=5" data-day="2026-12-28" style="--i:8;--seed:0.5208;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WZzJkMlRsTTlfT2RDdmpCdkdYcnN4TTBkT0lybTZDRlRqcHdBUHhsWmRpZW1ad1hXRURtMVR6Y2pLZzBqeHNZQ3FhWXFTUWxiRWd3dUJRcEh1QjZZX3lfbWtJNVpRZmRv?oc=5" data-day="2026-12-28" style="--i:8;--seed:0.5208;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае анонсировали 14 масштабных новогодних концертов к встрече 2027 года</h3>
@@ -717,7 +718,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WZzJkMlRsTTlfT2RDdmpCdkdYcnN4TTBkT0lybTZDRlRqcHdBUHhsWmRpZW1ad1hXRURtMVR6Y2pLZzBqeHNZQ3FhWXFTUWxiRWd3dUJRcEh1QjZZX3lfbWtJNVpRZmRv?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMihAFBVV95cUxOTHc2NjZGejJsMlEyTWNqYzI3VFpqQ25KUjFjMTlSVVRNS250Q2pJZ3NYVVN3STRWbDVqMU9mMXJLa2pTTGUzN2ptckJWVGZIZEVKOTRsNVF1a3c0X3BDakN4dFMzWWRQUllJdFJpUjQ4cUhVNFJTTGdINk9wUmdUNmhNVWw?oc=5" data-day="2026-12-28" style="--i:9;--seed:0.1246;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMihAFBVV95cUxOTHc2NjZGejJsMlEyTWNqYzI3VFpqQ25KUjFjMTlSVVRNS250Q2pJZ3NYVVN3STRWbDVqMU9mMXJLa2pTTGUzN2ptckJWVGZIZEVKOTRsNVF1a3c0X3BDakN4dFMzWWRQUllJdFJpUjQ4cUhVNFJTTGdINk9wUmdUNmhNVWw?oc=5" data-day="2026-12-28" style="--i:9;--seed:0.1246;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае назвали 33 лучших локации для просмотра новогодних фейерверков</h3>
@@ -727,7 +728,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOTHc2NjZGejJsMlEyTWNqYzI3VFpqQ25KUjFjMTlSVVRNS250Q2pJZ3NYVVN3STRWbDVqMU9mMXJLa2pTTGUzN2ptckJWVGZIZEVKOTRsNVF1a3c0X3BDakN4dFMzWWRQUllJdFJpUjQ4cUhVNFJTTGdINk9wUmdUNmhNVWw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMif0FVX3lxTE1TTG8xb21JNVpLaXhKeDJTbjJxczJLaTUtYzlpSUhIRzFUSkdnVU5BZnlFMGhlN1Nub3ZiSUV6anlQVFJublB4bVVtQnlDaTNFeFh3a2djX3hQUEpiR3kwZnVwOTdJYVY0MGpsUXBBS21GRmJDRkttZnVoM2ZTU1k?oc=5" data-day="2026-12-28" style="--i:10;--seed:0.933;--gdur:0.4s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMif0FVX3lxTE1TTG8xb21JNVpLaXhKeDJTbjJxczJLaTUtYzlpSUhIRzFUSkdnVU5BZnlFMGhlN1Nub3ZiSUV6anlQVFJublB4bVVtQnlDaTNFeFh3a2djX3hQUEpiR3kwZnVwOTdJYVY0MGpsUXBBS21GRmJDRkttZnVoM2ZTU1k?oc=5" data-day="2026-12-28" style="--i:10;--seed:0.933;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">18:16</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве пройдёт концерт оркестра «Виртуозы Москвы» под управлением Владимира Спивакова</h3>
@@ -837,7 +838,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/28/telegram-vypustil-neiroset-dlia-raspoznavaniia-reci-razmerom-34-mb-ona-rabotaet-daze-v-brauzere.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Авто" data-url="https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/" data-day="2026-12-28" style="--i:21;--seed:0.4339;--gdur:0.5s">
+      <article class="card off" data-category="Авто" data-url="https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/" data-day="2026-12-28" style="--i:21;--seed:0.4339;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">17:37</span><span class="unread"><i></i></span></span><span class="src">Carscoops</span></div>
         <h3>Zeekr представила люксовый минивэн 009 Grand с бриллиантами, нефритом и более 900 л.с.</h3>
@@ -897,7 +898,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxPdTRRQlpSWk5QNF9wUHlBRlhmdjh4dkpMaWt0dGtZMFZuR25aeExxN1BtTzhxNFhBTGp6NmFxSk9PRDhXb3g3dW5sdW80Zkd3SHl6U05BXzN2bFdRb0MzeUhQVm0wbGtrYlI1cXVLcGxFdnkzQWNEbGJnNko4OFQwdkFtZmk0THdqVUFicEREZFI?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ2dXOVNVRDdSS3p5WElpR0VjTDNTMy05YVI0dS1ScXN4RlhJbk5hRFVIRzJtMk1XN1VXRHJFbURWSjlJMTFfcldTUnpYUWVOenA0V0dzNDRmZ1FzME1EUnRNZzJETlFJbmNfWmRrcl9vRDN2QklZS3Z4el9lNFlnOVN5WmduSnVaQU9FSmNNTzBxVHIzclNRTlpJczk5VGJ1VmpyUEFsd0huOGs?oc=5" data-day="2026-12-28" style="--i:27;--seed:0.896;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ2dXOVNVRDdSS3p5WElpR0VjTDNTMy05YVI0dS1ScXN4RlhJbk5hRFVIRzJtMk1XN1VXRHJFbURWSjlJMTFfcldTUnpYUWVOenA0V0dzNDRmZ1FzME1EUnRNZzJETlFJbmNfWmRrcl9vRDN2QklZS3Z4el9lNFlnOVN5WmduSnVaQU9FSmNNTzBxVHIzclNRTlpJczk5VGJ1VmpyUEFsd0huOGs?oc=5" data-day="2026-12-28" style="--i:27;--seed:0.896;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">17:37</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>Бывший доходный дом на Кадашевской набережной в Москве превратят в жилой комплекс</h3>
@@ -907,7 +908,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ2dXOVNVRDdSS3p5WElpR0VjTDNTMy05YVI0dS1ScXN4RlhJbk5hRFVIRzJtMk1XN1VXRHJFbURWSjlJMTFfcldTUnpYUWVOenA0V0dzNDRmZ1FzME1EUnRNZzJETlFJbmNfWmRrcl9vRDN2QklZS3Z4el9lNFlnOVN5WmduSnVaQU9FSmNNTzBxVHIzclNRTlpJczk5VGJ1VmpyUEFsd0huOGs?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMijgJBVV95cUxPaXQ1MVNHN3BCeC1LTzBHRjFJNHNQTXpNQVFZdmFHemh2azJXaTBQUVkyQlBDbXRtSXJSSHNrN25VaWpIODJ4NnZHaWYtOVNHTUQwV0lsZFZ3MnNJdnQyVmw0bWs4Q0pCS05Tc2FwYnNEWWZveWNNWGxFTE81eGd5cHY2QVNLc013ZWRGRGpCMGFNY1N5Y3VvdE9abDg2Skp2SWpYYkUzano5bDVlT0QtSDZMeExEb2hCYnRhUnJPdWRhOTkwc1RseHRLRG5kZi1Ra3oxN0xKZUs2cHdkbGNWV0E3ZXlpUEVEUS1uMGx3dFRpUUJRbzhxQi11WmZkbW53S2MxOWFaYUpPcG0wYmfSAZMCQVVfeXFMTW15SWFvalFtZlZueEJIaTBDaEpEUlQ5T296WllpMG8waERpZG5SQTRJQ3N1TkhTTFdobGpFRnFRRUNrSmNzemo3SkZjSzhZc3poNEMyZDR1aTk1ZlRHeUYyWTUtRjZ3Q25DVGlIYk13TU5jUzNQNEVWQUlsbWVELWVRalZSQ09UV0RjLWx2azA1cTAtQWJTV0Q5N0NHd1ZDdDRnX0pUZ0ZkQWNOblFWeFI2UUt6M1R0MWtvWXFBWFExbmgxSXVuNUcyNTZlSDVwZldWaVZQOUN3bUY2cFRsZkNGc2xWek1nZkVLOVhhMjFyWVR1eFJYZll2Nl85M3RZbGdIQVlidGNaWGNnNm9DNlpuNUE?oc=5" data-day="2026-12-28" style="--i:28;--seed:0.6666;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMijgJBVV95cUxPaXQ1MVNHN3BCeC1LTzBHRjFJNHNQTXpNQVFZdmFHemh2azJXaTBQUVkyQlBDbXRtSXJSSHNrN25VaWpIODJ4NnZHaWYtOVNHTUQwV0lsZFZ3MnNJdnQyVmw0bWs4Q0pCS05Tc2FwYnNEWWZveWNNWGxFTE81eGd5cHY2QVNLc013ZWRGRGpCMGFNY1N5Y3VvdE9abDg2Skp2SWpYYkUzano5bDVlT0QtSDZMeExEb2hCYnRhUnJPdWRhOTkwc1RseHRLRG5kZi1Ra3oxN0xKZUs2cHdkbGNWV0E3ZXlpUEVEUS1uMGx3dFRpUUJRbzhxQi11WmZkbW53S2MxOWFaYUpPcG0wYmfSAZMCQVVfeXFMTW15SWFvalFtZlZueEJIaTBDaEpEUlQ5T296WllpMG8waERpZG5SQTRJQ3N1TkhTTFdobGpFRnFRRUNrSmNzemo3SkZjSzhZc3poNEMyZDR1aTk1ZlRHeUYyWTUtRjZ3Q25DVGlIYk13TU5jUzNQNEVWQUlsbWVELWVRalZSQ09UV0RjLWx2azA1cTAtQWJTV0Q5N0NHd1ZDdDRnX0pUZ0ZkQWNOblFWeFI2UUt6M1R0MWtvWXFBWFExbmgxSXVuNUcyNTZlSDVwZldWaVZQOUN3bUY2cFRsZkNGc2xWek1nZkVLOVhhMjFyWVR1eFJYZll2Nl85M3RZbGdIQVlidGNaWGNnNm9DNlpuNUE?oc=5" data-day="2026-12-28" style="--i:28;--seed:0.6666;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">17:37</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>В Перми в 2026 году построили новое здание Художественной галереи</h3>
@@ -977,7 +978,7 @@
           <a class="more" href="https://habr.com/ru/articles/1125924/?utm_campaign=1125924&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/sozdatel-yakuza-vpervye-vysel-na-sviaz-posle-zakrytiia-studii-sozdavavsei-gang-of-dragon.html" data-day="2026-12-28" style="--i:35;--seed:0.7773;--gdur:0.5s">
+      <article class="card off" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/sozdatel-yakuza-vpervye-vysel-na-sviaz-posle-zakrytiia-studii-sozdavavsei-gang-of-dragon.html" data-day="2026-12-28" style="--i:35;--seed:0.7773;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">15:31</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
         <h3>Создатель Yakuza впервые выступил на публике после закрытия студии и пожалел о Gang of Dragon</h3>
@@ -1027,7 +1028,7 @@
           <a class="more" href="https://t.me/teleact54/78336" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiUkFVX3lxTE8wM2xVSWVzY0VXaHQ3Vm1MS3NWOVJjVk5lZTNuNFZWYTB5N3hjMnFlQ0l6elRoR2QxcXRDNzZ1WWZ1MDBxVk54WXJ0dEUwZy11eFE?oc=5" data-day="2026-12-28" style="--i:40;--seed:0.8466;--gdur:0.7s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiUkFVX3lxTE8wM2xVSWVzY0VXaHQ3Vm1MS3NWOVJjVk5lZTNuNFZWYTB5N3hjMnFlQ0l6elRoR2QxcXRDNzZ1WWZ1MDBxVk54WXJ0dEUwZy11eFE?oc=5" data-day="2026-12-28" style="--i:40;--seed:0.8466;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">15:31</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>В «Пермь-Сити» планируют открыть ресторан на высоте более 100 метров</h3>
@@ -1137,7 +1138,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYUowREhRMDI1cXduYy1EYmh2M1Y4X3pGVWxrOUtKdW45Z3R0V1MxU1BXRnJDY25HWm5zNHhnWXA5SmYxdHNFeUpsTjdvMkJDRnpTdGpIdjJQUEJlSWUyeDRpWFhtN0t1NnJfQld4aTdYSHB5T2hmSWt3N1RKbGZRS01FV2t6VGZXZkR0NERKWGNuLVd0dEVGYTZ2a3N6QmtvREl4RS1BSU4yeTDSAasBQVVfeXFMTmFKMERIUTAyNXF3bmMtRGJodjNWOF96RlVsazlLSnVuOWd0dFdTMVNQV0ZyQ2NuR1puczR4Z1lwOUpmMXRzRXlKbE43bzJCQ0Z6U3RqSHYyUFBCZUllMng0aVhYbTdLdTZyX0JXeGk3WEhweU9oZklrdzdUSmxmUUtNRVdrelRmV2ZEdDRESlhjbi1XdHRFRmE2dmtzekJrb0RJeEUtQUlOMnkw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxOd2hCQlJQRW10S3lXc0RJUTJ0ZjVKaGRNUjlPbmNUYTNCQ25NYnNZZkw3VjlnMzFBVU0yM013MXZramVJcmZ0Qnc1VDhfQUZfMi15bUVXX2NPSTlCN0MzcGQ3eWpPMjZ5ZG1sc0NlWFhLdjh2bFdlY1FwUUJzSEZZMVNWVXRuWXlvaHZsUFFjN2o2clBlR0N6bWxXdVlmd0RZZWw0RA?oc=5" data-day="2026-12-28" style="--i:51;--seed:0.0789;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxOd2hCQlJQRW10S3lXc0RJUTJ0ZjVKaGRNUjlPbmNUYTNCQ25NYnNZZkw3VjlnMzFBVU0yM013MXZramVJcmZ0Qnc1VDhfQUZfMi15bUVXX2NPSTlCN0MzcGQ3eWpPMjZ5ZG1sc0NlWFhLdjh2bFdlY1FwUUJzSEZZMVNWVXRuWXlvaHZsUFFjN2o2clBlR0N6bWxXdVlmd0RZZWw0RA?oc=5" data-day="2026-12-28" style="--i:51;--seed:0.0789;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">13:40</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае открылась первая персональная выставка художницы Клэр Табуре в галерее Perrotin</h3>
@@ -1227,7 +1228,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiggJBVV95cUxNZkk4NXFkdDVXbnhVQ291dE1DWWxZTHMyTTFZVW9CQ29qNDhfaW00dElZUHNjMl9NNEFzMW9aQmRlX18zV1NLYlB5d2hBbjVHTjlRRXJaci1PNUxQanFYcWpzcEk4Q0tyMGNDS3FBQW9fcEh4RVl5Um5nTUlxYjAyNFNQZWVBdjRvdzc4djEwMXMzLVBwRGZkNVBpQ2hTOWhYcVRfVjdPaTdZeDRDTEpFOTJSR2Jjd2xiVDk0V2xtb0gybUIzbHctbHowb2FZdUJBSmVYQTdvVG93YW9rRHA2OFhZNXlfeXh1VlFZR1BNQTM3bFZteU1yWTAyczUyeGcyTVE?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNWjgzbV9sTHpHRGlPVV8tWDFPYlJXRUsxOENiVVJ4Yk9WR2FsVjByelk5RVRNcWViUEJXN05ZTFNXM0tTQ2lCM194SU5CMi1pLWhURG5MTmJGSlNUWDJDUVgxTllxR3F4MkNwYm95S00yWXBxd0RwVWM4UnYwR25SSk9mLVZHVzM0MUlwY1FublQ1Wm9jQ2cwcDYySThoSDI2MWdHTjljUXMxMTMxSF9RbUhEMjl3LV9zUjdKd2JnVEZkdzhJSVhvNVhOMzQ0Mi1XZjQ2Q280SGNvUS1ReUNrMHI3bEpXcHhoVGZ0cWI0YmJETlFQZFRjRg?oc=5" data-day="2026-12-28" style="--i:60;--seed:0.4775;--gdur:0.7s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNWjgzbV9sTHpHRGlPVV8tWDFPYlJXRUsxOENiVVJ4Yk9WR2FsVjByelk5RVRNcWViUEJXN05ZTFNXM0tTQ2lCM194SU5CMi1pLWhURG5MTmJGSlNUWDJDUVgxTllxR3F4MkNwYm95S00yWXBxd0RwVWM4UnYwR25SSk9mLVZHVzM0MUlwY1FublQ1Wm9jQ2cwcDYySThoSDI2MWdHTjljUXMxMTMxSF9RbUhEMjl3LV9zUjdKd2JnVEZkdzhJSVhvNVhOMzQ0Mi1XZjQ2Q280SGNvUS1ReUNrMHI3bEpXcHhoVGZ0cWI0YmJETlFQZFRjRg?oc=5" data-day="2026-12-28" style="--i:60;--seed:0.4775;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:27</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
         <h3>В Китае стримерам запретили показывать угоны и убийства полицейских в GTA VI</h3>
@@ -1237,7 +1238,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxNWjgzbV9sTHpHRGlPVV8tWDFPYlJXRUsxOENiVVJ4Yk9WR2FsVjByelk5RVRNcWViUEJXN05ZTFNXM0tTQ2lCM194SU5CMi1pLWhURG5MTmJGSlNUWDJDUVgxTllxR3F4MkNwYm95S00yWXBxd0RwVWM4UnYwR25SSk9mLVZHVzM0MUlwY1FublQ1Wm9jQ2cwcDYySThoSDI2MWdHTjljUXMxMTMxSF9RbUhEMjl3LV9zUjdKd2JnVEZkdzhJSVhvNVhOMzQ0Mi1XZjQ2Q280SGNvUS1ReUNrMHI3bEpXcHhoVGZ0cWI0YmJETlFQZFRjRg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/za-god-v-steam-vypustili-35-tysiac-igr-igroki-i-razrabotciki-s-opaskoi-zdut-2027-god-posle-togo-kak-valve-vvela-novuiu-sistemu-verifikacii.html" data-day="2026-12-28" style="--i:61;--seed:0.0986;--gdur:0.6s">
+      <article class="card off" data-category="Игры" data-url="https://ixbt.games/news/2026/12/28/za-god-v-steam-vypustili-35-tysiac-igr-igroki-i-razrabotciki-s-opaskoi-zdut-2027-god-posle-togo-kak-valve-vvela-novuiu-sistemu-verifikacii.html" data-day="2026-12-28" style="--i:61;--seed:0.0986;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">08:27</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
         <h3>За год в Steam вышло 35 тысяч игр на фоне введения новой системы верификации Valve</h3>
@@ -1567,7 +1568,7 @@
           <a class="more" href="https://3dnews.ru/1153165/sony-razreshila-sebe-obuchat-ii-na-personalnih-dannih-igrokov-playstation-otkazatsya-nelzya" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://kotaku.com/yuji-naka-responds-to-alleged-sonic-the-hedgehog-source-code-leak-so-embarrassing-2001013938" data-day="2026-12-28" style="--i:94;--seed:0.0975;--gdur:0.6s">
+      <article class="card off" data-category="Игры" data-url="https://kotaku.com/yuji-naka-responds-to-alleged-sonic-the-hedgehog-source-code-leak-so-embarrassing-2001013938" data-day="2026-12-28" style="--i:94;--seed:0.0975;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Kotaku</span></div>
         <h3>Создатель Sonic Юдзи Нака отреагировал на возможную утечку исходного кода игры</h3>
@@ -1737,7 +1738,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQbDFjd3VVRWo4QkhSNTNLUF9QM0JKVmJfOE9pZnQyODF5eVlzckZZdjNOWTVyTjhCLVUzcVpwVTBLbXg5QTh2aE1zdV9nZm51QlMzbVVFOW9ETlB1RzZ2VTFGVmxuS2ROOHZ6MVZjc2xmVGw0Y0xyT1hFOEczY1A4Znk2b3NPLUN1Wm9MSldLZGlQQUhHMGNrcHBBUmQzQ21mTzgwZVkxT2N2YWpBU2tnYzAzLV9Xc25jblU2T2pkT1VOMmxjd2ZFYzRCbEppYkk?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" data-day="2026-12-28" style="--i:111;--seed:0.6618;--gdur:0.7s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" data-day="2026-12-28" style="--i:111;--seed:0.6618;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>Китайско-российский проект выиграл конкурс на концепцию второго кампуса СКОЛКОВО</h3>
@@ -1747,7 +1748,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNEFial9JU0NzTjlmSTJFM3RZdWEtVzhETVBMR3E5Ujc3dkNvSk5jTElsR3dGUVhkVG5KMVVWZFdyX3dVaGxZamtWbUhSdFR5eE0yV2pwb0traVhaSEpxbjZNcUwzOXd0Y1gzVUtmSUZpN2QtX2JaU2FhYVZGNndEVTM1YmNVNVdZbEYyVWdwS1NybEdQWFdxNDhqN1B2TE4xLWhyNlJZc3V6ckZ2aWdlc1lOT1Rmc04wMlprdVpPYWZhUzNQOEUzQlFLaHJpN1BBekJ0bXg0Vzl3eXhVUlQ4VksyaUg?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" data-day="2026-12-28" style="--i:112;--seed:0.8603;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" data-day="2026-12-28" style="--i:112;--seed:0.8603;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае 28–29 декабря пройдёт World Sports Summit 2026 на 2200 участников</h3>
@@ -1757,7 +1758,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOQWloX1ZUNm04LTVZek1sUWNQWkhXbUZnS1B5WUJTOFdmTG1iS0hpQ3lLSy1XSTB6UF9MLTZsRms2U0xSTTZDNDJCMUZxR1ltQXFueTd3UHh3aVIyWU45blNLbjc5UWhQRGN0Z1BCbDk4ZkNwQy1Od01JeGpEdXYxLTlreFZWY21uckhmOGtrX0QtWExVY2JwbtIBoAFBVV95cUxON2xRNmNoYWVONTFJOWtrZ3hCRk05SnExUXVyZklrbHB4Q25XNktyRmRaYnM3NFNSUm8xTnQ0Q0FCYnBsa0xPVkhkeDFaS1EwdFlDUF84Mjc1cGIyZlMzN29YVzJrTHdQX1hEVnpJb3djSWpOMTRoeUFjaUR4Wm9xMFZ0NVF1anZZNGY2d080bHNpZ3RTQ3dLWGxPTFdpc3c4?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" data-day="2026-12-28" style="--i:113;--seed:0.0846;--gdur:0.5s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" data-day="2026-12-28" style="--i:113;--seed:0.0846;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>ОАЭ встретят 2027 год фейерверками с прицелом на мировые рекорды</h3>
@@ -1767,7 +1768,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSzlyR2s4d0lNTFlhRWROLTRIWWY1RFNiSklkWFdpenZqYXB6VE9iRVlxb3VCa3NmcWJEZ3c0RjNvZTljajV1SW04cEtIVGJuc3g5UzV1aldrVnA3S0xqejhnbDluUDcwS3NUSXNFN2MyVEd2LUctU0pxelVxVkRHaDFLanhac0pjNUVmck4xdXNQS3VkaHpZR1ZIYzZVWTF3V0RYTTBKOG4?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW9Ga1VDNFNsT21WNHRiWUMzVGxUdEZaaHFGUndIQ2kxSXM5bWVVTmhKN2ZMLXVjdzNwOEpYVUVvNHZTaTNLU1N2MzRvTEJOVFkxUjBjaUU0Y0VmY0FXb0xNUkNLVDlIbUhrTDYxZ1Q2eWtrTE9ITG93SUZwYjBrb1JCZ0VQQW1wSG9IM3pEaUxRZ09MX1E?oc=5" data-day="2026-12-28" style="--i:114;--seed:0.2616;--gdur:0.4s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMilgFBVV95cUxPbW9Ga1VDNFNsT21WNHRiWUMzVGxUdEZaaHFGUndIQ2kxSXM5bWVVTmhKN2ZMLXVjdzNwOEpYVUVvNHZTaTNLU1N2MzRvTEJOVFkxUjBjaUU0Y0VmY0FXb0xNUkNLVDlIbUhrTDYxZ1Q2eWtrTE9ITG93SUZwYjBrb1JCZ0VQQW1wSG9IM3pEaUxRZ09MX1E?oc=5" data-day="2026-12-28" style="--i:114;--seed:0.2616;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">06:20</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>В Новосибирске 12 команд из трёх стран создадут выставку снежных скульптур</h3>
@@ -1892,7 +1893,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/27/armiia-robotov-ubtech-rastet-kompaniia-vypustila-5000-celovekopodobnyx-robotov-vsego-za-dva-goda.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/38-tysiac-vracei-prizvali-vyrezat-cast-kontenta-gta-vi-oni-opasaiutsia-normalizacii-nasiliia-i-napadenii-na-medrabotnikov.html" data-day="2026-12-27" style="--i:3;--seed:0.3613;--gdur:0.5s">
+      <article class="card off" data-category="Игры" data-url="https://ixbt.games/news/2026/12/27/38-tysiac-vracei-prizvali-vyrezat-cast-kontenta-gta-vi-oni-opasaiutsia-normalizacii-nasiliia-i-napadenii-na-medrabotnikov.html" data-day="2026-12-27" style="--i:3;--seed:0.3613;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
         <h3>38 тысяч врачей призвали вырезать сцены насилия в больницах из GTA VI</h3>
@@ -1902,7 +1903,7 @@
           <a class="more" href="https://ixbt.games/news/2026/12/27/38-tysiac-vracei-prizvali-vyrezat-cast-kontenta-gta-vi-oni-opasaiutsia-normalizacii-nasiliia-i-napadenii-na-medrabotnikov.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://kotaku.com/roblox-pays-75-million-to-settle-pixel-predator-lawsuit-as-the-backlash-over-child-safety-intensifies-2001013671" data-day="2026-12-27" style="--i:4;--seed:0.8941;--gdur:0.4s">
+      <article class="card off" data-category="Игры" data-url="https://kotaku.com/roblox-pays-75-million-to-settle-pixel-predator-lawsuit-as-the-backlash-over-child-safety-intensifies-2001013671" data-day="2026-12-27" style="--i:4;--seed:0.8941;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Kotaku</span></div>
         <h3>Roblox выплатит 75 миллионов долларов для урегулирования иска о безопасности детей</h3>
@@ -1912,7 +1913,7 @@
           <a class="more" href="https://kotaku.com/roblox-pays-75-million-to-settle-pixel-predator-lawsuit-as-the-backlash-over-child-safety-intensifies-2001013671" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxNTzhOMWxSRGdKeDlKMWgyaUo1M0EtNTRBOFZjeXpCZHJaVEx4Qi1YbzhneFdlWFFTWEdzSnRwY1BSUGhyREZvMTlObGJ0SlhsY2RXX0FVUG43TldBSXBtUFM2UDJEdldWbUd0NzRmT0I3RVZmdEoxaXlJYzdqeUtQMTlnN2tSVVRPVGpIM3BDTUFWR2ZtQ1BLWEhPNHFjMFB0?oc=5" data-day="2026-12-27" style="--i:5;--seed:0.736;--gdur:0.5s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxNTzhOMWxSRGdKeDlKMWgyaUo1M0EtNTRBOFZjeXpCZHJaVEx4Qi1YbzhneFdlWFFTWEdzSnRwY1BSUGhyREZvMTlObGJ0SlhsY2RXX0FVUG43TldBSXBtUFM2UDJEdldWbUd0NzRmT0I3RVZmdEoxaXlJYzdqeUtQMTlnN2tSVVRPVGpIM3BDTUFWR2ZtQ1BLWEhPNHFjMFB0?oc=5" data-day="2026-12-27" style="--i:5;--seed:0.736;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Google News Игры EN</span></div>
         <h3>В Fortnite появится контент по франшизе «Властелин колец» в следующем обновлении</h3>
@@ -1942,7 +1943,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObHdwOEh5SzBrakI1VmhOdGlvWGdyZkRpRjBrVTJwbEdQdmR0U010N0RCMFJWRUlYMUVrWGcyd3cxWXBEa3lxYjVOcVdlbXo3OEpnd0E5OEUyYzZaRHlNRm9tV0cwWGIydGZROGRqWERJcElRMlVZWk43VkZmVXFCMDMyWWRXOWRPbkFrQ2VBM2RibEJKU3VmRjBqQzIxcWRZZmhDc2Rn?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxOdnZlVjluM3R4VXFYZkFfS3B1OFktV3MxVFA5bXpuSW1VU0Zid3IyXy1GMU5VMVBtN1RVSjVncGdCLXVmMnBhMXQwbG51b3lSclc1eW9seWNkZWo5UEstQlc4dHFTZzYtZzA1ZUpwclZJQVlJS1FNcWxNMFB3eU9ybklTQTJrb0Y1OU9NMlhiT09wVDdxZVczaFVaaE9hWWd5ZjhnQVUyVlZjdWMzSzR4LUZtNFdXX3NMcUpYVnRR0gHGAUFVX3lxTFBZTDB0a1JLU3QxdVV0c0NRZmZrS1NqUnV4NE43cGRKRGJSbU90dzZhVWFreFFjU2UtcjE0V0xGQlNSdmstS2I4Y0F6cnRzUGl0UTF5QTZuU2dZVXp4TWhfNHhVNHZ6THF5Z2JvLWhvZVBQWFV1UTh5STBkQjRKbzdPVXJMX20weHpTNmZNSE9VQ3FzZmx5NUF5LXJlSlVuTk5PblZOZ2F0NjVFZ2ZBUm5uQndqeDQ5UkQ4N1RiY3YxWmpZZkhOdw?oc=5" data-day="2026-12-27" style="--i:8;--seed:0.8405;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxOdnZlVjluM3R4VXFYZkFfS3B1OFktV3MxVFA5bXpuSW1VU0Zid3IyXy1GMU5VMVBtN1RVSjVncGdCLXVmMnBhMXQwbG51b3lSclc1eW9seWNkZWo5UEstQlc4dHFTZzYtZzA1ZUpwclZJQVlJS1FNcWxNMFB3eU9ybklTQTJrb0Y1OU9NMlhiT09wVDdxZVczaFVaaE9hWWd5ZjhnQVUyVlZjdWMzSzR4LUZtNFdXX3NMcUpYVnRR0gHGAUFVX3lxTFBZTDB0a1JLU3QxdVV0c0NRZmZrS1NqUnV4NE43cGRKRGJSbU90dzZhVWFreFFjU2UtcjE0V0xGQlNSdmstS2I4Y0F6cnRzUGl0UTF5QTZuU2dZVXp4TWhfNHhVNHZ6THF5Z2JvLWhvZVBQWFV1UTh5STBkQjRKbzdPVXJMX20weHpTNmZNSE9VQ3FzZmx5NUF5LXJlSlVuTk5PblZOZ2F0NjVFZ2ZBUm5uQndqeDQ5UkQ4N1RiY3YxWmpZZkhOdw?oc=5" data-day="2026-12-27" style="--i:8;--seed:0.8405;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>В Казани жители выступают против строительства элитного ЖК на территории усадьбы Чепурина</h3>
@@ -1952,7 +1953,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOdnZlVjluM3R4VXFYZkFfS3B1OFktV3MxVFA5bXpuSW1VU0Zid3IyXy1GMU5VMVBtN1RVSjVncGdCLXVmMnBhMXQwbG51b3lSclc1eW9seWNkZWo5UEstQlc4dHFTZzYtZzA1ZUpwclZJQVlJS1FNcWxNMFB3eU9ybklTQTJrb0Y1OU9NMlhiT09wVDdxZVczaFVaaE9hWWd5ZjhnQVUyVlZjdWMzSzR4LUZtNFdXX3NMcUpYVnRR0gHGAUFVX3lxTFBZTDB0a1JLU3QxdVV0c0NRZmZrS1NqUnV4NE43cGRKRGJSbU90dzZhVWFreFFjU2UtcjE0V0xGQlNSdmstS2I4Y0F6cnRzUGl0UTF5QTZuU2dZVXp4TWhfNHhVNHZ6THF5Z2JvLWhvZVBQWFV1UTh5STBkQjRKbzdPVXJMX20weHpTNmZNSE9VQ3FzZmx5NUF5LXJlSlVuTk5PblZOZ2F0NjVFZ2ZBUm5uQndqeDQ5UkQ4N1RiY3YxWmpZZkhOdw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRHEyb216T0xmaGVvZU1STlNKX3RtUmg2NjJOMWVsVWpCQjFmN19MUTQ0bEp4cExVS1U2VDJBS2lodWtuU3BoZE91eW5IMTAwNWtMV3pKVi05cTMweGwzYV9UMWplSDNKdlNybkV1QUJjVlZMemFVVUd5MV8ybG80bzlOa19CR0NPc2FZZnhPZHhTbUx4N2tVRFNxZU9rNmxkTWxHQ3BkTEZQVkY2LUhTN0F5SFpGY2RZN3hFVzIxbnRxOVlaYUM3blZCN2M1alV1SDg3aWUtbkrSAd4BQVVfeXFMUDJ5TksxTzdCY1FGYjZvYWxENjBjTjctN3pWV0NmTHBqZkVTYWRRWmJpbmhkZHNpelVXVFkzbEZCOU9TdnVvVDhadVpMMWVodXFvVjFsVTBFRVdwaVVtYkE2MnlUVFdjWWwtYWl5a0ktUDNVMkp5RXNFRVdvM0lHeEhOMm9lajI1WnNXRllLUkdJTTlfN0tHNmhCZHhWbmNuWTVsYVhTWWJ3bmtuY0h4NFpCcW96XzcyVFp0LTV1clBGWkQ4b3ljRUJ5OTJSWGZnZ1BLdzR6eVo1NE9NeDZn?oc=5" data-day="2026-12-27" style="--i:9;--seed:0.4062;--gdur:0.5s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRHEyb216T0xmaGVvZU1STlNKX3RtUmg2NjJOMWVsVWpCQjFmN19MUTQ0bEp4cExVS1U2VDJBS2lodWtuU3BoZE91eW5IMTAwNWtMV3pKVi05cTMweGwzYV9UMWplSDNKdlNybkV1QUJjVlZMemFVVUd5MV8ybG80bzlOa19CR0NPc2FZZnhPZHhTbUx4N2tVRFNxZU9rNmxkTWxHQ3BkTEZQVkY2LUhTN0F5SFpGY2RZN3hFVzIxbnRxOVlaYUM3blZCN2M1alV1SDg3aWUtbkrSAd4BQVVfeXFMUDJ5TksxTzdCY1FGYjZvYWxENjBjTjctN3pWV0NmTHBqZkVTYWRRWmJpbmhkZHNpelVXVFkzbEZCOU9TdnVvVDhadVpMMWVodXFvVjFsVTBFRVdwaVVtYkE2MnlUVFdjWWwtYWl5a0ktUDNVMkp5RXNFRVdvM0lHeEhOMm9lajI1WnNXRllLUkdJTTlfN0tHNmhCZHhWbmNuWTVsYVhTWWJ3bmtuY0h4NFpCcW96XzcyVFp0LTV1clBGWkQ4b3ljRUJ5OTJSWGZnZ1BLdzR6eVo1NE9NeDZn?oc=5" data-day="2026-12-27" style="--i:9;--seed:0.4062;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае впервые одновременно пройдут фестивали мёда и фермерства в районе Хатта</h3>
@@ -1962,7 +1963,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRHEyb216T0xmaGVvZU1STlNKX3RtUmg2NjJOMWVsVWpCQjFmN19MUTQ0bEp4cExVS1U2VDJBS2lodWtuU3BoZE91eW5IMTAwNWtMV3pKVi05cTMweGwzYV9UMWplSDNKdlNybkV1QUJjVlZMemFVVUd5MV8ybG80bzlOa19CR0NPc2FZZnhPZHhTbUx4N2tVRFNxZU9rNmxkTWxHQ3BkTEZQVkY2LUhTN0F5SFpGY2RZN3hFVzIxbnRxOVlaYUM3blZCN2M1alV1SDg3aWUtbkrSAd4BQVVfeXFMUDJ5TksxTzdCY1FGYjZvYWxENjBjTjctN3pWV0NmTHBqZkVTYWRRWmJpbmhkZHNpelVXVFkzbEZCOU9TdnVvVDhadVpMMWVodXFvVjFsVTBFRVdwaVVtYkE2MnlUVFdjWWwtYWl5a0ktUDNVMkp5RXNFRVdvM0lHeEhOMm9lajI1WnNXRllLUkdJTTlfN0tHNmhCZHhWbmNuWTVsYVhTWWJ3bmtuY0h4NFpCcW96XzcyVFp0LTV1clBGWkQ4b3ljRUJ5OTJSWGZnZ1BLdzR6eVo1NE9NeDZn?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxPamNYTHhwWkJ5TGhmR3BJdDdvVDZ3M3NOQjg1QjZnbHZhTmNPcUtid3d4UmVNWXQ1NW9yVGdEN09ZLUt2dkhoRWhTWHBzM3NOUEh1ajVZRXBza2U0bWlOM1k3WG9lMDdvRHBRdjlWSzhmX2dmWnB3d21fRTczWjhkOFA5Q0FUczN2a2trbXlPMGZEMVBTTERDVVllRHJrcGo0QjZScw?oc=5" data-day="2026-12-27" style="--i:10;--seed:0.1029;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxPamNYTHhwWkJ5TGhmR3BJdDdvVDZ3M3NOQjg1QjZnbHZhTmNPcUtid3d4UmVNWXQ1NW9yVGdEN09ZLUt2dkhoRWhTWHBzM3NOUEh1ajVZRXBza2U0bWlOM1k3WG9lMDdvRHBRdjlWSzhmX2dmWnB3d21fRTczWjhkOFA5Q0FUczN2a2trbXlPMGZEMVBTTERDVVllRHJrcGo0QjZScw?oc=5" data-day="2026-12-27" style="--i:10;--seed:0.1029;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Афиша сегодня</span></div>
         <h3>В Новосибирске состоялся новогодний костюмированный заплыв Дедов Морозов на сапах по Оби</h3>
@@ -1972,7 +1973,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPamNYTHhwWkJ5TGhmR3BJdDdvVDZ3M3NOQjg1QjZnbHZhTmNPcUtid3d4UmVNWXQ1NW9yVGdEN09ZLUt2dkhoRWhTWHBzM3NOUEh1ajVZRXBza2U0bWlOM1k3WG9lMDdvRHBRdjlWSzhmX2dmWnB3d21fRTczWjhkOFA5Q0FUczN2a2trbXlPMGZEMVBTTERDVVllRHJrcGo0QjZScw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijgFBVV95cUxQNl9HVExLbkVXVW5KODZGaEx1UjFmVzMxaWhmNlZsaFBUeHJMV25sMkZDQWtpVEYwNnFEdE1TUUtTRHBPZGJ6dTZWeEFvMGo0ZlBhbVhLRlVRZlk3dmVHV2NOcVRBLUsxX1Z2YlJ5TlhaV2NmalJXTWxlbU54bHNjRjlwekVLOU54WEQwRkxR?oc=5" data-day="2026-12-27" style="--i:11;--seed:0.1347;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijgFBVV95cUxQNl9HVExLbkVXVW5KODZGaEx1UjFmVzMxaWhmNlZsaFBUeHJMV25sMkZDQWtpVEYwNnFEdE1TUUtTRHBPZGJ6dTZWeEFvMGo0ZlBhbVhLRlVRZlk3dmVHV2NOcVRBLUsxX1Z2YlJ5TlhaV2NmalJXTWxlbU54bHNjRjlwekVLOU54WEQwRkxR?oc=5" data-day="2026-12-27" style="--i:11;--seed:0.1347;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>В Москве представят ледовый спектакль Ильи Авербуха «Летучий корабль»</h3>
@@ -1982,7 +1983,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQNl9HVExLbkVXVW5KODZGaEx1UjFmVzMxaWhmNlZsaFBUeHJMV25sMkZDQWtpVEYwNnFEdE1TUUtTRHBPZGJ6dTZWeEFvMGo0ZlBhbVhLRlVRZlk3dmVHV2NOcVRBLUsxX1Z2YlJ5TlhaV2NmalJXTWxlbU54bHNjRjlwekVLOU54WEQwRkxR?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oanE4MUJPZEtHWFZ5U0dpRU1VeG9hMmtISGU1ekdMTnd6QThqNFV6bV9oRExVMEx4cjlpUlF2V0lQTmpFSnVyWkd4Uko4VHViQk16LU1zZ3RwSU1KdVFQaXNjNUk?oc=5" data-day="2026-12-27" style="--i:12;--seed:0.543;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oanE4MUJPZEtHWFZ5U0dpRU1VeG9hMmtISGU1ekdMTnd6QThqNFV6bV9oRExVMEx4cjlpUlF2V0lQTmpFSnVyWkd4Uko4VHViQk16LU1zZ3RwSU1KdVFQaXNjNUk?oc=5" data-day="2026-12-27" style="--i:12;--seed:0.543;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">13:17</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>В Москве открылась интерактивная выставка «Город будущего»</h3>
@@ -2072,7 +2073,7 @@
           <a class="more" href="https://www.ixbt.com/news/2026/12/26/ii-agenty-atakovali-25-finansovyx-organizacii-za-piat-dnei-potrativ-na-rabotu-vsego-30-microsoft-obnaruzila-sotni-otkrytyx-serverov-kotorymi-polzovalis-zloumyslenniki-i-izucila-ix-perepiski-s-ii.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtaG5pOHFHNC0wd25oSFhnZnRQWXF1RmdNbDRaYlk3blpiSmdGSlZwenVZdnNPSXpLYl81UkNHWHBkVzJUQU81QWZ5bURSRDdMTnk1bmUwaUpLYmUyYXpBMEJFODE?oc=5" data-day="2026-12-27" style="--i:21;--seed:0.7105;--gdur:0.6s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtaG5pOHFHNC0wd25oSFhnZnRQWXF1RmdNbDRaYlk3blpiSmdGSlZwenVZdnNPSXpLYl81UkNHWHBkVzJUQU81QWZ5bURSRDdMTnk1bmUwaUpLYmUyYXpBMEJFODE?oc=5" data-day="2026-12-27" style="--i:21;--seed:0.7105;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News Игры EN</span></div>
         <h3>Власти Ирана полностью запретили продажу игры Grand Theft Auto VI</h3>
@@ -2082,7 +2083,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtaG5pOHFHNC0wd25oSFhnZnRQWXF1RmdNbDRaYlk3blpiSmdGSlZwenVZdnNPSXpLYl81UkNHWHBkVzJUQU81QWZ5bURSRDdMTnk1bmUwaUpLYmUyYXpBMEJFODE?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://ixbt.games/news/2026/12/26/zakrylas-studiia-sozdatelia-just-cause-vypustivsaia-eksen-samson.html" data-day="2026-12-27" style="--i:22;--seed:0.9577;--gdur:0.6s">
+      <article class="card off" data-category="Игры" data-url="https://ixbt.games/news/2026/12/26/zakrylas-studiia-sozdatelia-just-cause-vypustivsaia-eksen-samson.html" data-day="2026-12-27" style="--i:22;--seed:0.9577;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">iXBT.games</span></div>
         <h3>Студия создателя Just Cause закрылась после проблемного релиза экшена Samson</h3>
@@ -2092,7 +2093,7 @@
           <a class="more" href="https://ixbt.games/news/2026/12/26/zakrylas-studiia-sozdatelia-just-cause-vypustivsaia-eksen-samson.html" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdTZjTkRvZkFmdl91dWRtT0lwdmwyX0xIMTJkeXhBblNTSlVBSnQ4UmtXNjV2NDJNMXd2YnNUVk1VQklaLWxDTmt2UHdOVThEOEpmNU90QXl5MUFINXVpQUVON3ZNWnlMWF9KeTVmaHpWNVk?oc=5" data-day="2026-12-27" style="--i:23;--seed:0.3225;--gdur:0.7s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdTZjTkRvZkFmdl91dWRtT0lwdmwyX0xIMTJkeXhBblNTSlVBSnQ4UmtXNjV2NDJNMXd2YnNUVk1VQklaLWxDTmt2UHdOVThEOEpmNU90QXl5MUFINXVpQUVON3ZNWnlMWF9KeTVmaHpWNVk?oc=5" data-day="2026-12-27" style="--i:23;--seed:0.3225;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
         <h3>GamesIndustry.biz опубликовал аналитический отчёт по итогам игрового 2026 года</h3>
@@ -2102,7 +2103,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdTZjTkRvZkFmdl91dWRtT0lwdmwyX0xIMTJkeXhBblNTSlVBSnQ4UmtXNjV2NDJNMXd2YnNUVk1VQklaLWxDTmt2UHdOVThEOEpmNU90QXl5MUFINXVpQUVON3ZNWnlMWF9KeTVmaHpWNVk?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://kotaku.com/spike-chunsoft-breaks-silence-on-danganronpa-2x2-leaks-we-will-pursue-further-legal-action-2001013676" data-day="2026-12-27" style="--i:24;--seed:0.67;--gdur:0.7s">
+      <article class="card off" data-category="Игры" data-url="https://kotaku.com/spike-chunsoft-breaks-silence-on-danganronpa-2x2-leaks-we-will-pursue-further-legal-action-2001013676" data-day="2026-12-27" style="--i:24;--seed:0.67;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Kotaku</span></div>
         <h3>Spike Chunsoft пригрозила судом за утечку материалов детектора Danganronpa 2×2</h3>
@@ -2152,7 +2153,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQOG5EYXdOWWh4NTlxTE5fZXhoelo4MmdvRDZlMmFodWNSakJ1R3JkQU5tS2hINE5DZEEwSlJ2cmRhZUJfeWZDWVFDWHVyVHZoYWUzenR6a01veHVRODJuZGU5SVJOZlprODFpMUFDWXpUU2ZuN3Y2RlpMRzVyZ0NyTW1GbmQ5eTZpR09nMGtPSG1SU192cmxSX0NVQTk1dmM2RFp3QVBiaE5nOVoxR1YybUdvQWppS0ZEbnc?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMib0FVX3lxTFA2RV9lalF1dENBSmxzLXVnZlFFVHFRWUdUeWhMOWxSWFpiTl9qSzNQOEdhNkNSZUJCYkplUG9FMW1Xb0ZPeGRpOUYzdGNjc2Z3aENpZTVPV09Xb2NBUnh6WEIxR2toV0NMcVhxT3pwY9IBekFVX3lxTE8yQmc1WlNteG5ycHp5blUtMjJqc2RUd2RKUXkwNWUzWkh0MS1zdHNaX2FOd3BmMkZCN291MGJYWmVhTDUxWkdGejFJR1p1ZTRBbnE5WTI2ZERxZlRKQy0ybGluTGtQS1NTM0llVTRfUnpmaW51LXpiXzBR?oc=5" data-day="2026-12-27" style="--i:29;--seed:0.1078;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMib0FVX3lxTFA2RV9lalF1dENBSmxzLXVnZlFFVHFRWUdUeWhMOWxSWFpiTl9qSzNQOEdhNkNSZUJCYkplUG9FMW1Xb0ZPeGRpOUYzdGNjc2Z3aENpZTVPV09Xb2NBUnh6WEIxR2toV0NMcVhxT3pwY9IBekFVX3lxTE8yQmc1WlNteG5ycHp5blUtMjJqc2RUd2RKUXkwNWUzWkh0MS1zdHNaX2FOd3BmMkZCN291MGJYWmVhTDUxWkdGejFJR1p1ZTRBbnE5WTI2ZERxZlRKQy0ybGluTGtQS1NTM0llVTRfUnpmaW51LXpiXzBR?oc=5" data-day="2026-12-27" style="--i:29;--seed:0.1078;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>Девелопер ЛСР построит на северном намыве Петербурга жилой дом в форме раскрытой книги</h3>
@@ -2162,7 +2163,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMib0FVX3lxTFA2RV9lalF1dENBSmxzLXVnZlFFVHFRWUdUeWhMOWxSWFpiTl9qSzNQOEdhNkNSZUJCYkplUG9FMW1Xb0ZPeGRpOUYzdGNjc2Z3aENpZTVPV09Xb2NBUnh6WEIxR2toV0NMcVhxT3pwY9IBekFVX3lxTE8yQmc1WlNteG5ycHp5blUtMjJqc2RUd2RKUXkwNWUzWkh0MS1zdHNaX2FOd3BmMkZCN291MGJYWmVhTDUxWkdGejFJR1p1ZTRBbnE5WTI2ZERxZlRKQy0ybGluTGtQS1NTM0llVTRfUnpmaW51LXpiXzBR?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxQOFloWFpNMFJocHJ6bHVvcW5PTDhoMjY2N0Q5eEhIRnItaUNrVFM1QzNOZEFVbzR3cVpqeGt4UDdxZUt2d1JGRHMtVHR3Y1JGVXJLUGNKV0xBdFhOWFFoQTgzQURJSjJTV2FnLW1XZHIzMGJtQ0c4dUtWWHpyTzBZcXlCXzQ1c1k1eVdtOEQwN0lucG5iYkRZYVNWUGp5dGlaOG1wRTJ3X1BDOG9BMmp6S0tNZmthTEhWd2ZEd2c2UG1SMFZ4dU9N?oc=5" data-day="2026-12-27" style="--i:30;--seed:0.237;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxQOFloWFpNMFJocHJ6bHVvcW5PTDhoMjY2N0Q5eEhIRnItaUNrVFM1QzNOZEFVbzR3cVpqeGt4UDdxZUt2d1JGRHMtVHR3Y1JGVXJLUGNKV0xBdFhOWFFoQTgzQURJSjJTV2FnLW1XZHIzMGJtQ0c4dUtWWHpyTzBZcXlCXzQ1c1k1eVdtOEQwN0lucG5iYkRZYVNWUGp5dGlaOG1wRTJ3X1BDOG9BMmp6S0tNZmthTEhWd2ZEd2c2UG1SMFZ4dU9N?oc=5" data-day="2026-12-27" style="--i:30;--seed:0.237;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>В Санкт-Петербурге старинные здания перестроят под жилье по чертежам 1879 года</h3>
@@ -2172,7 +2173,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQOFloWFpNMFJocHJ6bHVvcW5PTDhoMjY2N0Q5eEhIRnItaUNrVFM1QzNOZEFVbzR3cVpqeGt4UDdxZUt2d1JGRHMtVHR3Y1JGVXJLUGNKV0xBdFhOWFFoQTgzQURJSjJTV2FnLW1XZHIzMGJtQ0c4dUtWWHpyTzBZcXlCXzQ1c1k1eVdtOEQwN0lucG5iYkRZYVNWUGp5dGlaOG1wRTJ3X1BDOG9BMmp6S0tNZmthTEhWd2ZEd2c2UG1SMFZ4dU9N?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQX0NCNG5EVWV5c0J2VXdxcHdwTkEtOFZJcDU5NVhucEw4TF9adEMyRkJ6dVhFdHZ2NUYxYlJFV0VmbzlPTEdoV1dPc0hjNWJ3ZEdqQmNrdHFpc2VpLTk5Rnl4MjBHVUlyU3U2QVAzUVo1ZVlFUkwtbkplOXB2ckdYUU8tOHoxZE1BRmpwVHNiWGZCYzhUYmdUV1lELU9ydVBjUUowYzgzWWlFWmZ1MDlBOGZGTXl4SWVGbHpRY0VKOTN3Y1FFWDh2OW9KMmItRlR1Y0hmSUpn0gHoAUFVX3lxTE9RY2p4TVlCMHQwLTNXbVY5TlFXTFRxdEE4bTdzMnctSWkyZGgwM1JBd2pQdWs4bDJRbzRiN0V1RklrWWpjcjF5bWhCMW5QU0x1VzVaWFhjcTZVTFNnSWtqeHpTN1RTR2tkRDIyWWxfNFdlaUZCUkhLZ3g5b1pDX0hvSTBCSmJsM1ptT2pkanFTc2plbzZIYkk2TUx5QUxxc0pNSWI1anlEcEE3cEhlM05EX1NaUFJwcDFtVkVNS3FiQnliSmhaN1VBUUI3aF9vNzN5d3o4dWFjeHRFQ2luX0Y3cGRqOFZRY1g?oc=5" data-day="2026-12-27" style="--i:31;--seed:0.8431;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQX0NCNG5EVWV5c0J2VXdxcHdwTkEtOFZJcDU5NVhucEw4TF9adEMyRkJ6dVhFdHZ2NUYxYlJFV0VmbzlPTEdoV1dPc0hjNWJ3ZEdqQmNrdHFpc2VpLTk5Rnl4MjBHVUlyU3U2QVAzUVo1ZVlFUkwtbkplOXB2ckdYUU8tOHoxZE1BRmpwVHNiWGZCYzhUYmdUV1lELU9ydVBjUUowYzgzWWlFWmZ1MDlBOGZGTXl4SWVGbHpRY0VKOTN3Y1FFWDh2OW9KMmItRlR1Y0hmSUpn0gHoAUFVX3lxTE9RY2p4TVlCMHQwLTNXbVY5TlFXTFRxdEE4bTdzMnctSWkyZGgwM1JBd2pQdWs4bDJRbzRiN0V1RklrWWpjcjF5bWhCMW5QU0x1VzVaWFhjcTZVTFNnSWtqeHpTN1RTR2tkRDIyWWxfNFdlaUZCUkhLZ3g5b1pDX0hvSTBCSmJsM1ptT2pkanFTc2plbzZIYkk2TUx5QUxxc0pNSWI1anlEcEE3cEhlM05EX1NaUFJwcDFtVkVNS3FiQnliSmhaN1VBUUI3aF9vNzN5d3o4dWFjeHRFQ2luX0Y3cGRqOFZRY1g?oc=5" data-day="2026-12-27" style="--i:31;--seed:0.8431;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае 27 декабря стартует велогонка Al Salam Cycling Championship с призовым фондом 3,6 млн дирхамов</h3>
@@ -2182,7 +2183,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQX0NCNG5EVWV5c0J2VXdxcHdwTkEtOFZJcDU5NVhucEw4TF9adEMyRkJ6dVhFdHZ2NUYxYlJFV0VmbzlPTEdoV1dPc0hjNWJ3ZEdqQmNrdHFpc2VpLTk5Rnl4MjBHVUlyU3U2QVAzUVo1ZVlFUkwtbkplOXB2ckdYUU8tOHoxZE1BRmpwVHNiWGZCYzhUYmdUV1lELU9ydVBjUUowYzgzWWlFWmZ1MDlBOGZGTXl4SWVGbHpRY0VKOTN3Y1FFWDh2OW9KMmItRlR1Y0hmSUpn0gHoAUFVX3lxTE9RY2p4TVlCMHQwLTNXbVY5TlFXTFRxdEE4bTdzMnctSWkyZGgwM1JBd2pQdWs4bDJRbzRiN0V1RklrWWpjcjF5bWhCMW5QU0x1VzVaWFhjcTZVTFNnSWtqeHpTN1RTR2tkRDIyWWxfNFdlaUZCUkhLZ3g5b1pDX0hvSTBCSmJsM1ptT2pkanFTc2plbzZIYkk2TUx5QUxxc0pNSWI1anlEcEE3cEhlM05EX1NaUFJwcDFtVkVNS3FiQnliSmhaN1VBUUI3aF9vNzN5d3o4dWFjeHRFQ2luX0Y3cGRqOFZRY1g?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMikAFBVV95cUxNeUk0eHJHWVBWV3QxZU9RSnRtQlVqMVBMaE15UG5CVHowV2tvekhhbzF6SVFnazU2cDBNdzVLQThkYmx3R09GMk14TndfTnFSSFhjZ3BNTVlkTW5RSy1rMUlBVEdjTHlpSEtSUkdhelByMktCYnk4SnVYYzdveXkzdE81MnlrUEtWdlprNU0yVUI?oc=5" data-day="2026-12-27" style="--i:32;--seed:0.8571;--gdur:0.5s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMikAFBVV95cUxNeUk0eHJHWVBWV3QxZU9RSnRtQlVqMVBMaE15UG5CVHowV2tvekhhbzF6SVFnazU2cDBNdzVLQThkYmx3R09GMk14TndfTnFSSFhjZ3BNTVlkTW5RSy1rMUlBVEdjTHlpSEtSUkdhelByMktCYnk4SnVYYzdveXkzdE81MnlrUEtWdlprNU0yVUI?oc=5" data-day="2026-12-27" style="--i:32;--seed:0.8571;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">08:28</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>Под Новосибирском открылся фестиваль ледовых скульптур «ЛёдФест» с 15 горками</h3>
@@ -2237,7 +2238,7 @@
   <section class="month">
     <div class="section-head"><h2>Главное за декабрь</h2></div>
     <div class="row">
-      <article class="card" data-category="Авто" data-url="https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/" data-day="2026-12-28" style="--i:0;--seed:0.4339;--gdur:0.5s">
+      <article class="card off" data-category="Авто" data-url="https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/" data-day="2026-12-28" style="--i:0;--seed:0.4339;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">28 дек</span><span class="unread"><i></i></span></span><span class="src">Carscoops</span></div>
         <h3>Zeekr представила люксовый минивэн 009 Grand с бриллиантами, нефритом и более 900 л.с.</h3>
@@ -2327,7 +2328,7 @@
           <a class="more" href="https://ngs.ru/text/realty/2026/12/26/76857669/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnVveDNKUEZ6SFIxWmhhNkpGM0RlTjluSGlrSXpLblNnRmoweEJlaUIySGUtMDVMcWxpbGZZVEVBZHVGbThfQVVjN1Brc0JZaU5YSUx6MWNFcFdSQWl3OXV5M2VqSW5kS2o0dnVDOUdxeWZ3U2U1U2lHM3YyOVFkYmVKa2xUdUt5SFo0SWtZS2Q4N1lLdUhSc0RXeWJabWli?oc=5" data-day="2026-12-26" style="--i:9;--seed:0.9522;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnVveDNKUEZ6SFIxWmhhNkpGM0RlTjluSGlrSXpLblNnRmoweEJlaUIySGUtMDVMcWxpbGZZVEVBZHVGbThfQVVjN1Brc0JZaU5YSUx6MWNFcFdSQWl3OXV5M2VqSW5kS2o0dnVDOUdxeWZ3U2U1U2lHM3YyOVFkYmVKa2xUdUt5SFo0SWtZS2Q4N1lLdUhSc0RXeWJabWli?oc=5" data-day="2026-12-26" style="--i:9;--seed:0.9522;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">26 дек</span><span class="unread"><i></i></span></span><span class="src">Google News</span></div>
         <h3>Девелопер «Брусника» презентовал концепты новых общественных объектов для Новосибирска</h3>
@@ -2397,7 +2398,7 @@
           <a class="more" href="https://www.hollywoodreporter.com/tv/tv-news/where-to-watch-harry-potter-tv-series-2026-hbo-max-free-trial-1236783857/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ3BhRHJ1OU1TbU16WXI2bjhRcVFrSTJOUDNKVEE2MUFwYkExZG5LV3U0ZmFncVBBNWYzOEhGMXpZMno5VzNwSzUtWFAyaTF3LUp4ZmtXTGZVaS1pcENBdURHS21zYmVFX2ZzaHJHTUQ1b3o0LVV4RC1LbHp3dHBIc3ZWTGEtQXE1N1Vkel9MN211UVHSAZgBQVVfeXFMT3JseVdRa0pBYTloMG9KTFBQRVdlUmRlVWdjanFodmtib2JGakw4M0dURnpCMHNKX0lpSGozdEVCeDRvSl9PSVRvMXRfd0hTZ0thcHhaUnkzdGNYOFAyVFo3U09xMGFmVUZwMnpGODdYOVNDMTRiMWQ2XzlwaVRpd2VoUGtqdUlmVVBLUThSSkdtRUZ0Y0hBaVk?oc=5" data-day="2026-12-25" style="--i:16;--seed:0.0819;--gdur:0.5s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMikwFBVV95cUxQZ3BhRHJ1OU1TbU16WXI2bjhRcVFrSTJOUDNKVEE2MUFwYkExZG5LV3U0ZmFncVBBNWYzOEhGMXpZMno5VzNwSzUtWFAyaTF3LUp4ZmtXTGZVaS1pcENBdURHS21zYmVFX2ZzaHJHTUQ1b3o0LVV4RC1LbHp3dHBIc3ZWTGEtQXE1N1Vkel9MN211UVHSAZgBQVVfeXFMT3JseVdRa0pBYTloMG9KTFBQRVdlUmRlVWdjanFodmtib2JGakw4M0dURnpCMHNKX0lpSGozdEVCeDRvSl9PSVRvMXRfd0hTZ0thcHhaUnkzdGNYOFAyVFo3U09xMGFmVUZwMnpGODdYOVNDMTRiMWQ2XzlwaVRpd2VoUGtqdUlmVVBLUThSSkdtRUZ0Y0hBaVk?oc=5" data-day="2026-12-25" style="--i:16;--seed:0.0819;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">25 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве впервые покажут коллекцию терракотовых воинов из Китая</h3>
@@ -2437,7 +2438,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVUZCd0pHbS14amtIaENUemEwTXJiN0Q5YnRfZUJLcmxSdFV5R1VrNUNPd040MU14WUlNR01BWDJ2T2tISHlralZEV0FtcGhCbmUwbzNYMzktR3JoTkVGM3JCd09RSWRvRnBPYkpyaXJaWGU5Uzdjd3dleW1KNklzQTd2bldPVGxtMXln?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkdXRnpEeUpnYVFLczZMTTlDalhTQTZZRUk3cDlLN3RkSGtJd0UzTmdyU2QxWkZMakROZUxfUVlPS1BfVEMtVVdfVklHMHFnUHNvbXdWTE9yLUYzYlRaamh4bzNCWkY3TnFLSE53Qll5aFRHczh1a0kzMkgtQndPbUkwTHJmVU5HY2VVTHBXeFBxV3RjQzhTSTB30gGfAUFVX3lxTE0yb1o1NXJhYVliRjlpOWwzV1FCSlJadWFja1F6Rm5TcnEwVzRaMl94ZjVUQlBpTG51ZXFNUGJwMkF3SXZzRlhhSmFTTXNkekZpN2s5VVFUODJDWVJnanBidURIbk5LbHdqY0J6NnBfZnI2MnNQSS05SUJES244dnd0VC1vTmU4c2lqY0RDUUNlVmJncVVkRmk1eFF3NkU1Yw?oc=5" data-day="2026-12-25" style="--i:20;--seed:0.457;--gdur:0.5s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMimgFBVV95cUxQTkdXRnpEeUpnYVFLczZMTTlDalhTQTZZRUk3cDlLN3RkSGtJd0UzTmdyU2QxWkZMakROZUxfUVlPS1BfVEMtVVdfVklHMHFnUHNvbXdWTE9yLUYzYlRaamh4bzNCWkY3TnFLSE53Qll5aFRHczh1a0kzMkgtQndPbUkwTHJmVU5HY2VVTHBXeFBxV3RjQzhTSTB30gGfAUFVX3lxTE0yb1o1NXJhYVliRjlpOWwzV1FCSlJadWFja1F6Rm5TcnEwVzRaMl94ZjVUQlBpTG51ZXFNUGJwMkF3SXZzRlhhSmFTTXNkekZpN2s5VVFUODJDWVJnanBidURIbk5LbHdqY0J6NnBfZnI2MnNQSS05SUJES244dnd0VC1vTmU4c2lqY0RDUUNlVmJncVVkRmk1eFF3NkU1Yw?oc=5" data-day="2026-12-25" style="--i:20;--seed:0.457;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">25 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>Диджей Ван Дайк выступит в Москве и Сочи</h3>
@@ -2487,7 +2488,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNYy13ZEcyOFBETEowVzN3NnZsclJmVE9QbXBud3llcnRUUkxiU0xtNUdlaU1qUXlNRnJYYVNmUldFM2lvSjR5ZjhHNlVaZG5nU2s1cFhZQmphVDhXclNHWFUtX0xZRmZJdG11b0loV0lYY0xzWGhGVDdSWnJSbkluOUx2aw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMizgFBVV95cUxPQTI5NmtIT0puNFlmbW1kZGR4ZW9fUmZFUEozX2w0aWFWOTc5cDkzS2tDVFI1d0k1Q1lKVDJVNkxmQW5rSUdOVVZzWHBJR0FJLWxvUUd3VUdxVlhFLXRfNHRXeGMtZjR5MDBwVXNnT3VuVjRyOENUNkVBV2xPZ2RxVGlwSnZxajRnaTIwS1Y5OFVSdnEwdXNnZ0FOU0tBai1mTEw5NmxIVzZmWHBSSjVpTkx6a3BDcW0wWXl0RFBYN0taaHZTLWVQLWJRdFVnUQ?oc=5" data-day="2026-12-24" style="--i:25;--seed:0.9899;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMizgFBVV95cUxPQTI5NmtIT0puNFlmbW1kZGR4ZW9fUmZFUEozX2w0aWFWOTc5cDkzS2tDVFI1d0k1Q1lKVDJVNkxmQW5rSUdOVVZzWHBJR0FJLWxvUUd3VUdxVlhFLXRfNHRXeGMtZjR5MDBwVXNnT3VuVjRyOENUNkVBV2xPZ2RxVGlwSnZxajRnaTIwS1Y5OFVSdnEwdXNnZ0FOU0tBai1mTEw5NmxIVzZmWHBSSjVpTkx6a3BDcW0wWXl0RFBYN0taaHZTLWVQLWJRdFVnUQ?oc=5" data-day="2026-12-24" style="--i:25;--seed:0.9899;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>В Адмиралтейской слободе Казани построят ЖК «Пять мастеров» по проекту Рубена Аракеляна</h3>
@@ -2497,7 +2498,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPQTI5NmtIT0puNFlmbW1kZGR4ZW9fUmZFUEozX2w0aWFWOTc5cDkzS2tDVFI1d0k1Q1lKVDJVNkxmQW5rSUdOVVZzWHBJR0FJLWxvUUd3VUdxVlhFLXRfNHRXeGMtZjR5MDBwVXNnT3VuVjRyOENUNkVBV2xPZ2RxVGlwSnZxajRnaTIwS1Y5OFVSdnEwdXNnZ0FOU0tBai1mTEw5NmxIVzZmWHBSSjVpTkx6a3BDcW0wWXl0RFBYN0taaHZTLWVQLWJRdFVnUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMib0FVX3lxTE9jU3lQLWtxTGZFOXA2alIzNGs2TVhrS1NrMmhteUxsUmxIc3dIWUE4SjY4RzN5a3FpUmlVdGFDSGRiQ1l6cG83Qms4dGROdmtkZWRPcmxFMTNEdExvVnJKblVDT0twcEs0NWV3aGROVQ?oc=5" data-day="2026-12-24" style="--i:26;--seed:0.9496;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMib0FVX3lxTE9jU3lQLWtxTGZFOXA2alIzNGs2TVhrS1NrMmhteUxsUmxIc3dIWUE4SjY4RzN5a3FpUmlVdGFDSGRiQ1l6cG83Qms4dGROdmtkZWRPcmxFMTNEdExvVnJKblVDT0twcEs0NWV3aGROVQ?oc=5" data-day="2026-12-24" style="--i:26;--seed:0.9496;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве открывается художественная выставка «Константин Коровин. Грани»</h3>
@@ -2517,7 +2518,7 @@
           <a class="more" href="https://t.me/cgevent/17923" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMickFVX3lxTFB3aDh1YS1FMzJra2hPeDBlWG9JYzZTMTRlS0VmZjNDUzNtUjhqNkdvZkJqQ2ZRTUcyVUNQbjAxQXRzNmZuQVpLVm8xWFpFSExFSkktM002MnM0QkdVSUVGblhMY0lORU12SjliOE14ZHFzUQ?oc=5" data-day="2026-12-24" style="--i:28;--seed:0.1035;--gdur:0.6s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMickFVX3lxTFB3aDh1YS1FMzJra2hPeDBlWG9JYzZTMTRlS0VmZjNDUzNtUjhqNkdvZkJqQ2ZRTUcyVUNQbjAxQXRzNmZuQVpLVm8xWFpFSExFSkktM002MnM0QkdVSUVGblhMY0lORU12SjliOE14ZHFzUQ?oc=5" data-day="2026-12-24" style="--i:28;--seed:0.1035;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Люкс-проекты мира</span></div>
         <h3>Гостиничный гигант Accor построит роскошный курортный комплекс Fairmont Mamucabo в Бразилии</h3>
@@ -2527,7 +2528,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMickFVX3lxTFB3aDh1YS1FMzJra2hPeDBlWG9JYzZTMTRlS0VmZjNDUzNtUjhqNkdvZkJqQ2ZRTUcyVUNQbjAxQXRzNmZuQVpLVm8xWFpFSExFSkktM002MnM0QkdVSUVGblhMY0lORU12SjliOE14ZHFzUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMid0FVX3lxTE5aVWJ6ZGdqaUVqUUxINjYwRk85dG42SWNkRnN0SU5QczdyMzJSRFA1dnNCTkFia0N1Z1RTMzlGUkZRVzE2TlRYWXUtWUlqY1NsUU5KWWpaM1k0bWIxcTNIRWlTak1GUG5LUS1TaGxpRFllVVZ5U1Vr?oc=5" data-day="2026-12-24" style="--i:29;--seed:0.2304;--gdur:0.7s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMid0FVX3lxTE5aVWJ6ZGdqaUVqUUxINjYwRk85dG42SWNkRnN0SU5QczdyMzJSRFA1dnNCTkFia0N1Z1RTMzlGUkZRVzE2TlRYWXUtWUlqY1NsUU5KWWpaM1k0bWIxcTNIRWlTak1GUG5LUS1TaGxpRFllVVZ5U1Vr?oc=5" data-day="2026-12-24" style="--i:29;--seed:0.2304;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Люкс-проекты мира</span></div>
         <h3>Бренд MGallery Collection анонсировал строительство нового альпийского курорта в Давосе</h3>
@@ -2587,7 +2588,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxOQXdjYWJ1a3U3eGxBUnk5V1ZfellWaU1PMGdCbDdhWi1nYlMweDdwM0xYODFYZFRVM3h5NzZNcFpKMjM1TlJjRHkxOFg2ZVQ4a2sxVEJiUlZ0VkJkTDBsSEdQXzFEcGlPZk5LRHBvOXFqVjBYdnlWTGNnTWJ0dUNEby1KN2hQc1E?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xcUdRdHlSZUNKZV9OU1M4eWNPVVdCTG9Tb2pjcmhvN0ZlRUhBNEs2QTZuZ1ZyWWFDaGZXX09NTVREUHhiLWRGOFJpb215UXNnZlZNenVZYXNJTjJraUM5MFhUaw?oc=5" data-day="2026-12-24" style="--i:35;--seed:0.3964;--gdur:0.7s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xcUdRdHlSZUNKZV9OU1M4eWNPVVdCTG9Tb2pjcmhvN0ZlRUhBNEs2QTZuZ1ZyWWFDaGZXX09NTVREUHhiLWRGOFJpb215UXNnZlZNenVZYXNJTjJraUM5MFhUaw?oc=5" data-day="2026-12-24" style="--i:35;--seed:0.3964;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>«Донстрой» завершил строительство первого в Москве дома с «парящими» мостами</h3>
@@ -2597,7 +2598,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xcUdRdHlSZUNKZV9OU1M4eWNPVVdCTG9Tb2pjcmhvN0ZlRUhBNEs2QTZuZ1ZyWWFDaGZXX09NTVREUHhiLWRGOFJpb215UXNnZlZNenVZYXNJTjJraUM5MFhUaw?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwFBVV95cUxPSW5RRlRFUlpmVDlLWHNvaWs5TE1PNWVCaEs1RHpld0xNdDF3c2tET19yUlZRYjJLbXUxT2tRdERjQWlyZV9WQ3ZVR1lMSzRqekhWNktXNmZ0Y3d4TUtZT2RMUUZ1aU4zZ0JFMkxCenM5M21fZXdjbUJVOTBtZ3YwanE0RXBLeEtVT1MwM0paTQ?oc=5" data-day="2026-12-24" style="--i:36;--seed:0.9569;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwFBVV95cUxPSW5RRlRFUlpmVDlLWHNvaWs5TE1PNWVCaEs1RHpld0xNdDF3c2tET19yUlZRYjJLbXUxT2tRdERjQWlyZV9WQ3ZVR1lMSzRqekhWNktXNmZ0Y3d4TUtZT2RMUUZ1aU4zZ0JFMkxCenM5M21fZXdjbUJVOTBtZ3YwanE0RXBLeEtVT1MwM0paTQ?oc=5" data-day="2026-12-24" style="--i:36;--seed:0.9569;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Новосибирск</span></div>
         <h3>Спектакль новосибирского театра «Красный факел» выйдет в кинопрокат</h3>
@@ -2607,7 +2608,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxPSW5RRlRFUlpmVDlLWHNvaWs5TE1PNWVCaEs1RHpld0xNdDF3c2tET19yUlZRYjJLbXUxT2tRdERjQWlyZV9WQ3ZVR1lMSzRqekhWNktXNmZ0Y3d4TUtZT2RMUUZ1aU4zZ0JFMkxCenM5M21fZXdjbUJVOTBtZ3YwanE0RXBLeEtVT1MwM0paTQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Музыка" data-url="https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/" data-day="2026-12-24" style="--i:37;--seed:0.7853;--gdur:0.7s">
+      <article class="card off" data-category="Музыка" data-url="https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/" data-day="2026-12-24" style="--i:37;--seed:0.7853;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">24 дек</span><span class="unread"><i></i></span></span><span class="src">Billboard</span></div>
         <h3>Travis Scott и Manni L. Perez выпустили клип Burn This Sh– Down для GTA VI</h3>
@@ -2647,7 +2648,7 @@
           <a class="more" href="https://habr.com/ru/articles/1124196/?utm_campaign=1124196&amp;utm_source=habrahabr&amp;utm_medium=rss" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUkstRjBEcDdkOVZPNGZIb3pHRjJ3aUdBbHM1elp1SXVlLUNnQ0dPZXFOMVpTOGhiNTRSQ252QzFESWI0SVRkNTZrZEc0dlEzdWhFd01XdFNTY0NncmVBZUdFODNQLXgxTkRFdDdtc0hXU3g2MFBxbFpUUFM5dl9PSTFPNkNQaC1rNC1SNzR3WXFERjFNeFNKYi1UdTc5dWo2RXpuWVJ4Y0NURFNPR1kwbEpnN2pwdmJIT2JEeWpjbEYwN1YyZmc1N0syMnhISVMzVGNN?oc=5" data-day="2026-12-23" style="--i:41;--seed:0.6338;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUkstRjBEcDdkOVZPNGZIb3pHRjJ3aUdBbHM1elp1SXVlLUNnQ0dPZXFOMVpTOGhiNTRSQ252QzFESWI0SVRkNTZrZEc0dlEzdWhFd01XdFNTY0NncmVBZUdFODNQLXgxTkRFdDdtc0hXU3g2MFBxbFpUUFM5dl9PSTFPNkNQaC1rNC1SNzR3WXFERjFNeFNKYi1UdTc5dWo2RXpuWVJ4Y0NURFNPR1kwbEpnN2pwdmJIT2JEeWpjbEYwN1YyZmc1N0syMnhISVMzVGNN?oc=5" data-day="2026-12-23" style="--i:41;--seed:0.6338;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Люкс-проекты мира</span></div>
         <h3>В Абу-Даби началось строительство курорта Bab Al Qasr Beach Resort – Residence 77</h3>
@@ -2677,7 +2678,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPYy1rR2ZMQ3RZVDNpZjV4SDJNcEhPODJ5djRsSko4bERnNHJSVkVVcHZiaVo1NS11TElqZHZ6ZW1FRXNRMUk2cEMwLU1EdEF3TGNmaGpVSFRGUlpfSWdNbm91eTJtYzRyd2VFdGpqS09kUy0yeG10RnBLQ0NxR29tTDJ6T29IUXdHdnZEMGRJY2ZRZlg5bEtra3VTd0xWU0F0aE1QWWlzWTQ1ZXFTT3JxdzlLQmFraFRBQ2E4ZS16YTd2X3Nkb1ppYWpB?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxOTTJqQmZGejZPcHo3V3JNdVQ2clVjc1lRd1lFVGdqZzNiMGk3Xy1RODBPWHZ0RG83MHdhX3NZMzU0NklMa01HUU9wTWJ0dXh2YjIxNzM4SFFvWS1CU0oxX216ZWZud3ZIVnVJUmJxNFBvY2xFOTRDQjN2WU9OakQ5Nm8yWm95d0IzTDY1QmxEd1ZFZWhOalhhTzZpMjhCSHp4d1lkRzRROXZUTGxvZWlyTFd6UDM2YVRjMHNNRHZ30gHYAUFVX3lxTE13OWtxOVVrZTE4VTRrakpsX0EtLXMwQmp2Y1F2c2JDdG42TmZ5ZkJPcGE2YVlPYUUzcXkwQVFXMVQwQk1uY2NCUmNSZjZhalZhWUxoSGtkT0wtUVBfTWFOVlZMMkY5cjcwWERoM3ZfZVNnaURiX3hHb3BKZ19YZkdVdld6YkNoZHc4aFF5S1BxQ0wzM18tZHdWVlZFOGNpWk4zazVrYkxXSHRoX1RhTm1wcnZTOWdnSExzZVBULWdiZDVGUWRrYU5XR0YwelpQRVpOejFkWnpaWA?oc=5" data-day="2026-12-23" style="--i:44;--seed:0.6373;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxOTTJqQmZGejZPcHo3V3JNdVQ2clVjc1lRd1lFVGdqZzNiMGk3Xy1RODBPWHZ0RG83MHdhX3NZMzU0NklMa01HUU9wTWJ0dXh2YjIxNzM4SFFvWS1CU0oxX216ZWZud3ZIVnVJUmJxNFBvY2xFOTRDQjN2WU9OakQ5Nm8yWm95d0IzTDY1QmxEd1ZFZWhOalhhTzZpMjhCSHp4d1lkRzRROXZUTGxvZWlyTFd6UDM2YVRjMHNNRHZ30gHYAUFVX3lxTE13OWtxOVVrZTE4VTRrakpsX0EtLXMwQmp2Y1F2c2JDdG42TmZ5ZkJPcGE2YVlPYUUzcXkwQVFXMVQwQk1uY2NCUmNSZjZhalZhWUxoSGtkT0wtUVBfTWFOVlZMMkY5cjcwWERoM3ZfZVNnaURiX3hHb3BKZ19YZkdVdld6YkNoZHc4aFF5S1BxQ0wzM18tZHdWVlZFOGNpWk4zazVrYkxXSHRoX1RhTm1wcnZTOWdnSExzZVBULWdiZDVGUWRrYU5XR0YwelpQRVpOejFkWnpaWA?oc=5" data-day="2026-12-23" style="--i:44;--seed:0.6373;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае стартовал торговый фестиваль Dubai Shopping Festival с участием тысяч брендов</h3>
@@ -2687,7 +2688,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOTTJqQmZGejZPcHo3V3JNdVQ2clVjc1lRd1lFVGdqZzNiMGk3Xy1RODBPWHZ0RG83MHdhX3NZMzU0NklMa01HUU9wTWJ0dXh2YjIxNzM4SFFvWS1CU0oxX216ZWZud3ZIVnVJUmJxNFBvY2xFOTRDQjN2WU9OakQ5Nm8yWm95d0IzTDY1QmxEd1ZFZWhOalhhTzZpMjhCSHp4d1lkRzRROXZUTGxvZWlyTFd6UDM2YVRjMHNNRHZ30gHYAUFVX3lxTE13OWtxOVVrZTE4VTRrakpsX0EtLXMwQmp2Y1F2c2JDdG42TmZ5ZkJPcGE2YVlPYUUzcXkwQVFXMVQwQk1uY2NCUmNSZjZhalZhWUxoSGtkT0wtUVBfTWFOVlZMMkY5cjcwWERoM3ZfZVNnaURiX3hHb3BKZ19YZkdVdld6YkNoZHc4aFF5S1BxQ0wzM18tZHdWVlZFOGNpWk4zazVrYkxXSHRoX1RhTm1wcnZTOWdnSExzZVBULWdiZDVGUWRrYU5XR0YwelpQRVpOejFkWnpaWA?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa1pfX2xLZ041d2tLVG1maUQ4aUFxWnA0MVcxVjZJeldlV3cyc2pSX2tlblJZU0FNS25KbW5VNS1RNEVkenhrc2xfVlZOSUhBazU3Y0dnam15WHU2VHJocFJ1dWgza3Iwd3BLRE84LVJJLTU3UGdhdlNvNExkbXdNU1RzWktsQ001V0ZMMDFucTFRQlFOWWZBTElUdFJyRVN0b0VIVFFWUDM4c21ZZ3hHeGxNMDJ0bVphakpCb0VPQ0Y3T0g5UENfNWlGOU5SNlMy0gHWAUFVX3lxTE04amViMUZXLUFTaC1iMVZWeDZZZlZ2Rnk3VGFnSGVPM2RZeHgxaFN6SjduLVF0cWtFUTlOTlRqcWJFVjZqc0xZQTBQSEtIcUFoWUpYUnh5VEtFYjJ0RDNTeWpZY240OUFRd2N1MlZJTEVkclNmTWtXamVJVnhJeXhkN3R3NzVpMFdNRnJtbkRfNXJyZGFBb3RUVWlkZDV1cGFqQTdJQlh0Z09mM0dfeXBnVm9PQmw5MXNHM3pnZzAzeDU2TE5fRldUNERjSl9rSjZwOHB1S3c?oc=5" data-day="2026-12-23" style="--i:45;--seed:0.9;--gdur:0.6s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa1pfX2xLZ041d2tLVG1maUQ4aUFxWnA0MVcxVjZJeldlV3cyc2pSX2tlblJZU0FNS25KbW5VNS1RNEVkenhrc2xfVlZOSUhBazU3Y0dnam15WHU2VHJocFJ1dWgza3Iwd3BLRE84LVJJLTU3UGdhdlNvNExkbXdNU1RzWktsQ001V0ZMMDFucTFRQlFOWWZBTElUdFJyRVN0b0VIVFFWUDM4c21ZZ3hHeGxNMDJ0bVphakpCb0VPQ0Y3T0g5UENfNWlGOU5SNlMy0gHWAUFVX3lxTE04amViMUZXLUFTaC1iMVZWeDZZZlZ2Rnk3VGFnSGVPM2RZeHgxaFN6SjduLVF0cWtFUTlOTlRqcWJFVjZqc0xZQTBQSEtIcUFoWUpYUnh5VEtFYjJ0RDNTeWpZY240OUFRd2N1MlZJTEVkclNmTWtXamVJVnhJeXhkN3R3NzVpMFdNRnJtbkRfNXJyZGFBb3RUVWlkZDV1cGFqQTdJQlh0Z09mM0dfeXBnVm9PQmw5MXNHM3pnZzAzeDU2TE5fRldUNERjSl9rSjZwOHB1S3c?oc=5" data-day="2026-12-23" style="--i:45;--seed:0.9;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Люкс-проекты мира</span></div>
         <h3>Tonino Lamborghini планирует премиальные резиденции в Мумбаи</h3>
@@ -2697,7 +2698,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxPa1pfX2xLZ041d2tLVG1maUQ4aUFxWnA0MVcxVjZJeldlV3cyc2pSX2tlblJZU0FNS25KbW5VNS1RNEVkenhrc2xfVlZOSUhBazU3Y0dnam15WHU2VHJocFJ1dWgza3Iwd3BLRE84LVJJLTU3UGdhdlNvNExkbXdNU1RzWktsQ001V0ZMMDFucTFRQlFOWWZBTElUdFJyRVN0b0VIVFFWUDM4c21ZZ3hHeGxNMDJ0bVphakpCb0VPQ0Y3T0g5UENfNWlGOU5SNlMy0gHWAUFVX3lxTE04amViMUZXLUFTaC1iMVZWeDZZZlZ2Rnk3VGFnSGVPM2RZeHgxaFN6SjduLVF0cWtFUTlOTlRqcWJFVjZqc0xZQTBQSEtIcUFoWUpYUnh5VEtFYjJ0RDNTeWpZY240OUFRd2N1MlZJTEVkclNmTWtXamVJVnhJeXhkN3R3NzVpMFdNRnJtbkRfNXJyZGFBb3RUVWlkZDV1cGFqQTdJQlh0Z09mM0dfeXBnVm9PQmw5MXNHM3pnZzAzeDU2TE5fRldUNERjSl9rSjZwOHB1S3c?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxOSndGMGZVay1PQnNvcnBvcWJadG1JQkdmZk4xQzYzVWRYQVdzNUtrYjFnX1V4WG1KYkxHTDFIcWt6b3ZFOXBDWjE1NFJ2Wnc5THNEZlRGcUU4OGxsOGxzVElBS2d6WWlHR3QzdU8zRHp4OXpxajhQbGlXaHBEczBkanJsVTFBS1NsYnhVc3lCbnYtZnlvV0d6QzZkNHI4TlF3YTBidC1mdWhvWUs5VWlWQ0R1QmVaOFhvMURGazBlWdIBxAFBVV95cUxPNUp2TWg2OGJBZkJyS3RVT0h2N29KdlA3aEd0RW9VYWI5OU85Vk10c0s1NllBU0tWV2xvSlRaTHlTbkh5Q0hFeUl1MnA2YkU3M1h6Sm9CejItM3FvdWUtU2tuZVdkRjI4YkNHaVRicE1rVFQ3bWxySUI3dHNhNEZNT05nUjFFSTJreGlCbFdETzMzQWRINnZROE10YVhlQW1rWmdnYTMxTzZOUi1zV2hlU0FfRkJTbE9vQXU2MXJXamhGM2ZO?oc=5" data-day="2026-12-23" style="--i:46;--seed:0.6902;--gdur:0.7s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxOSndGMGZVay1PQnNvcnBvcWJadG1JQkdmZk4xQzYzVWRYQVdzNUtrYjFnX1V4WG1KYkxHTDFIcWt6b3ZFOXBDWjE1NFJ2Wnc5THNEZlRGcUU4OGxsOGxzVElBS2d6WWlHR3QzdU8zRHp4OXpxajhQbGlXaHBEczBkanJsVTFBS1NsYnhVc3lCbnYtZnlvV0d6QzZkNHI4TlF3YTBidC1mdWhvWUs5VWlWQ0R1QmVaOFhvMURGazBlWdIBxAFBVV95cUxPNUp2TWg2OGJBZkJyS3RVT0h2N29KdlA3aEd0RW9VYWI5OU85Vk10c0s1NllBU0tWV2xvSlRaTHlTbkh5Q0hFeUl1MnA2YkU3M1h6Sm9CejItM3FvdWUtU2tuZVdkRjI4YkNHaVRicE1rVFQ3bWxySUI3dHNhNEZNT05nUjFFSTJreGlCbFdETzMzQWRINnZROE10YVhlQW1rWmdnYTMxTzZOUi1zV2hlU0FfRkJTbE9vQXU2MXJXamhGM2ZO?oc=5" data-day="2026-12-23" style="--i:46;--seed:0.6902;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
         <h3>Анонс Grand Theft Auto VI в Twitter установил рекорд по популярности в игровой индустрии</h3>
@@ -2717,7 +2718,7 @@
           <a class="more" href="https://ngs.ru/text/realty/2026/12/23/76852212/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwFBVV95cUxOZmlVY0JPUGc4ZmdrSjFSdkhMRHJvdm9oOTFIcy02SFpTazJSdlJ6TGphSnJEWFpqb21CRVI1aTR6QjFzakRvNjdBMmVEbXd2VEMxQV93dG52NjJKNVFnTlBqYTBERzBFX1phRkpiV3NZWi13OXQwVmZoV0JURXFLLTFqMFhoaktNRXFMX0tkVQ?oc=5" data-day="2026-12-23" style="--i:48;--seed:0.1145;--gdur:0.7s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMijwFBVV95cUxOZmlVY0JPUGc4ZmdrSjFSdkhMRHJvdm9oOTFIcy02SFpTazJSdlJ6TGphSnJEWFpqb21CRVI1aTR6QjFzakRvNjdBMmVEbXd2VEMxQV93dG52NjJKNVFnTlBqYTBERzBFX1phRkpiV3NZWi13OXQwVmZoV0JURXFLLTFqMFhoaktNRXFMX0tkVQ?oc=5" data-day="2026-12-23" style="--i:48;--seed:0.1145;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Dubai EN</span></div>
         <h3>В Дубае на пляже Кайт-Бич стартовал новый фестиваль Beach World Series</h3>
@@ -2747,7 +2748,7 @@
           <a class="more" href="https://ngs.ru/text/health/2026/12/23/76851737/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxNLV9SblcybWwwSXVJMlp4RVVsY1BFYVhyUzlpYkxrN051MDdZcEtRV01GRnVDOFV5NXpsN2lwMjExSU1SeXc4eDNyUHg5bXY0TU5MWTBCV2lXbGFCYmtqajZDM3dWeUs4ejc0c01NcXZib1BfbEE1cWpkQzV3bGJNdF9QQ3NySnZGTTJ6WUlybEJmaG15ZFdzQUhzZGtkZlRmLVg0S3V5TFFCQndadUU0Y2FmeHZBUEFRT2E1X3ZFMA?oc=5" data-day="2026-12-23" style="--i:51;--seed:0.0785;--gdur:0.5s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxNLV9SblcybWwwSXVJMlp4RVVsY1BFYVhyUzlpYkxrN051MDdZcEtRV01GRnVDOFV5NXpsN2lwMjExSU1SeXc4eDNyUHg5bXY0TU5MWTBCV2lXbGFCYmtqajZDM3dWeUs4ejc0c01NcXZib1BfbEE1cWpkQzV3bGJNdF9QQ3NySnZGTTJ6WUlybEJmaG15ZFdzQUhzZGtkZlRmLVg0S3V5TFFCQndadUU0Y2FmeHZBUEFRT2E1X3ZFMA?oc=5" data-day="2026-12-23" style="--i:51;--seed:0.0785;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>Команда Cruise II by Kuznyahouse займет прачечную дома Наркомфина</h3>
@@ -2767,7 +2768,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBHTUwyblBDYzJvMTU4TW50QXpzY3Z1RlFlcmxhT3k2T0lhZzhCQUU2UFhXY09HY1hHcVNHQmZSaE50cTI5THhCMUVsbEZjdnoxSHJvZ25KTF8xRW9wQ2EyN01HZm1jWG10d0VXUUxlU3c?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1Vvd2lqNXYyVjJCTVpZblV2YlZfM0RSUmN3UDRXalhVR1JwNUhhVmIxMzcwSnNLR2w1LXR5VmxuSnFmNzJNNUtwQWUxZm5Bb2lOdkM2UFNlY1MyMGswOU1ReHBZTUlscTVMSm5xeFNqOVBwS0toSDVzVHB1N0tjQnRZMlhxMHE2c2ZNYk1fQnVWQU1XQ09vM1gwUHlFdXQtRGJaSjJOclA1cGRvLTZLNFIzOE1EMG5HdEJKMWRqRVdjZzZlSkFmenU4elQ3WXVJbnlpZHZWWkR3aVlVU0tmOEF1QWlIUGppdVBuZEwtMWJDcFp0c0xIelV2bENZQQ?oc=5" data-day="2026-12-23" style="--i:53;--seed:0.4331;--gdur:0.4s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1Vvd2lqNXYyVjJCTVpZblV2YlZfM0RSUmN3UDRXalhVR1JwNUhhVmIxMzcwSnNLR2w1LXR5VmxuSnFmNzJNNUtwQWUxZm5Bb2lOdkM2UFNlY1MyMGswOU1ReHBZTUlscTVMSm5xeFNqOVBwS0toSDVzVHB1N0tjQnRZMlhxMHE2c2ZNYk1fQnVWQU1XQ09vM1gwUHlFdXQtRGJaSjJOclA1cGRvLTZLNFIzOE1EMG5HdEJKMWRqRVdjZzZlSkFmenU4elQ3WXVJbnlpZHZWWkR3aVlVU0tmOEF1QWlIUGppdVBuZEwtMWJDcFp0c0xIelV2bENZQQ?oc=5" data-day="2026-12-23" style="--i:53;--seed:0.4331;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>В Благовещенске выбрали четыре концепции жилого комплекса на «Серебряной миле»</h3>
@@ -2807,7 +2808,7 @@
           <a class="more" href="https://deadline.com/2026/12/clint-eastwood-dead-age-96-1237257065/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" data-day="2026-12-23" style="--i:57;--seed:0.8473;--gdur:0.5s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" data-day="2026-12-23" style="--i:57;--seed:0.8473;--gdur:0.5s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Игры EN</span></div>
         <h3>Capcom открыла предзаказы на Resident Evil Requiem и раскрыла подробности сюжетного режима</h3>
@@ -2817,7 +2818,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGlYSEotNkF4c2tFcC1fQVNfWHVVZ1o5YXRFakVTLTQxVXNkZXZNOTFfdXBmakE4U0ZHS0NzN2dUczI0OGV5NE1kQk8tTTVLTHJKZ2VGdUVhdVVnLTR2c0hNcHRJa2Z6ZnRPTnFfbGc3YXNMX3VxNU80Uzg0S2p0b2pwWlU3Vm4wY3Vhd2x3a2YwVTZwaFhUTHktOWVhbGxnT3Vmd0xBRmRZR1YtMmhrT1JQMkN4QmhEM09YWDBmWlNjUQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5" data-day="2026-12-23" style="--i:58;--seed:0.6085;--gdur:0.4s">
+      <article class="card off" data-category="Игры" data-url="https://news.google.com/rss/articles/CBMivwFBVV95cUxPT2pWSUpHanUtVjI0cDdyaWNPbTJzbXJnNXBBR2VOYmMxWUZZeWxqbFc2cVdURl9yd2VPY2pzdHYwV3VQbENOaGs1cUNiZXV6M25SS2ZIZ2xmTGJvTGJFeS15NU1BS0xqdWpubnNTaFg2SkNNN2NUa3YwWUVBdnM5R1N2T05kbHNGZjBIT3NqcmloS3B2S3NWVU1HcUhzUTNpUlVtcWJvWEhaajJmZFYtWmhrZnZ3cXhQV3JUVGpjSdIBxAFBVV95cUxQZnRQQjBmSDNfQkJBdGViQ184MG1xMXZBYU9XWElROG1rQW1hWUt2ZEVidXc2OHphLTBzTlFPWWkzT0kxTzBqODR1dGJjS3VQNEM2YjhNQW1pZVk2SERCemVCV3Nxc0Y4YmxuUG5YVFdTVHBEcU53MmlEOTNCZmZWVkMxRmdWU1BRUy1ZdjVjTjhOTEd4cVByM25qNHZzclh2QUNMbGRkVVY1LU02U1c4aDdFZU56VGw1NXpldHFpQXJPbHhD?oc=5" data-day="2026-12-23" style="--i:58;--seed:0.6085;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Игры RU</span></div>
         <h3>Совокупный тираж видеоигр GTA V и Red Dead Redemption 2 превысил 150 миллионов копий</h3>
@@ -2867,7 +2868,7 @@
           <a class="more" href="https://www.slashfilm.com/2353868/legend-of-zelda-movie-trailer/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzJmSnF3RmFkWThiNzI4OGdNcEVWZ0xOUFpCbjRrdUNTX2p6Y1lvalk0LWExbUdFdWtxUFRaQ3NmenR6b1psdUxBdUh6XzNjTjV4a1hScUthVHdrRFRuYzJWTktwV1hlR3ZPcE50eVB0NHItWVVIN0RhTWRTazhyQWR6VUN4eE9UR0NZMUp6VDRhX1o0ZFFxaW1TWTE1YzVaaUY3Mzd4Qm4wM05vblBLZ1pIZVVTaUFXSlFHNkR3?oc=5" data-day="2026-12-22" style="--i:63;--seed:0.6457;--gdur:0.7s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzJmSnF3RmFkWThiNzI4OGdNcEVWZ0xOUFpCbjRrdUNTX2p6Y1lvalk0LWExbUdFdWtxUFRaQ3NmenR6b1psdUxBdUh6XzNjTjV4a1hScUthVHdrRFRuYzJWTktwV1hlR3ZPcE50eVB0NHItWVVIN0RhTWRTazhyQWR6VUN4eE9UR0NZMUp6VDRhX1o0ZFFxaW1TWTE1YzVaaUY3Mzd4Qm4wM05vblBLZ1pIZVVTaUFXSlFHNkR3?oc=5" data-day="2026-12-22" style="--i:63;--seed:0.6457;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News РФ</span></div>
         <h3>У омского метромоста построят новый жилой комплекс с учебным комбинатом</h3>
@@ -2877,7 +2878,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzJmSnF3RmFkWThiNzI4OGdNcEVWZ0xOUFpCbjRrdUNTX2p6Y1lvalk0LWExbUdFdWtxUFRaQ3NmenR6b1psdUxBdUh6XzNjTjV4a1hScUthVHdrRFRuYzJWTktwV1hlR3ZPcE50eVB0NHItWVVIN0RhTWRTazhyQWR6VUN4eE9UR0NZMUp6VDRhX1o0ZFFxaW1TWTE1YzVaaUY3Mzd4Qm4wM05vblBLZ1pIZVVTaUFXSlFHNkR3?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JYjd4VV9xSkx5Q1c0TFFDT2lPb3p3cDlIbEtROEhla1BGbzB4VEM1ZFl2c0VJdExQbXFud19NQm1rUWZNTUdMeEE1RDNRd2x4QVcweVlVUjZpZjlHQ3c?oc=5" data-day="2026-12-22" style="--i:64;--seed:0.8438;--gdur:0.6s">
+      <article class="card off" data-category="Недвижимость" data-url="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JYjd4VV9xSkx5Q1c0TFFDT2lPb3p3cDlIbEtROEhla1BGbzB4VEM1ZFl2c0VJdExQbXFud19NQm1rUWZNTUdMeEE1RDNRd2x4QVcweVlVUjZpZjlHQ3c?oc=5" data-day="2026-12-22" style="--i:64;--seed:0.8438;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Рестораны и пространства</span></div>
         <h3>White Rabbit Family откроет ресторан «Ба» на курорте «Манжерок»</h3>
@@ -2887,7 +2888,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JYjd4VV9xSkx5Q1c0TFFDT2lPb3p3cDlIbEtROEhla1BGbzB4VEM1ZFl2c0VJdExQbXFud19NQm1rUWZNTUdMeEE1RDNRd2x4QVcweVlVUjZpZjlHQ3c?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5" data-day="2026-12-22" style="--i:65;--seed:0.1761;--gdur:0.6s">
+      <article class="card off" data-category="Афиша" data-url="https://news.google.com/rss/articles/CBMixwFBVV95cUxOS2hJS2x3QTFycXVMVUdzYXhxZGVLRXQ2UzhORjBNR2hVbERYZmhpREF6dUVET3dRdHQzY04xa2lYdkkxbEJiSHQxZWtfOHNSQllxcE52MS1MRExnbmtYQzl1YUY0bFYxX0NQOE1qcFd5NkxGREFLNHRIakhRNTNqT2JiSFJQaTgxQkRIWmI2VHJlZ1l1VEhaQjRXZEkyWWxpa3FJQXB4amRaSWNOSkVLVThMaW9ydGEyM3RLQWFtMmMwVTlDbndR?oc=5" data-day="2026-12-22" style="--i:65;--seed:0.1761;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">23 дек</span><span class="unread"><i></i></span></span><span class="src">Google News Москва</span></div>
         <h3>В Москве открылась масштабная выставка к 80-летию отечественного хоккея</h3>
@@ -3137,7 +3138,7 @@
           <a class="more" href="https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5" data-day="2026-12-18" style="--i:90;--seed:0.6943;--gdur:0.4s">
+      <article class="card off" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ1JDaVNKbTZURnRSYW84VG9mdzgxYVpBZWtfd1VBMk1nSXVudGUwdXBONkZfQ1Y3V29HZUo5c1ZpY0tyVmFNVDVQQlE4dG0xWm9lZTFlbWUyNzk3YWVzT2c4Y21PTWtnWGlaMFF2OXJUNWtfa1l0UU9acFJNOXRILXVOMEo3RUMwM3F3bUJPaUhSZFotQWgxcw?oc=5" data-day="2026-12-18" style="--i:90;--seed:0.6943;--gdur:0.4s">
         
         <div class="top"><span class="when"><span class="time">18 дек</span><span class="unread"><i></i></span></span><span class="src">Любимые: RU</span></div>
         <h3>MACAN выпустил 24-трековый альбом «I AM 2» после службы в армии</h3>
@@ -3207,7 +3208,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxONnJkdXpqNHN5TnAwNE5ybVJTc0VMaE4yZUp5UURxdUhhYXdBMk00bllmTHlfc0JWdkNRdzlVRGtyTGtEWV9pUWdjcEpibnJFczZuUWpGMV9nd2xwbE5rdVlKODR4V3NjcE5jbk5tekRHaE5mMHJXaWxPWmZ1R2U0TTMwU3RLYmk5eWhPNW1WZ3VkZXdwMEFvWjM2VkVMdTA0a0JRNDM4X3ZsLVV3aHhiOXVPU1NiNGFMVmtCSUFR?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5" data-day="2026-12-13" style="--i:97;--seed:0.0934;--gdur:0.6s">
+      <article class="card off" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5" data-day="2026-12-13" style="--i:97;--seed:0.0934;--gdur:0.6s">
         
         <div class="top"><span class="when"><span class="time">13 дек</span><span class="unread"><i></i></span></span><span class="src">Google News</span></div>
         <h3>Альбом Тейлор Свифт «Life of a Showgirl» продан тиражом 4 млн копий</h3>
@@ -3217,7 +3218,7 @@
           <a class="more" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTFJQUhsc19HTHo4UEs4Wl9kUmhvak1FVEtORGFPQjk2Qm1tajg1d1c4UVBXOHFWLUVpcTVLMkhBemh1aWdNeHhyZG9jaFpGdlNaUEF4OEh4UThQVlFqWkR0aWJMNkZTa3Z1SlZnT1ZHQTYxMmluQVhIa3hrSk5SRUdFcXlBV0JKY2pic1F1Q1JPRDR0NHJRNWhGZFRBOVdVV0xGdE5zZ3ppQQ?oc=5" target="_blank" rel="noopener">Читать полностью <span>⟶</span></a>
         </span>
       </article>
-      <article class="card" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUzh6UWNuUDZ6bHZuTDg1NWJlWGNqeVROQzdMXzJveVNKVkI1Q0t6ai1rOUdzX3RBMi1RXzM5U2lJNzR0RERMVTRiTkVIeUVVRkthMWVKeWl6UHBieTdGQy1vbGp1R3BKVGw1SW9LV0hRTURaR2w3VmJIMkpZcjFhQzNMb1JwVGIyQkwyWE5oRnVHZmpXZm9WdjlBX0lKX3VRX285OVIxOWRSekVSUlFkYndoREpuZ3NvMnZnTUVnVWwtcjk0aXVZdXZzTFdnWE5iclYxWXdoMWFBVWZjZ3ZlQWh2LUU1M2lITUHSAe8BQVVfeXFMTmMxNmNaMkttYm1sRlVxRk5zNDcwV2hQN1lMUlh5VExnU0NNbmRpUFNheUdBd1lUanducFVrRHhaU2dySkdzajlfc19DR2ZJb3ZQajNwQjBUVG9EMi1qWVFCSUlIdVU1b1BjOGs3TU9BbzZqUmNuOFVxOC1uX2ZsYUh6Q0tZNHkxdjI5dUcwSG45UGdkZF9DbUJmT3NuTTFLRmNuX0p2dkppWlFDZjhuY0REdjNiY2EzanRrNEg5cjNGNEFIR1oybXZzZ29RM1dKd2VIOENMS19nWGlmNHNWMU5EMEw4bDlmbGVwZmZveWM?oc=5" data-day="2026-12-11" style="--i:98;--seed:0.5374;--gdur:0.7s">
+      <article class="card off" data-category="Музыка" data-url="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUzh6UWNuUDZ6bHZuTDg1NWJlWGNqeVROQzdMXzJveVNKVkI1Q0t6ai1rOUdzX3RBMi1RXzM5U2lJNzR0RERMVTRiTkVIeUVVRkthMWVKeWl6UHBieTdGQy1vbGp1R3BKVGw1SW9LV0hRTURaR2w3VmJIMkpZcjFhQzNMb1JwVGIyQkwyWE5oRnVHZmpXZm9WdjlBX0lKX3VRX285OVIxOWRSekVSUlFkYndoREpuZ3NvMnZnTUVnVWwtcjk0aXVZdXZzTFdnWE5iclYxWXdoMWFBVWZjZ3ZlQWh2LUU1M2lITUHSAe8BQVVfeXFMTmMxNmNaMkttYm1sRlVxRk5zNDcwV2hQN1lMUlh5VExnU0NNbmRpUFNheUdBd1lUanducFVrRHhaU2dySkdzajlfc19DR2ZJb3ZQajNwQjBUVG9EMi1qWVFCSUlIdVU1b1BjOGs3TU9BbzZqUmNuOFVxOC1uX2ZsYUh6Q0tZNHkxdjI5dUcwSG45UGdkZF9DbUJmT3NuTTFLRmNuX0p2dkppWlFDZjhuY0REdjNiY2EzanRrNEg5cjNGNEFIR1oybXZzZ29RM1dKd2VIOENMS19nWGlmNHNWMU5EMEw4bDlmbGVwZmZveWM?oc=5" data-day="2026-12-11" style="--i:98;--seed:0.5374;--gdur:0.7s">
         
         <div class="top"><span class="when"><span class="time">11 дек</span><span class="unread"><i></i></span></span><span class="src">Google News</span></div>
         <h3>The Weeknd и Justice выпустили совместный сингл «My Only Vice»</h3>
@@ -5046,7 +5047,7 @@
     <div class="actions"><button type="button" class="cancel">Отмена</button><button type="submit" class="ok"></button></div>
   </form>
 </div>
-<script>window.SN_AUTH = {"yandex": "822cc186749f404d8fc93af824b65c8a", "vk": "", "site": "https://vkurse.space/", "defaults": ["Искусственный интеллект", "Гаджеты", "Москва", "Недвижимость", "Афиша", "Авто", "Кино", "Игры", "Музыка", "Планета", "Хайп"], "catalog": ["Космос", "Роботы", "Электромобили", "Кибербезопасность", "Медицина", "Физика и кванты", "Мозг и биология", "Археология и история", "Экология", "Инвестиции", "Криптовалюты", "Стартапы", "Малый бизнес", "Маркетинг", "Карьера", "Сериалы", "Аниме", "Театр", "Электронная музыка", "Хип-хоп", "Рок", "Классическая музыка", "Виниловые пластинки", "Футбол", "Хоккей", "Теннис", "Баскетбол", "Формула-1", "Единоборства", "Шахматы", "Киберспорт", "Бег", "Велоспорт", "Фитнес и йога", "Горы и лыжи", "Серфинг", "Архитектура", "Интерьер", "Дизайн", "Искусство", "Фотография", "Мода", "Часы", "Парфюмерия", "Яхты", "Мотоциклы", "Путешествия", "Рестораны", "Кофе", "Кулинария", "Природа и кемпинг", "Рыбалка", "Сад и дача", "Домашние животные", "Книги", "Психология", "Сон и продуктивность", "Здоровое питание", "Воспитание детей", "Санкт-Петербург", "Сочи", "Дубай", "Япония"]};</script>
+<script>window.SN_AUTH = {"yandex": "822cc186749f404d8fc93af824b65c8a", "vk": "", "site": "https://vkurse.space/", "defaults": ["Искусственный интеллект", "Гаджеты", "Москва", "Кино", "Планета", "Хайп"], "catalog": ["Космос", "Роботы", "Электромобили", "Кибербезопасность", "Медицина", "Физика и кванты", "Мозг и биология", "Археология и история", "Экология", "Инвестиции", "Криптовалюты", "Стартапы", "Малый бизнес", "Маркетинг", "Карьера", "Сериалы", "Аниме", "Театр", "Электронная музыка", "Хип-хоп", "Рок", "Классическая музыка", "Виниловые пластинки", "Футбол", "Хоккей", "Теннис", "Баскетбол", "Формула-1", "Единоборства", "Шахматы", "Киберспорт", "Бег", "Велоспорт", "Фитнес и йога", "Горы и лыжи", "Серфинг", "Архитектура", "Интерьер", "Дизайн", "Искусство", "Фотография", "Мода", "Часы", "Парфюмерия", "Яхты", "Мотоциклы", "Путешествия", "Рестораны", "Кофе", "Кулинария", "Природа и кемпинг", "Рыбалка", "Сад и дача", "Домашние животные", "Книги", "Психология", "Сон и продуктивность", "Здоровое питание", "Воспитание детей", "Санкт-Петербург", "Сочи", "Дубай", "Япония"]};</script>
 <script>
 (() => {
   const CFG = window.SN_AUTH;
@@ -5146,7 +5147,7 @@
     });
     if (feed) {
       // кнопка для гостей и тех, кто ещё не добавил ни одной темы
-      feed.hidden = !(!me || (!owner && !me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
+      feed.hidden = !(!me || isOwner() || (!me.topics.length && me.builtins.every(n => CFG.defaults.includes(n))));
     }
     ownerChips.forEach(chip => chip.classList.toggle('off', !owner));
     document.querySelectorAll('section:not(.fun):not(.mine) .card').forEach(card => {
