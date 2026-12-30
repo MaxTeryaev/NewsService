@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-30T10:08:06.366314+07:00",
+ "built": "2026-12-31T06:08:17.901623+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -2060,6 +2060,484 @@
    "source_ts": "2026-12-29T12:01:55+00:00",
    "site_ts": "2026-12-29T19:19:01.507771+07:00",
    "day": "2026-12-29"
+  },
+  "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "ФБР начало расследование кражи кода ИИ-моделей Gemini у Google",
+   "summary": [
+    "По данным Financial Times со ссылкой на знакомый с ситуацией источник, ФБР расследует кибератаку против Google.",
+    "В ходе атаки хакеры похитили код двух недавно выпущенных моделей Gemini.",
+    "Google сотрудничает с ведомством для урегулирования инцидента."
+   ],
+   "lead": "По данным Financial Times, компания сотрудничает с ведомством после кибератаки",
+   "slides": [
+    {
+     "h": "Подключение ФБР",
+     "t": "По информации Financial Times, американское ведомство расследует кибератаку против Google."
+    },
+    {
+     "h": "Похищение кода",
+     "t": "В результате атаки злоумышленники смогли украсть код двух недавно выпущенных ИИ-моделей Gemini."
+    },
+    {
+     "h": "Взаимодействие с властями",
+     "t": "Как сообщил знакомый с ситуацией источник, Google сотрудничает с ФБР для урегулирования инцидента."
+    }
+   ],
+   "digest": "По информации Financial Times, американское ведомство расследует кибератаку против Google. В результате атаки злоумышленники смогли украсть код двух недавно выпущенных ИИ-моделей Gemini. Как сообщил знакомый с ситуацией источник, Google сотрудничает с ФБР для урегулирования инцидента.",
+   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+   "importance": 8,
+   "time": "23:24",
+   "ts": "2026-12-30T23:24:54.875946+07:00",
+   "images": [
+    "Федеральное бюро расследований",
+    "Google",
+    "Gemini | Google"
+   ],
+   "image_query": "ФБР начало расследование кражи кода ИИ-моделей Gemini у Google",
+   "source_ts": "2026-12-30T14:28:47+00:00",
+   "site_ts": "2026-12-30T23:24:54.875946+07:00",
+   "day": "2026-12-30"
+  },
+  "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/": {
+   "category": "Искусственный интеллект",
+   "source": "The Decoder",
+   "title": "FT: OpenAI нацелилась на IPO в 2027 году и сфокусировалась на росте выручки",
+   "summary": [
+    "OpenAI планирует выйти на биржу в первой половине 2027 года с целевой оценкой в 1,25 триллиона долларов.",
+    "Руководство компании поручило сотрудникам сосредоточиться на монетизации и экономии вычислительных мощностей вместо погони за новыми пользователями.",
+    "Потенциальные инвесторы скептически воспринимают рекордные финансовые аппетиты стартапа."
+   ],
+   "digest": "Компания OpenAI пересмотрела стратегические приоритеты и потребовала от сотрудников сфокусироваться на увеличении выручки вместо роста базы пользователей. По информации Financial Times, эти меры связаны с подготовкой к выходу на биржу, который намечен на первую половину 2027 года. Президент OpenAI Грег Брокман также призвал команду максимально рационально расходовать дефицитные вычислительные мощности. При этом большинство инвесторов выражают сомнения относительно способности компании достичь целевой оценки бизнеса в 1,25 триллиона долларов.",
+   "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/",
+   "importance": 9,
+   "time": "19:19",
+   "ts": "2026-12-29T19:19:01.507771+07:00",
+   "image": "https://the-decoder.com/wp-content/uploads/2026/07/openai_logo_large_right.png",
+   "image_query": "OpenAI IPO",
+   "source_ts": "2026-12-29T11:00:10+00:00",
+   "site_ts": "2026-12-29T19:19:01.507771+07:00",
+   "day": "2026-12-29"
+  },
+  "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaEhSbVFGOC1CWnVBdlk3Z19nZlNEbzctaFNoVW9qbUNibU44Q3ZjUTZOYjU5WXNxSFBwdUdlU0ZnaW1ZenN4dlIzYWoyd2NUT3oxcWNZdjVBT2RTV09lMnhkVDhib3E0aEplOWVyQWJ5NlFrVHE1Y3ZMZHRNWVAxcjNKbkdHVXZUTnVvdkxReFhGWkQ0OTdIRnhrRS1PX0VGaUNxX3otWk14ckpCbkxF?oc=5": {
+   "category": "AI модели",
+   "source": "Google News",
+   "title": "Meta launches Muse Image 2 and Muse Video 2, beating Google in AI video benchmarks - Neowin",
+   "summary": [],
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaEhSbVFGOC1CWnVBdlk3Z19nZlNEbzctaFNoVW9qbUNibU44Q3ZjUTZOYjU5WXNxSFBwdUdlU0ZnaW1ZenN4dlIzYWoyd2NUT3oxcWNZdjVBT2RTV09lMnhkVDhib3E0aEplOWVyQWJ5NlFrVHE1Y3ZMZHRNWVAxcjNKbkdHVXZUTnVvdkxReFhGWkQ0OTdIRnhrRS1PX0VGaUNxX3otWk14ckpCbkxF?oc=5",
+   "importance": 5,
+   "time": "11:16",
+   "ts": "2026-12-17T04:16:00+00:00",
+   "image": "",
+   "image_query": "Meta launches Muse Image 2 and Muse Video 2, beating Google in AI video benchmar",
+   "day": "2026-12-17"
+  },
+  "https://news.google.com/rss/articles/CBMie0FVX3lxTE1iVW1SNDNaZVNEOVBjaF9DSUVhTVBZMjJHZUM1a0h3MEJVcF9mTkdzYW50YkVwNkJyVjdDX2ZjMHRSbjdndmtYLXRQc0l0UFc1aGZaX0g4U0hrMDNHY3ZzY1JWMms0U1VOTGR4ZU80TGZhQVVKT01tSzBuaw?oc=5": {
+   "category": "AI модели",
+   "source": "Google News",
+   "title": "Google DeepMind unveils Lyria 4 for AI music generation and studio editing - UkrMedia News",
+   "summary": [],
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1iVW1SNDNaZVNEOVBjaF9DSUVhTVBZMjJHZUM1a0h3MEJVcF9mTkdzYW50YkVwNkJyVjdDX2ZjMHRSbjdndmtYLXRQc0l0UFc1aGZaX0g4U0hrMDNHY3ZzY1JWMms0U1VOTGR4ZU80TGZhQVVKT01tSzBuaw?oc=5",
+   "importance": 5,
+   "time": "12:19",
+   "ts": "2026-12-16T05:19:55+00:00",
+   "image": "",
+   "image_query": "Google DeepMind unveils Lyria 4 for AI music generation and studio editing - Ukr",
+   "day": "2026-12-16"
+  },
+  "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZTE3cDY2QlFMUGlfdGlYUU1qWHk4MnlLTlpjUGhEUW5CUnN0NXhVXzltSWFzdmNFZHdNS2RKV1ZlT28xbXFXek0wdUlOTUxBeU1zMUR4YTRHUExWMmZfQzlxaWJ4eTZEU2o2aG5VUGNUY1IyQjhqZEY0STRodXQ0QmtsZWtmUzJVQlpPV21LSTFZZmhERU8xNzRkWFFKdXpCM2lDNGtFQjRTMUU?oc=5": {
+   "category": "Apple",
+   "source": "Apple",
+   "title": "Apple представила MacBook Pro с дисплеем PROLED XDR и сенсорным экраном",
+   "summary": [
+    "Компания Apple официально представила новый ноутбук MacBook Pro.",
+    "Устройство оснащено дисплеем PROLED XDR.",
+    "В компьютерах Mac впервые появилась поддержка сенсорного экрана."
+   ],
+   "lead": "Впервые на Mac появился сенсорный экран; предзаказ с 28 октября, поставки с 6 ноября",
+   "slides": [
+    {
+     "h": "Экран и яркость",
+     "t": "Дисплей PROLED XDR построен на тандемной OLED-технологии. Пиковая яркость HDR и SDR достигает 2000 нит, контрастность — 10 000 000:1, частота обновления — 120 Гц. Охват цветов включает P3 и Adobe RGB."
+    },
+    {
+     "h": "Сенсорное управление на Mac",
+     "t": "Touch впервые появился на Mac: в Pixelmator Pro можно рисовать и выделять прямо на экране, в Logic Pro играть на полифонической клавиатуре, в Final Cut Pro точно отмечать фрагменты. Dynamic Island тоже пришёл на Mac."
+    },
+    {
+     "h": "Чипы, память и звук",
+     "t": "Модели работают на M5 Pro и M5 Max, объём объединённой памяти достигает 128 ГБ, накопитель — 16 ТБ. Шестидинамиковая система, по заявлению Apple, даёт на 50 процентов более глубокий бас. Заявлено до 24 часов работы от батареи в более тонком корпусе."
+    },
+    {
+     "h": "Продажи и подписка",
+     "t": "Предзаказ начинается 28 октября в 30 странах и регионах, поставки — с 6 ноября. Подписка Apple Creator Studio для новых пользователей стоит 12,99 доллара в месяц или 129 долларов в год. При покупке нового Mac или подходящего iPad даются три месяца подписки бесплатно."
+    }
+   ],
+   "digest": "Дисплей PROLED XDR построен на тандемной OLED-технологии. Пиковая яркость HDR и SDR достигает 2000 нит, контрастность — 10 000 000:1, частота обновления — 120 Гц. Охват цветов включает P3 и Adobe RGB. Touch впервые появился на Mac: в Pixelmator Pro можно рисовать и выделять прямо на экране, в Logic Pro играть на полифонической клавиатуре, в Final Cut Pro точно отмечать фрагменты. Dynamic Island тоже пришёл на Mac. Модели работают на M5 Pro и M5 Max, объём объединённой памяти достигает 128 ГБ, накопитель — 16 ТБ. Шестидинамиковая система, по заявлению Apple, даёт на 50 процентов более глубокий бас. Заявлено до 24 часов работы от батареи в более тонком корпусе. Предзаказ начинается 28 октября в 30 странах и регионах, поставки — с 6 ноября. Подписка Apple Creator Studio для новых пользователей стоит 12,99 доллара в месяц или 129 долларов в год. При покупке нового Mac или подходящего iPad даются три месяца подписки бесплатно.",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZTE3cDY2QlFMUGlfdGlYUU1qWHk4MnlLTlpjUGhEUW5CUnN0NXhVXzltSWFzdmNFZHdNS2RKV1ZlT28xbXFXek0wdUlOTUxBeU1zMUR4YTRHUExWMmZfQzlxaWJ4eTZEU2o2aG5VUGNUY1IyQjhqZEY0STRodXQ0QmtsZWtmUzJVQlpPV21LSTFZZmhERU8xNzRkWFFKdXpCM2lDNGtFQjRTMUU?oc=5",
+   "importance": 9,
+   "time": "19:39",
+   "ts": "2026-12-30T19:39:02.880306+07:00",
+   "image": "",
+   "images": [
+    "Ноутбук MacBook Pro (14 дюймов) с дисплеем PROLED XDR | MacBook Pro",
+    "Сенсорный экран MacBook Pro | MacBook Pro"
+   ],
+   "image_query": "Apple представила MacBook Pro с дисплеем PROLED XDR и сенсорным экраном",
+   "source_ts": "2026-12-30T02:29:31+00:00",
+   "site_ts": "2026-12-30T19:39:02.880306+07:00",
+   "full": 1,
+   "day": "2026-12-30"
+  },
+  "https://news.google.com/rss/articles/CBMidkFVX3lxTFB3eHd5TkJZQktTWUhKaDhYamRMVm9TYVExcEw1b1haVW9XenRRUlN6OGlrT214ZzNheUZzNEx4bkZoZ24xc2JsSHM0VkJNay1HR1dIbXZ2WXpjeXBGYk05ckdfazZ2ZjY4LTl0a0wyT2RXOXJuWnc?oc=5": {
+   "category": "Apple",
+   "source": "Google News Apple",
+   "title": "Apple представила iPhone Duo",
+   "summary": [
+    "Компания Apple официально представила новое устройство — iPhone Duo.",
+    "Информация опубликована напрямую от имени компании Apple.",
+    "Подробные характеристики, стоимость и сроки начала продаж в кратком сообщении не приводятся."
+   ],
+   "digest": "Компания Apple официально анонсировала новое устройство под названием iPhone Duo. Сообщение о презентации опубликовано самим производителем без уточнения технических деталей. В доступном описании отсутствуют сведения о характеристиках модели, её цене, дизайне и сроках выхода на рынок. Выпуск новой линейки устройств Apple традиционно относится к числу наиболее заметных событий технологической отрасли.",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB3eHd5TkJZQktTWUhKaDhYamRMVm9TYVExcEw1b1haVW9XenRRUlN6OGlrT214ZzNheUZzNEx4bkZoZ24xc2JsSHM0VkJNay1HR1dIbXZ2WXpjeXBGYk05ckdfazZ2ZjY4LTl0a0wyT2RXOXJuWnc?oc=5",
+   "importance": 10,
+   "time": "19:19",
+   "ts": "2026-12-29T19:19:01.507771+07:00",
+   "image": "",
+   "image_query": "Apple iPhone Duo",
+   "source_ts": "2026-12-29T08:34:18+00:00",
+   "site_ts": "2026-12-29T19:19:01.507771+07:00",
+   "day": "2026-12-29"
+  },
+  "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSG1mS3p0QVh2ZnpvR2l0WGpoZGM4MTE2UkRJdlhLTFpDejM5SXU2dlhkS0xHSGlTVHdNYXpMZWdzdEZGWFR1N1VhcGJXY25mWEFTRHJYQ2o3UWRUMnFEYzRjd0F2MWk5eFdUVzJ2NEtBWjlvTUU4UnRWdEZBLUt6ZTZROGRhRzB6XzkzRGpUNDI0OG11VzRpejJSS2w3cHdSMllvTHdZRnN1X1czREZVeURJWjFBUmpLTHgtVllzclNlZXVvU0RSb3RwbHA?oc=5": {
+   "category": "Игры",
+   "source": "Igromania.ru",
+   "title": "Продажи Grand Theft Auto VI превысили 65 млн копий за полтора месяца",
+   "summary": [
+    "Аналитики зафиксировали превышение отметки в 65 миллионов проданных копий GTA VI",
+    "За полтора месяца блокбастер обогнал по общим продажам The Witcher 3: Wild Hunt и Skyrim",
+    "Проект Rockstar Games демонстрирует рекордные темпы продаж в истории медиаиндустрии"
+   ],
+   "lead": "По данным Alinea Analytics, за полтора месяца продано 65,4 млн копий GTA VI на 5,7 млрд долларов",
+   "slides": [
+    {
+     "h": "Продажи за полтора месяца",
+     "t": "По данным Alinea Analytics, Grand Theft Auto VI продана тиражом 65,4 млн копий, а валовая выручка составила 5,7 млрд долларов. С момента релиза прошло чуть больше месяца."
+    },
+    {
+     "h": "Рекордная неделя в декабре",
+     "t": "С 22 по 28 декабря на PS5 и Xbox Series продано 2,5 млн копий на сумму 203,9 млн долларов. Это на 67% больше, чем неделей раньше, и в 3,6 раза больше, чем у FC 27, Madden NFL 27, NBA 2K27 и College Football 27 вместе."
+    },
+    {
+     "h": "Графика и реакция игроков",
+     "t": "Digital Foundry возглавила топ новинок года с лучшей графикой. При этом, как сообщает источник, часть пользователей в сети оказалась не очень довольна игрой."
+    }
+   ],
+   "digest": "По данным Alinea Analytics, Grand Theft Auto VI продана тиражом 65,4 млн копий, а валовая выручка составила 5,7 млрд долларов. С момента релиза прошло чуть больше месяца. С 22 по 28 декабря на PS5 и Xbox Series продано 2,5 млн копий на сумму 203,9 млн долларов. Это на 67% больше, чем неделей раньше, и в 3,6 раза больше, чем у FC 27, Madden NFL 27, NBA 2K27 и College Football 27 вместе. Digital Foundry возглавила топ новинок года с лучшей графикой. При этом, как сообщает источник, часть пользователей в сети оказалась не очень довольна игрой.",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSG1mS3p0QVh2ZnpvR2l0WGpoZGM4MTE2UkRJdlhLTFpDejM5SXU2dlhkS0xHSGlTVHdNYXpMZWdzdEZGWFR1N1VhcGJXY25mWEFTRHJYQ2o3UWRUMnFEYzRjd0F2MWk5eFdUVzJ2NEtBWjlvTUU4UnRWdEZBLUt6ZTZROGRhRzB6XzkzRGpUNDI0OG11VzRpejJSS2w3cHdSMllvTHdZRnN1X1czREZVeURJWjFBUmpLTHgtVllzclNlZXVvU0RSb3RwbHA?oc=5",
+   "importance": 10,
+   "time": "15:27",
+   "ts": "2026-12-30T15:27:41.957939+07:00",
+   "image": "",
+   "images": [
+    "Grand Theft Auto VI | Grand Theft Auto",
+    "PlayStation 5 | PlayStation"
+   ],
+   "image_query": "Продажи Grand Theft Auto VI превысили 65 млн копий за полтора месяца",
+   "source_ts": "2026-12-30T03:22:48+00:00",
+   "site_ts": "2026-12-30T15:27:41.957939+07:00",
+   "full": 1,
+   "day": "2026-12-30"
+  },
+  "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUFhKSFNBamdtNkhHR1FJWnJ2dVJULXZscmgxUmpVbm1ZUEZCbFVDNlRIVUw0dXdUakNUQV91bkZwUlI1bXhHT01DOEh4RG5PTzlzcEVrT1pYcHFnNC1qSEdtZEZ6MVNsY3RRNmFBYlZJR3IzX0RPOXh3RjI1bVV6OEtrRGdlZw?oc=5": {
+   "category": "Кино",
+   "source": "Google News",
+   "title": "Фильм «Мстители: Доктор Дум» установил мировой рекорд по сборам на старте",
+   "summary": [
+    "Состоялась премьера блокбастера «Мстители: Доктор Дум» в кинотеатрах.",
+    "Фильм собрал 975 миллионов долларов в мировом прокате за дебютный уик-энд."
+   ],
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUFhKSFNBamdtNkhHR1FJWnJ2dVJULXZscmgxUmpVbm1ZUEZCbFVDNlRIVUw0dXdUakNUQV91bkZwUlI1bXhHT01DOEh4RG5PTzlzcEVrT1pYcHFnNC1qSEdtZEZ6MVNsY3RRNmFBYlZJR3IzX0RPOXh3RjI1bVV6OEtrRGdlZw?oc=5",
+   "image_query": "Avengers Doomsday movie",
+   "importance": 9,
+   "time": "21:32",
+   "ts": "2026-12-21T14:32:32+00:00",
+   "image": "",
+   "day": "2026-12-21"
+  },
+  "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live": {
+   "category": "Космос",
+   "source": "Space.com",
+   "title": "NASA выкатило ракету SLS миссии «Артемида-3» на стартовую площадку для испытаний",
+   "summary": [
+    "Тезис 1: NASA выкатывает ракету SLS миссии «Артемида-3» на стартовый комплекс 28 декабря 2026 года",
+    "Тезис 2: Заправка в конфигурации «короткого стека» направлена на поиск утечек водорода",
+    "Тезис 3: Ход подготовки к испытаниям транслируется в прямом эфире"
+   ],
+   "digest": "Национальное управление по аэронавтике и исследованию космического пространства США 28 декабря 2026 года выкатило ракето-носитель Space Launch System на стартовую площадку. Ракета для миссии «Артемида-3» доставлена в конфигурации «короткого стека». Основная цель предстоящих испытаний заключается в проверке заправки топливом и выявления возможных утечек водорода. За процессом подготовки и проведения тестов организована прямая трансляция. Эти испытания являются критически важным шагом в рамках подготовки к возобновлению пилотируемых полетов на Луну.",
+   "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live",
+   "importance": 8,
+   "time": "18:16",
+   "ts": "2026-12-28T18:16:05.375139+07:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/uuo9JUTbfQ6ENcAsLdN52n-1920-80.jpg",
+   "image_query": "NASA Artemis III SLS rocket launch pad",
+   "source_ts": "2026-12-28T11:00:00+00:00",
+   "site_ts": "2026-12-28T18:16:05.375139+07:00",
+   "day": "2026-12-28"
+  },
+  "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026": {
+   "category": "Космос",
+   "source": "Space.com",
+   "title": "SpaceX подвела итоги 2026 года: успешный лов ступеней Starship и выход на биржу",
+   "summary": [
+    "SpaceX поймала обе ступени сверхтяжёлой ракеты Starship в 2026 году",
+    "Компания стала публичной и вышла на биржу",
+    "Доходы от сферы ИИ превысили выручку от ракетных запусков и спутников"
+   ],
+   "lead": "Компания Илона Маска провела трансформационный год и нарастила доходы",
+   "slides": [
+    {
+     "h": "Успех Starship",
+     "t": "В 2026 году SpaceX смогла успешно поймать обе ступени своей мегаракеты Starship."
+    },
+    {
+     "h": "Выход на биржу",
+     "t": "Компания Илона Маска провела первичное публичное размещение акций и стала публичной."
+    },
+    {
+     "h": "Новые доходы",
+     "t": "Доходы SpaceX от направлений ИИ впервые превысили выручку от ракетных пусков и спутникового бизнеса."
+    }
+   ],
+   "digest": "В 2026 году SpaceX смогла успешно поймать обе ступени своей мегаракеты Starship. Компания Илона Маска провела первичное публичное размещение акций и стала публичной. Доходы SpaceX от направлений ИИ впервые превысили выручку от ракетных пусков и спутникового бизнеса.",
+   "url": "https://www.space.com/space-exploration/launches-spacecraft/what-has-spacex-become-how-elon-musks-company-changed-in-a-transformative-2026",
+   "importance": 8,
+   "time": "22:32",
+   "ts": "2026-12-29T22:32:45.802046+07:00",
+   "image": "https://cdn.mos.cms.futurecdn.net/pcyXAuvMqimhzD5t4bbwRa-1920-80.jpg",
+   "images": [
+    "SpaceX",
+    "Starship",
+    "Илон Маск"
+   ],
+   "image_query": "SpaceX подвела итоги 2026 года: успешный лов ступеней Starship и выход на биржу",
+   "source_ts": "2026-12-29T13:00:00+00:00",
+   "site_ts": "2026-12-29T22:32:45.802046+07:00",
+   "day": "2026-12-29"
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261220235624.htm": {
+   "category": "Планета",
+   "source": "ScienceDaily",
+   "title": "В Китае впервые нашли лучевую кость денисовского человека возрастом 140 тысяч лет",
+   "summary": [
+    "Тезис 1: В пещере на юго-западе Китая исследователи обнаружили первую подтверждённую лучевую кость денисовца",
+    "Тезис 2: Возраст находки оценивается в 140 тысяч лет",
+    "Тезис 3: Анатомия сочетает неандертальские и современные черты, расширяя представления об их жизни"
+   ],
+   "lead": "Уникальная окаменелость раскрыла новые подробности анатомии и адаптации древних предков",
+   "slides": [
+    {
+     "h": "Редкая палеонтологическая находка",
+     "t": "Учёные обнаружили первую известную лучевую кость денисовского человека вместе с четырьмя другими окаменелостями в пещере на юго-западе Китая."
+    },
+    {
+     "h": "Возраст — 140 тысяч лет",
+     "t": "Возраст найденной кости предплечья составляет около 140 000 лет, что даёт важные сведения об эпохе существования этого вида."
+    },
+    {
+     "h": "Смешение анатомических черт",
+     "t": "Образец демонстрирует неожиданное сочетание признаков, характерных как для неандертальцев, так и для человека современного типа."
+    },
+    {
+     "h": "Новые данные об адаптации",
+     "t": "Находка помогает исследователям лучше понять, как древние люди адаптировались к окружающей среде и эволюционировали."
+    }
+   ],
+   "digest": "Учёные обнаружили первую известную лучевую кость денисовского человека вместе с четырьмя другими окаменелостями в пещере на юго-западе Китая. Возраст найденной кости предплечья составляет около 140 000 лет, что даёт важные сведения об эпохе существования этого вида. Образец демонстрирует неожиданное сочетание признаков, характерных как для неандертальцев, так и для человека современного типа. Находка помогает исследователям лучше понять, как древние люди адаптировались к окружающей среде и эволюционировали.",
+   "url": "https://www.sciencedaily.com/releases/2026/12/261220235624.htm",
+   "importance": 8,
+   "time": "22:32",
+   "ts": "2026-12-29T22:32:45.802046+07:00",
+   "image": "https://www.sciencedaily.com/images/1920/primeval-caveman-holding-torch-fire-in-cave.webp",
+   "images": [
+    "Денисовский человек",
+    "Китай"
+   ],
+   "image_query": "В Китае впервые нашли лучевую кость денисовского человека возрастом 140 тысяч ле",
+   "source_ts": "2026-12-28T09:53:23+00:00",
+   "site_ts": "2026-12-29T22:32:45.802046+07:00",
+   "day": "2026-12-29"
+  },
+  "https://news.google.com/rss/articles/CBMirgFBVV95cUxNczliSTdQc1RDSGp4Ykg4d1AtTWZObk00Wk01REViLThpcV9EVWtjUkdoUm5ZQWNzaml6b180Nkx6eEpyWFRFVUhkbU5zcHJMODNpREdjMlRRWVo5bmFycGpnT1daZ2lSeEF5elNXdXVSTU8tV3h5a05RRmNGNnI5QmtyZ21LTDJXbWdiempuYlFUbVh2d3NGc0JiU2xZeEFpVmsxVFoxNXdWNHlrT3fSAbMBQVVfeXFMUHBtLUpiM200MmM3ajJJdDN1M3l4NEhocTUya1RPQzNGMmcxc2hVd2xWMGpBR3JSOUtZWENhVFNFZWlEdzJaeTNrLURlaXRwQzdDODA1U1hOSkEtY0JWU3ZJdl93Q2hWS1AtWkhqWnlSbHFEWWoyZVp4NDl3NHZPM24xNzgtRkotUVRpaF9aTnJsejd5R2V6aFlvb1hNZklndFBEYXdpYS1NRUdwLXhFQzgxQlk?oc=5": {
+   "category": "Планета",
+   "source": "Fox News",
+   "title": "Анализ крови на болезнь Альцгеймера показал точность на уровне сканирования мозга",
+   "summary": [
+    "Исследование подтвердило, что новый анализ крови выявляет изменения при болезни Альцгеймера не хуже МРТ",
+    "Разработка получила одобрение FDA и повысит точность постановки диагнозов в клиниках",
+    "Метод сделает раннее выявление деменции гораздо более доступным и дешёвым для пациентов"
+   ],
+   "lead": "Анализ крови помог врачам точнее диагностировать Альцгеймер в исследовании с 1194 пациентами в Швеции",
+   "slides": [
+    {
+     "h": "Ошибки обычного осмотра",
+     "t": "В исследовании с 1194 пациентами в Швеции врачи, опиравшиеся только на стандартный осмотр, ошибались в причине состояния примерно в 26% случаев. Анализ крови указал на верный диагноз примерно в трёх из четырёх таких ошибок."
+    },
+    {
+     "h": "Рост точности до 93%",
+     "t": "Когда врачи подозревали болезнь Альцгеймера, положительный результат анализа повысил точность с 65% до 93%. Тест PrecivityAD2 производит компания C2N Diagnostics, соосновниками которой выступили исследователи Вашингтонского университета."
+    },
+    {
+     "h": "Как работает тест",
+     "t": "Тест берёт обычный анализ крови, оценивает маркеры амилоида и тау и переводит их в шкалу от 0 до 100. В исследовании участвовали более 3300 человек с нарушениями памяти: от лёгких до деменции."
+    },
+    {
+     "h": "Надёжность результатов",
+     "t": "Около 81% участников получили однозначный положительный или отрицательный результат. Положительные результаты оказались верными в 94% случаев, отрицательные в 92%. По словам авторов, тест работал одинаково в разных возрастах и клиниках."
+    },
+    {
+     "h": "Промежуточный результат",
+     "t": "Почти каждый пятый получил промежуточный результат «вероятно положительный». Около 72% таких пациентов действительно имели амилоидные бляшки. Исследователи советуют им всё равно пройти сканирование мозга или спинномозговую пункцию."
+    },
+    {
+     "h": "Что тест не решает",
+     "t": "Тест не ставит диагноз сам по себе, а FDA одобрило его для взрослых от 40 лет с проблемами памяти или мышления. Исследование не отвечает, сколько будет стоить тест и покроют ли его Medicare и частные страховщики."
+    }
+   ],
+   "digest": "В исследовании с 1194 пациентами в Швеции врачи, опиравшиеся только на стандартный осмотр, ошибались в причине состояния примерно в 26% случаев. Анализ крови указал на верный диагноз примерно в трёх из четырёх таких ошибок. Когда врачи подозревали болезнь Альцгеймера, положительный результат анализа повысил точность с 65% до 93%. Тест PrecivityAD2 производит компания C2N Diagnostics, соосновниками которой выступили исследователи Вашингтонского университета. Тест берёт обычный анализ крови, оценивает маркеры амилоида и тау и переводит их в шкалу от 0 до 100. В исследовании участвовали более 3300 человек с нарушениями памяти: от лёгких до деменции. Около 81% участников получили однозначный положительный или отрицательный результат. Положительные результаты оказались верными в 94% случаев, отрицательные в 92%. По словам авторов, тест работал одинаково в разных возрастах и клиниках. Почти каждый пятый получил промежуточный результат «вероятно положительный». Около 72% таких пациентов действительно имели амилоидные бляшки. Исследователи советуют им всё равно пройти сканирование мозга или спинномозговую пункцию. Тест не ставит диагноз сам по себе, а FDA одобрило его для взрослых от 40 лет с проблемами памяти или мышления. Исследование не отвечает, сколько будет стоить тест и покроют ли его Medicare и частные страховщики.",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNczliSTdQc1RDSGp4Ykg4d1AtTWZObk00Wk01REViLThpcV9EVWtjUkdoUm5ZQWNzaml6b180Nkx6eEpyWFRFVUhkbU5zcHJMODNpREdjMlRRWVo5bmFycGpnT1daZ2lSeEF5elNXdXVSTU8tV3h5a05RRmNGNnI5QmtyZ21LTDJXbWdiempuYlFUbVh2d3NGc0JiU2xZeEFpVmsxVFoxNXdWNHlrT3fSAbMBQVVfeXFMUHBtLUpiM200MmM3ajJJdDN1M3l4NEhocTUya1RPQzNGMmcxc2hVd2xWMGpBR3JSOUtZWENhVFNFZWlEdzJaeTNrLURlaXRwQzdDODA1U1hOSkEtY0JWU3ZJdl93Q2hWS1AtWkhqWnlSbHFEWWoyZVp4NDl3NHZPM24xNzgtRkotUVRpaF9aTnJsejd5R2V6aFlvb1hNZklndFBEYXdpYS1NRUdwLXhFQzgxQlk?oc=5",
+   "importance": 8,
+   "time": "08:17",
+   "ts": "2026-12-30T08:17:46.976974+07:00",
+   "image": "",
+   "images": [
+    "Болезнь Альцгеймера | Деменция",
+    "Позитронно-эмиссионная томография | Нейровизуализация"
+   ],
+   "image_query": "Анализ крови на болезнь Альцгеймера показал точность на уровне сканирования мозг",
+   "source_ts": "2026-12-29T19:58:17+00:00",
+   "site_ts": "2026-12-30T08:17:46.976974+07:00",
+   "full": 1,
+   "day": "2026-12-30"
+  },
+  "https://t.me/forbesrussia/104953": {
+   "category": "Бизнес в России",
+   "source": "Forbes Russia",
+   "title": "Девелопер «Самолет» договорился с банками о санации на 441,5 миллиарда рублей",
+   "summary": [
+    "тезис 1: ГК «Самолет» заключила с банками комплексное соглашение о санации на 441,5 млрд рублей",
+    "тезис 2: Сумма сделки составляет 43% от активов девелопера, оцениваемых в 1,03 трлн рублей",
+    "тезис 3: Соглашение заключено на четыре года с возможностью продления до двух лет после утверждения судом"
+   ],
+   "lead": "Крупнейшее соглашение о финансовом оздоровлении охватывает около 43% всех активов компании",
+   "slides": [
+    {
+     "h": "Масштабная санация девелопера",
+     "t": "Группа компаний «Самолет» подпишет комплексное соглашение о финансовом оздоровлении на сумму 441,5 млрд рублей."
+    },
+    {
+     "h": "Доля от активов",
+     "t": "Общие активы девелопера оцениваются в 1,03 трлн рублей, а сумма соглашения составляет порядка 43% от их объема."
+    },
+    {
+     "h": "Сроки соглашения",
+     "t": "Документ рассчитан на четыре года с момента вступления в силу решения суда и может быть продлен еще на два года."
+    }
+   ],
+   "digest": "Группа компаний «Самолет» подпишет комплексное соглашение о финансовом оздоровлении на сумму 441,5 млрд рублей. Общие активы девелопера оцениваются в 1,03 трлн рублей, а сумма соглашения составляет порядка 43% от их объема. Документ рассчитан на четыре года с момента вступления в силу решения суда и может быть продлен еще на два года.",
+   "url": "https://t.me/forbesrussia/104953",
+   "importance": 9,
+   "time": "08:17",
+   "ts": "2026-12-30T08:17:46.976974+07:00",
+   "image": "https://cdn4.telesco.pe/file/O_tN4Baaiow5Akhx58lo9241_1YLlLEq5UwHaJfYhFvfwB9X6JhbQ9WY7fauUExwABbOZ-RISrqUt2LAUBh5ql0ZdOLOAlVkBjhFTMJsTykRWj5GRRFHmpYiQVw1-7kaGeNQMxpMsRIR_hjp2mvknABORLiNKpumKWlI7TtQxrjPkisrVSszpHpmV-Alq49Dmc1yV0gZhuu_-8kj0PF6bSXb8CiFE8dvwAtqkpGTGP4c9JedUd2rC9t31luSW0o6xYUAYUJHWMmVp5WmtP0s-b-N1MYmz6-MqQhfXQBr0yoO5rHxqflP5MiqBVwXZaj0SsKXXA4HnLr1TGMl4FC57g.jpg",
+   "images": [
+    "Самолет (компания)",
+    "Сбербанк",
+    "ВТБ"
+   ],
+   "image_query": "Девелопер «Самолет» договорился с банками о санации на 441,5 миллиарда рублей",
+   "source_ts": "2026-12-29T19:25:05+00:00",
+   "site_ts": "2026-12-30T08:17:46.976974+07:00",
+   "full": 0,
+   "day": "2026-12-30"
+  },
+  "https://t.me/frank_media/25307": {
+   "category": "Бизнес в России",
+   "source": "Frank Media",
+   "title": "«Т-технологии» купили 58% акций Selectel за 46,4 млрд рублей",
+   "summary": [
+    "Компания Т-технологии приобрела контрольный пакет в 58% акций ИТ-компании Selectel за 46,4 млрд рублей.",
+    "По данным пресс-релиза, в 2027 году выручка Selectel может вырасти на 50%, а EBITDA — на 60%."
+   ],
+   "digest": "Группа Т-технологии закрыла сделку по приобретению контрольного пакета акций российской ИТ-компании Selectel. Доля покупателя составила 58% бумаг, а общая сумма сделки оценивается в 46,4 млрд рублей. Согласно данным официального пресс-релиза, на фоне растущего спроса на облачные услуги выручка Selectel в 2027 году может увеличиться на 50%. При этом рост показателя EBITDA компании прогнозируется на уровне 60%. В среднесрочной перспективе компании также рассчитывают на дополнительный стимул для развития за счёт совместной работы.",
+   "url": "https://t.me/frank_media/25307",
+   "importance": 9,
+   "time": "19:19",
+   "ts": "2026-12-29T19:19:01.507771+07:00",
+   "image": "https://cdn4.telesco.pe/file/GFT4x2zPMC340tuGIjFQZTq3ot0huKZ3mEdijtNNB2hkwc5X8BZW83EUMd7fuTofd212DSO5jumuvdQdV26n5_b95Narw4dSk9CrZiaTqPr8cq21QAq8KgIclaMbJnBm4WBkPSTFb4dNTsm-c4hIaC9x2tKT8Oxo-xbWet0a-lwxQfAx54KifvC7jwQjyH7c4shmjgaTGrqqQpzopsvvcxGQotsdG2OPCYELdxVc3jel0HwrgJQGEiWWA0ugTQjfdJ6bJXLzjEapmr_Sjy6C1ujH32p9DzMShpgDrVXgZvk6fEUGxyn6l6xjlYmVaKuwyd9kEQp2xlGafU5xP-SJ8g.jpg",
+   "image_query": "Selectel data center server room Russia",
+   "source_ts": "2026-12-29T07:15:13+00:00",
+   "site_ts": "2026-12-29T19:19:01.507771+07:00",
+   "day": "2026-12-29"
+  },
+  "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9qcEYwNGdrM1JYSEhTWS1aWFpJWFZKWlZEekw1RjI0TjVpa3Y4N0NpemJwanpVb1Nkc3JYX25fMk9xQ1h1WVdYWjROWUlnd2xhUG9J?oc=5": {
+   "category": "Москва",
+   "source": "Официальный сайт Мэра Москвы",
+   "title": "Собянин открыл мост-парус через Москву-реку в Мневниковской пойме",
+   "summary": [
+    "Сергей Собянин открыл новый мост-парус через Москву-реку",
+    "Объект расположен в Мневниковской пойме",
+    "Источник: официальный сайт Мэра Москвы"
+   ],
+   "lead": "В Москве открыли новый пешеходный мост-парус в Мневниковской пойме",
+   "slides": [
+    {
+     "h": "Открытие моста в Москве",
+     "t": "Сергей Собянин открыл мост-парус через Москву-реку в Мневниковской пойме."
+    },
+    {
+     "h": "Местоположение объекта",
+     "t": "Мост построен в Мневниковской пойме, где ведётся масштабная реконструкция территории."
+    },
+    {
+     "h": "Источник сообщения",
+     "t": "Информация опубликована на официальном сайте Мэра Москвы."
+    }
+   ],
+   "digest": "Сергей Собянин открыл мост-парус через Москву-реку в Мневниковской пойме. Мост построен в Мневниковской пойме, где ведётся масштабная реконструкция территории. Информация опубликована на официальном сайте Мэра Москвы.",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9qcEYwNGdrM1JYSEhTWS1aWFpJWFZKWlZEekw1RjI0TjVpa3Y4N0NpemJwanpVb1Nkc3JYX25fMk9xQ1h1WVdYWjROWUlnd2xhUG9J?oc=5",
+   "importance": 8,
+   "time": "23:24",
+   "ts": "2026-12-30T23:24:54.875946+07:00",
+   "images": [
+    "Сергей Собянин | Политик России",
+    "Мост-парус | Мост",
+    "Мневниковская пойма | Москва"
+   ],
+   "image_query": "Собянин открыл мост-парус через Москву-реку в Мневниковской пойме",
+   "source_ts": "2026-12-30T13:50:00+00:00",
+   "site_ts": "2026-12-30T23:24:54.875946+07:00",
+   "day": "2026-12-30"
+  },
+  "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUmJJc0E4Ri1lUHdnSmdDRklxTEZPUTRISGpCV2RUTVBBLUVWUE1QRFBPbUo3dnZwa1M0dGRqb2t0bmRiaXR3bDZ4aFpIbk9pbWtvQjdmN1hrWldGRV9nejd3eWN2cWk2T0pidE4wNkl0eWgwSHBxdmxJZy1ST0RoN1NHcW5nXzZoUzJJblNoWHM4WF91UHVqcUxvZ0tRSm1uUXVuTnFiMHRLaEJQQ3N6aGp0c3ZVc0VmZWw1MGdhZTF4a2lRdE9DU09n?oc=5": {
+   "category": "Недвижимость",
+   "source": "Google News РФ",
+   "title": "В Барселоне снесут жилые дома для завершения строительства Саграда Фамилия",
+   "summary": [
+    "Завершение строительства собора Саграда Фамилия потребует сноса жилых зданий",
+    "Масштабный проект затронет городскую застройку вокруг собора Антонио Гауди"
+   ],
+   "digest": "Для окончательного завершения строительства знаменитого собора Саграда Фамилия в Барселоне потребуется снос прилегающих жилых домов. Реализация замысла архитектора Антонио Гауди предполагает освобождение территории под парадный бульвар и главный вход. Решение вызывает серьезные дискуссии среди городских властей и местных жителей, чьё жилье попадает под демонтаж.",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUmJJc0E4Ri1lUHdnSmdDRklxTEZPUTRISGpCV2RUTVBBLUVWUE1QRFBPbUo3dnZwa1M0dGRqb2t0bmRiaXR3bDZ4aFpIbk9pbWtvQjdmN1hrWldGRV9nejd3eWN2cWk2T0pidE4wNkl0eWgwSHBxdmxJZy1ST0RoN1NHcW5nXzZoUzJJblNoWHM4WF91UHVqcUxvZ0tRSm1uUXVuTnFiMHRLaEJQQ3N6aGp0c3ZVc0VmZWw1MGdhZTF4a2lRdE9DU09n?oc=5",
+   "importance": 9,
+   "time": "08:29",
+   "ts": "2026-12-26T08:29:39.108409+07:00",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/960px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "image_query": "Sagrada Familia Barcelona",
+   "source_ts": "2026-12-25T18:29:32+00:00",
+   "site_ts": "2026-12-26T08:29:39.108409+07:00",
+   "day": "2026-12-26"
   }
  }
 }
