@@ -4770,5 +4770,252 @@
     "n": "Северный полюс"
    }
   ]
+ },
+ "мост-парус": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D0%B8_%D0%90%D0%BB%D1%8B%D0%B9_%D0%9F%D0%B0%D1%80%D1%83%D1%81..jpg/960px-%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D0%B8_%D0%90%D0%BB%D1%8B%D0%B9_%D0%9F%D0%B0%D1%80%D1%83%D1%81..jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Kora27, CC BY-SA 3.0",
+    "n": "Мост-парус"
+   }
+  ]
+ },
+ "ипотека": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "платежная система": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/National_payment_card_system_Moscow.jpg/960px-National_payment_card_system_Moscow.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Alexander V. Solomin, CC BY-SA 4.0",
+    "n": "Платежная система"
+   }
+  ]
+ },
+ "государственный экспорт": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "экономика": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "обсерватория веры рубин": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "космический телескоп джеймса уэбба": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "alpine mag": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "nvidia data": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/960px-NVIDIA_Headquarters.jpg",
+    "w": 960,
+    "h": 587,
+    "c": "Coolcaesar, CC BY-SA 4.0",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+    "w": 960,
+    "h": 1193,
+    "c": "Dicklyon, CC BY-SA 4.0",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/NVidia_Riva_128.jpg/960px-NVidia_Riva_128.jpg",
+    "w": 960,
+    "h": 690,
+    "c": "André Karwath aka Aka, CC BY-SA 2.5",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/NVIDIA_T20_and_T30_chips.jpg/960px-NVIDIA_T20_and_T30_chips.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Poeggi, CC BY-SA 3.0",
+    "n": "Nvidia"
+   }
+  ]
+ },
+ "apple home": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/30/Homekit_automation.jpg",
+    "w": 960,
+    "h": 1628,
+    "c": "Satttuk, CC BY-SA 4.0",
+    "n": "HomeKit"
+   }
+  ]
+ },
+ "sam altman": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sam_Altman_speaking_at_TED.jpg/960px-Sam_Altman_speaking_at_TED.jpg",
+    "w": 960,
+    "h": 1157,
+    "c": "Steve Jurvetson, CC BY 2.0",
+    "n": "Сэм Альтман"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sam_Altman_in_2009.jpg/960px-Sam_Altman_in_2009.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "CC BY 2.0",
+    "n": "Сэм Альтман"
+   }
+  ]
+ },
+ "mandarin oriental": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Mandarin_Oriental_Hong_Kong_night_view_2012.jpg/960px-Mandarin_Oriental_Hong_Kong_night_view_2012.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Wpcpey, CC BY-SA 4.0",
+    "n": "Mandarin Oriental"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Mandarin_Oriental_Hong_Kong_Lobby_Stairs_2008.jpg/960px-Mandarin_Oriental_Hong_Kong_Lobby_Stairs_2008.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Wpcpey, CC BY 4.0",
+    "n": "Mandarin Oriental"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HK_%E4%B8%AD%E7%92%B0_Central_%E9%81%AE%E6%89%93%E9%81%93_Chater_Road_Prince%27s_Building_shop_Cartier_footbridge_Mandarin_Oriental_Piaget_February_2019_SSG_01.jpg/960px-HK_%E4%B8%AD%E7%92%B0_Central_%E9%81%AE%E6%89%93%E9%81%93_Chater_Road_Prince%27s_Building_shop_Cartier_footbridge_Mandarin_Oriental_Piaget_February_2019_SSG_01.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Puiatom Woa uovyoad, CC BY-SA 4.0",
+    "n": "Mandarin Oriental"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/HK_Statue_Square_Xmas_Tree_Mandarin_Oriental_Hotel.JPG/960px-HK_Statue_Square_Xmas_Tree_Mandarin_Oriental_Hotel.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.5",
+    "n": "Mandarin Oriental"
+   }
+  ]
+ },
+ "globe": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/The_Great_Globe%2C_Guyot_Hall%2C_Princeton_University.jpg/960px-The_Great_Globe%2C_Guyot_Hall%2C_Princeton_University.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "David Keddie, CC BY-SA 4.0",
+    "n": "Глобус"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Niesten_Mars_globe_segments.jpg/960px-Niesten_Mars_globe_segments.jpg",
+    "w": 960,
+    "h": 575,
+    "c": "Louis Niesten, Public domain",
+    "n": "Глобус"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Naturalis_Biodiversity_Center_-_Museum_-_Exhibition_Earth_08_-_Huge_globe_with_Africa_showing%2C_overview.jpg/960px-Naturalis_Biodiversity_Center_-_Museum_-_Exhibition_Earth_08_-_Huge_globe_with_Africa_showing%2C_overview.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY-SA 3.0",
+    "n": "Глобус"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Light-up_globe.jpg/960px-Light-up_globe.jpg",
+    "w": 960,
+    "h": 914,
+    "c": "Catboy69, CC0",
+    "n": "Глобус"
+   }
+  ]
+ },
+ "world meteorological": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/World_Meteorological_Organization_%2832807705467%29.jpg/960px-World_Meteorological_Organization_%2832807705467%29.jpg",
+    "w": 960,
+    "h": 652,
+    "c": "Torbjorn Toby Jorgensen, CC BY-SA 2.0",
+    "n": "World meteorological"
+   }
+  ]
+ },
+ "data center": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Utah_Data_Center_Panorama_%28cropped%29.jpg/960px-Utah_Data_Center_Panorama_%28cropped%29.jpg",
+    "w": 960,
+    "h": 421,
+    "c": "Swilsonmc, CC BY-SA 3.0",
+    "n": "Дата-центр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Sun-synchronous_orbit_for_solar_data_centers.webp/960px-Sun-synchronous_orbit_for_solar_data_centers.webp",
+    "w": 960,
+    "h": 960,
+    "c": "Wikideas1, CC0",
+    "n": "Дата-центр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Power_generator_of_a_hospital_data_center.jpg/960px-Power_generator_of_a_hospital_data_center.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Mikael Häggström, CC0",
+    "n": "Дата-центр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Google_Data_Center%2C_The_Dalles.jpg/960px-Google_Data_Center%2C_The_Dalles.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Visitor7, CC BY-SA 3.0",
+    "n": "Дата-центр"
+   }
+  ]
+ },
+ "fusion energy": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Arrivals_IAEA_World_Fusion_Energy_Group%2C_November_2024%2C_26.jpg/960px-Arrivals_IAEA_World_Fusion_Energy_Group%2C_November_2024%2C_26.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "IAEA Imagebank, CC BY 2.0",
+    "n": "Fusion energy"
+   }
+  ]
+ },
+ "новосибирск жилой": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%D0%96%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%2C_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA_07.jpg/960px-%D0%96%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%2C_%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA_07.jpg",
+    "w": 960,
+    "h": 691,
+    "c": "К.Артём.1, CC BY-SA 4.0",
+    "n": "Новосибирск жилой"
+   }
+  ]
  }
 }
