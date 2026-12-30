@@ -2074,5 +2074,28 @@
     "n": "Konami"
    }
   ]
+ },
+ "silent hill": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "san francisco chronicle": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chronicle-Cover-22April1906.jpg/960px-Chronicle-Cover-22April1906.jpg",
+    "w": 960,
+    "h": 1303,
+    "c": "Carrite at en.wikipedia, Public domain",
+    "n": "San Francisco Chronicle"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/San_Francisco_Chronicle_Building.jpg/960px-San_Francisco_Chronicle_Building.jpg",
+    "w": 960,
+    "h": 683,
+    "c": "Beyond My Ken, CC BY-SA 4.0",
+    "n": "San Francisco Chronicle"
+   }
+  ]
  }
 }
