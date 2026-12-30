@@ -1290,5 +1290,54 @@
  "gemini (языковая модель)": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "плавучая атомная теплоэлектростанция": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "индонезия": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Indonesische_nationalisten_-_revolusi.jpg/960px-Indonesische_nationalisten_-_revolusi.jpg",
+    "w": 960,
+    "h": 603,
+    "c": "CC0",
+    "n": "Индонезия"
+   }
+  ]
+ },
+ "microsoft": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_Microsoft_West_Campus_August_2009.jpg/960px-Aerial_Microsoft_West_Campus_August_2009.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Jelson25, Public domain",
+    "n": "Microsoft"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Microsoft_Windows_1.0_pages2_3.jpg/960px-Microsoft_Windows_1.0_pages2_3.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Microsoft, Public domain",
+    "n": "Microsoft"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Apollo_11_astronaut_Buzz_Aldrin_tries_out_Microsoft_HoloLens_%2829794543715%29.jpg/960px-Apollo_11_astronaut_Buzz_Aldrin_tries_out_Microsoft_HoloLens_%2829794543715%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Public domain",
+    "n": "Microsoft"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Microsoft-Xbox-One-Console-Set-wKinect.jpg/960px-Microsoft-Xbox-One-Console-Set-wKinect.jpg",
+    "w": 960,
+    "h": 630,
+    "c": "Evan-Amos, Public domain",
+    "n": "Microsoft"
+   }
+  ]
  }
 }
