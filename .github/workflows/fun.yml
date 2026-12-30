@@ -37,6 +37,7 @@ jobs:
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
           TOPICS_CODE: ${{ secrets.TOPICS_CODE }}
           PROXYAPI_KEY: ${{ secrets.PROXYAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # нет секрета — бот выключен
           # Необязательные настройки: Settings → Secrets and variables → Actions → Variables. Пусто — значения из скрипта
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}     # адрес своего прокси вместо ProxyAPI
           AI_DAY_RUB: ${{ vars.AI_DAY_RUB }}       # потолок расходов в день, рублей (60)
@@ -66,9 +67,11 @@ jobs:
             fi
             python news_portal.py $mode || echo "run failed"
             publish "$msg"
+            python tg_bot.py || echo "bot failed"
             # Пока ждём следующий круг, раз в минуту проверяем заявки на новые категории.
             while [ "$(date +%s)" -lt "$next" ]; do
               sleep 60
+              python tg_bot.py --poll || true
               if python news_portal.py --topics-check; then
                 git fetch origin main && git reset --hard origin/main
                 python news_portal.py --topics || echo "topics run failed"
