@@ -1235,5 +1235,28 @@
  "twitch logo court": {
   "at": "2026-12-29",
   "pics": []
+ },
+ "twitch logo": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/PizzaPrincess_at_Twitchcon_San_Diego_2022_foam_pit.jpg/960px-PizzaPrincess_at_Twitchcon_San_Diego_2022_foam_pit.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Giuliana Calascibetta, CC BY 3.0",
+    "n": "TwitchCon"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Emmett_Shear_at_Twitchcon_2019.jpg/960px-Emmett_Shear_at_Twitchcon_2019.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Yonaimy, CC BY-SA 4.0",
+    "n": "TwitchCon"
+   }
+  ]
+ },
+ "claude ai": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
