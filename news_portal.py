@@ -2796,6 +2796,13 @@ CARDS_CSS = """
     color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease, color .4s ease; }
   .share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (hover: hover) { .share:hover { background: #000; color: #fff; } }
+  /* кнопка поделиться рядом с источником на обложке: сплошная, со скруглёнными углами */
+  .srcrow { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin: 0 0 18px; }
+  .srcrow .src { margin: 0; align-self: center; }
+  .srcrow > .share { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; flex: none;
+    background: #000; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease; }
+  .srcrow > .share svg { width: 20px; height: 20px; }
+  @media (hover: hover) { .srcrow > .share:hover { background: #2B2B2B; } }
   .s-end .share { width: auto; height: 44px; align-self: flex-start; margin-top: 24px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600; }
 
   /* ---------- всплывающее сообщение ---------- */
@@ -2857,7 +2864,13 @@ CARDS_JS = """
       svg('path', { d: 'M12 4v16M5 13l7 7 7-7' }, low);
       when.append(mark);
     }
-    if (when && !when.querySelector('.share') && canShare(card)) when.append(shareButton());
+    const srcEl = card.querySelector('.cover .src');
+    if (srcEl && canShare(card) && !srcEl.parentNode.classList.contains('srcrow')) {
+      const row = document.createElement('div');
+      row.className = 'srcrow';
+      srcEl.before(row);
+      row.append(srcEl, shareButton());
+    }
     // важная новость: метка в правом верхнем углу обложки
     const top = card.querySelector('.cover .top');
     if (card.dataset.hot && top && !top.querySelector('.important')) {
@@ -5332,12 +5345,6 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         else if (kind !== 'num' && kind !== 'split' && kind !== 'photo') slide.classList.add('solo', ...(x.t.length > 150 ? ['long'] : []));
         if (x.t) slide.append(el('p', 'say', x.t));
       }}
-      if (kind !== 'end') {{
-        const via = el('a', 'via', (link ? link.textContent : 'Источник') + ' ↗');
-        via.href = link ? link.href : card.dataset.url;
-        via.target = '_blank'; via.rel = 'noopener noreferrer';
-        slide.append(via);
-      }}
       slide.dataset.light = ['photo', 'ink', 'split'].includes(look) ? '1' : '';
       deck.append(slide);
     }});
@@ -5431,7 +5438,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         <ul>
           <li><a href="rules.html">Политики и правила</a></li>
           <li><a href="privacy.html">Персональные данные</a></li>
-          <li><a href="rules.html#rights">Правообладателям</a></li>
+          <li><a href="rights.html">Правообладателям</a></li>
           <li><a href="rules.html#reco">Рекомендательные технологии</a></li>
           <li><button type="button" data-support>Поддержка</button></li>
         </ul>
