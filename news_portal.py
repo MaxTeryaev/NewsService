@@ -3332,7 +3332,9 @@ TOPICS_JS = """
   const sheetText = sheet.querySelector('p');
   const okBtn = sheet.querySelector('.ok');
   const readList = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } };
-  let pending = readList('snTopicsPending');
+  // снятые с экрана плашки запоминаем: иначе другая открытая вкладка запишет их обратно
+  const dismissedIds = () => readList('snTopicsDismissed');
+  let pending = readList('snTopicsPending').filter(p => !dismissedIds().includes(p.rid));
   let removed = readList('snTopicsDeleted');
   let asking = null;
   const ERRORS = { bad_code: 'неверный код', failed: 'не получилось, попробуйте позже',
@@ -3347,6 +3349,8 @@ TOPICS_JS = """
   const same = (item, name, kind) => item.name === name && kindOf(item) === kind;
 
   function saveTopics() {
+    const gone = dismissedIds();
+    pending = pending.filter(p => !gone.includes(p.rid));
     localStorage.setItem('snTopicsPending', JSON.stringify(pending));
     localStorage.setItem('snTopicsDeleted', JSON.stringify(removed));
   }
@@ -3390,6 +3394,9 @@ TOPICS_JS = """
         tail.textContent = '×';
         tail.addEventListener('click', () => {
           if (waiting) cancelWaiting(item);
+          const gone = dismissedIds();
+          if (item.rid) gone.push(item.rid);
+          localStorage.setItem('snTopicsDismissed', JSON.stringify(gone.slice(-100)));
           pending = pending.filter(p => p !== item); saveTopics(); paintTopics();
         });
       } else {
@@ -3948,7 +3955,7 @@ AUTH_JS = """
       return level ? LEVEL_FLOORS[level] : me ? FLOORS[me.strict] || 0 : 0;
     };
     learn();
-    const hidden = new Map();
+    const counts = {};
     document.querySelectorAll('section:not(.fun) .card').forEach(card => {
       const own = !!card.closest('section.mine');
       const rated = !!myVotes[card.dataset.url];
@@ -3960,7 +3967,7 @@ AUTH_JS = """
       card.dataset.why = why;
       card.dataset.lift = points >= LIFT ? '1' : '';
       const on = own || card.dataset.theme === '1';
-      if (on && why) hidden.set(card.closest('section'), (hidden.get(card.closest('section')) || 0) + 1);
+      if (on && why) counts[card.dataset.category] = (counts[card.dataset.category] || 0) + 1;
       card.classList.toggle('off', !on || (!!why && !showAll));
     });
     document.querySelectorAll('section:not(.fun) .row').forEach(row => {
@@ -3970,11 +3977,7 @@ AUTH_JS = """
       if (want.some((c, i) => c !== cards[i])) row.append(...want);
     });
     document.querySelectorAll('.section-head .tuned').forEach(b => b.remove());
-    hidden.forEach((n, section) => {
-      const button = make('button', { type: 'button', className: 'tuned', textContent: showAll ? 'Скрыть лишнее' : 'Скрыто фильтром: ' + n });
-      button.addEventListener('click', () => { showAll = !showAll; tune(); applyFilter(nav.querySelector('.chip.active')?.dataset.cat || null); });
-      section.querySelector('h2').after(button);
-    });
+    try { localStorage.setItem('snHiddenToday', JSON.stringify({ day: new Date().toDateString(), counts })); } catch (e) {}
     mine.hidden = !mine.querySelector('.card:not(.off)') && !mine.querySelector('.tuned');
   }
   window.snMinor = cat => (showAll ? 0 : [...document.querySelectorAll('section.day.today .card')]

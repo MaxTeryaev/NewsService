@@ -837,6 +837,10 @@ PAGE = """<!DOCTYPE html>
   const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
   const WORDS = { new: 'проверяется', approved: 'собираем', moderation: 'на проверке', forbidden: 'запрещена', failed: 'не получилось' };
+  // сколько новостей сегодня скрыл фильтр (считает главная страница)
+  const hiddenToday = (() => { try { const x = JSON.parse(localStorage.getItem('snHiddenToday') || '{}'); return x.day === new Date().toDateString() ? x.counts || {} : {}; } catch (e) { return {}; } })();
+  const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'новость' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'новости' : 'новостей';
+  const skipped = name => hiddenToday[name] ? 'сегодня фильтр скрыл ' + hiddenToday[name] + ' ' + plural(hiddenToday[name]) : '';
   const COUNTRY_MAIN = [['world', 'Мир'], ['local', 'Россия'], ['usa', 'США'], ['china', 'Китай'], ['india', 'Индия']];
   const COUNTRY_ALL = ['Беларусь', 'Казахстан', 'Армения', 'Грузия', 'Узбекистан', 'Киргизия', 'Германия', 'Франция', 'Италия',
     'Испания', 'Великобритания', 'Нидерланды', 'Швейцария', 'Австрия', 'Польша', 'Чехия', 'Сербия', 'Черногория', 'Греция', 'Кипр',
@@ -1083,7 +1087,7 @@ PAGE = """<!DOCTYPE html>
   }
 
   function catRow(name, i, saved) {
-    const { item, controls, x } = line(name, i);
+    const { item, controls, x } = line(name, i, skipped(name));
     x.addEventListener('click', () => { dropFeed(name); board(true); });
     if (!saved) { controls.append(make('span', { className: 'wait', textContent: 'Добавится после сохранения' })); return item; }
     controls.append(strictSet(name));
@@ -1164,7 +1168,7 @@ PAGE = """<!DOCTYPE html>
     try { return JSON.parse(localStorage.getItem('snTopicsDeleted')) || []; } catch (e) { return []; }
   };
   function ownerRow(name, i) {
-    const { item, controls, x } = line(name, i);
+    const { item, controls, x } = line(name, i, skipped(name));
     controls.append(strictSet(name));
     gear(controls, name, () => catSets(name));
     let timer = null;
