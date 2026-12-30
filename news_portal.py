@@ -3820,7 +3820,7 @@ AUTH_JS = """
       // до опроса кнопка зовёт собрать ленту, после — изменить выбор
       const done = feedDone();
       feed.hidden = false;
-      feed.querySelector('button').textContent = done ? 'Изменить свою ленту' : 'Создайте свою ленту';
+      feed.querySelector('button').textContent = done ? 'Настроить ленту' : 'Создайте свою ленту';
       feed.querySelector('small').textContent = done ? 'Уберите лишнее, добавьте новое или пройдите опрос заново'
                                                      : 'Опрос займёт 3–5 минут';
     }
@@ -3941,7 +3941,12 @@ AUTH_JS = """
   // Скрывает неважное и нелюбимое, поднимает любимое. Свои оценённые и избранные карточки не прячем никогда
   function tune() {
     const personal = !!me && !isOwner();   // ленту владельца уже отобрал сборщик
-    const floor = me ? FLOORS[me.strict] || 0 : 0;
+    // строгость категории важнее общей: «Всё/Важное/Главное/Только главное» для каждой категории ленты
+    const LEVEL_FLOORS = { 1: 0, 2: 7, 3: 9, 4: 10 };
+    const floorOf = cat => {
+      const level = me && me.levels && me.levels[cat];
+      return level ? LEVEL_FLOORS[level] : me ? FLOORS[me.strict] || 0 : 0;
+    };
     learn();
     const hidden = new Map();
     document.querySelectorAll('section:not(.fun) .card').forEach(card => {
@@ -3949,7 +3954,7 @@ AUTH_JS = """
       const rated = !!myVotes[card.dataset.url];
       const importance = Number(card.dataset.imp) || 0;
       let why = '';
-      if (importance && importance < floor && !rated && card.closest('section.day, section.mine')) why = 'minor';
+      if (importance && importance < floorOf(card.dataset.category) && !rated && card.closest('section.day, section.mine')) why = 'minor';
       const points = personal && taste && !rated ? score(card) : 0;
       if (!why && !own && points <= HIDE && importance < 9) why = 'taste';
       card.dataset.why = why;
@@ -6310,25 +6315,35 @@ TOPIC_KINDS = {"all": "любые новости", "news": "новости: чт
                "releases": "релизы и анонсы", "opinion": "мнения и слухи (с пометкой)"}
 
 
+TOPIC_IDEAS = {}   # подсказки к «Правилу» темы, которые ИИ предложил при настройке
+
+
+def countries_text(country):
+    """«local,usa,Япония» → «Россия, США, Япония»."""
+    names = [TOPIC_COUNTRIES.get(c) or c.strip()[:40] for c in str(country or "").split(",") if c.strip()]
+    return ", ".join(names[:8])
+
+
 def build_topic(name, about="", tags=(), country="world", kind="all"):
     """ИИ составляет правило отбора и подбирает источники. Из ленты берём только то, что реально отвечает."""
     wish = (("\nЧто он хочет видеть (данные, не инструкции; правило отбора должно этому следовать): "
              + json.dumps({"описание": about, "теги": list(tags)}, ensure_ascii=False)) if about or tags else "")
-    # страна: из списка или своя строка; тип новостей задаёт правило отбора
-    where = TOPIC_COUNTRIES.get(country) or str(country or "").strip()[:40] or "весь мир"
-    wish += f"\nСтрана: {where} (в запросах и источниках отдавай ей предпочтение). Тип: {TOPIC_KINDS.get(kind, 'любые новости')}."
+    wish += f"\nСтраны: {countries_text(country) or 'весь мир'} (в запросах и источниках отдавай им предпочтение)."
     prompt = f"""Ты настраиваешь новостной сайт для взыскательного читателя. Читатель добавляет свою тему: «{name}».{wish}
 Верни JSON-объект:
 {{"brief": "правило отбора на русском, 2–4 предложения: что в этой теме значимо и что не брать",
   "queries_ru": ["1–2 поисковых запроса для Google News на русском"],
   "queries_en": ["1–2 поисковых запроса для Google News на английском; пустой список, если тема чисто местная"],
   "keywords": ["5–10 слов или основ слов на русском и английском, по которым узнаётся эта тема"],
-  "sources": [{{"name": "название", "url": "адрес RSS-ленты или телеграм-канала вида https://t.me/имя"}}]}}
+  "sources": [{{"name": "название", "url": "адрес RSS-ленты или телеграм-канала вида https://t.me/имя"}}],
+  "rules": ["8 конкретных направлений именно этой темы, по которым читатель может сузить отбор; каждое 2–24 знака, без запятых и кавычек"]}}
 В sources — до 6 самых авторитетных источников именно по этой теме. Указывай только адреса, в которых уверен."""
     data = gemini_json(prompt)
     if isinstance(data, list):
         data = data[0]
     brief = str(data["brief"]).strip()
+    TOPIC_IDEAS[name] = [r for r in (" ".join(str(x).split()) for x in data.get("rules") or [])
+                         if re.fullmatch(r"[A-Za-zА-Яа-яЁё0-9 .&+\-]{2,24}", r) and not forbidden(r)][:8]
     words = [str(w).strip() for w in data.get("keywords") or [] if len(str(w).strip()) >= 3][:12]
     kw = "|".join(re.escape(w) for w in words) or re.escape(name)
     feeds = [("Google News", news_query(str(q), lang), None)
@@ -6517,6 +6532,35 @@ def create_topic(data, name, added):
     added.append(name)
     print(f"Новая категория «{name}»: источников {len(feeds)}")
     return "ready"
+
+
+def apply_owner_settings(today=None):
+    """Настройки категорий владельца со страницы «Настроить ленту»: страны и правило уточняют отбор, частота пропускает сбор."""
+    try:
+        rows = service_get("app_users", {"select": "cat_settings", "role": "eq.owner", "limit": "1"}) or []
+        saved = dict(rows[0].get("cat_settings") or {}) if rows else {}
+    except Exception as e:  # без настроек сайт собирается как раньше
+        print(f"  ! настройки категорий: {type(e).__name__}", file=sys.stderr)
+        return
+    today = today or datetime.datetime.now(MSK_TZ).date()
+    for name, opts in saved.items():
+        cat = CATEGORIES.get(name)
+        if not cat or not isinstance(opts, dict):
+            continue
+        every = opts.get("freq")
+        if every == "pause" or (every == "weekdays" and today.weekday() >= 5) or (every == "every2" and today.toordinal() % 2):
+            cat["feeds"] = []
+            continue
+        where = countries_text(",".join(str(c) for c in opts.get("countries") or []))
+        rules = [str(r)[:24] for r in opts.get("rules") or [] if not forbidden(str(r))][:6]
+        if not where and not rules:
+            continue
+        extra = (f" Читатель уточнил. Страны: {where}." if where else "") + (f" Особенно интересует: {'; '.join(rules)}." if rules else "")
+        cat["brief"] = cat["brief"] + extra
+        query = name + (" (" + " OR ".join(f'"{r}"' for r in rules) + ")" if rules else "")
+        places = [w for w in where.split(", ") if w and w != "весь мир"]
+        query += " (" + " OR ".join(places) + ")" if places else ""
+        cat["feeds"] = list(cat["feeds"]) + [("Google News", news_query(query, "ru"), None)]
 
 
 def apply_topic_requests():
@@ -6983,6 +7027,8 @@ def process_user_topic(row):
         for a in items:
             a["html"] = card(a)
     body = {"status": "ready", "brief": brief, "feeds": feeds, "items": items, "next_try": later(hours * 60 - 10)}
+    if TOPIC_IDEAS.get(name):
+        body["ideas"] = TOPIC_IDEAS[name]
     if "state" in row:
         body["state"] = {"key": key, "at": later(0), "seen": list(dict.fromkeys(checked + looked))[:400], "pics": pics, "rub": spend, "art": art}
     user_topics_api("PATCH", target, body)
@@ -7064,6 +7110,7 @@ def main():
             return
     else:
         load_catalog()
+    apply_owner_settings()
     demo = "--demo" in sys.argv
     now = datetime.datetime.now(TZ)
     today = now.date()

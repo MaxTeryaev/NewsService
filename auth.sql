@@ -386,15 +386,19 @@ alter table public.user_topics add column if not exists schedule text not null d
 alter table public.user_topics drop constraint if exists user_topics_schedule_check;
 alter table public.user_topics add constraint user_topics_schedule_check check (schedule in ('daily', 'weekdays', 'every2'));
 
+alter table public.app_users add column if not exists cat_levels jsonb not null default '{}';
+alter table public.app_users add column if not exists cat_settings jsonb not null default '{}';
+alter table public.user_topics add column if not exists ideas jsonb not null default '[]';
+
 create or replace function public.me(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   -- один запрос без переменных-записей: в plpgsql поля u.* не находились (ошибка 42703)
-  select jsonb_build_object('num', u.num, 'role', u.role, 'via', u.provider, 'builtins', u.builtins, 'strict', u.strict, 'tone', u.tone,
+  select jsonb_build_object('num', u.num, 'role', u.role, 'via', u.provider, 'builtins', u.builtins, 'strict', u.strict, 'levels', u.cat_levels, 'cats', case when u.role = 'owner' then u.cat_settings else '{}'::jsonb end, 'tone', u.tone,
     'plan', jsonb_build_object('code', p.code, 'title', p.title, 'level', p.level, 'own', p.own, 'ready', p.ready, 'hours', p.refresh_hours,
       'notes', p.notes, 'until', case when l.live then u.plan_until end, 'next', case when l.live then u.plan_next end, 'discount', u.discount),
     'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status,
         'items', case when t.n > p.own then '[]'::jsonb else t.items end, 'paused', t.n > p.own,
-        'about', t.about, 'tags', to_jsonb(t.tags), 'emoji', t.emoji, 'country', t.country, 'kind', t.kind, 'strict', t.strict, 'hold', t.paused, 'schedule', t.schedule,
+        'about', t.about, 'tags', to_jsonb(t.tags), 'emoji', t.emoji, 'country', t.country, 'kind', t.kind, 'strict', t.strict, 'hold', t.paused, 'ideas', t.ideas, 'schedule', t.schedule,
         -- доля дислайков по оценкам читателя на новости темы (нужно от 5 оценок), для подсказки «усильте»
         'dislike', (select case when count(*) filter (where av.vote <> 0) >= 5
             then round(100.0 * count(*) filter (where av.vote < 0) / count(*) filter (where av.vote <> 0)) end
@@ -957,14 +961,15 @@ declare v_user uuid := public.app_user_id(p_token); v_country text := btrim(coal
 begin
   if v_user is null then return 'login'; end if;
   if p_kind is null or p_kind <> all (array['all', 'news', 'analysis', 'releases', 'opinion']) then raise exception 'bad request'; end if;
-  if v_country not in ('local', 'world', 'usa', 'china', 'india') then
-    if v_country !~ '^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё .-]{1,39}$' then raise exception 'bad request'; end if;
-  end if;
-  -- смена настроек пересобирает правило отбора и источники: тема снова проверяется
-  update public.user_topics set country = v_country, kind = p_kind, status = case when status = 'forbidden' then status else 'new' end,
+  -- стран может быть несколько, через запятую: коды local, world, usa, china, india или название буквами
+  if coalesce(array_length(string_to_array(v_country, ','), 1), 0) not between 1 and 8
+     or exists (select 1 from unnest(string_to_array(v_country, ',')) c where c !~ '^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё .-]{1,39}$')
+  then raise exception 'bad request'; end if;
+  -- смена настроек пересобирает подбор; одобренную тему на повторную модерацию не отправляем
+  update public.user_topics set country = v_country, kind = p_kind, status = case when status = 'ready' then 'approved' else status end,
     brief = null, feeds = null, state = '{}', next_try = now()
     where id = p_id and user_id = v_user and (country <> v_country or kind <> p_kind);
-  update public.user_topics set country = v_country, kind = p_kind where id = p_id and user_id = v_user;
+  update public.user_topics set country = v_country where id = p_id and user_id = v_user;
   return case when found then 'ok' else 'missing' end;
 end $$;
 grant execute on function public.set_topic_settings(text, bigint, text, text) to anon;
@@ -994,6 +999,53 @@ begin
   return case when found then 'ok' else 'missing' end;
 end $$;
 grant execute on function public.set_topic_schedule(text, bigint, boolean, text) to anon;
+
+-- строгость категории ленты: 0 — как в общей настройке, 1–4 — свой уровень
+create or replace function public.set_category_level(p_token text, p_name text, p_level int) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_name text := btrim(coalesce(p_name, ''));
+begin
+  if v_user is null then return 'login'; end if;
+  if v_name = '' or length(v_name) > 40 then raise exception 'bad request'; end if;
+  if p_level is null or p_level not between 0 and 4 then raise exception 'bad request'; end if;
+  update public.app_users set cat_levels = case when p_level = 0 then cat_levels - v_name
+    else jsonb_set(cat_levels, array[v_name], to_jsonb(p_level), true) end
+    where id = v_user;
+  return case when found then 'ok' else 'login' end;
+end $$;
+grant execute on function public.set_category_level(text, text, int) to anon;
+
+-- «Правило» темы: до шести коротких пунктов (это теги темы). Готовые подсказки проверки не требуют, свой вариант проверяется заново
+create or replace function public.set_topic_rules(p_token text, p_id bigint, p_tags text[]) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_tags text[] := coalesce(p_tags, '{}'); v_own boolean;
+begin
+  if v_user is null then return 'login'; end if;
+  if not public.app_topic_text_ok('', v_tags) then return 'forbidden'; end if;
+  select exists (select 1 from unnest(v_tags) x where x <> all (t.tags) and not t.ideas ? x) into v_own
+    from public.user_topics t where t.id = p_id and t.user_id = v_user and t.status <> 'forbidden';
+  if not found then return 'missing'; end if;
+  update public.user_topics set tags = v_tags,
+    status = case when v_own then 'new' when status = 'ready' then 'approved' else status end,
+    brief = null, feeds = null, state = '{}', next_try = now()
+    where id = p_id and user_id = v_user and tags is distinct from v_tags;
+  return case when v_own then 'check' else 'ok' end;
+end $$;
+grant execute on function public.set_topic_rules(text, bigint, text[]) to anon;
+
+-- настройки категорий владельца (страны, правило, частота): их читает сборщик сайта
+create or replace function public.set_category_settings(p_token text, p_name text, p_settings jsonb) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_name text := btrim(coalesce(p_name, ''));
+begin
+  if v_user is null then return 'login'; end if;
+  if not exists (select 1 from public.app_users where id = v_user and role = 'owner') then return 'forbidden'; end if;
+  if v_name = '' or length(v_name) > 40 or p_settings is null or jsonb_typeof(p_settings) <> 'object'
+     or length(p_settings::text) > 1000 then raise exception 'bad request'; end if;
+  update public.app_users set cat_settings = jsonb_set(cat_settings, array[v_name], p_settings, true) where id = v_user;
+  return 'ok';
+end $$;
+grant execute on function public.set_category_settings(text, text, jsonb) to anon;
 
 notify pgrst, 'reload schema';
 
