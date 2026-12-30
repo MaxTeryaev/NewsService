@@ -5732,5 +5732,480 @@
     "n": "Моргенштерн"
    }
   ]
+ },
+ "россия": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "ввэр-1200": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "космический телескоп": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Newton_telescope_replica_1668.jpg/960px-Newton_telescope_replica_1668.jpg",
+    "w": 960,
+    "h": 1229,
+    "c": "The Science Museum UK, CC BY 4.0",
+    "n": "Телескоп"
+   }
+  ]
+ },
+ "openai processor": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/1515_Third_Street.jpg/960px-1515_Third_Street.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Coolcaesar, CC BY 4.0",
+    "n": "OpenAI"
+   }
+  ]
+ },
+ "moscow zvenigorodsky": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Covering_letter_by_Zvenigorodsky_Uyezd%E2%80%99s_Department_of_Peasants%E2%80%99_Affairs.jpg/960px-Covering_letter_by_Zvenigorodsky_Uyezd%E2%80%99s_Department_of_Peasants%E2%80%99_Affairs.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Government of Russian Empire, Public domain",
+    "n": "Moscow zvenigorodsky"
+   }
+  ]
+ },
+ "mistral ai": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_with_the_Co-Founder_and_CEO_of_Mistral_AI%2C_Mr._Arthur_Mensch.jpg/960px-Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_with_the_Co-Founder_and_CEO_of_Mistral_AI%2C_Mr._Arthur_Mensch.jpg",
+    "w": 960,
+    "h": 1172,
+    "c": "Prime Minister's Office, GODL-India",
+    "n": "Mistral ai"
+   }
+  ]
+ },
+ "exile ютубер": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "exile": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Napoleon_Bonaparte_by_Benjamin_Robert_Haydon.jpg/960px-Napoleon_Bonaparte_by_Benjamin_Robert_Haydon.jpg",
+    "w": 960,
+    "h": 1186,
+    "c": "Benjamin Haydon, Public domain",
+    "n": "Изгнание"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/7/77/Dante_exile.jpg",
+    "w": 960,
+    "h": 751,
+    "c": "Public domain",
+    "n": "Изгнание"
+   }
+  ]
+ },
+ "денис иванов": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "денис": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/2/25/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%BD%D0%BA%D0%BE_%D0%94%D0%B5%D0%BD%D0%B8%D1%81.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "Zenat121, CC0",
+    "n": "Денис"
+   }
+  ]
+ },
+ "южная корея": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Korea_2003-05-01_NASA_MODIS_Terra_250m.jpg/960px-Korea_2003-05-01_NASA_MODIS_Terra_250m.jpg",
+    "w": 960,
+    "h": 1299,
+    "c": "Public domain",
+    "n": "Корея"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Korean_sword_dance-Jinju_geommu-03.jpg/960px-Korean_sword_dance-Jinju_geommu-03.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "SJ Yang, CC BY-SA 2.0",
+    "n": "Корея"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Korean_Peninsula_at_night_20240124_132602_GMT_Iss-070e080670.jpg/960px-Korean_Peninsula_at_night_20240124_132602_GMT_Iss-070e080670.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "NASA, Public domain",
+    "n": "Корея"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Korean.Seoraksan-Ulsanbawi-01.jpg/960px-Korean.Seoraksan-Ulsanbawi-01.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "by flowerguy, CC BY 2.0",
+    "n": "Корея"
+   }
+  ]
+ },
+ "государство": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leviathan_frontispiece_cropped_British_Library.jpg/960px-Leviathan_frontispiece_cropped_British_Library.jpg",
+    "w": 960,
+    "h": 1531,
+    "c": "Абрахам Босс, CC0",
+    "n": "Государство"
+   }
+  ]
+ },
+ "убуд": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ubud_Palace_%282022%29.jpg/960px-Ubud_Palace_%282022%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Chainwit, CC BY-SA 4.0",
+    "n": "Убуд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ubud_%2849818456887%29.jpg/960px-Ubud_%2849818456887%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Jorge Franganillo, CC BY 2.0",
+    "n": "Убуд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ubud_Cremation_Procession_1.jpg/960px-Ubud_Cremation_Procession_1.jpg",
+    "w": 960,
+    "h": 768,
+    "c": "Public domain",
+    "n": "Убуд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Performance_Stage%2C_Ubud_Palace%2C_Bali_1647.jpg/960px-Performance_Stage%2C_Ubud_Palace%2C_Bali_1647.jpg",
+    "w": 960,
+    "h": 703,
+    "c": "Michael Gunther, CC BY-SA 4.0",
+    "n": "Убуд"
+   }
+  ]
+ },
+ "курорт": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Pyramid_resort_jasper.JPG/960px-Pyramid_resort_jasper.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Курорт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Boating_Resort_in_Vijayawada.jpg/960px-Boating_Resort_in_Vijayawada.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Krishna Chaitanya Velaga, CC BY-SA 4.0",
+    "n": "Курорт"
+   }
+  ]
+ },
+ "робототехника": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Puma_Robotic_Arm_-_GPN-2000-001817.jpg/960px-Puma_Robotic_Arm_-_GPN-2000-001817.jpg",
+    "w": 960,
+    "h": 1221,
+    "c": "NASA / Dominic Hart, Public domain",
+    "n": "Робототехника"
+   }
+  ]
+ },
+ "epic games": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Epic_Games_office.jpg/960px-Epic_Games_office.jpg",
+    "w": 960,
+    "h": 585,
+    "c": "CC BY-SA 2.0",
+    "n": "Epic Games"
+   }
+  ]
+ },
+ "gravastar mercury s1 pro": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "gravastar": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Black_Hole_Milkyway.jpg/960px-Black_Hole_Milkyway.jpg",
+    "w": 960,
+    "h": 768,
+    "c": "CC BY-SA 2.5",
+    "n": "Гравастар"
+   }
+  ]
+ },
+ "anantara": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/2014_-_Anantara_Grand_Hotel_Krasnapolsky%2C_Amsterdam%2C_Netherlands_%28_Ank_Kumar_%29.jpg/960px-2014_-_Anantara_Grand_Hotel_Krasnapolsky%2C_Amsterdam%2C_Netherlands_%28_Ank_Kumar_%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Ank Kumar, CC BY-SA 4.0",
+    "n": "Anantara"
+   }
+  ]
+ },
+ "теркс и кайкос": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/09/Whale-off-south-caicos.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Dirk2112, CC BY-SA 3.0",
+    "n": "Теркс и Кайкос"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/TC-grand-turk-cruiseterminal-2.jpg/960px-TC-grand-turk-cruiseterminal-2.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "Balou46, CC BY-SA 4.0",
+    "n": "Теркс и Кайкос"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Historic_Lighthouse_Park_on_Grand_Turk.jpg/960px-Historic_Lighthouse_Park_on_Grand_Turk.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "TampAGS, for AGS Media, CC BY-SA 3.0",
+    "n": "Теркс и Кайкос"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Grand_Turk_beach.JPG/960px-Grand_Turk_beach.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Jersyko at English Wikipedia, CC BY-SA 3.0",
+    "n": "Теркс и Кайкос"
+   }
+  ]
+ },
+ "trump towers": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Trump_Tower_%2855283844524%29.jpg/960px-Trump_Tower_%2855283844524%29.jpg",
+    "w": 960,
+    "h": 1707,
+    "c": "ajay_suresh, CC BY 4.0",
+    "n": "Трамп-тауэр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Waterfall_in_Trump_Tower.jpg/960px-Waterfall_in_Trump_Tower.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "CC BY-SA 2.0",
+    "n": "Трамп-тауэр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Trump_Tower_Entrance_%2848064047178%29.jpg/960px-Trump_Tower_Entrance_%2848064047178%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.0",
+    "n": "Трамп-тауэр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Trump_Tower_Atrium.jpg/960px-Trump_Tower_Atrium.jpg",
+    "w": 960,
+    "h": 619,
+    "c": "Fletcher6, CC BY-SA 3.0",
+    "n": "Трамп-тауэр"
+   }
+  ]
+ },
+ "хайдарабад": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Hyderabad_state_from_the_Imperial_Gazetteer_of_India%2C_1909.jpg/960px-Hyderabad_state_from_the_Imperial_Gazetteer_of_India%2C_1909.jpg",
+    "w": 960,
+    "h": 758,
+    "c": "Clarendon Press, Public domain",
+    "n": "Хайдарабад"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Hyderabad_State_1901.jpg/960px-Hyderabad_State_1901.jpg",
+    "w": 960,
+    "h": 657,
+    "c": "census 1901, CC BY-SA 4.0",
+    "n": "Хайдарабад"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/960px-Charminar_Hyderabad_1.jpg",
+    "w": 960,
+    "h": 1356,
+    "c": "DidierTais, CC BY-SA 3.0",
+    "n": "Хайдарабад"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/British_Residency_of_Hyderabad_3.jpg/960px-British_Residency_of_Hyderabad_3.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "Rangan Datta Wiki, CC BY-SA 4.0",
+    "n": "Хайдарабад"
+   }
+  ]
+ },
+ "дональд трамп": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/960px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "Дэниел Торок, Public domain",
+    "n": "Дональд Трамп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Donald_Trump_with_model_of_Television_City.jpg/960px-Donald_Trump_with_model_of_Television_City.jpg",
+    "w": 960,
+    "h": 1396,
+    "c": "Bernard Gotfryd, Public domain",
+    "n": "Дональд Трамп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Donald_Trump_takes_the_oath_of_office_%282025%29_%28alternate%29.jpg/960px-Donald_Trump_takes_the_oath_of_office_%282025%29_%28alternate%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Ike Hayman, Public domain",
+    "n": "Дональд Трамп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Donald_Trump_swearing_in_ceremony.jpg/960px-Donald_Trump_swearing_in_ceremony.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "The White House, Public domain",
+    "n": "Дональд Трамп"
+   }
+  ]
+ },
+ "опера": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Giovanni_Paolo_Pannini_-_F%C3%AAte_musicale_-_1747.jpg/960px-Giovanni_Paolo_Pannini_-_F%C3%AAte_musicale_-_1747.jpg",
+    "w": 960,
+    "h": 790,
+    "c": "Джованни Паоло Панини, Public domain",
+    "n": "Опера"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Macbeth_applause_at_Savonlinna_Opera_festival_in_2007_-_panoramio.jpg/960px-Macbeth_applause_at_Savonlinna_Opera_festival_in_2007_-_panoramio.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Jaakko H, CC BY-SA 3.0",
+    "n": "Опера"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Paris_Opera_full_frontal_architecture%2C_May_2009.jpg/960px-Paris_Opera_full_frontal_architecture%2C_May_2009.jpg",
+    "w": 960,
+    "h": 645,
+    "c": "Peter Rivera, CC BY 2.0",
+    "n": "Опера"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Orchestra_Pit_in_the_Opera_and_Ballet_Theater_in_Minsk_12_May_2014.jpg/960px-Orchestra_Pit_in_the_Opera_and_Ballet_Theater_in_Minsk_12_May_2014.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Pjotr Mahhonin, CC BY-SA 4.0",
+    "n": "Опера"
+   }
+  ]
+ },
+ "театр": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Ana_Maria_Ventura_como_Altisidora_en_%22La_enamorada_del_rey%22_%281988%29.jpg/960px-Ana_Maria_Ventura_como_Altisidora_en_%22La_enamorada_del_rey%22_%281988%29.jpg",
+    "w": 960,
+    "h": 757,
+    "c": "Misia Sert, CC BY-SA 4.0",
+    "n": "Театр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bernhardt_Hamlet2.jpg/960px-Bernhardt_Hamlet2.jpg",
+    "w": 960,
+    "h": 1399,
+    "c": "Lafayette Photo, London, Public domain",
+    "n": "Театр"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Theatrical_Curtain_Puller.jpg/960px-Theatrical_Curtain_Puller.jpg",
+    "w": 960,
+    "h": 727,
+    "c": "Tim-desser, CC0",
+    "n": "Театр"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/8/82/Theatre_Royal_20130408_023.JPG",
+    "w": 960,
+    "h": 1435,
+    "c": "Elisa.rolle, CC BY-SA 3.0",
+    "n": "Театр"
+   }
+  ]
+ },
+ "кения": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/President_Obama_visits_Nairobi_Kenya_July_2015_%2820848405843%29.jpg/960px-President_Obama_visits_Nairobi_Kenya_July_2015_%2820848405843%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "USAID in Africa, Public domain",
+    "n": "Кения"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/MSc_student_at_Kenyatta_University.jpg/960px-MSc_student_at_Kenyatta_University.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Swathi Sridharan (ICRISAT), CC BY-SA 2.0",
+    "n": "Кения"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Kenyan_dancers.jpg/960px-Kenyan_dancers.jpg",
+    "w": 960,
+    "h": 755,
+    "c": "Angela Sevin, CC BY 2.0",
+    "n": "Кения"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kenya_Aerial_2009-08-27_14-26-44.JPG/960px-Kenya_Aerial_2009-08-27_14-26-44.JPG",
+    "w": 960,
+    "h": 638,
+    "c": "Hansueli Krapf, CC BY-SA 3.0",
+    "n": "Кения"
+   }
+  ]
  }
 }
