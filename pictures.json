@@ -1671,5 +1671,42 @@
     "n": "Лимасол"
    }
   ]
+ },
+ "дубай": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/DubaiCollage.jpg/960px-DubaiCollage.jpg",
+    "w": 960,
+    "h": 1503,
+    "c": "CC BY-SA 3.0",
+    "n": "Дубай"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Burj_Khalifa_2021.jpg/960px-Burj_Khalifa_2021.jpg",
+    "w": 960,
+    "h": 664,
+    "c": "Francisco Anzola, CC-BY-2.0",
+    "n": "Дубай"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dune_bashing%2C_Dubai%2C_2007_%2808%29.JPG/960px-Dune_bashing%2C_Dubai%2C_2007_%2808%29.JPG",
+    "w": 960,
+    "h": 638,
+    "c": "Bahnfrend, CC BY-SA 4.0",
+    "n": "Дубай"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Dubai_fountain_during_a_show_%28Pixabay%29.jpg/960px-Dubai_fountain_during_a_show_%28Pixabay%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "DF7ZS, CC0",
+    "n": "Дубай"
+   }
+  ]
+ },
+ "реал мадрид (баскетбольный клуб)": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
