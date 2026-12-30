@@ -1,0 +1,34 @@
+# Перерисовка сайта без сбора новостей: вёрстка, карточки, бот, страницы центра и тарифов.
+# Запускается вручную (Actions → Render site → Run workflow). Не стоит в очереди fun-loop,
+# поэтому не ждёт, пока закончится сбор новостей. Новости берутся из history.json в репозитории.
+name: Render site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install feedparser requests pillow
+      - name: Render pages
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
+          TG_BOT_USERNAME: ${{ vars.TG_BOT_USERNAME }}
+        run: |
+          git config user.name "News Bot"
+          git config user.email "bot@github.com"
+          python news_portal.py --render
+          git add -A
+          git diff --cached --quiet || { git commit -m "Update layout" && git pull --rebase -X theirs && git push; } || echo "push skipped"
