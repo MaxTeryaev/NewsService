@@ -2772,12 +2772,43 @@ CARDS_CSS = """
     45% { transform: translateY(-14px) perspective(240px) rotateY(180deg) scale(1.1); }
     100% { transform: translateY(0) perspective(240px) rotateY(360deg); } }
   /* у важной карточки вместо заливки по контуру расползается обводка */
-  .ring { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
-  .ring path { fill: none; stroke: url(#snRing); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  .card.faved .ring path { stroke-dashoffset: 0; }
-  .card.anim .ring path { transition: stroke-dashoffset 1s cubic-bezier(.45, .05, .25, 1); }
-  .card:not(.faved) .ring path { opacity: 0; }
-  .card.anim:not(.faved) .ring path { transition: stroke-dashoffset .6s ease, opacity .5s ease; }
+  /* обводка важной избранной новости: тонкая, тот же градиент, что под ней, только ярче.
+     Раскрывается от низа двумя мягкими шторками и сходится наверху */
+  @property --p { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  .glow { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; --p: 0deg;
+    -webkit-mask-image: conic-gradient(from 180deg, #000 0deg, #000 calc(var(--p) - 24deg), transparent var(--p), transparent 360deg),
+      conic-gradient(from 180deg, transparent 0deg, transparent calc(360deg - var(--p)), #000 calc(384deg - var(--p)), #000 360deg);
+    mask-image: conic-gradient(from 180deg, #000 0deg, #000 calc(var(--p) - 24deg), transparent var(--p), transparent 360deg),
+      conic-gradient(from 180deg, transparent 0deg, transparent calc(360deg - var(--p)), #000 calc(384deg - var(--p)), #000 360deg); }
+  .card.faved .glow { --p: 204deg; }
+  .card.anim .glow { transition: --p 2.4s cubic-bezier(.45, .05, .35, 1), opacity .5s ease; }
+  .card:not(.faved) .glow { opacity: 0; }
+  .card.anim:not(.faved) .glow { transition: --p .9s ease, opacity .9s ease; }
+  .glow i, .glow b { position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+    background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFB300, rgba(255,179,0,0)),
+      radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FF7F55, rgba(255,127,85,0)),
+      radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFD21F, rgba(255,210,31,0)),
+      radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F27FDD, rgba(242,127,221,0)), #FFC85C;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: mesh 14s ease-in-out infinite alternate; }
+  /* столкновение волн: от верхней точки по обводке в обе стороны расходятся два всплеска */
+  .glow b { padding: 5px; opacity: 0; --w: 0px; }
+  @property --w { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  .glow u { position: absolute; inset: 0; border-radius: inherit; }
+  .glow u b { filter: saturate(1.35) brightness(1.12); }
+  .glow u { --w: 0px; opacity: 0;
+    -webkit-mask-image: radial-gradient(circle at 50% 0, transparent calc(var(--w) - 110px), #000 calc(var(--w) - 45px), transparent var(--w));
+    mask-image: radial-gradient(circle at 50% 0, transparent calc(var(--w) - 110px), #000 calc(var(--w) - 45px), transparent var(--w)); }
+  .glow u b { opacity: 1; animation: mesh 14s ease-in-out infinite alternate; }
+  .card.splash .glow u { animation: wave 1.5s cubic-bezier(.2, .6, .35, 1) both; }
+  .card.splash .glow u + u { animation-delay: .38s; }
+  @keyframes wave { 0% { --w: 30px; opacity: 0; } 12% { opacity: 1; } 70% { opacity: .65; } 100% { --w: 560px; opacity: 0; } }
+  .glow s { position: absolute; left: 50%; top: 0; width: 220px; height: 34px; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%) scaleX(.2);
+    background: radial-gradient(closest-side, #FFF6D0, rgba(255,194,51,.85) 45%, rgba(242,155,227,0)); }
+  .card.splash .glow s { animation: crash 1.2s ease-out both; }
+  @keyframes crash { 0% { opacity: 0; transform: translate(-50%, -50%) scaleX(.2); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1.15); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5, .5); } }
+  .glow .fx { z-index: 4; }
 
   /* выбранная тема с градиентной рамкой: заливки нет, рамка плавно становится толще; текст остаётся чёрным */
   .chip.gold, .chip[data-cat="Хайп"] { isolation: isolate; }
@@ -2846,8 +2877,8 @@ CARDS_CSS = """
   .auth-sheet .tg-code { margin: 6px 0 16px; padding: 18px 12px; border-radius: 24px; background: #F4F4F4; font-size: 26px;
     font-weight: 800; letter-spacing: .08em; overflow-wrap: anywhere; user-select: all; }
 
-  @media (max-width: 720px) { .ring path { stroke-width: 5; } }
-  @media (prefers-reduced-motion: reduce) { .slide, .slide.on, .card, .card.anim .wash, .card.anim .ring path, .chip.gold::before { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .slide, .slide.on, .card, .card.anim .wash, .card.anim .glow, .chip.gold::before { transition: none; }
+    .card.splash .glow u, .card.splash .glow s { animation: none !important; }
     .fav.pop, .step.press, .arr.press, .card.down.anim .mark .low, .wash::before { animation: none !important; } .newstar { animation-name: newstar-still; } .fx { display: none; } }
 """
 
@@ -2935,29 +2966,23 @@ CARDS_JS = """
     svg('path', { d: 'M21 3L3 10l7 3.5L13.5 21z' }, icon);   // бумажный самолётик, контур как у избранного
     return share;
   }
-  // Обводка: два пути от значка избранного в разные стороны, каждый на половину контура
+  // Обводка важной избранной новости: два слоя волн, вспышка в точке встречи и сама линия
   function ring(card) {
-    const w = card.offsetWidth, h = card.offsetHeight, fav = card.querySelector('.fav');
-    if (!w || !fav) return;
-    let box = card.querySelector(':scope > .ring');
-    if (!box) box = svg('svg', { class: 'ring', 'aria-hidden': 'true' }, card);
-    const size = w + 'x' + h;
-    if (box.dataset.size === size) return;
-    box.dataset.size = size;
-    box.setAttribute('width', w); box.setAttribute('height', h);
-    box.replaceChildren();
-    const i = 3, r = Math.max(0, parseFloat(getComputedStyle(card).borderTopLeftRadius) - i);
-    const l = i, t = i, R = w - i, b = h - i;
-    const x = Math.min(R - r, Math.max(l + r, fav.offsetLeft + fav.offsetWidth / 2));
-    const arc = (sweep, px, py) => 'A' + r + ' ' + r + ' 0 0 ' + sweep + ' ' + px + ' ' + py;
-    const left = 'M' + x + ' ' + b + 'H' + (l + r) + arc(1, l, b - r) + 'V' + (t + r) + arc(1, l + r, t) + 'H' + (R - r) + arc(1, R, t + r) + 'V' + (b - r) + arc(1, R - r, b) + 'H' + x;
-    const right = 'M' + x + ' ' + b + 'H' + (R - r) + arc(0, R, b - r) + 'V' + (t + r) + arc(0, R - r, t) + 'H' + (l + r) + arc(0, l, t + r) + 'V' + (b - r) + arc(0, l + r, b) + 'H' + x;
-    [left, right].forEach(d => {
-      const path = svg('path', { d: d, pathLength: 2 }, box);
-      path.style.strokeDasharray = '1 1';
-    });
+    if (card.querySelector(':scope > .glow')) return;
+    const box = document.createElement('div');
+    box.className = 'glow';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<i></i><u><b></b></u><u><b></b></u><s></s>';
+    card.append(box);
   }
-  const sized = new ResizeObserver(list => list.forEach(x => { if (x.target.classList.contains('faved')) ring(x.target); }));
+  const splashes = new WeakMap();
+  // волны сходятся наверху: всплеск и горсть искр вокруг точки встречи
+  function splash(card) {
+    card.classList.remove('splash'); void card.offsetWidth; card.classList.add('splash');
+    const box = card.querySelector(':scope > .glow');
+    if (box && window.snSpark) for (let k = 0; k < 14; k++) window.snSpark(box, card.offsetWidth / 2 + (Math.random() - .5) * 190, 3 + Math.random() * 7);
+    splashes.set(card, setTimeout(() => card.classList.remove('splash'), 2100));
+  }
   // где находится кнопка, от которой расходится заливка
   function origin(card, kind, button) {
     const wash = card.querySelector(':scope > .wash.w-' + kind);
@@ -2972,14 +2997,18 @@ CARDS_JS = """
     const st = decodeVote(myVotes[card.dataset.url] || 0);
     card.classList.toggle('liked', st.s > 0);
     card.classList.toggle('faved', st.f === 1);
-    if (st.f === 1 && card.dataset.hot) { sized.observe(card); ring(card); }
+    if (st.f === 1 && card.dataset.hot) ring(card);
   });
   // анимация только по нажатию: сохранённые состояния при загрузке уже на месте
   document.addEventListener('snvote', e => {
     const { card, mark, fav, star } = e.detail;
     decorate(card);
     origin(card, star ? 'fav' : mark > 0 ? 'like' : 'dis', card.querySelector(star ? '.fav' : '.votes button[data-vote="' + (mark || 1) + '"]'));
-    if (fav && card.dataset.hot) { sized.observe(card); ring(card); }
+    if (fav && card.dataset.hot) ring(card);
+    clearTimeout(splashes.get(card));
+    card.classList.remove('splash');
+    if (fav === 1 && card.dataset.hot && e.detail.was.f !== 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      splashes.set(card, setTimeout(() => splash(card), 1850));
     card.classList.remove('anim', 'liked', 'faved', 'down');
     const was = e.detail.was;
     card.classList.toggle('liked', was.s > 0); card.classList.toggle('faved', was.f === 1); card.classList.toggle('down', was.s < 0);
@@ -3042,6 +3071,30 @@ CARDS_JS = """
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const tones = ['#FFC233', '#FFAE8C', '#FFD45C', '#F29BE3', '#F6B5EA'];
   const rnd = (a, b) => a + Math.random() * (b - a);
+  function flash(host, x, y, turn) {
+    const star = Math.random() < .45;
+    const node = document.createElement('span');
+    node.className = 'fx ' + (star ? 'star' : 'flare');
+    const out = star ? rnd(-5, 5) : 0;
+    node.style.cssText = 'left:' + (x + out - 1.5) + 'px;top:' + (y + out - 1.5) + 'px;--w:' + (star ? rnd(4, 8) : rnd(12, 26)) + 'px;--h:'
+      + rnd(5, 9) + 'px;--turn:' + turn + 'rad;--tone:' + tones[Math.floor(rnd(0, tones.length))] + ';--life:' + rnd(.8, 1.8) + 's';
+    node.addEventListener('animationend', () => node.remove());
+    host.append(node);
+  }
+  window.snSpark = (host, x, y) => { if (!still.matches) flash(host, x, y, 0); };
+  // редкие искры по краям важной избранной карточки, пока она на экране
+  setInterval(() => {
+    if (document.hidden || still.matches) return;
+    document.querySelectorAll('.card.faved[data-hot] > .glow').forEach(box => {
+      const card = box.parentNode, r = card.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || box.querySelectorAll('.fx').length > 5) return;
+      const w = card.offsetWidth, h = card.offsetHeight, e = 36;
+      const side = Math.floor(Math.random() * 4);
+      const x = side === 0 || side === 2 ? rnd(e, w - e) : side === 1 ? w - 2 : 2;
+      const y = side === 1 || side === 3 ? rnd(e, h - e) : side === 0 ? 2 : h - 2;
+      flash(box, x, y, side % 2 ? Math.PI / 2 : 0);
+    });
+  }, 420);
   function spark() {
     const chip = [...document.querySelectorAll('.chips .chip.active, .fact-chips .chip.active')].find(c => c.offsetParent);
     if (chip && !document.hidden && !still.matches && chip.querySelectorAll('.fx').length < 7) {
@@ -3051,14 +3104,7 @@ CARDS_JS = """
       else if ((d -= flat) < Math.PI * r) { const a = d / r - Math.PI / 2; x = w - r + r * Math.cos(a); y = r + r * Math.sin(a); turn = d / r; }
       else if ((d -= Math.PI * r) < flat) { x = w - r - d; y = h; }
       else { d -= flat; const a = d / r + Math.PI / 2; x = r + r * Math.cos(a); y = r + r * Math.sin(a); turn = d / r; }
-      const star = Math.random() < .45;
-      const node = document.createElement('span');
-      node.className = 'fx ' + (star ? 'star' : 'flare');
-      const out = star ? rnd(-5, 5) : 0;
-      node.style.cssText = 'left:' + (x + out - 1.5) + 'px;top:' + (y + out - 1.5) + 'px;--w:' + (star ? rnd(4, 8) : rnd(12, 26)) + 'px;--h:'
-        + rnd(5, 9) + 'px;--turn:' + turn + 'rad;--tone:' + tones[Math.floor(rnd(0, tones.length))] + ';--life:' + rnd(.8, 1.8) + 's';
-      node.addEventListener('animationend', () => node.remove());
-      chip.append(node);
+      flash(chip, x, y, turn);
     }
     setTimeout(spark, rnd(120, 420));
   }
