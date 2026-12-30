@@ -1962,5 +1962,39 @@
  "usana health sciences": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "электронная коммерция": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "днк": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "мчс россии": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Mi-2_Russia_%2822615915205%29.jpg/960px-Mi-2_Russia_%2822615915205%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Rob Schleiffert from Holland, CC BY-SA 2.0",
+    "n": "МЧС России"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Emergency_Minister_Alexander_Kurenkov_%28New_official_portrait%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "EMERCOM, CC BY 4.0",
+    "n": "МЧС России"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Antonov_An-2%2C_Russia_-_Air_Force_AN1682234.jpg/960px-Antonov_An-2%2C_Russia_-_Air_Force_AN1682234.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Igor Dvurekov, CC BY-SA 3.0",
+    "n": "МЧС России"
+   }
+  ]
  }
 }
