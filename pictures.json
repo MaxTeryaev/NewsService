@@ -1708,5 +1708,42 @@
  "реал мадрид (баскетбольный клуб)": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "хатта": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Hatta001.jpg/960px-Hatta001.jpg",
+    "w": 960,
+    "h": 643,
+    "c": "Nepenthes, CC BY-SA 3.0",
+    "n": "Хатта"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Hatta_Sign.jpg/960px-Hatta_Sign.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Abu Isa, CC0",
+    "n": "Хатта"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hattah_Grave_03.jpg/960px-Hattah_Grave_03.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "JCBWebcastor, CC BY-SA 4.0",
+    "n": "Хатта"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hatta_Pools.jpg/960px-Hatta_Pools.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Alexandermcnabb, CC BY-SA 3.0",
+    "n": "Хатта"
+   }
+  ]
+ },
+ "объединённые арабские эмираты": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
