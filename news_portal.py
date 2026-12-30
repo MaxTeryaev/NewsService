@@ -1110,7 +1110,8 @@ def env_number(name, default):
 
 # порядок важен: следующая модель нужна, когда предыдущая не ответила
 AI_MODELS = env_list("AI_MODELS", "deepseek/deepseek-v4-flash,google/gemini-3.5-flash-lite,anthropic/claude-haiku-5-5")
-AI_WRITERS = env_list("AI_WRITERS", "anthropic/claude-haiku-5-5,deepseek/deepseek-v4-flash,google/gemini-3.5-flash-lite")
+AI_WRITERS = env_list("AI_WRITERS", "deepseek/deepseek-v4-flash,anthropic/claude-haiku-5-5,google/gemini-3.5-flash-lite")  # проверка личных тем
+AI_DETAILS = env_list("AI_DETAILS", "anthropic/claude-haiku-5-5,deepseek/deepseek-v4-flash,google/gemini-3.5-flash-lite")  # подробные тексты новостей сайта
 AI_EYES = env_list("AI_EYES", "google/gemini-3.5-flash-lite,anthropic/claude-haiku-5-5")   # понимают картинки
 AI_PAINTER = (os.environ.get("AI_PAINTER") or "google/gemini-3.1-flash-lite-image").strip()
 # рублей за миллион токенов: вход, выход (прайс ProxyAPI с НДС от 30.12.2026)
@@ -1123,6 +1124,8 @@ AI_MONTH_RUB = env_number("AI_MONTH_RUB", 1500)    # потолок расход
 AI_OPTIONAL = 0.7      # после этой доли дневного потолка деньги идут только на отбор и тексты новостей
 AI_OFF = set()         # модели, отказавшие в этом запуске; "*" — выключен весь платный доступ
 USAGE_LOCK = threading.Lock()
+RUN_RUB = [0.0]        # расход рублями с начала сборки (для учёта по темам)
+TOPIC_RUB_MONTH = env_number("TOPIC_RUB_MONTH", 30)  # выше этой суммы в месяц на одну личную тему обновляем реже
 
 
 def paid_record(rub, purpose):
@@ -1138,6 +1141,7 @@ def paid_record(rub, purpose):
         rec["days"][day] = round(rec["days"].get(day, 0.0) + rub, 4)
         rec["by"][purpose] = round(rec["by"].get(purpose, 0.0) + rub, 4)
         path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+        RUN_RUB[0] += rub   # для учёта расхода по личной теме внутри одного шага
 
 
 def spent_rub():
@@ -1282,13 +1286,16 @@ def openrouter_text(parts):
     raise RuntimeError("бесплатные модели OpenRouter недоступны")
 
 
+PAID_FIRST = {"свои темы", "проверка тем"}   # личные темы: платная модель сразу, их расход считается по каждой теме
+
+
 def llm_text(parts, prefer="gemini", model_order=None, purpose="отбор"):
-    """Текст ответа. Есть ключ ProxyAPI — сначала платная модель; фоновые задачи сначала берут бесплатные.
-    При сбое или исчерпанном лимите — следующий провайдер."""
+    """Текст ответа. Новости и факты: сначала бесплатные модели, платная — запасной вариант.
+    Личные темы: сначала платная (DeepSeek), иначе бесплатные. При сбое или исчерпанном лимите — следующий провайдер."""
     background = prefer == "openrouter"
-    if not background and paid_ready():
+    if purpose in PAID_FIRST and paid_ready():
         try:
-            return paid_text(parts, purpose, AI_WRITERS if purpose == "проверка тем" else None)
+            return paid_text(parts, purpose, AI_WRITERS if purpose == "проверка тем" else AI_MODELS)
         except RuntimeError as e:
             print(f"  ! {e}; переходим на бесплатные", file=sys.stderr)
     if background and or_available():
@@ -1307,13 +1314,17 @@ def llm_text(parts, prefer="gemini", model_order=None, purpose="отбор"):
             raise RuntimeError("дневной лимит запросов Gemini израсходован")
         res = call_gemini(body, model_order)
     except RuntimeError as e:
-        if background and paid_ready(AI_OPTIONAL):
+        if not background and or_available():
+            print(f"  ! {e}; переходим на OpenRouter", file=sys.stderr)
+            try:
+                return openrouter_text(parts)
+            except RuntimeError as err:
+                print(f"  ! {err}", file=sys.stderr)
+        # платная модель — последний запас: в фоне только в пределах доли дневного потолка
+        if paid_ready(AI_OPTIONAL if background else 1.0):
             print(f"  ! {e}; переходим на платную модель", file=sys.stderr)
-            return paid_text(parts, "факты")
-        if background or not or_available():
-            raise
-        print(f"  ! {e}; переходим на OpenRouter", file=sys.stderr)
-        return openrouter_text(parts)
+            return paid_text(parts, purpose)
+        raise
     return res["candidates"][0]["content"]["parts"][0]["text"].strip()
 
 
@@ -1560,8 +1571,6 @@ def ask_by_category(candidates, published=None, limits=None):
     catalog = [c for c in candidates if CATEGORIES[c].get("catalog")]
     groups = (NEWS_GROUPS + [own[i:i + 4] for i in range(0, len(own), 4)]
               + [catalog[i:i + 10] for i in range(0, len(catalog), 10)]) if FREE_MODE else [[c] for c in candidates]
-    if paid_ready():
-        groups = [g[i:i + 2] for g in groups for i in range(0, len(g), 2)]
     rest = [c for c in candidates if not any(c in g for g in groups)]
     for i, group in enumerate(groups + [[c] for c in rest]):
         part = {}
@@ -1633,7 +1642,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", p
         lines = "\n".join(f"- «{cat}»: " + "; ".join(titles) for cat, titles in published.items() if titles)
         done = ("\nУже опубликовано на сайте. Эти события не повторяй, даже если о них пишет другой источник "
                 f"или с другими подробностями:\n{lines}\n")
-    short = paid_ready()   # подробные слайды потом напишет write_details() по полному тексту
+    short = False          # слайды пишет бесплатный отбор; подробные тексты для важных новостей — write_details()
     slides_field = "" if short else """
   "slides": [{"h": "заголовок слайда, 2–5 слов", "t": "1–2 предложения, до 220 символов"}],"""
     slides_rule = "" if short else """
@@ -1791,7 +1800,7 @@ def read_article(a):
 
 
 # ---------- Подробные слайды по полному тексту статьи ----------
-WRITE_PER_RUN = 60       # столько новостей за сборку пересказываем подробно (платная модель)
+WRITE_PER_RUN = 8        # столько самых важных новостей за сборку пересказываем подробно (платная модель)
 WRITE_FREE = 8           # столько — на бесплатных: запросов мало, поэтому только самые важные
 WRITE_BATCH = 4          # статей в одном запросе
 SLIDES_MAX = 6
@@ -1879,7 +1888,7 @@ def write_details(articles, purpose="тексты", limit=None, models=None):
     paid = paid_ready()
     if limit is None:
         limit = WRITE_PER_RUN if paid else WRITE_FREE if gemini_spare() else 0
-    todo = sorted((a for a in articles if "full" not in a and a.get("category") != MEME),
+    todo = sorted((a for a in articles if "full" not in a and a.get("category") not in (MEME, FUN)),
                   key=lambda a: (-int(a.get("importance") or 5), a["url"]))[:limit]
     if not todo:
         return
@@ -1899,7 +1908,7 @@ def write_details(articles, purpose="тексты", limit=None, models=None):
         prompt = details_prompt(batch)
         try:
             if paid:
-                return as_list(parse_json(paid_text([{"text": prompt}], purpose, models or AI_WRITERS)))
+                return as_list(parse_json(paid_text([{"text": prompt}], purpose, models or AI_DETAILS)))
             return as_list(gemini_json(prompt))
         except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as e:
             print(f"  ! подробный пересказ: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
@@ -5995,6 +6004,11 @@ def process_user_topic(row):
     user_topics_api("PATCH", target, {"next_try": later(60)})  # при сбое повторим через час, а не каждую минуту
     hours = row.get("hours", USER_REFRESH_HOURS)
     state = row.get("state") if isinstance(row.get("state"), dict) else {}
+    month = datetime.datetime.now(TZ).strftime("%Y-%m")
+    spend = state.get("rub") if isinstance(state.get("rub"), dict) and state["rub"].get("m") == month else {"m": month, "sum": 0.0}
+    if spend["sum"] >= TOPIC_RUB_MONTH:
+        hours *= 2   # тема дорогая: обновляем реже, пока месячный расход не уляжется
+    start_rub = RUN_RUB[0]
     key, votes = topic_key(row), topic_votes(row)
     taste = taste_text(votes)
     twin = None if taste or "state" not in row else twin_topic(row, key)
@@ -6027,9 +6041,10 @@ def process_user_topic(row):
         pass
     for a in items:
         a["html"] = card(a)
+    spend["sum"] = round(spend["sum"] + RUN_RUB[0] - start_rub, 4)
     body = {"status": "ready", "brief": brief, "feeds": feeds, "items": items, "next_try": later(hours * 60 - 10)}
     if "state" in row:
-        body["state"] = {"key": key, "at": later(0), "seen": list(dict.fromkeys(checked + looked))[:400], "pics": pics}
+        body["state"] = {"key": key, "at": later(0), "seen": list(dict.fromkeys(checked + looked))[:400], "pics": pics, "rub": spend}
     user_topics_api("PATCH", target, body)
     return "собрана"
 
@@ -6134,7 +6149,7 @@ def main():
     # Подробный пересказ: новым новостям и сегодняшним, которым его ещё не сделали
     previous = [a for a in history.get(today.isoformat(), []) if a.get("category") != MEME]
     if not fallback:
-        write_details(articles + previous, limit=None if paid_ready() or not fun_only else 0)
+        write_details(articles + previous, limit=0 if fun_only else None)   # часовой запуск фан-фактов тексты не пишет
         articles, previous = ([a for a in group if not a.get("banned")] for group in (articles, previous))
     # Свои темы проходят тот же фильтр и на выходе: сами новости тоже могут оказаться запрещёнными.
     articles = [a for a in articles if not (moderated(a["category"]) and forbidden_article(a))]
