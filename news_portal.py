@@ -74,8 +74,10 @@ BANNED_SITES = re.compile(
     r"https?://([\w-]+\.)*(meduza\.io|istories\.media|theins\.(ru|info|press)|tvrain\.(tv|ru)|novayagazeta\.(eu|ru)|zona\.media|"
     r"svoboda\.org|severreal\.org|sibreal\.org|currenttime\.tv|golosameriki\.com|holod\.media|verstka\.media|thebell\.io|"
     r"themoscowtimes\.(com|ru)|bellingcat\.com|proekt\.media|agents\.media|sotaproject\.com|mediazona\.\w+|ovd\.info|"
-    r"kavkazr\.com|idelreal\.org|rferl\.org|dw\.com/ru|bbc\.com/russian)([/?#:]|$)", re.I)
-BANNED_NAMES = {"the bell", "the moscow times", "bellingcat", "верстка", "вёрстка", "агентство", "проект", "холод",
+    r"kavkazr\.com|idelreal\.org|rferl\.org|dw\.com/ru|bbc\.com/russian|variety\.com|billboard\.com|deadline\.com|hollywoodreporter\.com|indiewire\.com|"
+    r"canonrumors\.com|kotaku\.com|pitchfork\.com|nytimes\.com|mashable\.com|popsci\.com|technologyreview\.com|"
+    r"laughingsquid\.com|interestingengineering\.com|newatlas\.com|earth\.com)([/?#:]|$)", re.I)
+BANNED_NAMES = {"variety", "billboard", "the bell", "the moscow times", "bellingcat", "верстка", "вёрстка", "агентство", "проект", "холод",
                 "дождь", "sota", "радио свобода", "the insider", "настоящее время", "медиазона", "новая газета европа"}
 
 
@@ -364,7 +366,6 @@ CATEGORIES = {
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
         "brief": ('Главные новости мирового кино и сериалов: выход крупных фильмов и сезонов в прокат и на стриминги, первые трейлеры самых ожидаемых фильмов, начало и завершение съёмок больших франшиз, рекорды проката, громкий провал или восторг критиков о блокбастере. Каждый факт — одна новость. Не брать слухи, светскую хронику, малые и фестивальные фильмы.'),
         "feeds": [
-            ("Variety", "https://variety.com/feed/", None),
             ("Slashfilm", "https://www.slashfilm.com/feed/", None),
             ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Box office", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"box office" ("opening weekend" OR "record opening" OR "global debut")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
@@ -384,7 +385,6 @@ CATEGORIES = {
         "feeds": [
             ("Stereogum", "https://www.stereogum.com/feed/", "music_release"),
             ("Consequence", "https://consequence.net/feed/", "music_release"),
-            ("Billboard", "https://www.billboard.com/feed/", "music_release"),
             ("NME", "https://www.nme.com/news/music/feed", "music_release"),
             ("New albums", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new album" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("New singles", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"new single" "out now"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
