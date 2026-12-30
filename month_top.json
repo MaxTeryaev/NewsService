@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "built": "2026-12-29T13:52:23.891121+07:00",
+ "built": "2026-12-30T10:08:06.366314+07:00",
  "items": {
   "https://habr.com/ru/articles/1123294/?utm_campaign=1123294&utm_source=habrahabr&utm_medium=rss": {
    "category": "AI модели",
@@ -1945,6 +1945,120 @@
    "image_query": "SPB Exchange trading index",
    "source_ts": "2026-12-28T14:58:00+00:00",
    "site_ts": "2026-12-29T12:26:02.566705+07:00",
+   "day": "2026-12-29"
+  },
+  "https://habr.com/ru/companies/selectel/articles/1123590/?utm_campaign=1123590&utm_source=habrahabr&utm_medium=rss": {
+   "category": "Искусственный интеллект",
+   "source": "Хабр",
+   "title": "ИИ-модель OpenAI GPT-Ada самостоятельно спроектировала процессор RISC-V",
+   "summary": [
+    "Модель GPT-Ada от OpenAI вошла в новую исследовательскую программу Voyager",
+    "Нейросеть сумела самостоятельно разработать архитектуру процессора RISC-V",
+    "Компания ограничила прямой доступ к модели через стандартный API"
+   ],
+   "url": "https://habr.com/ru/companies/selectel/articles/1123590/?utm_campaign=1123590&utm_source=habrahabr&utm_medium=rss",
+   "importance": 8,
+   "time": "22:00",
+   "ts": "2026-12-22T15:00:28+00:00",
+   "image": "https://habrastorage.org/extt/a9/1f/a7/a91fa710d220d37cb3bc83939e56d0d9.jpeg",
+   "image_query": "OpenAI processor RISC-V AI",
+   "day": "2026-12-22"
+  },
+  "https://ngs.ru/text/transport/2026/12/28/76861662/": {
+   "category": "Новосибирск",
+   "source": "НГС",
+   "title": "В Новосибирске утвердили новую схему развития метро «Метро-2055»",
+   "summary": [
+    "В Новосибирске утвердили обновлённую схему развития метрополитена «Метро-2055»",
+    "Красную ветку планируют протянуть до Толмачёво, а зелёную — до Краснообска"
+   ],
+   "digest": "В Новосибирске утвердили новую схему развития городского метрополитена под названием «Метро-2055». Согласно утверждённому документу, красную линию подземки планируется протянуть до Толмачёво. Зелёную ветку метро в рамках новой схемы намерены продлить до Краснообска. Издание НГС представило сравнение обновлённого плана развития подземки со старой схемой.",
+   "url": "https://ngs.ru/text/transport/2026/12/28/76861662/",
+   "importance": 9,
+   "time": "08:27",
+   "ts": "2026-12-28T08:27:28.722159+07:00",
+   "image": "https://n1s1.hsmedia.ru/1b/9e/94/1b9e94b9d8e9b1b2a6b255a5ac17e795/5000x3333_0xaAqYhAA8_3602880725262969901.jpg",
+   "image_query": "Новосибирский метрополитен",
+   "source_ts": "2026-12-28T00:20:00+00:00",
+   "site_ts": "2026-12-28T08:27:28.722159+07:00",
+   "day": "2026-12-28"
+  },
+  "https://news.google.com/rss/articles/CBMiekFVX3lxTE5UcVl4dURLbnJUSlJNeTJYR183a2dScU9sd2NBNG90MnVTUnFzOERHb2lnei0waDdSUkJfUW9wcGd1bHhveFczYUxOSnVnTTUyb0U4Z2ZVZVpsM1R4S3JYY080bGw1NHh3YXJxNEFub3FUb0hZVG4tQjBB?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "Mandarin Oriental анонсировал строительство брендированных элитных резиденций в Абу-Даби",
+   "summary": [
+    "Гостиничный оператор Mandarin Oriental представил проект luxury-резиденций в Абу-Даби",
+    "Новый комплекс расширит присутствие ультрапремиального бренда в ОАЭ",
+    "Владельцы резиденций получат доступ к сервису и инфраструктуре пятизвёздочного отеля"
+   ],
+   "digest": "Международная премиальная гостиничная группа Mandarin Oriental официально объявила о запуске проекта Mandarin Oriental Residences в Абу-Даби. Элитный жилой комплекс предложит покупателям брендированные резиденции с сервисом уровня пятизвёздочного отеля. Проект станет важным пополнением портфеля элитной недвижимости бренда на Ближнем Востоке. Жителям комплекса откроется доступ к эксклюзивной инфраструктуре, включает персональное обслуживание и спа-зоны.",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5UcVl4dURLbnJUSlJNeTJYR183a2dScU9sd2NBNG90MnVTUnFzOERHb2lnei0waDdSUkJfUW9wcGd1bHhveFczYUxOSnVnTTUyb0U4Z2ZVZVpsM1R4S3JYY080bGw1NHh3YXJxNEFub3FUb0hZVG4tQjBB?oc=5",
+   "importance": 8,
+   "time": "08:19",
+   "ts": "2026-12-29T08:19:44.980663+07:00",
+   "image": "",
+   "image_query": "Mandarin Oriental Residences Abu Dhabi luxury Architecture",
+   "source_ts": "2026-12-28T09:04:35+00:00",
+   "site_ts": "2026-12-29T08:19:44.980663+07:00",
+   "day": "2026-12-29"
+  },
+  "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSzA1dENwUE04YUtHS2wzdWtEVUZWY3hGc0pEbWpjblktMjlDc25zRWRJcjFMSTU4LVJxMFJwWE9IeE1nb2xDVW1haVdWa1g4QjA4U0NITjc0aUY1ODZQeEhrbnp5RU44azlPak1XSm5uVzZ0cTNKVlZpN2Jlek0zN2NURG0?oc=5": {
+   "category": "Недвижимость",
+   "source": "Люкс-проекты мира",
+   "title": "В Диръие откроют курорт и 165 брендированных резиденций The Ritz-Carlton в 2027 году",
+   "summary": [
+    "Проект The Ritz-Carlton, Diriyah объединит 195 гостиничных номеров, 34 люкса и 165 брендированных резиденций.",
+    "Открытие комплекса запланировано на 2027 год."
+   ],
+   "digest": "Международный гостиничный бренд готовит запуск масштабного объекта The Ritz-Carlton, Diriyah. Согласно данным издания stupidDOPE, комплекс будет включать 195 номеров, 34 люкса и 165 брендированных резиденций. Проект объединяет отельную и жилую составляющие высокого класса. Ввод комплекса в эксплуатацию и его открытие намечены на 2027 год. Архитектурные подробности и финансовые параметры строительства в сообщении не уточняются.",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSzA1dENwUE04YUtHS2wzdWtEVUZWY3hGc0pEbWpjblktMjlDc25zRWRJcjFMSTU4LVJxMFJwWE9IeE1nb2xDVW1haVdWa1g4QjA4U0NITjc0aUY1ODZQeEhrbnp5RU44azlPak1XSm5uVzZ0cTNKVlZpN2Jlek0zN2NURG0?oc=5",
+   "importance": 8,
+   "time": "19:19",
+   "ts": "2026-12-29T19:19:01.507771+07:00",
+   "image": "",
+   "image_query": "Diriyah luxury resort Ritz Carlton architecture",
+   "source_ts": "2026-12-29T04:40:28+00:00",
+   "site_ts": "2026-12-29T19:19:01.507771+07:00",
+   "day": "2026-12-29"
+  },
+  "https://deadline.com/2026/12/kevin-feige-avengers-secret-wars-end-multiverse-saga-1237257054/": {
+   "category": "Кино",
+   "source": "Deadline",
+   "title": "Kevin Feige: Avengers: Secret Wars Is The End Of Our Multiverse Saga",
+   "summary": [
+    "Marvel Studios возглавит возвращение к истокам после выхода фильма Avengers: Secret Wars",
+    "Лента выйдет в прокат 17 декабря 2027 года",
+    "Вселенная киновселенной Marvel снова упростится до единого мира"
+   ],
+   "digest": "Глава Marvel Studios Кевин Файги сообщил, что после выхода картины «Мстители: Секретные войны» киновселенная вернется к базовым принципам. Премьера ленты запланирована на 17 декабря 2027 года. По словам руководителя, после завершения проекта мультивселенная упростится до единого мира. Это станет финалом масштабного этапа для франшизы.",
+   "url": "https://deadline.com/2026/12/kevin-feige-avengers-secret-wars-end-multiverse-saga-1237257054/",
+   "importance": 9,
+   "time": "13:28",
+   "ts": "2026-12-24T13:28:05.972567+07:00",
+   "image": "https://deadline.com/wp-content/uploads/2026/12/avengers-secret-wars-russo-brothers.jpg",
+   "image_query": "Kevin Feige Marvel",
+   "source_ts": "2026-12-24T01:08:17+00:00",
+   "site_ts": "2026-12-24T13:28:05.972567+07:00",
+   "day": "2026-12-24"
+  },
+  "https://t.me/thebell_io/40407": {
+   "category": "Бизнес в России",
+   "source": "The Bell",
+   "title": "ВТБ закрыл сделку на почти 375 млрд рублей за долю в финтехе Wildberries",
+   "summary": [
+    "ВТБ завершил сделку с RWB, объединённой компанией Wildberries и Russ.",
+    "На покупку миноритарной доли в финтех-активах RWB банк направил почти все 374,9 млрд рублей, привлечённые в ходе допэмиссии."
+   ],
+   "digest": "Государственный банк ВТБ закрыл сделку с RWB — объединённой компанией Wildberries и Russ. В рамках соглашения банк приобрёл миноритарную долю в финтех-активах партнёра. На оплату этой доли ушли почти все средства, которые ВТБ собрал в ходе дополнительной эмиссии акций. Общий объём привлечённых от допэмиссии средств составил 374,9 млрд рублей. Таким образом, сделка стала одним из крупнейших вложений госбанка в технологические и финансовые активы российского ритейла.",
+   "url": "https://t.me/thebell_io/40407",
+   "importance": 9,
+   "time": "19:19",
+   "ts": "2026-12-29T19:19:01.507771+07:00",
+   "image": "https://cdn4.telesco.pe/file/jbmMPtM_8ys1Zgo4KS9-vCzLifVOf4OD7rHArO6E8EeMcCj8Upkz4XNt0oPOVp5RPb1--QAVC3lKd4sPq5i6C_WbctHRU79sxU78zBU8GhTbVJRAAJPsKqbGLC23wpW-kQTxBOCBIx59tDHW4a53cNEgKYbxmrH4jZTpJ2cWasGFFFcGNQSbHC7MHBOlbNmhqHubxsGoZB1p0GWljBLHp0v35sIHrUmGsRjpD5Wu2Uqx58dHjbHkjH0myS_oad7EyNWG3_CIaYvhO3oYZnqibAhKBQmidY2W3H4Jzffas32wSvyskxBQGD_UvAIOEn0DVeiQeXdNYzmLWO4kjNy01A.jpg",
+   "image_query": "VTB bank Wildberries Russia",
+   "source_ts": "2026-12-29T12:01:55+00:00",
+   "site_ts": "2026-12-29T19:19:01.507771+07:00",
    "day": "2026-12-29"
   }
  }
