@@ -2751,8 +2751,6 @@ CARDS_CSS = """
   .card.down:not(.faved) .deck { opacity: .45; }
   .card[data-hot].down:not(.faved) .cover::before { opacity: 0; }
   .card[data-hot].down:not(.faved) { box-shadow: none; }
-  .card[data-hot].faved { box-shadow: 0 0 26px 2px rgba(255,170,60,.34), inset 0 0 0 1px rgba(255,150,60,.4); transition: box-shadow 1.2s ease; }
-  .card[data-hot].faved.start { box-shadow: 0 0 48px 12px rgba(255,170,60,.62), inset 0 0 0 1px rgba(255,150,60,.55); }
   .card[data-hot].down:not(.faved) .votes, .card[data-hot].down:not(.faved) .fav:not(.on),
   .card[data-hot].down:not(.faved) .share, .card[data-hot].down:not(.faved) .step { background: #fff; border-color: #D7D7D7; color: #000; }
   .card[data-hot].down:not(.faved) .votes button { color: #000; }
@@ -2774,25 +2772,24 @@ CARDS_CSS = """
     45% { transform: translateY(-14px) perspective(240px) rotateY(180deg) scale(1.1); }
     100% { transform: translateY(0) perspective(240px) rotateY(360deg); } }
   /* у важной карточки вместо заливки по контуру расползается обводка */
-  /* обводка важной избранной новости: тонкая, тот же градиент, что под ней, только ярче.
-     Раскрывается от низа двумя мягкими шторками и сходится наверху */
-  @property --p { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-  .glow { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; --p: 0deg;
-    -webkit-mask-image: conic-gradient(from 180deg, #000 0deg, #000 calc(var(--p) - 24deg), transparent var(--p), transparent 360deg),
-      conic-gradient(from 180deg, transparent 0deg, transparent calc(360deg - var(--p)), #000 calc(384deg - var(--p)), #000 360deg);
-    mask-image: conic-gradient(from 180deg, #000 0deg, #000 calc(var(--p) - 24deg), transparent var(--p), transparent 360deg),
-      conic-gradient(from 180deg, transparent 0deg, transparent calc(360deg - var(--p)), #000 calc(384deg - var(--p)), #000 360deg); }
-  .card.faved .glow { --p: 204deg; }
-  .card.anim .glow { transition: --p 2.4s cubic-bezier(.45, .05, .35, 1), opacity .5s ease; }
+  /* обводка важной избранной новости: тонкая линия по всему контуру, того же фона, что под ней.
+     Проявляется мягко, без прорисовки по краю; волны — только на встрече наверху */
+  .glow { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; }
+  .card.faved .glow { opacity: 1; }
+  .card.anim .glow { transition: opacity 1.4s ease; }
   .card:not(.faved) .glow { opacity: 0; }
-  .card.anim:not(.faved) .glow { transition: --p .9s ease, opacity .9s ease; }
-  @property --s { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
-  .glow { animation: spinBack 24s linear infinite; }
-  @keyframes spinBack { to { --s: -360deg; } }
-  .glow i, .glow b { position: absolute; inset: 0; border-radius: inherit; padding: 2px;
-    background: conic-gradient(from var(--s), #FFC233, #FFAE8C 30%, #FFE27A 52%, #F6B5EA 75%, #FFC233);
+  /* обводка: те же розовые, жёлтые и персиковые пятна, что и фон под ней, чуть глубже по тону и чуть смещены,
+     чтобы не сливаться. Движутся по той же схеме (mesh) и в той же фазе, что и фон карточки */
+  .glow i, .glow b { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+    background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
+      radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FFAE8C, rgba(255,174,140,0)),
+      radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFE27A, rgba(255,226,122,0)),
+      radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F6B5EA, rgba(246,181,234,0)), #FFF1CC;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    /* тот же фон, что и под рамкой: только чуть насыщеннее и темнее, поэтому не сливается */
+    filter: saturate(1.3) brightness(.97);
+    animation: mesh 14s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
   /* столкновение волн: от верхней точки по обводке в обе стороны расходятся два всплеска */
   .glow b { padding: 5px; opacity: 0; --w: 0px; }
   @property --w { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -2801,7 +2798,7 @@ CARDS_CSS = """
   .glow u { --w: 0px; opacity: 0;
     -webkit-mask-image: radial-gradient(circle at 50% 0, transparent calc(var(--w) - 110px), #000 calc(var(--w) - 45px), transparent var(--w));
     mask-image: radial-gradient(circle at 50% 0, transparent calc(var(--w) - 110px), #000 calc(var(--w) - 45px), transparent var(--w)); }
-  .glow u b { opacity: 1; animation: mesh 14s ease-in-out infinite alternate; }
+  .glow u b { opacity: 1; animation: mesh 14s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
   .card.splash .glow u { animation: wave 1.5s cubic-bezier(.2, .6, .35, 1) both; }
   .card.splash .glow u + u { animation-delay: .38s; }
   @keyframes wave { 0% { --w: 30px; opacity: 0; } 12% { opacity: 1; } 70% { opacity: .65; } 100% { --w: 560px; opacity: 0; } }
@@ -2975,6 +2972,8 @@ CARDS_JS = """
     box.className = 'glow';
     box.setAttribute('aria-hidden', 'true');
     box.innerHTML = '<i></i><u><b></b></u><u><b></b></u><s></s>';
+    // фаза фона карточки: фон идёт по циклу 28 с от загрузки страницы, обводка подхватывает ту же фазу
+    box.style.setProperty('--d', (-(performance.now() % 28000)).toFixed(0) + 'ms');
     card.append(box);
   }
   const splashes = new WeakMap();
@@ -3010,9 +3009,8 @@ CARDS_JS = """
     clearTimeout(splashes.get(card));
     card.classList.remove('splash');
     if (fav === 1 && card.dataset.hot && e.detail.was.f !== 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      card.classList.add('start');
-      setTimeout(() => card.classList.remove('start'), 900);
-      outerBurst(card, 12, 'bottom');
+      const box = card.querySelector(':scope > .glow'), w = card.offsetWidth, h = card.offsetHeight;
+      if (box) for (let k = 0; k < 10; k++) flash(box, rnd(28, w - 28), h - rnd(3, 10), 0);
       splashes.set(card, setTimeout(() => splash(card), 1850));
     }
     card.classList.remove('anim', 'liked', 'faved', 'down');
@@ -3088,26 +3086,6 @@ CARDS_JS = """
     host.append(node);
   }
   window.snSpark = (host, x, y) => { if (!still.matches) flash(host, x, y, 0); };
-  // искры снаружи карточки: отдельный слой поверх страницы, чтобы карточка их не обрезала
-  function outerBurst(card, count, mode) {
-    if (still.matches) return;
-    const r = card.getBoundingClientRect(), w = r.width, h = r.height;
-    const host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + w + 'px;height:' + h + 'px;pointer-events:none;z-index:900';
-    document.body.append(host);
-    for (let k = 0; k < count; k++) {
-      let x, y, turn = 0;
-      if (mode === 'bottom') { x = rnd(24, w - 24); y = h + rnd(2, 12); }
-      else {
-        const side = Math.floor(Math.random() * 4);
-        if (side === 0) { x = rnd(24, w - 24); y = -rnd(2, 12); }
-        else if (side === 2) { x = rnd(24, w - 24); y = h + rnd(2, 12); }
-        else { x = side === 1 ? w + rnd(2, 12) : -rnd(2, 12); y = rnd(24, h - 24); turn = Math.PI / 2; }
-      }
-      flash(host, x, y, turn);
-    }
-    setTimeout(() => host.remove(), 2200);
-  }
   // редкие искры по краям важной избранной карточки, пока она на экране
   setInterval(() => {
     if (document.hidden || still.matches) return;
@@ -3118,8 +3096,7 @@ CARDS_JS = """
       const side = Math.floor(Math.random() * 4);
       const x = side === 0 || side === 2 ? rnd(e, w - e) : side === 1 ? w - 2 : 2;
       const y = side === 1 || side === 3 ? rnd(e, h - e) : side === 0 ? 2 : h - 2;
-      if (Math.random() < .5) outerBurst(card, 1, 'edge');
-      else flash(box, x, y, side % 2 ? Math.PI / 2 : 0);
+      flash(box, x, y, side % 2 ? Math.PI / 2 : 0);
     });
   }, 420);
   function spark() {
