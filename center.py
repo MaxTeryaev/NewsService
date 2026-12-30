@@ -1,7 +1,7 @@
 """Центр управления владельца: страница center.html.
 
 Сама страница публичная, но пустая: все данные приходят из Supabase только по сеансу владельца (функции admin_*),
-состояние сборки — из status.json.
+состояние сборки — из закрытого журнала app_journal.
 """
 import json
 
@@ -63,7 +63,7 @@ PAGE = """<!DOCTYPE html>
   .bars { display: flex; align-items: flex-end; gap: 2px; height: 100%; border-bottom: 1px solid #CFCFCF; }
   .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 0; background: transparent; cursor: default; }
   .bar i { display: block; width: 100%; max-width: 22px; min-height: 0; border-radius: 4px 4px 0 0; background: #000; }
-  .bar:hover i, .bar:focus-visible i { background: #0B1F8F; }
+  .bar:hover i, .bar:focus-visible i { background: #6E6E6E; }
   .bar:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
   .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 13px; color: #8A8A8A; }
   .peak { position: absolute; left: 0; top: -4px; font-size: 13px; color: #8A8A8A; }
@@ -81,6 +81,9 @@ PAGE = """<!DOCTYPE html>
   th, td { padding: 11px 14px 11px 0; border-bottom: 1px solid #E3E3E3; white-space: nowrap; }
   td:last-child, th:last-child { text-align: right; padding-right: 0; }
   details { margin-top: 16px; } summary { cursor: pointer; color: #6E6E6E; font-size: 14px; }
+  .form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .form select, .form input { height: 42px; min-width: 0; padding: 0 16px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 600; outline: 0; }
+  .form input { width: 170px; } .code { font-weight: 700; letter-spacing: .06em; user-select: all; }
   .gate { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; }
   .gate p { margin: 0; max-width: 460px; font-size: 18px; color: #555; }
   @media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, 1fr); } .grid { grid-template-columns: minmax(0, 1fr); } }
@@ -109,7 +112,9 @@ PAGE = """<!DOCTYPE html>
       <section class="box" id="topics"></section>
       <section class="box" id="liked"></section>
       <section class="box wide" id="own"></section>
+      <section class="box wide" id="promos"></section>
       <section class="box wide" id="people"></section>
+      <section class="box wide" id="journal"></section>
     </div>
   </main>
 </div>
@@ -124,6 +129,7 @@ PAGE = """<!DOCTYPE html>
   const VIA = { yandex: 'Яндекс ID', vk: 'VK ID', login: 'логин и пароль', key: 'ключ' };
   const STATUS = { new: 'проверяется', moderation: 'ждёт вас', approved: 'собирается', ready: 'готова', forbidden: 'запрещена', failed: 'не получилась' };
   let stats = null;
+  let promos = [];
 
   async function rpc(name, args) {
     const r = await fetch(CFG.url + '/rest/v1/rpc/' + name, { method: 'POST',
@@ -177,7 +183,7 @@ PAGE = """<!DOCTYPE html>
       .map(([n, label]) => make('div', { className: 'tile' }, make('b', { textContent: n }), label)));
 
     fill('pending', 'Темы на одобрение', s.pending.length ? '' : 'всё разобрано', ...(s.pending.length ? s.pending.map(t =>
-      line(t.name, '', button('Разрешить', () => rpc('moderate', { p_id: t.id, p_ok: true }), 'dark'), button('Запретить', () => rpc('moderate', { p_id: t.id, p_ok: false }))))
+      line(t.name, [t.about, (t.tags || []).join(', ')].filter(Boolean).join(' · '), button('Разрешить', () => rpc('moderate', { p_id: t.id, p_ok: true }), 'dark'), button('Запретить', () => rpc('moderate', { p_id: t.id, p_ok: false }))))
       : [none('Когда читатель предложит свою тему, она появится здесь.')]));
     fill('visits', 'Посетители', '30 дней', ...chart(s.days, 'visits', 'посетителей'));
     fill('joined', 'Регистрации', '30 дней', ...chart(s.days, 'users', 'регистраций'));
@@ -196,16 +202,16 @@ PAGE = """<!DOCTYPE html>
     fill('errors', 'Ошибки у посетителей', s.errors.length ? button('Очистить', () => rpc('admin_clear_errors', {})) : 'за 3 дня', ...(s.errors.length
       ? s.errors.map(e => line(e.message, date(e.at, true), make('span', { className: 'count', textContent: '×' + e.hits }))) : [none('Ошибок не было.')]));
 
-    fill('own', 'Свои темы читателей', s.user_topics.length + ' из 30', ...(s.user_topics.length ? s.user_topics.map(t =>
+    fill('own', 'Свои темы читателей', 'всего ' + s.user_topics.length, ...(s.user_topics.length ? s.user_topics.map(t =>
       line(t.name, 'аккаунт ' + t.num + ' · новостей: ' + t.items, make('span', { className: 'mark', textContent: STATUS[t.status] || t.status }),
         button('Удалить', async () => { if (!confirm('Удалить тему «' + t.name + '» у читателя?')) return; await rpc('admin_topic_delete', { p_id: t.id }); }))) : [none('Пока никто не создал свою тему.')]));
 
-    const table = make('table', {}, make('tr', {}, ...['ID', 'Вход', 'Регистрация', 'Тем', 'Своих', ''].map(x => make('th', { textContent: x }))));
+    const table = make('table', {}, make('tr', {}, ...['ID', 'Вход', 'Регистрация', 'Тариф', 'Тем', 'Своих', ''].map(x => make('th', { textContent: x }))));
     s.people.forEach(p => {
       const act = p.role === 'owner' ? make('span', { className: 'mark', textContent: 'это вы' })
         : p.role === 'blocked' ? button('Разблокировать', () => rpc('admin_block', { p_num: p.num, p_block: false }))
         : button('Заблокировать', async () => { if (!confirm('Заблокировать аккаунт ' + p.num + '? Он выйдет на всех устройствах.')) return; await rpc('admin_block', { p_num: p.num, p_block: true }); });
-      table.append(make('tr', {}, ...[p.num, VIA[p.via] || p.via, date(p.at, true), p.builtins, p.own].map(x => make('td', { textContent: x })), make('td', {}, act)));
+      table.append(make('tr', {}, ...[p.num, VIA[p.via] || p.via, date(p.at, true), p.plan + (p.until ? ' до ' + date(p.until) : ''), p.builtins, p.own].map(x => make('td', { textContent: x })), make('td', {}, act)));
     });
     const open = s.registration;
     fill('people', 'Аккаунты', button(open ? 'Закрыть регистрацию' : 'Открыть регистрацию', async () => {
@@ -213,29 +219,58 @@ PAGE = """<!DOCTYPE html>
       await rpc('admin_registration', { p_open: !open }); }, open ? '' : 'dark'),
       make('p', { className: 'sub', textContent: (open ? 'Регистрация открыта' : 'Регистрация закрыта') + ' · ' + Object.entries(s.sources).map(([k, n]) => (VIA[k] || k) + ': ' + n).join(' · ') }),
       make('div', { className: 'scroll' }, table));
+    // промокоды: скидка на первую оплату или бесплатный тариф
+    const select = pairs => make('select', {}, ...pairs.map(([v, t]) => make('option', { value: v, textContent: t })));
+    const what = select([['plan:plus', 'Бесплатно «Плюс»'], ['plan:pro', 'Бесплатно «Про»'], ['discount:30', 'Скидка 30%'], ['discount:50', 'Скидка 50%'], ['discount:70', 'Скидка 70%']]);
+    const days = select([['30', 'на 30 дней'], ['90', 'на 90 дней'], ['365', 'на год'], ['', 'бессрочно']]);
+    const uses = make('input', { type: 'number', min: 1, max: 100000, value: 1 });
+    uses.title = 'Сколько человек смогут применить'; uses.setAttribute('aria-label', uses.title);
+    const valid = select([['30', 'код живёт 30 дней'], ['90', 'код живёт 90 дней'], ['', 'код без срока']]);
+    what.addEventListener('change', () => { days.hidden = what.value.startsWith('discount'); });
+    fill('promos', 'Промокоды', 'число — сколько человек применят', make('div', { className: 'form' }, what, days, uses, valid, button('Создать код', async () => {
+      const [kind, value] = what.value.split(':');
+      const code = await rpc('admin_promo_create', { p_kind: kind, p_percent: kind === 'discount' ? Number(value) : null, p_plan: kind === 'plan' ? value : null,
+        p_days: kind === 'plan' && days.value ? Number(days.value) : null, p_uses: Math.max(1, Number(uses.value) || 1), p_valid_days: valid.value ? Number(valid.value) : null });
+      if (!/^[0-9A-F]{10}$/.test(code)) throw new Error('promo');
+    }, 'dark')), ...(promos.length ? promos.slice(0, 40).map(c => line(make('span', { className: 'code', textContent: c.code }),
+      (c.kind === 'discount' ? 'скидка ' + c.percent + '%' : '«' + c.plan + '» ' + (c.days ? 'на ' + c.days + ' дн.' : 'бессрочно')) + ' · применили ' + c.used + ' из ' + c.max
+        + (c.expires ? ' · до ' + date(c.expires) : ''), c.closed ? make('span', { className: 'mark', textContent: 'закрыт' }) : button('Закрыть', () => rpc('admin_promo_close', { p_code: c.code }))))
+      : [none('Кодов пока нет.')]));
     $('#updated').textContent = 'Обновлено ' + date(Date.now(), true);
   }
 
   async function system() {
     let runs;
-    try { runs = await (await fetch('status.json?t=' + Date.now(), { cache: 'no-store' })).json(); }
-    catch (e) { return fill('system', 'Сборка сайта', '', none('Журнал сборок недоступен.')); }
+    try { runs = await rpc('admin_journal', {}); } catch (e) { runs = null; }
+    if (!runs || !runs.length) { $('#journal').hidden = true; return fill('system', 'Сборка сайта', '', none('Журнал появится после следующей сборки.')); }
+    $('#journal').hidden = false;
     const last = runs[runs.length - 1];
     const day = last.at.slice(0, 10);
     const today = runs.filter(r => r.at.slice(0, 10) === day);
     const age = Math.round((Date.now() - Date.parse(last.at)) / 60000);
-    const meter = (label, used, cap) => { const bar = make('i'); bar.style.width = Math.min(100, used / cap * 100) + '%';
-      return make('div', { className: 'meter' }, make('p', {}, make('span', { textContent: label }), make('span', { textContent: used + ' из ' + cap + (used >= cap ? ' · исчерпан' : '') })), make('div', {}, bar)); };
+    const meter = (label, used, cap, unit) => { const bar = make('i'); bar.style.width = Math.min(100, used / cap * 100) + '%';
+      return make('div', { className: 'meter' }, make('p', {}, make('span', { textContent: label }), make('span', { textContent: used + ' из ' + cap + (unit || '') + (used >= cap ? ' · исчерпан' : '') })), make('div', {}, bar)); };
     const news = runs.slice().reverse().find(r => r.mode === 'новости' && r.on_site !== undefined);
     const warnings = new Map();
     today.forEach(r => r.warnings.forEach(([text, n]) => { const key = text.split(':')[0]; warnings.set(key, (warnings.get(key) || 0) + n); }));
     fill('system', 'Сборка сайта', age < 90 ? 'работает' : 'давно не обновлялся',
       line('Последний запуск: ' + (age < 60 ? age + ' мин назад' : Math.round(age / 60) + ' ч назад'), last.error || last.mode + ' · ' + last.seconds + ' с'),
       line('Новостей за сегодня: ' + (news ? news.on_site : '—'), news ? 'последний сбор ' + date(news.at, true) : ''),
+      ...(last.rub && last.rub.key ? [meter('ProxyAPI сегодня', last.rub.day, last.rub.day_cap, ' ₽'), meter('ProxyAPI за месяц', last.rub.month, last.rub.month_cap, ' ₽'),
+        make('p', { className: 'empty', textContent: Object.entries(last.rub.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => k + ': ' + n + ' ₽').join(' · ') })]
+        : [line('Платные модели не подключены', 'Добавьте секрет PROXYAPI_KEY в GitHub')]),
       meter('Gemini, запросов сегодня', last.gemini, CFG.gemini), meter('OpenRouter, запросов сегодня', last.openrouter, CFG.openrouter),
       make('details', {}, make('summary', { textContent: 'Замечания сборки за день: ' + [...warnings.values()].reduce((a, b) => a + b, 0) }),
-        ...[...warnings].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([text, n]) => line(text, '', make('span', { className: 'count', textContent: '×' + n })))),
-      make('p', {}, make('a', { className: 'btn small', href: 'status.html', textContent: 'Подробный журнал' })));
+        ...[...warnings].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([text, n]) => line(text, '', make('span', { className: 'count', textContent: '×' + n })))));
+    const log = make('table', {}, make('tr', {}, ...['Время', 'Тип', 'Отобрано', 'Подробно', 'С фото', 'Длился', 'Замечаний', 'Итог'].map(x => make('th', { textContent: x }))));
+    runs.slice(-40).reverse().forEach(r => log.append(make('tr', {}, ...[date(r.at, true), r.mode, Object.values(r.selected || {}).reduce((a, b) => a + b, 0),
+      r.details ? r.details.done + ' из ' + r.details.all : '—', r.pictures ? r.pictures.with + ' из ' + r.pictures.all : '—', r.seconds + ' с',
+      r.warnings.reduce((a, b) => a + b[1], 0), r.error ? 'сбой' : r.retry ? 'повтор' : 'ок'].map(x => make('td', { textContent: x })))));
+    const notes = new Map();
+    today.forEach(r => r.warnings.forEach(([text, n]) => notes.set(text, (notes.get(text) || 0) + n)));
+    fill('journal', 'Журнал сборок', 'виден только вам', make('div', { className: 'scroll' }, log),
+      make('details', {}, make('summary', { textContent: 'Все замечания за день' }), ...[...notes].sort((a, b) => b[1] - a[1]).slice(0, 60).map(([text, n]) =>
+        line(text, '', make('span', { className: 'count', textContent: '×' + n })))));
   }
 
   function refuse(text, login) {
@@ -246,6 +281,7 @@ PAGE = """<!DOCTYPE html>
     const data = await rpc('admin_stats', {});
     if (!data) return refuse('Эта страница доступна только владельцу сайта.', true);
     stats = data;
+    try { promos = await rpc('admin_promos', {}) || []; } catch (e) { promos = []; }
     gate.hidden = true; $('main').hidden = false;
     draw();
   }

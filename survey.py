@@ -589,6 +589,8 @@ PAGE = """<!DOCTYPE html>
   let pool = [];
   let editing = false;      // лента уже собрана: меняем выбор, а не добавляем
   let topics = [];          // свои темы аккаунта (созданы через «+»)
+  let plan = null;          // тариф: сколько тем можно
+  const most = () => (owner || !plan ? 60 : Math.min(60, plan.ready));
   let drop = new Set();     // номера своих тем, отмеченных на удаление
   let owner = false;
   let added = false;
@@ -607,6 +609,7 @@ PAGE = """<!DOCTYPE html>
     if (!me) { localStorage.removeItem('snSession'); return location.replace('./'); }
     have = me.builtins || [];
     topics = me.topics || [];
+    plan = me.plan || null;
     owner = me.role === 'owner';
     if (wantEdit) edit();
   }).catch(() => { if (wantEdit) show('start'); });
@@ -712,7 +715,9 @@ PAGE = """<!DOCTYPE html>
   // места для новой темы хватает: не больше CFG.max новых за раз и 60 тем всего
   const room = fresh => {
     if (fresh && picked.size >= CFG.max) return problem('Уже выбрано ' + CFG.max + ' новых тем: снимите одну, чтобы добавить другую');
-    if (keep.size + picked.size >= 60) return problem('В ленте помещается до 60 тем: снимите одну, чтобы добавить другую');
+    const base = editing ? keep.size : have.length;
+    if (base + picked.size >= most()) return problem((most() < 60 ? 'На тарифе «' + plan.title + '» в ленте до ' + most() + ' готовых тем'
+      : 'В ленте помещается до 60 тем') + ': снимите одну, чтобы добавить другую');
     return true;
   };
 
@@ -742,7 +747,8 @@ PAGE = """<!DOCTYPE html>
       save.disabled = !picked.size && !drop.size && !added;
       save.textContent = picked.size ? 'Добавить в ленту · ' + picked.size : save.disabled ? 'Выберите темы' : 'Готово';
     }
-    $('#note').textContent = pool.length ? 'За раз можно добавить до ' + CFG.max + ' тем' : '';
+    const base = editing ? total : have.length + picked.size;
+    $('#note').textContent = most() < 60 ? 'Готовых тем: ' + base + ' из ' + most() : pool.length ? 'За раз можно добавить до ' + CFG.max + ' тем' : '';
     $('#note').className = 'small';
   }
 
@@ -804,7 +810,8 @@ PAGE = """<!DOCTYPE html>
   }
   const tell = (text, bad) => { $('#own-note').textContent = text; $('#own-note').className = bad ? 'problem' : ''; };
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.',
-    limit: 'Лимит: две свои темы и пять попыток в день.', login: 'Войдите заново.' };
+    login: 'Войдите заново.', tries: 'На сегодня изменений достаточно: попробуйте завтра.',
+    full: 'Сейчас новые темы не принимаются: все места на сайте заняты.' };
 
   let adding = false;
   async function addOwn() {
@@ -839,6 +846,8 @@ PAGE = """<!DOCTYPE html>
         localStorage.setItem('snTopicsPending', JSON.stringify(list));
       } else {
         const result = await rpc('add_topic', { p_token: token, p_name: name });
+        if (result === 'limit') return tell(plan ? 'На тарифе «' + plan.title + '» своих тем: ' + plan.own + '. Больше — на странице «Тариф» в меню аккаунта.'
+          : 'Лимит: две свои темы и пять попыток в день.', true);
         if (result !== 'ok') return tell(ERRORS[result] || 'Не получилось.', true);
         const me = await rpc('me', { p_token: token });
         topics = me && me.topics || topics;
@@ -896,7 +905,9 @@ PAGE = """<!DOCTYPE html>
       const me = await rpc('me', { p_token: token });
       if (!me) throw new Error('session');
       const names = (editing ? [...keep, ...picked] : [...new Set([...me.builtins, ...picked])]).slice(0, 60);
-      if (await rpc('set_builtins', { p_token: token, p_names: names }) !== 'ok') throw new Error('save');
+      const saved = await rpc('set_builtins', { p_token: token, p_names: names });
+      if (saved === 'limit') { button.disabled = false; return problem('На тарифе «' + plan.title + '» в ленте до ' + most() + ' готовых тем: снимите лишние.'); }
+      if (saved !== 'ok') throw new Error('save');
       for (const id of drop) await rpc('delete_topic', { p_token: token, p_id: Number(id) });
       me.builtins = names;
       me.topics = (me.topics || []).filter(t => !drop.has(String(t.id)));
