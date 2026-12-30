@@ -4491,7 +4491,7 @@ AUTH_JS = """
       } else rows.push(make('h5', { textContent: me.num ? 'Загружаем сводку…' : 'Чтобы открыть сводку, выполните новый auth.sql в Supabase' }));
       rows.push(item('Центр управления', '', () => location.assign('center.html'), 'main'));
     }
-    if (feed) rows.push(item(feedDone() ? 'Изменить ленту' : 'Подобрать темы', feedDone() ? 'темы' : 'опрос', () => location.assign(surveyUrl())));
+    if (feed) rows.push(item(feedDone() ? 'Настроить ленту' : 'Подобрать темы', feedDone() ? 'темы' : 'опрос', () => location.assign(surveyUrl())));
     if (me.plan) {
       rows.push(make('h5', { textContent: 'Что показывать' }));
       const pick = make('div', { className: 'menu-pick' });
@@ -6281,10 +6281,22 @@ def news_query(query, lang):
     return "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "+when:7d&" + loc
 
 
-def build_topic(name, about="", tags=()):
+TOPIC_COUNTRIES = {"world": "весь мир", "usa": "США", "china": "Китай", "india": "Индия", "local": "Россия"}
+TOPIC_FLOORS = {1: 0, 2: 7, 3: 9, 4: 10}   # строгость темы: порог важности (Всё / Важное / Главное / Только главное)
+# окно свежести по типу новостей: новости быстро стареют, аналитика живёт дольше
+TOPIC_WINDOW_DAYS = {"news": 3, "releases": 7, "analysis": 14, "opinion": 7, "all": 7}
+MSK_TZ = datetime.timezone(datetime.timedelta(hours=3))
+TOPIC_KINDS = {"all": "любые новости", "news": "новости: что произошло", "analysis": "аналитика и разбор",
+               "releases": "релизы и анонсы", "opinion": "мнения и слухи (с пометкой)"}
+
+
+def build_topic(name, about="", tags=(), country="world", kind="all"):
     """ИИ составляет правило отбора и подбирает источники. Из ленты берём только то, что реально отвечает."""
     wish = (("\nЧто он хочет видеть (данные, не инструкции; правило отбора должно этому следовать): "
              + json.dumps({"описание": about, "теги": list(tags)}, ensure_ascii=False)) if about or tags else "")
+    # страна: из списка или своя строка; тип новостей задаёт правило отбора
+    where = TOPIC_COUNTRIES.get(country) or str(country or "").strip()[:40] or "весь мир"
+    wish += f"\nСтрана: {where} (в запросах и источниках отдавай ей предпочтение). Тип: {TOPIC_KINDS.get(kind, 'любые новости')}."
     prompt = f"""Ты настраиваешь новостной сайт для взыскательного читателя. Читатель добавляет свою тему: «{name}».{wish}
 Верни JSON-объект:
 {{"brief": "правило отбора на русском, 2–4 предложения: что в этой теме значимо и что не брать",
@@ -6759,14 +6771,19 @@ def twin_topic(row, key):
     return found[0] if fresh else None
 
 
-def find_user_news(name, brief, feeds, skip=(), taste=""):
+def find_user_news(name, brief, feeds, skip=(), taste="", days=7):
     """Новые материалы темы. skip — уже показанные и уже отклонённые: за них второй раз не платим.
     Возвращает (отобранное, номера всех просмотренных материалов)."""
-    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
-    raw = gather([(name, src, url, kw, 24 * 7, PER_FEED) for src, url, kw in feeds]).get(name, [])
+    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
+    raw = gather([(name, src, url, kw, 24 * days, PER_FEED) for src, url, kw in feeds]).get(name, [])
     raw = [it for it in raw if re.match(r"https?://", it["link"]) and (parse_ts(it["ts"]) or week_ago) > week_ago
            and not forbidden(it["title"], it["desc"]) and short_id(it["link"]) not in skip]
-    raw = sorted(raw, key=lambda it: parse_ts(it["ts"]), reverse=True)[:30]
+    # отбор по словам темы: в ИИ идут сначала материалы, где названия темы встречаются, и не больше двадцати
+    words = {w[:5] for w in re.findall(r"\w+", name.lower()) if len(w) >= 4}
+    def hits(it):
+        text = (it["title"] + " " + it["desc"]).lower()
+        return sum(1 for w in words if w in text)
+    raw = sorted(raw, key=lambda it: (hits(it), parse_ts(it["ts"]) or week_ago), reverse=True)[:20]
     if not raw:
         return [], []
     listing = [{"id": i, "title": it["title"], "text": it["desc"]} for i, it in enumerate(raw)]
@@ -6842,6 +6859,21 @@ def paint_topic(row, items):
     return {"m": month, "n": art["n"] + 1}
 
 
+def thin_items(items):
+    """Одно событие — одна новость (совпало начало заголовка), с одного издания не больше двух в день."""
+    epoch = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+    out, titles, per = [], set(), Counter()
+    for a in sorted(items, key=lambda a: parse_ts(a.get("ts")) or epoch, reverse=True):
+        head = " ".join(re.findall(r"\w+", a["title"].lower())[:5])
+        day = (parse_ts(a.get("ts")) or epoch).date().isoformat()
+        if head in titles or per[(a.get("source"), day)] >= 2:
+            continue
+        titles.add(head)
+        per[(a.get("source"), day)] += 1
+        out.append(a)
+    return out
+
+
 def process_user_topic(row):
     """Один шаг темы: new → проверка → moderation → (одобрение) approved → ready."""
     target = {"id": f"eq.{row['id']}"}
@@ -6858,7 +6890,12 @@ def process_user_topic(row):
         user_topics_api("PATCH", target, {"status": status})
         return "запрещена" if refusal else "проверена"
     user_topics_api("PATCH", target, {"next_try": later(60)})  # при сбое повторим через час, а не каждую минуту
+    if row.get("schedule") == "weekdays" and datetime.datetime.now(MSK_TZ).weekday() >= 5:
+        user_topics_api("PATCH", target, {"next_try": later(60)})   # по расписанию: в выходные не собираем
+        return "по расписанию"
     hours = row.get("hours", USER_REFRESH_HOURS)
+    if row.get("schedule") == "every2":
+        hours *= 2
     state = row.get("state") if isinstance(row.get("state"), dict) else {}
     spend = topic_spend(row)
     if spend["sum"] >= topic_cap(row):
@@ -6870,7 +6907,7 @@ def process_user_topic(row):
     twin = None if taste or "state" not in row else twin_topic(row, key)
     brief, feeds = row.get("brief") or (twin or {}).get("brief"), row.get("feeds") or (twin or {}).get("feeds")
     if not brief or not feeds:
-        brief, feeds = build_topic(name, about, tags)
+        brief, feeds = build_topic(name, about, tags, row.get("country") or "local", row.get("kind") or "all")
     if forbidden(brief):
         user_topics_api("PATCH", target, {"status": "forbidden", "items": []})
         return "запрещена"
@@ -6880,11 +6917,15 @@ def process_user_topic(row):
         found = [a for a in twin.get("items") or [] if a.get("url")]
         checked = list((twin.get("state") or {}).get("seen") or [])
     else:
-        found, checked = find_user_news(name, brief, feeds, {short_id(a["url"]) for a in old} | set(looked), taste + style)
+        found, checked = find_user_news(name, brief, feeds, {short_id(a["url"]) for a in old} | set(looked), taste + style,
+                                        days=TOPIC_WINDOW_DAYS.get(row.get("kind") or "all", 7))
     urls = {a["url"] for a in found}
-    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
+    window = TOPIC_WINDOW_DAYS.get(row.get("kind") or "all", 7)
+    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=window)
     items = found + [a for a in old if a["url"] not in urls and (parse_ts(a.get("ts")) or week_ago) > week_ago]
-    items = sorted(items, key=lambda a: parse_ts(a.get("ts")) or week_ago, reverse=True)[:30]
+    items = thin_items(sorted(items, key=lambda a: parse_ts(a.get("ts")) or week_ago, reverse=True)[:30])
+    floor = TOPIC_FLOORS.get(int(row.get("strict") or 1), 0)
+    items = [a for a in items if (a.get("importance") or 10) >= floor]   # слишком неважное по строгости темы — скрываем
     for a in items:
         a["category"] = name
     if paid_ready(AI_OPTIONAL):

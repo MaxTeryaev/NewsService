@@ -474,27 +474,57 @@ PAGE = """<!DOCTYPE html>
   .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin: 40px auto 0; max-width: 860px; }
   .group + .pool { margin-top: 18px; }
   /* такие же таблетки с серой обводкой, как темы на главной */
-  .pick { border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font-size: 15px; font-weight: 600;
+  .pick { border: 0; border-radius: 999px; background: #F1F1F1; color: #000; font: inherit; font-size: 15px; font-weight: 600;
     padding: 11px 19px; cursor: pointer; animation: arrive .9s cubic-bezier(.16,1,.3,1) backwards;
-    animation-delay: calc(min(var(--i), 44) * 18ms); transition: border-color .45s ease, color .45s ease; }
+    animation-delay: calc(min(var(--i), 44) * 18ms); transition: background .45s ease; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #000; color: #fff;
+    font-size: 15px; font-weight: 600; padding: 11px 8px 11px 19px; animation: arrive .9s cubic-bezier(.16,1,.3,1) backwards;
+    animation-delay: calc(min(var(--i), 44) * 18ms); }
+  .x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #E9E9E9; color: #000;
+    font: inherit; font-size: 18px; line-height: 28px; padding: 0; cursor: pointer; transition: background .3s ease; }
+  .x:hover { background: #D8D8D8; }
+  .pill .x { background: rgba(255,255,255,.2); color: #fff; }
+  .pill .x:hover { background: rgba(255,255,255,.34); }
+  .rows { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: 20px auto 0; }
+  .row { background: #F6F6F6; border-radius: 20px; padding: 16px 18px 16px; animation: arrive .9s cubic-bezier(.16,1,.3,1) backwards; }
+  .row-head { display: flex; align-items: center; gap: 10px; }
+  .row-name { flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .row-status { font-size: 13px; color: #8A8A8A; white-space: nowrap; }
+  .row-sets { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .set { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .set-label { width: 92px; font-size: 13px; color: #8A8A8A; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; background: #EAEAEA; border-radius: 999px; padding: 3px; }
+  .seg button { border: 0; border-radius: 999px; background: transparent; color: #333; font: inherit; font-size: 14px;
+    font-weight: 600; padding: 7px 13px; cursor: pointer; transition: background .3s ease, color .3s ease; }
+  .seg button:hover { color: #000; }
+  .seg button.on { background: #000; color: #fff; }
+  .row-own { display: flex; gap: 8px; margin-top: 10px; }
+  .row-own input { flex: 1 1 auto; min-width: 0; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit;
+    font-size: 15px; padding: 9px 16px; outline: none; }
+  .row-own button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 14px;
+    font-weight: 600; padding: 9px 16px; cursor: pointer; }
+  .row-note { font-size: 13px; color: #8A8A8A; margin-top: 10px; }
+  .row-note:empty { display: none; }
+  .row-note.problem { color: #000; }
+  .hint-line { font-size: 13px; line-height: 1.45; color: #8A8A8A; margin: 12px auto 0; max-width: 620px; text-align: center; }
+  .advice { font-size: 13px; line-height: 1.45; color: #555; margin-top: 10px; }
+  .advice:empty { display: none; }
+  .advice button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 13px; margin-left: 8px; cursor: pointer; }
+  .plus { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F1F1F1; color: #000; font: inherit;
+    font-size: 22px; line-height: 44px; padding: 0; cursor: pointer; align-self: center; margin-top: 8px; }
+  .plus:hover { background: #E4E4E4; }
   @keyframes arrive { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
-  .pick:hover { border-color: #7D7D7D; }
-  .pick.on::after { content: ""; display: inline-block; width: 4px; height: 8px; margin-left: 10px; vertical-align: 1px;
-    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-  .pick.off { color: #A8A8A8; }
-  .pick.on { background: #000; border-color: #000; color: #fff; }
-  .pick.on:hover { border-color: #000; background: #1F1F1F; }
-  .pick.plus { min-width: 68px; color: #9A9A9A; font-size: 19px; line-height: 15px; }
+  .pick:hover { background: #E4E4E4; }
   .own { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 460px;
     margin: 16px auto 0; }
-  .own input { flex: 1 1 200px; min-width: 0; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000;
-    font: inherit; font-size: 16px; padding: 11px 18px; outline: none; }
-  .own input:focus { border-color: #000; }
+  .own input { flex: 1 1 200px; min-width: 0; border: 0; border-radius: 999px; background: #F1F1F1; color: #000;
+    font: inherit; font-size: 16px; padding: 12px 18px; outline: none; }
+  .own input:focus { background: #E9E9E9; }
   .own input.secret { -webkit-text-security: disc; }
   .own button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 15px; font-weight: 600;
     padding: 12px 22px; cursor: pointer; }
   .own p { flex: 1 1 100%; margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #9A9A9A; }
-  .redo { border: 1.5px solid #000; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px;
+  .redo { border: 0; border-radius: 999px; background: #F1F1F1; color: #000; font: inherit; font-size: 16px;
     font-weight: 600; padding: 13px 26px; cursor: pointer; transition: background .45s ease, color .45s ease; }
   .redo:hover { background: #000; color: #fff; }
   .halo { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1.8s ease;
@@ -515,7 +545,8 @@ PAGE = """<!DOCTYPE html>
     body.intro main { padding-bottom: 40px; }
     h1 { font-size: 28px; } .lead { font-size: 16px; }
     .opt { font-size: 16px; padding: 14px 20px; }
-    .pool { gap: 8px 6px; margin-top: 28px; } .pick { font-size: 14px; padding: 9px 14px; }
+    .pool { gap: 8px 6px; margin-top: 28px; } .pick, .pill { font-size: 14px; padding: 9px 14px; }
+    .pill { padding-right: 6px; } .set-label { width: 100%; } .row { padding: 14px 14px; }
     .group { margin-top: 32px; } .group + .pool { margin-top: 14px; } .own input { font-size: 16px; }
     .black { font-size: 17px; padding: 16px 30px; }
   }
@@ -555,9 +586,11 @@ PAGE = """<!DOCTYPE html>
       <p class="lead" id="sub"></p>
       <button type="button" class="redo" id="again">&#8635;&ensp;Пройти опрос заново</button>
     </div>
+    <p class="group" id="keep-title" hidden>В ленте</p>
     <div class="pool" id="keep" hidden></div>
     <p class="group">Мои темы</p>
-    <div class="pool" id="mine"></div>
+    <p class="hint-line" id="mine-hint" hidden>Мало новостей — ослабьте строгость до «Всё». Слишком неважно — усильте до «Главное» или «Только главное».</p>
+    <div class="rows" id="mine"></div>
     <form class="own" id="own" hidden autocomplete="off">
       <input id="own-name" type="text" maxlength="40" placeholder="Например, космический туризм">
       <input id="own-code" type="text" class="secret" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" placeholder="Код владельца" hidden>
@@ -731,17 +764,21 @@ PAGE = """<!DOCTYPE html>
   };
   const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
+  const WORDS = { new: 'проверяется', approved: 'собираем', moderation: 'на проверке', forbidden: 'запрещена', failed: 'не получилось' };
+  const COUNTRIES = [['local', 'По местоположению'], ['world', 'Мир'], ['usa', 'США'], ['china', 'Китай'], ['india', 'Индия'], ['own', 'Своя…']];
+  const COUNTRY_CODES = ['local', 'world', 'usa', 'china', 'india'];
+  const KINDS = [['all', 'Все'], ['news', 'Новости'], ['analysis', 'Аналитика'], ['releases', 'Релизы'], ['opinion', 'Мнения']];
+  const STRICTNESS = [[1, 'Всё'], [2, 'Важное'], [3, 'Главное'], [4, 'Только главное']];
+  const SCHEDULES = [['daily', 'Каждый день'], ['weekdays', 'По будням'], ['every2', 'Раз в 2 дня']];
+  const STATE = [[false, 'Идёт'], [true, 'Пауза']];
+  const CUSTOM_COUNTRY = /^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё .-]{1,39}$/;
+
   function update() {
-    document.querySelectorAll('.pick[data-set]').forEach(b => {
-      const on = b.dataset.set === 'keep' ? keep.has(b.dataset.name)
-        : b.dataset.set === 'new' ? picked.has(b.dataset.name) : !drop.has(b.dataset.name);
-      b.classList.toggle('on', on);
-      b.classList.toggle('off', !on && b.dataset.set !== 'new');
-    });
     const save = $('#save');
     const total = keep.size + picked.size;
+    const own = topics.filter(t => !drop.has(String(t.id))).length;
     if (editing) {
-      save.disabled = !total && !topics.length && !CFG.own.length;
+      save.disabled = !total && !own && !CFG.own.length && !drop.size;
       save.textContent = total ? 'Сохранить ленту · ' + total : 'Сохранить ленту';
     } else {
       save.disabled = !picked.size && !drop.size && !added;
@@ -752,51 +789,158 @@ PAGE = """<!DOCTYPE html>
     $('#note').className = 'small';
   }
 
-  function chip(name, i, set, id) {
-    const b = make('button', { type: 'button', className: 'pick', textContent: name });
-    b.dataset.set = set;
-    b.dataset.name = id || name;
-    b.style.setProperty('--i', i);
-    b.addEventListener('click', () => {
-      const list = set === 'keep' ? keep : set === 'new' ? picked : drop;
-      const key = b.dataset.name;
-      if (list.has(key)) {
-        if (set === 'topic' && !room(false)) return;
-        list.delete(key);
-      } else if (set === 'topic' || room(set === 'new')) list.add(key);
-      else return;
-      update();
+  // выбор в одном ряду: подсвечиваем нажатое сразу, без галочек и снятия выбора
+  function seg(options, current, pick) {
+    const box = make('div', { className: 'seg' });
+    options.forEach(([value, label]) => {
+      const b = make('button', { type: 'button', className: value === current ? 'on' : '', textContent: label });
+      b.addEventListener('click', () => {
+        box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        pick(value);
+      });
+      box.append(b);
     });
-    return b;
+    return box;
+  }
+  function setting(label, options, current, pick) {
+    const wrap = make('div', { className: 'set' });
+    wrap.append(make('span', { className: 'set-label', textContent: label }), seg(options, current, pick));
+    return wrap;
   }
 
-  function fixed(name, i, hint) {   // тема владельца: удаляется только крестиком на главной
-    const b = make('button', { type: 'button', className: 'pick on', textContent: name });
+  // строка своей темы: название, статус, страна / тип / строгость; удаляется только крестиком
+  function topicRow(t) {
+    const id = String(t.id);
+    const row = make('div', { className: 'row' });
+    const head = make('div', { className: 'row-head' });
+    head.append(make('span', { className: 'row-name', textContent: t.name }));
+    if (WORDS[t.status]) head.append(make('span', { className: 'row-status', textContent: WORDS[t.status] }));
+    const x = make('button', { type: 'button', className: 'x', textContent: '×', title: 'Удалить тему' });
+    x.setAttribute('aria-label', 'Удалить тему «' + t.name + '»');
+    x.addEventListener('click', () => { drop.add(id); board(true); });
+    head.append(x);
+
+    const note = make('div', { className: 'row-note' });
+    const custom = !COUNTRY_CODES.includes(t.country);
+    const own = make('div', { className: 'row-own', hidden: !custom });
+    const input = make('input', { type: 'text', maxLength: 40, placeholder: 'Страна или регион', value: custom ? t.country : '' });
+    const accept = make('button', { type: 'button', textContent: 'Принять' });
+    own.append(input, accept);
+
+    const apply = async (patch, done) => {
+      const cur = { country: t.country, kind: t.kind || 'all', strict: t.strict || 1, schedule: t.schedule || 'daily', paused: !!t.hold };
+      const next = Object.assign({}, cur, patch);
+      if (JSON.stringify(next) === JSON.stringify(cur)) return;
+      note.className = 'row-note';
+      note.textContent = 'Сохраняем…';
+      try {
+        if (next.country !== cur.country || next.kind !== cur.kind) {
+          const r = await rpc('set_topic_settings', { p_token: token, p_id: Number(id), p_country: next.country, p_kind: next.kind });
+          if (r !== 'ok') throw new Error(r);
+        }
+        if (next.strict !== cur.strict) {
+          const r = await rpc('set_topic_strict', { p_token: token, p_id: Number(id), p_level: next.strict });
+          if (r !== 'ok') throw new Error(r);
+        }
+        if (next.schedule !== cur.schedule || next.paused !== cur.paused) {
+          const r = await rpc('set_topic_schedule', { p_token: token, p_id: Number(id), p_paused: next.paused, p_schedule: next.schedule });
+          if (r !== 'ok') throw new Error(r);
+        }
+        Object.assign(t, next, { hold: next.paused });
+        board(true);
+        $('#note').textContent = done;
+      } catch (e) {
+        note.className = 'row-note problem';
+        note.textContent = 'Не сохранилось: проверьте связь и попробуйте ещё раз.';
+      }
+    };
+    accept.addEventListener('click', () => {
+      const text = input.value.split(' ').filter(Boolean).join(' ');
+      if (!CUSTOM_COUNTRY.test(text)) {
+        note.className = 'row-note problem';
+        note.textContent = 'Напишите название страны или региона буквами, от 2 до 40 знаков.';
+        return;
+      }
+      apply({ country: text }, 'Принято: новости по стране «' + text + '». Тема пересоберётся при следующем обновлении.');
+    });
+    const countrySet = setting('Страна', COUNTRIES, custom ? 'own' : t.country, value => {
+      if (value === 'own') { own.hidden = false; input.focus(); return; }
+      own.hidden = true;
+      apply({ country: value }, 'Сохранено. Тема пересоберётся при следующем обновлении.');
+    });
+    const sets = make('div', { className: 'row-sets' });
+    sets.append(
+      countrySet,
+      setting('Тип', KINDS, t.kind || 'all', value => apply({ kind: value }, 'Сохранено. Тема пересоберётся при следующем обновлении.')),
+      setting('Строгость', STRICTNESS, t.strict || 1, value => apply({ strict: Number(value) }, 'Сохранено. Тема пересоберётся при следующем обновлении.')),
+      setting('Обновление', SCHEDULES, t.schedule || 'daily', value => apply({ schedule: value }, 'Расписание сохранено.')),
+      setting('Сборка', STATE, !!t.hold, value => apply({ paused: value }, value ? 'Тема на паузе: новости не собираются.' : 'Сборка снова идёт.')));
+    // подсказки: мало новостей — ослабить; много неинтересного по оценкам — усилить
+    const advice = make('div', { className: 'advice' });
+    const strict = t.strict || 1;
+    const items = Array.isArray(t.items) ? t.items.length : 0;
+    if (t.status === 'ready' && !t.hold) {
+      if (items < 3) {
+        advice.append('Новостей мало. ');
+        if (strict > 1) {
+          const b = make('button', { type: 'button', textContent: 'Ослабить строгость' });
+          b.addEventListener('click', () => apply({ strict: strict - 1 }, 'Строгость ослаблена. Тема пересоберётся.'));
+          advice.append(b);
+        } else advice.append('Попробуйте тип «Все» и страну «Мир».');
+      } else if (t.dislike != null && t.dislike >= 50 && strict < 4) {
+        advice.append('По вашим оценкам много неинтересного (' + t.dislike + '%). ');
+        const b = make('button', { type: 'button', textContent: 'Усилить строгость' });
+        b.addEventListener('click', () => apply({ strict: strict + 1 }, 'Строгость усилена. Тема пересоберётся.'));
+        advice.append(b);
+      }
+    }
+    row.append(head, sets, advice, own, note);
+    return row;
+  }
+
+  function fixedRow(name, status) {   // тема владельца: без настроек, удаляется на главной
+    const row = make('div', { className: 'row' });
+    const head = make('div', { className: 'row-head' });
+    head.append(make('span', { className: 'row-name', textContent: name }));
+    if (status) head.append(make('span', { className: 'row-status', textContent: status }));
+    row.append(head);
+    return row;
+  }
+
+  // пилюля темы в ленте: убрать можно только крестиком
+  function pill(name, i, remove) {
+    const p = make('span', { className: 'pill' });
+    p.style.setProperty('--i', i);
+    p.append(make('span', { textContent: name }));
+    const x = make('button', { type: 'button', className: 'x', textContent: '×' });
+    x.setAttribute('aria-label', 'Убрать «' + name + '» из ленты');
+    x.addEventListener('click', () => { remove(); board(true); });
+    p.append(x);
+    return p;
+  }
+  function dropFeed(name) {
+    if (keep.has(name)) keep.delete(name); else picked.delete(name);
+    if (!pool.includes(name)) pool.push(name);
+  }
+  function offerPill(name, i) {   // предложенная тема: нажатие добавляет, снять нельзя — только удалить крестиком в ленте
+    const b = make('button', { type: 'button', className: 'pick', textContent: name });
     b.style.setProperty('--i', i);
-    b.addEventListener('click', () => { $('#note').textContent = hint; $('#note').className = 'small'; });
+    b.addEventListener('click', () => { if (!room(true)) return; picked.add(name); board(true); });
     return b;
   }
 
   function paintMine() {
-    const fromSurvey = lastPool();
-    let i = 0;
-    const list = [];
-    if (editing) have.filter(n => !fromSurvey.includes(n)).forEach(n => list.push(chip(n, i++, 'keep')));
-    const words = { new: 'проверяется', approved: 'собираем', moderation: 'на проверке', forbidden: 'запрещена', failed: 'не получилось' };
-    topics.forEach(t => {
-      const b = chip(t.name, i++, 'topic', String(t.id));
-      if (words[t.status]) b.textContent += ' · ' + words[t.status];
-      list.push(b);
-    });
+    const rows = topics.filter(t => !drop.has(String(t.id))).map(topicRow);
     if (owner) {
-      CFG.own.forEach(n => list.push(fixed(n, i++, 'Эту тему можно удалить крестиком на главной.')));
+      CFG.own.forEach(n => rows.push(fixedRow(n, '')));
       pendingOwn().filter(p => !CFG.own.includes(p.name))
-        .forEach(p => list.push(fixed(p.name + ' · ' + (p.error ? 'не получилось' : 'собираем'), i++, 'Состояние темы видно на главной.')));
+        .forEach(p => rows.push(fixedRow(p.name, p.error ? 'не получилось' : 'собираем')));
     }
-    const plus = make('button', { type: 'button', className: 'pick plus', textContent: '+', title: 'Добавить свою тему' });
+    $('#mine-hint').hidden = !topics.length;
+    const plus = make('button', { type: 'button', className: 'plus', textContent: '+', title: 'Добавить свою тему' });
     plus.setAttribute('aria-label', 'Добавить свою тему');
     plus.addEventListener('click', openOwn);
-    $('#mine').replaceChildren(...list, plus);
+    $('#mine').replaceChildren(...rows, plus);
   }
 
   function openOwn() {
@@ -862,21 +1006,21 @@ PAGE = """<!DOCTYPE html>
     finally { adding = false; }
   }
 
-  // экран выбора: сверху предложенное опросом, затем свои темы, затем что ещё можно добавить
+  // экран выбора: сверху лента (пилюли с крестиком), затем свои темы, затем что ещё можно добавить
   function board(stay) {
     if (!stay) show('result');
     $('#title').hidden = editing;
-    $('#sub').textContent = editing ? 'Снимите лишнее и отметьте новое: в ленте останутся только отмеченные темы.'
+    $('#sub').textContent = editing ? 'Темы в ленте, их страна, тип новостей и строгость. Убрать тему — крестиком.'
                                     : 'Нажмите на темы, которые хотите добавить в ленту.';
-    const fromSurvey = lastPool();
-    const kept = editing ? have.filter(n => fromSurvey.includes(n)) : [];
-    $('#keep').hidden = !kept.length;
-    $('#keep').replaceChildren(...kept.map((name, i) => chip(name, i, 'keep')));
+    const inFeed = [...keep, ...picked];
+    $('#keep-title').hidden = !inFeed.length;
+    $('#keep').hidden = !inFeed.length;
+    $('#keep').replaceChildren(...inFeed.map((name, i) => pill(name, i, () => dropFeed(name))));
     paintMine();
     const taken = owner ? CFG.own.concat(pendingOwn().map(p => p.name)) : [];   // уже есть среди своих
-    const offer = pool.filter(n => !taken.some(t => same(t, n)));
+    const offer = pool.filter(n => !keep.has(n) && !picked.has(n) && !taken.some(t => same(t, n)));
     $('#more-title').hidden = !offer.length;
-    $('#more').replaceChildren(...offer.map((name, i) => chip(name, kept.length + i, 'new')));
+    $('#more').replaceChildren(...offer.map((name, i) => offerPill(name, i)));
     update();
   }
 

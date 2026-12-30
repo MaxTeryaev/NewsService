@@ -375,6 +375,16 @@ begin
 end $$;
 
 alter table public.user_topics add column if not exists emoji text not null default '';
+-- настройки темы: страна (код или «своя» строка) и тип новостей
+alter table public.user_topics add column if not exists country text not null default 'local';
+alter table public.user_topics add column if not exists kind text not null default 'all';
+alter table public.user_topics add column if not exists strict smallint not null default 1;
+alter table public.user_topics drop constraint if exists user_topics_strict_check;
+alter table public.user_topics add constraint user_topics_strict_check check (strict between 1 and 4);
+alter table public.user_topics add column if not exists paused boolean not null default false;
+alter table public.user_topics add column if not exists schedule text not null default 'daily';
+alter table public.user_topics drop constraint if exists user_topics_schedule_check;
+alter table public.user_topics add constraint user_topics_schedule_check check (schedule in ('daily', 'weekdays', 'every2'));
 
 create or replace function public.me(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -384,7 +394,12 @@ language sql stable security definer set search_path = '' as $$
       'notes', p.notes, 'until', case when l.live then u.plan_until end, 'next', case when l.live then u.plan_next end, 'discount', u.discount),
     'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status,
         'items', case when t.n > p.own then '[]'::jsonb else t.items end, 'paused', t.n > p.own,
-        'about', t.about, 'tags', to_jsonb(t.tags), 'emoji', t.emoji) order by t.id)
+        'about', t.about, 'tags', to_jsonb(t.tags), 'emoji', t.emoji, 'country', t.country, 'kind', t.kind, 'strict', t.strict, 'hold', t.paused, 'schedule', t.schedule,
+        -- доля дислайков по оценкам читателя на новости темы (нужно от 5 оценок), для подсказки «усильте»
+        'dislike', (select case when count(*) filter (where av.vote <> 0) >= 5
+            then round(100.0 * count(*) filter (where av.vote < 0) / count(*) filter (where av.vote <> 0)) end
+          from public.account_votes av where av.user_id = u.id and av.vote <> 0
+            and av.url in (select x->>'url' from jsonb_array_elements(case when jsonb_typeof(t.items) = 'array' then t.items else '[]'::jsonb end) x))) order by t.id)
       from (select x.*, row_number() over (order by (x.status = 'forbidden'), x.id) as n from public.user_topics x where x.user_id = u.id) t), '[]'::jsonb))
   from public.app_users u
   cross join lateral public.app_plan_of(u.id) p
@@ -623,13 +638,13 @@ $$;
 create or replace function public.topics_due(p_refresh boolean, p_limit int) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(to_jsonb(d) - 'n' - 'own'), '[]'::jsonb) from (
-    select t.id, t.user_id, t.name, t.status, t.brief, t.feeds, t.items, t.about, t.tags, t.state, t.n, p.own,
+    select t.id, t.user_id, t.name, t.status, t.brief, t.feeds, t.items, t.about, t.tags, t.country, t.kind, t.strict, t.paused, t.schedule, t.state, t.n, p.own,
            p.refresh_hours as hours, u.strict,
            case when p.code = 'pro' then u.tone else 'plain' end as tone
     from (select x.*, row_number() over (partition by x.user_id order by (x.status = 'forbidden'), x.id) as n from public.user_topics x) t
     join public.app_users u on u.id = t.user_id and u.role <> 'blocked'
     cross join lateral public.app_plan_of(u.id) p
-    where t.next_try <= now() and t.n <= p.own
+    where t.next_try <= now() and t.n <= p.own and not t.paused
       and (t.status in ('new', 'approved') or (p_refresh and t.status = 'ready'))
     order by (t.status = 'ready'), t.next_try limit least(p_limit, 50)) d
 $$;
@@ -933,6 +948,52 @@ begin
   return case when found then 'ok' else 'missing' end;
 end $$;
 grant execute on function public.set_topic_emoji(text, bigint, text) to anon;
+
+-- страна: local (по местоположению), world, usa, china, india, либо своя строка (буквы, пробел, дефис, 2–40 знаков)
+-- тип: all, news, analysis, releases, opinion
+create or replace function public.set_topic_settings(p_token text, p_id bigint, p_country text, p_kind text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_country text := btrim(coalesce(p_country, ''));
+begin
+  if v_user is null then return 'login'; end if;
+  if p_kind is null or p_kind <> all (array['all', 'news', 'analysis', 'releases', 'opinion']) then raise exception 'bad request'; end if;
+  if v_country not in ('local', 'world', 'usa', 'china', 'india') then
+    if v_country !~ '^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё .-]{1,39}$' then raise exception 'bad request'; end if;
+  end if;
+  -- смена настроек пересобирает правило отбора и источники: тема снова проверяется
+  update public.user_topics set country = v_country, kind = p_kind, status = case when status = 'forbidden' then status else 'new' end,
+    brief = null, feeds = null, state = '{}', next_try = now()
+    where id = p_id and user_id = v_user and (country <> v_country or kind <> p_kind);
+  update public.user_topics set country = v_country, kind = p_kind where id = p_id and user_id = v_user;
+  return case when found then 'ok' else 'missing' end;
+end $$;
+grant execute on function public.set_topic_settings(text, bigint, text, text) to anon;
+
+-- уровень строгости темы: 1 — всё, 2 — важное, 3 — главное; смена пересобирает подбор
+create or replace function public.set_topic_strict(p_token text, p_id bigint, p_level int) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token);
+begin
+  if v_user is null then return 'login'; end if;
+  if p_level is null or p_level not between 1 and 4 then raise exception 'bad request'; end if;
+  update public.user_topics set strict = p_level, state = '{}', next_try = now()
+    where id = p_id and user_id = v_user and strict <> p_level;
+  update public.user_topics set strict = p_level where id = p_id and user_id = v_user;
+  return case when found then 'ok' else 'missing' end;
+end $$;
+grant execute on function public.set_topic_strict(text, bigint, int) to anon;
+
+-- пауза и расписание обновления темы: daily — каждый день, weekdays — по будням, every2 — раз в два дня
+create or replace function public.set_topic_schedule(p_token text, p_id bigint, p_paused boolean, p_schedule text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token);
+begin
+  if v_user is null then return 'login'; end if;
+  if p_paused is null or p_schedule is null or p_schedule not in ('daily', 'weekdays', 'every2') then raise exception 'bad request'; end if;
+  update public.user_topics set paused = p_paused, schedule = p_schedule where id = p_id and user_id = v_user;
+  return case when found then 'ok' else 'missing' end;
+end $$;
+grant execute on function public.set_topic_schedule(text, bigint, boolean, text) to anon;
 
 notify pgrst, 'reload schema';
 
