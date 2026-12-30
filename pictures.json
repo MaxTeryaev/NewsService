@@ -2326,5 +2326,24 @@
     "n": "Красная икра"
    }
   ]
+ },
+ "лососёвые": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/1959_CPA_2332.jpg/960px-1959_CPA_2332.jpg",
+    "w": 960,
+    "h": 934,
+    "c": "Post of USSR, Public domain",
+    "n": "Лососёвые"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/OncorhynchusTschawytscha2.jpg/960px-OncorhynchusTschawytscha2.jpg",
+    "w": 960,
+    "h": 688,
+    "c": "U.S. Geological Survey, Public domain",
+    "n": "Лососёвые"
+   }
+  ]
  }
 }
