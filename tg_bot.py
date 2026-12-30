@@ -107,6 +107,8 @@ def broadcast(state, today):
 
 def main():
     if not TOKEN or not KEY:
+        # молчать нельзя: без строки не видно, почему бот не отвечает
+        print("  бот выключен: нет " + ("TELEGRAM_BOT_TOKEN" if not TOKEN else "SUPABASE_SERVICE_KEY"))
         return
     from news_portal import TZ
     today = datetime.datetime.now(TZ).date().isoformat()
@@ -118,6 +120,8 @@ def main():
             answer(state, today)
             if "--poll" not in sys.argv:
                 broadcast(state, today)
+            print(f"  бот: проверено, команд {'есть' if state.get('offset') != before.get('offset') else 'нет'}, "
+                  f"подписчиков {len(db('GET', 'tg_subscribers', {'select': 'chat_id', 'limit': '1000'}))}")
         finally:   # даже при сбое запоминаем, на что уже ответили и что отправили
             if state != before:
                 db("POST", "tg_state", body={"id": 1, "data": state}, prefer="resolution=merge-duplicates")
