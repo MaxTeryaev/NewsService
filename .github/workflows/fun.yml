@@ -38,6 +38,7 @@ jobs:
           TOPICS_CODE: ${{ secrets.TOPICS_CODE }}
           PROXYAPI_KEY: ${{ secrets.PROXYAPI_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # нет секрета — бот выключен
+          TG_BOT_USERNAME: ${{ vars.TG_BOT_USERNAME }}   # имя бота без @, для подсказки на сайте (переменная, не секрет)
           # Необязательные настройки: Settings → Secrets and variables → Actions → Variables. Пусто — значения из скрипта
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}     # адрес своего прокси вместо ProxyAPI
           AI_DAY_RUB: ${{ vars.AI_DAY_RUB }}       # потолок расходов в день, рублей (60)
