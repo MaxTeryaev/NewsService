@@ -2,13 +2,14 @@
 -- СНАЧАЛА впишите свои идентификаторы приложений (это не секреты) в двух строках ниже.
 
 create extension if not exists http with schema extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.app_config (key text primary key, value text not null);
 
 insert into public.app_config (key, value) values
   ('yandex_client_id', '822cc186749f404d8fc93af824b65c8a'),   -- ← ClientID приложения с oauth.yandex.ru
   ('vk_app_id', ''),          -- ← ID приложения с id.vk.ru
-  ('redirect_uri', 'https://maxteryaev.github.io/NewsService/')
+  ('redirect_uri', 'https://vkurse.space/')
 on conflict (key) do update set value = excluded.value where excluded.value <> '';
 
 -- случайная «соль»: вместо номера аккаунта Яндекс/VK в базе лежит только его хэш
@@ -21,13 +22,27 @@ create table if not exists public.app_users (
   provider text not null check (provider in ('yandex', 'vk')),
   provider_hash text not null unique,
   role text not null default 'user' check (role in ('user', 'owner', 'blocked')),
-  builtins text[] not null default array['Искусственный интеллект', 'Гаджеты', 'Москва', 'Недвижимость', 'Афиша',
-                                         'Авто', 'Кино', 'Игры', 'Музыка', 'Хайп'],
+  builtins text[] not null default array['Искусственный интеллект', 'Гаджеты', 'Москва', 'Кино', 'Планета', 'Хайп'],
   adds_day date,
   adds int not null default 0,
   consent_at timestamptz not null default now(),
   created_at timestamptz not null default now()
 );
+
+-- если таблица уже была создана раньше, обновляем только набор тем для новых пользователей
+alter table public.app_users alter column builtins set default array['Искусственный интеллект', 'Гаджеты', 'Москва',
+  'Кино', 'Планета', 'Хайп'];
+
+-- Один раз: уже зарегистрированным, кто не добавил ни одной темы из опроса/каталога,
+-- выдаём тот же стартовый набор. Отметка в app_config не даёт сбросить повторно.
+with mark as (
+  insert into public.app_config (key, value) values ('start_set_v2', 'done')
+  on conflict (key) do nothing returning 1)
+update public.app_users
+   set builtins = array['Искусственный интеллект', 'Гаджеты', 'Москва', 'Кино', 'Планета', 'Хайп']
+ where exists (select 1 from mark)
+   and builtins <@ array['Искусственный интеллект', 'Гаджеты', 'Москва', 'Недвижимость', 'Афиша', 'Авто', 'Кино',
+                         'Игры', 'Музыка', 'Планета', 'Хайп'];
 
 create table if not exists public.app_sessions (
   token_hash text primary key,
@@ -48,13 +63,54 @@ create table if not exists public.user_topics (
 );
 create unique index if not exists user_topics_name on public.user_topics (user_id, lower(name));
 
+-- Номера аккаунтов по порядку регистрации: владелец — 1, дальше по очереди. Освободившиеся номера не выдаются снова.
+create sequence if not exists public.app_user_num;
+alter table public.app_users add column if not exists num bigint;
+alter table public.app_users add column if not exists pass_hash text;
+alter table public.app_users drop constraint if exists app_users_provider_check;
+alter table public.app_users add constraint app_users_provider_check check (provider in ('yandex', 'vk', 'login', 'key'));
+with ranked as (
+  select id, row_number() over (order by (role = 'owner') desc, created_at, id)
+             + coalesce((select max(num) from public.app_users), 0) as n
+  from public.app_users where num is null)
+update public.app_users u set num = r.n from ranked r where r.id = u.id;
+select setval('public.app_user_num', greatest((select coalesce(max(num), 0) from public.app_users), 1),
+              exists (select 1 from public.app_users));
+alter table public.app_users alter column num set default nextval('public.app_user_num');
+alter table public.app_users alter column num set not null;
+create unique index if not exists app_users_num on public.app_users (num);
+
+-- Один раз: владельцу возвращаются все темы сайта. Дальше он может удалить любую, и она не вернётся.
+with target as (select id from public.app_users where role = 'owner'), mark as (
+  insert into public.app_config (key, value) select 'owner_topics_v1', 'done' where exists (select 1 from target)
+  on conflict (key) do nothing returning 1)
+update public.app_users u
+   set builtins = (select array_agg(distinct t) from unnest(u.builtins || array['Искусственный интеллект', 'AI модели', 'Кремниевая долина', 'Гаджеты', 'Новосибирск', 'СГУГиТ', 'ЖК Ричмонд', 'ЖК Европейский берег', 'Красноглинное', 'Москва', 'Бали', 'Недвижимость', 'Афиша', 'Атомная энергетика', 'МЛМ', 'Авто', 'Apple', 'Игры', 'Игровая периферия', 'Кино', 'Музыка', 'Ютуб', 'Планета', 'Хайп']) t)
+ where u.role = 'owner' and exists (select 1 from mark);
+
+-- попытки входа и регистрации: защита от подбора пароля (хранятся сутки, IP — только в виде хэша)
+create table if not exists public.app_attempts (key text not null, at timestamptz not null default now());
+create index if not exists app_attempts_key on public.app_attempts (key, at);
+-- посещаемость: обезличенный отпечаток браузера за день
+create table if not exists public.site_visits (day date not null, visitor text not null, primary key (day, visitor));
+-- ошибки на странице у посетителей
+create table if not exists public.site_errors (
+  hash text primary key, message text not null, place text not null, hits int not null default 1,
+  first_at timestamptz not null default now(), last_at timestamptz not null default now());
+
 -- Напрямую из браузера таблицы недоступны: только через функции ниже.
 alter table public.app_config enable row level security;
 alter table public.app_users enable row level security;
 alter table public.app_sessions enable row level security;
 alter table public.user_topics enable row level security;
-revoke all on public.app_config, public.app_users, public.app_sessions, public.user_topics from anon, authenticated;
+alter table public.app_attempts enable row level security;
+alter table public.site_visits enable row level security;
+alter table public.site_errors enable row level security;
+revoke all on public.app_config, public.app_users, public.app_sessions, public.user_topics, public.app_attempts,
+  public.site_visits, public.site_errors from anon, authenticated;
+revoke all on sequence public.app_user_num from anon, authenticated;
 grant select, update on public.user_topics to service_role;
+grant select on public.app_users to service_role;  -- сборщик узнаёт, какие темы каталога выбраны
 
 create or replace function public.app_hash(t text) returns text language sql immutable set search_path = '' as
 $$ select encode(sha256(convert_to(t, 'utf8')), 'hex') $$;
@@ -65,18 +121,114 @@ language sql stable security definer set search_path = '' as $$
   where s.token_hash = public.app_hash(p_token) and s.expires_at > now() and u.role <> 'blocked'
 $$;
 
--- Создаёт пользователя и сеанс. Из браузера вызвать нельзя: только из функций входа после проверки.
+-- Открывает сеанс. Из браузера вызвать нельзя: только из функций входа после проверки.
+create or replace function public.app_start_session(p_user uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_token text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+begin
+  delete from public.app_sessions where expires_at < now();
+  insert into public.app_sessions values (public.app_hash(v_token), p_user, now() + interval '60 days');
+  return jsonb_build_object('token', v_token);
+end $$;
+
+create or replace function public.app_identity(p_provider text, p_id text) returns text
+language sql stable security definer set search_path = '' as $$
+  select public.app_hash(p_provider || ':' || p_id || ':' || (select value from public.app_config where key = 'salt'))
+$$;
+
+create or replace function public.app_registration_closed() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.app_config where key = 'registration' and value = 'off')
+$$;
+
 create or replace function public.app_open_session(p_provider text, p_id text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare v_hash text; v_user uuid; v_token text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+declare v_hash text := public.app_identity(p_provider, p_id); v_user uuid;
 begin
-  v_hash := public.app_hash(p_provider || ':' || p_id || ':' || (select value from public.app_config where key = 'salt'));
-  insert into public.app_users (provider, provider_hash) values (p_provider, v_hash)
-    on conflict (provider_hash) do nothing;
   select id into v_user from public.app_users where provider_hash = v_hash;
-  delete from public.app_sessions where expires_at < now();
-  insert into public.app_sessions values (public.app_hash(v_token), v_user, now() + interval '60 days');
-  return jsonb_build_object('token', v_token);
+  if v_user is null then
+    if public.app_registration_closed() then raise exception 'closed'; end if;
+    insert into public.app_users (provider, provider_hash) values (p_provider, v_hash)
+      on conflict (provider_hash) do nothing;
+    select id into v_user from public.app_users where provider_hash = v_hash;
+  end if;
+  return public.app_start_session(v_user);
+end $$;
+
+-- Счётчик попыток. Возвращает true, если за срок их было уже p_max.
+create or replace function public.app_too_many(p_key text, p_max int, p_window interval) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select count(*) >= p_max from public.app_attempts where key = p_key and at > now() - p_window
+$$;
+
+create or replace function public.app_ip_key() returns text
+language plpgsql stable security definer set search_path = '' as $$
+declare h jsonb;
+begin
+  h := nullif(current_setting('request.headers', true), '')::jsonb;
+  return public.app_identity('ip', coalesce(h->>'cf-connecting-ip', split_part(h->>'x-forwarded-for', ',', 1), '-'));
+end $$;
+
+-- Вход и регистрация по логину и паролю. Сам логин не хранится (только хэш), пароль — в виде bcrypt.
+create or replace function public.auth_password(p_login text, p_pass text, p_new boolean) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_login text := lower(btrim(p_login)); v_ip text := public.app_ip_key(); v_hash text; v_user uuid; v_pass text;
+begin
+  if v_login is null or v_login !~ '^[a-z0-9_.-]{3,30}$' then return jsonb_build_object('error', 'bad_login'); end if;
+  if p_pass is null or char_length(p_pass) < 8 or octet_length(p_pass) > 72 then
+    return jsonb_build_object('error', 'bad_pass'); end if;
+  delete from public.app_attempts where at < now() - interval '1 day';
+  v_hash := public.app_identity('login', v_login);
+  if p_new then
+    if public.app_registration_closed() then return jsonb_build_object('error', 'closed'); end if;
+    if exists (select 1 from public.app_users where provider_hash = v_hash) then
+      return jsonb_build_object('error', 'busy'); end if;
+    if public.app_too_many('new:' || v_ip, 5, interval '1 day') or public.app_too_many('new', 300, interval '1 day')
+    then return jsonb_build_object('error', 'limit'); end if;
+    insert into public.app_attempts (key) values ('new:' || v_ip), ('new');
+    insert into public.app_users (provider, provider_hash, pass_hash)
+      values ('login', v_hash, extensions.crypt(p_pass, extensions.gen_salt('bf', 10))) returning id into v_user;
+    return public.app_start_session(v_user);
+  end if;
+  if public.app_too_many('try:' || v_hash, 10, interval '15 minutes')
+     or public.app_too_many('try:' || v_ip, 30, interval '15 minutes') then
+    return jsonb_build_object('error', 'limit'); end if;
+  select id, pass_hash into v_user, v_pass from public.app_users where provider_hash = v_hash;
+  -- для незнакомого логина тратим столько же времени: по скорости ответа нельзя узнать, есть ли он
+  v_pass := coalesce(v_pass, '$2a$10$abcdefghijklmnopqrstuuKv6nqIY3Yb1Nq8v1nq8v1nq8v1nq8v1');
+  if extensions.crypt(p_pass, v_pass) is distinct from v_pass or v_user is null then
+    insert into public.app_attempts (key) values ('try:' || v_hash), ('try:' || v_ip);
+    return jsonb_build_object('error', 'wrong');
+  end if;
+  return public.app_start_session(v_user);
+end $$;
+
+-- Аккаунт без личных данных: сайт выдаёт случайный ключ, он и есть вход. Пустой p_key — создать новый.
+create or replace function public.auth_key(p_key text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_ip text := public.app_ip_key(); v_key text; v_user uuid;
+begin
+  delete from public.app_attempts where at < now() - interval '1 day';
+  if coalesce(p_key, '') = '' then
+    if public.app_registration_closed() then return jsonb_build_object('error', 'closed'); end if;
+    if public.app_too_many('new:' || v_ip, 5, interval '1 day') or public.app_too_many('new', 300, interval '1 day')
+    then return jsonb_build_object('error', 'limit'); end if;
+    insert into public.app_attempts (key) values ('new:' || v_ip), ('new');
+    v_key := upper(encode(extensions.gen_random_bytes(10), 'hex'));
+    insert into public.app_users (provider, provider_hash) values ('key', public.app_identity('key', v_key))
+      returning id into v_user;
+    return public.app_start_session(v_user)
+      || jsonb_build_object('key', btrim(regexp_replace(v_key, '(.{4})', '\1-', 'g'), '-'));
+  end if;
+  if public.app_too_many('try:' || v_ip, 30, interval '15 minutes') then
+    return jsonb_build_object('error', 'limit'); end if;
+  v_key := upper(regexp_replace(left(p_key, 60), '[^0-9A-Fa-f]', '', 'g'));
+  select id into v_user from public.app_users where provider_hash = public.app_identity('key', v_key);
+  if v_user is null then
+    insert into public.app_attempts (key) values ('try:' || v_ip);
+    return jsonb_build_object('error', 'wrong');
+  end if;
+  return public.app_start_session(v_user);
 end $$;
 
 create or replace function public.auth_yandex(p_token text) returns jsonb
@@ -92,12 +244,15 @@ begin
   info := res.content::jsonb;
   -- токен, выданный чужому приложению, не принимаем
   if info->>'client_id' is distinct from app or coalesce(info->>'id', '') = '' then raise exception 'foreign token'; end if;
-  return public.app_open_session('yandex', info->>'id');
+  -- имя отдаём только в браузер: в базу оно не записывается
+  return public.app_open_session('yandex', info->>'id') || jsonb_build_object(
+    'first', coalesce(nullif(info->>'first_name', ''), info->>'display_name', ''),
+    'full', coalesce(nullif(info->>'real_name', ''), info->>'display_name', ''));
 end $$;
 
 create or replace function public.auth_vk(p_code text, p_verifier text, p_device text, p_state text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare res extensions.http_response; data jsonb; app text; back text;
+declare res extensions.http_response; data jsonb; app text; back text; person jsonb;
 begin
   select value into app from public.app_config where key = 'vk_app_id';
   select value into back from public.app_config where key = 'redirect_uri';
@@ -113,43 +268,17 @@ begin
            'application/x-www-form-urlencoded');
   data := res.content::jsonb;
   if res.status <> 200 or data ? 'error' or coalesce(data->>'user_id', '') = '' then raise exception 'vk refused'; end if;
-  return public.app_open_session('vk', data->>'user_id');
-end $$;
-
-create or replace function public.me(p_token text) returns jsonb
-language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('id', u.id, 'role', u.role, 'builtins', u.builtins, 'topics', coalesce(
-    (select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status, 'items', t.items) order by t.id)
-     from public.user_topics t where t.user_id = u.id), '[]'::jsonb))
-  from public.app_users u where u.id = public.app_user_id(p_token)
-$$;
-
-create or replace function public.set_builtins(p_token text, p_names text[]) returns text
-language plpgsql security definer set search_path = '' as $$
-begin
-  if coalesce(array_length(p_names, 1), 0) > 60 or exists (select 1 from unnest(p_names) n where char_length(n) > 40)
-  then raise exception 'bad request'; end if;
-  update public.app_users set builtins = p_names where id = public.app_user_id(p_token);
-  return case when found then 'ok' else 'login' end;
-end $$;
-
-create or replace function public.add_topic(p_token text, p_name text) returns text
-language plpgsql security definer set search_path = '' as $$
-declare v_user uuid := public.app_user_id(p_token); v_name text := btrim(p_name); v_today date := current_date; v_adds int;
-begin
-  if v_user is null then return 'login'; end if;
-  if v_name is null or v_name !~ '^[A-Za-zА-Яа-яЁё0-9 .,:()&+\-]{2,40}$' then return 'forbidden'; end if;
-  select case when adds_day = v_today then adds else 0 end into v_adds
-    from public.app_users where id = v_user for update;
-  if exists (select 1 from public.user_topics where user_id = v_user and lower(name) = lower(v_name)) then
-    return 'exists'; end if;
-  -- ограничения под бесплатные лимиты нейросетей: 2 темы на человека, 30 всего, 5 попыток в сутки
-  if (select count(*) from public.user_topics where user_id = v_user) >= 2
-     or (select count(*) from public.user_topics where status <> 'forbidden') >= 30 or v_adds >= 5 then
-    return 'limit'; end if;
-  insert into public.user_topics (user_id, name) values (v_user, v_name);
-  update public.app_users set adds_day = v_today, adds = v_adds + 1 where id = v_user;
-  return 'ok';
+  -- имя отдаём только в браузер; если VK его не вернул, вход всё равно проходит
+  begin
+    res := extensions.http_post('https://id.vk.ru/oauth2/user_info',
+             'client_id=' || app || '&access_token=' || extensions.urlencode((data->>'access_token')::varchar),
+             'application/x-www-form-urlencoded');
+    person := res.content::jsonb->'user';
+  exception when others then person := null;
+  end;
+  return public.app_open_session('vk', data->>'user_id') || jsonb_build_object(
+    'first', coalesce(person->>'first_name', ''),
+    'full', btrim(concat_ws(' ', person->>'first_name', person->>'last_name')));
 end $$;
 
 create or replace function public.delete_topic(p_token text, p_id bigint) returns text
@@ -174,10 +303,334 @@ begin
   return 'ok';
 end $$;
 
+create or replace function public.app_is_owner(p_token text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.app_users where id = public.app_user_id(p_token) and role = 'owner')
+$$;
+
+-- ---------- тарифы, промокоды, личные оценки, журнал сборки ----------
+-- Цены и лимиты лежат в таблице: меняются в Supabase → Table Editor → app_plans, повторный запуск файла их не сбросит.
+create table if not exists public.app_plans (
+  code text primary key, title text not null, price int not null check (price >= 0), level int not null unique,
+  own int not null, ready int not null, refresh_hours int not null check (refresh_hours between 1 and 168), notes boolean not null);
+insert into public.app_plans (code, title, price, level, own, ready, refresh_hours, notes) values
+  ('free', 'Базовый', 0, 0, 1, 10, 24, false),
+  ('plus', 'Плюс', 299, 1, 3, 60, 8, false),
+  ('pro', 'Про', 699, 2, 10, 60, 6, true)
+on conflict (code) do nothing;
+
+alter table public.app_users add column if not exists plan text not null default 'free' references public.app_plans;
+alter table public.app_users add column if not exists plan_until timestamptz;           -- пусто — бессрочно
+alter table public.app_users add column if not exists plan_next text references public.app_plans;  -- тариф после окончания срока
+alter table public.app_users add column if not exists discount int not null default 0 check (discount in (0, 30, 50, 70));
+alter table public.app_users add column if not exists strict smallint not null default 1 check (strict between 1 and 3);
+-- тон пересказа своих тем, только для «Про»: набор готовых вариантов, свободного текста нет
+alter table public.app_users add column if not exists tone text not null default 'plain'
+  check (tone in ('plain', 'brief', 'friendly', 'wit', 'expert'));
+alter table public.user_topics add column if not exists about text not null default '';
+alter table public.user_topics add column if not exists tags text[] not null default '{}';
+alter table public.user_topics add column if not exists state jsonb not null default '{}';
+
+create table if not exists public.app_promos (
+  code text primary key, kind text not null check (kind in ('plan', 'discount')),
+  percent int check (percent in (30, 50, 70)), plan text references public.app_plans, days int check (days between 1 and 3650),
+  max_uses int not null default 1 check (max_uses between 1 and 100000), used int not null default 0,
+  expires_at timestamptz, closed boolean not null default false, created_at timestamptz not null default now(),
+  check ((kind = 'discount' and percent is not null) or (kind = 'plan' and plan is not null)));
+create table if not exists public.app_promo_uses (
+  code text not null references public.app_promos on delete cascade, user_id uuid not null references public.app_users on delete cascade,
+  at timestamptz not null default now(), primary key (code, user_id));
+
+-- оценки читателя привязаны к аккаунту и влияют только на его ленту; удаляются вместе с аккаунтом
+create table if not exists public.account_votes (
+  user_id uuid not null references public.app_users on delete cascade, url text not null, vote int not null,
+  reason text not null default '', note text not null default '', category text not null default '', title text not null default '',
+  at timestamptz not null default now(), primary key (user_id, url));
+create index if not exists account_votes_recent on public.account_votes (user_id, at desc);
+create table if not exists public.app_journal (id int primary key check (id = 1), data jsonb not null, at timestamptz not null default now());
+
+alter table public.app_plans enable row level security;
+alter table public.app_promos enable row level security;
+alter table public.app_promo_uses enable row level security;
+alter table public.account_votes enable row level security;
+alter table public.app_journal enable row level security;
+revoke all on public.app_plans, public.app_promos, public.app_promo_uses, public.account_votes, public.app_journal from anon, authenticated;
+grant select on public.account_votes, public.app_plans to service_role;
+grant select, insert, update on public.app_journal to service_role;
+
+-- Действующий тариф: срок вышел — базовый. Владелец без ограничений.
+create or replace function public.app_plan_of(p_user uuid) returns public.app_plans
+language plpgsql stable security definer set search_path = '' as $$
+declare u public.app_users; p public.app_plans;
+begin
+  select * into u from public.app_users where id = p_user;
+  if u.role = 'owner' then
+    select * into p from public.app_plans order by level desc limit 1;
+    p.title := 'Владелец'; p.own := 100; p.ready := 200; p.notes := true;
+    return p;
+  end if;
+  select * into p from public.app_plans
+   where code = case when u.plan_until is null or u.plan_until > now() then u.plan else 'free' end;
+  return p;
+end $$;
+
+create or replace function public.me(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  -- один запрос без переменных-записей: в plpgsql поля u.* не находились (ошибка 42703)
+  select jsonb_build_object('num', u.num, 'role', u.role, 'via', u.provider, 'builtins', u.builtins, 'strict', u.strict, 'tone', u.tone,
+    'plan', jsonb_build_object('code', p.code, 'title', p.title, 'level', p.level, 'own', p.own, 'ready', p.ready, 'hours', p.refresh_hours,
+      'notes', p.notes, 'until', case when l.live then u.plan_until end, 'next', case when l.live then u.plan_next end, 'discount', u.discount),
+    'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status,
+        'items', case when t.n > p.own then '[]'::jsonb else t.items end, 'paused', t.n > p.own,
+        'about', t.about, 'tags', to_jsonb(t.tags)) order by t.id)
+      from (select x.*, row_number() over (order by (x.status = 'forbidden'), x.id) as n from public.user_topics x where x.user_id = u.id) t), '[]'::jsonb))
+  from public.app_users u
+  cross join lateral public.app_plan_of(u.id) p
+  cross join lateral (select (u.plan <> 'free' and (u.plan_until is null or u.plan_until > now())) as live) l
+  where u.id = public.app_user_id(p_token)
+$$;
+
+create or replace function public.set_builtins(p_token text, p_names text[]) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_new int := coalesce(array_length(p_names, 1), 0); v_old int; p public.app_plans;
+begin
+  if v_user is null then return 'login'; end if;
+  if v_new > 200 or exists (select 1 from unnest(p_names) n where n is null or char_length(n) > 40)
+  then raise exception 'bad request'; end if;
+  p := public.app_plan_of(v_user);
+  select coalesce(array_length(builtins, 1), 0) into v_old from public.app_users where id = v_user;
+  -- у кого тем уже больше лимита (сменился тариф), тот может их убирать, но не добавлять
+  if v_new > p.ready and v_new >= v_old then return 'limit'; end if;
+  update public.app_users set builtins = p_names where id = v_user;
+  return 'ok';
+end $$;
+
+create or replace function public.app_topic_text_ok(p_about text, p_tags text[]) returns boolean
+language sql immutable set search_path = '' as $$
+  select char_length(p_about) <= 300 and p_about !~ '[<>{}\\]' and coalesce(array_length(p_tags, 1), 0) <= 6
+    and not exists (select 1 from unnest(p_tags) t where t is null or t !~ '^[A-Za-zА-Яа-яЁё0-9 .&+\-]{2,24}$')
+$$;
+
+drop function if exists public.add_topic(text, text);
+create or replace function public.add_topic(p_token text, p_name text, p_about text default '', p_tags text[] default '{}') returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_name text := btrim(p_name); v_today date := current_date; v_adds int;
+        v_about text := btrim(coalesce(p_about, '')); v_tags text[] := coalesce(p_tags, '{}');
+begin
+  if v_user is null then return 'login'; end if;
+  if v_name is null or v_name !~ '^[A-Za-zА-Яа-яЁё0-9 .,:()&+\-]{2,40}$' or not public.app_topic_text_ok(v_about, v_tags)
+  then return 'forbidden'; end if;
+  select case when adds_day = v_today then adds else 0 end into v_adds
+    from public.app_users where id = v_user for update;
+  if exists (select 1 from public.user_topics where user_id = v_user and lower(name) = lower(v_name)) then
+    return 'exists'; end if;
+  if (select count(*) from public.user_topics where user_id = v_user and status <> 'forbidden') >= (public.app_plan_of(v_user)).own
+  then return 'limit'; end if;
+  if v_adds >= 10 then return 'tries'; end if;
+  -- общий потолок сайта: защита расходов на ИИ. Меняется строкой topics_total в app_config
+  if (select count(*) from public.user_topics where status <> 'forbidden') >=
+     coalesce((select nullif(regexp_replace(value, '\D', '', 'g'), '')::int from public.app_config where key = 'topics_total'), 30)
+  then return 'full'; end if;
+  insert into public.user_topics (user_id, name, about, tags) values (v_user, v_name, v_about, v_tags);
+  update public.app_users set adds_day = v_today, adds = v_adds + 1 where id = v_user;
+  return 'ok';
+end $$;
+
+-- Новое описание проходит те же проверки, что и новая тема, включая одобрение владельца.
+create or replace function public.edit_topic(p_token text, p_id bigint, p_about text, p_tags text[]) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_today date := current_date; v_adds int;
+        v_about text := btrim(coalesce(p_about, '')); v_tags text[] := coalesce(p_tags, '{}');
+begin
+  if v_user is null then return 'login'; end if;
+  if not public.app_topic_text_ok(v_about, v_tags) then return 'forbidden'; end if;
+  select case when adds_day = v_today then adds else 0 end into v_adds from public.app_users where id = v_user for update;
+  if exists (select 1 from public.user_topics where id = p_id and user_id = v_user and about = v_about and tags = v_tags) then return 'ok'; end if;
+  if v_adds >= 10 then return 'tries'; end if;
+  update public.user_topics set about = v_about, tags = v_tags, status = 'new', brief = null, feeds = null, state = '{}', next_try = now()
+   where id = p_id and user_id = v_user and status <> 'forbidden';
+  if not found then return 'forbidden'; end if;
+  update public.app_users set adds_day = v_today, adds = v_adds + 1 where id = v_user;
+  return 'ok';
+end $$;
+
+create or replace function public.set_strict(p_token text, p_level int) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if p_level is null or p_level not between 1 and 3 then raise exception 'bad request'; end if;
+  update public.app_users set strict = p_level where id = public.app_user_id(p_token);
+  return case when found then 'ok' else 'login' end;
+end $$;
+
+-- Оценка новости: -1, 0, 1 и +10, если новость в избранном. Свои слова — на тарифе, где они разрешены.
+create or replace function public.rate(p_token text, p_url text, p_category text, p_title text, p_vote int,
+                                       p_reason text default '', p_note text default '') returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_note text := btrim(coalesce(p_note, ''));
+begin
+  if v_user is null then return 'login'; end if;
+  if p_url is null or p_url !~ '^https?://' or char_length(p_url) > 1000 or p_vote is null or p_vote not in (-1, 0, 1, 9, 10, 11)
+     or coalesce(p_reason, '') not in ('', 'great', 'joy', 'like', 'bad', 'dull', 'known', 'offtopic') or char_length(v_note) > 200 then
+    raise exception 'bad request'; end if;
+  if v_note <> '' and not (public.app_plan_of(v_user)).notes then return 'plan'; end if;
+  insert into public.account_votes (user_id, url, vote, reason, note, category, title)
+  values (v_user, p_url, p_vote, coalesce(p_reason, ''), v_note, left(coalesce(p_category, ''), 60), left(coalesce(p_title, ''), 300))
+  on conflict (user_id, url) do update set vote = excluded.vote, reason = excluded.reason, note = excluded.note, at = now();
+  if random() < 0.05 then   -- старое не копим: на ленту влияют последние оценки
+    delete from public.account_votes where user_id = v_user and url in
+      (select url from public.account_votes where user_id = v_user order by at desc offset 1500);
+  end if;
+  return 'ok';
+end $$;
+
+create or replace function public.my_votes(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('u', url, 'v', vote, 'r', reason, 't', title, 'c', category, 'at', at) order by at desc), '[]'::jsonb)
+  from (select * from public.account_votes where user_id = public.app_user_id(p_token) order by at desc limit 400) x
+$$;
+
+-- ---------- тарифы и промокоды ----------
+create or replace function public.plans_list() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_agg(jsonb_build_object('code', code, 'title', title, 'price', price, 'level', level, 'own', own, 'ready', ready,
+    'hours', refresh_hours, 'notes', notes) order by level) from public.app_plans
+$$;
+
+-- Смена тарифа. Ниже или отмена: начнёт действовать, когда кончится оплаченный срок. Выше: нужна оплата ('pay').
+create or replace function public.change_plan(p_token text, p_plan text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare u public.app_users; v_now public.app_plans; v_new public.app_plans;
+begin
+  select * into u from public.app_users where id = public.app_user_id(p_token) for update;
+  if u.id is null then return 'login'; end if;
+  if u.role = 'owner' then return 'owner'; end if;
+  select * into v_new from public.app_plans where code = p_plan;
+  if v_new.code is null then raise exception 'bad request'; end if;
+  v_now := public.app_plan_of(u.id);
+  if v_new.level > v_now.level then return 'pay'; end if;
+  if v_new.code = v_now.code then
+    update public.app_users set plan_next = null where id = u.id;      -- передумал отменять
+  elsif u.plan_until is null then
+    update public.app_users set plan = v_new.code, plan_next = null where id = u.id;   -- бессрочный тариф: ждать нечего
+  else
+    update public.app_users set plan_next = v_new.code where id = u.id;
+  end if;
+  return 'ok';
+end $$;
+
+-- Сколько заплатить при переходе выше: цена со скидкой минус остаток текущего срока.
+create or replace function public.plan_quote(p_token text, p_plan text) returns int
+language plpgsql stable security definer set search_path = '' as $$
+declare u public.app_users; v_now public.app_plans; v_new public.app_plans; v_rest numeric := 0;
+begin
+  select * into u from public.app_users where id = public.app_user_id(p_token);
+  select * into v_new from public.app_plans where code = p_plan;
+  if u.id is null or v_new.code is null then return null; end if;
+  v_now := public.app_plan_of(u.id);
+  if v_new.level > v_now.level and u.plan_until > now() then
+    -- бесплатно полученный срок деньгами не засчитываем
+    if not exists (select 1 from public.app_promo_uses s join public.app_promos c on c.code = s.code
+                   where s.user_id = u.id and c.kind = 'plan' and c.plan = u.plan) then
+      v_rest := v_now.price * least(1, extract(epoch from u.plan_until - now()) / 2592000);
+    end if;
+  end if;
+  return greatest(0, round(v_new.price * (100 - u.discount) / 100.0 - v_rest))::int;
+end $$;
+
+create or replace function public.redeem(p_token text, p_code text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare u public.app_users; c public.app_promos; v_code text := upper(regexp_replace(left(coalesce(p_code, ''), 40), '[^0-9A-Za-z]', '', 'g'));
+        v_now public.app_plans; v_new public.app_plans; v_until timestamptz;
+begin
+  select * into u from public.app_users where id = public.app_user_id(p_token) for update;
+  if u.id is null then return jsonb_build_object('error', 'login'); end if;
+  if u.role = 'owner' then return jsonb_build_object('error', 'owner'); end if;
+  if public.app_too_many('promo:' || u.id, 10, interval '1 day') then return jsonb_build_object('error', 'tries'); end if;
+  select * into c from public.app_promos where code = v_code for update;
+  if c.code is null or c.closed or c.used >= c.max_uses or c.expires_at < now() then
+    insert into public.app_attempts (key) values ('promo:' || u.id);
+    return jsonb_build_object('error', 'wrong'); end if;
+  if exists (select 1 from public.app_promo_uses where code = c.code and user_id = u.id) then return jsonb_build_object('error', 'used'); end if;
+  if c.kind = 'discount' then
+    if u.discount >= c.percent then return jsonb_build_object('error', 'better'); end if;
+    update public.app_users set discount = c.percent where id = u.id;
+  else
+    v_now := public.app_plan_of(u.id);
+    select * into v_new from public.app_plans where code = c.plan;
+    if v_now.level > v_new.level or (v_now.code = v_new.code and u.plan_until is null) then
+      return jsonb_build_object('error', 'better'); end if;
+    v_until := case when c.days is null then null
+      else (case when v_now.code = v_new.code then u.plan_until else now() end) + make_interval(days => c.days) end;
+    update public.app_users set plan = v_new.code, plan_until = v_until, plan_next = null where id = u.id;
+  end if;
+  insert into public.app_promo_uses (code, user_id) values (c.code, u.id);
+  update public.app_promos set used = used + 1 where code = c.code;
+  return jsonb_build_object('kind', c.kind, 'percent', c.percent, 'plan', v_new.title, 'until', v_until);
+end $$;
+
+create or replace function public.admin_promos(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case when public.app_is_owner(p_token) then coalesce((select jsonb_agg(jsonb_build_object('code', c.code, 'kind', c.kind,
+    'percent', c.percent, 'plan', p.title, 'days', c.days, 'max', c.max_uses, 'used', c.used, 'expires', c.expires_at,
+    'closed', c.closed or c.used >= c.max_uses or coalesce(c.expires_at < now(), false)) order by c.created_at desc)
+    from (select * from public.app_promos order by created_at desc limit 100) c left join public.app_plans p on p.code = c.plan), '[]'::jsonb) end
+$$;
+
+create or replace function public.admin_promo_create(p_token text, p_kind text, p_percent int, p_plan text, p_days int, p_uses int,
+                                                     p_valid_days int) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_code text := upper(encode(extensions.gen_random_bytes(5), 'hex'));
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  insert into public.app_promos (code, kind, percent, plan, days, max_uses, expires_at)
+  values (v_code, p_kind, case when p_kind = 'discount' then p_percent end, case when p_kind = 'plan' then p_plan end,
+    case when p_kind = 'plan' then p_days end, coalesce(p_uses, 1), now() + make_interval(days => p_valid_days));
+  return v_code;
+end $$;
+
+create or replace function public.admin_promo_close(p_token text, p_code text) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  update public.app_promos set closed = true where code = p_code;
+  return 'ok';
+end $$;
+
+create or replace function public.admin_set_plan(p_token text, p_num bigint, p_plan text, p_days int) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  if not exists (select 1 from public.app_plans where code = p_plan) then raise exception 'bad request'; end if;
+  update public.app_users set plan = p_plan, plan_next = null,
+    plan_until = case when p_plan = 'free' then null else now() + make_interval(days => p_days) end
+  where num = p_num and role <> 'owner';
+  return 'ok';
+end $$;
+
+create or replace function public.admin_journal(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select data from public.app_journal where id = 1 and public.app_is_owner(p_token)
+$$;
+
+-- Какими темами пора заняться. Только для сборщика: учитывает тариф, паузу сверх лимита и частоту обновления.
+create or replace function public.topics_due(p_refresh boolean, p_limit int) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(to_jsonb(d) - 'n' - 'own'), '[]'::jsonb) from (
+    select t.id, t.user_id, t.name, t.status, t.brief, t.feeds, t.items, t.about, t.tags, t.state, t.n, p.own,
+           p.refresh_hours as hours, u.strict,
+           case when p.code = 'pro' then u.tone else 'plain' end as tone
+    from (select x.*, row_number() over (partition by x.user_id order by (x.status = 'forbidden'), x.id) as n from public.user_topics x) t
+    join public.app_users u on u.id = t.user_id and u.role <> 'blocked'
+    cross join lateral public.app_plan_of(u.id) p
+    where t.next_try <= now() and t.n <= p.own
+      and (t.status in ('new', 'approved') or (p_refresh and t.status = 'ready'))
+    order by (t.status = 'ready'), t.next_try limit least(p_limit, 50)) d
+$$;
+
 -- одобрение тем владельцем
 create or replace function public.moderation_list(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name) order by t.id), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'about', t.about, 'tags', to_jsonb(t.tags)) order by t.id), '[]'::jsonb)
   from public.user_topics t
   where t.status = 'moderation'
     and exists (select 1 from public.app_users where id = public.app_user_id(p_token) and role = 'owner')
@@ -193,12 +646,275 @@ begin
   return 'ok';
 end $$;
 
-revoke execute on function public.app_hash(text), public.app_user_id(text), public.app_open_session(text, text)
-  from public, anon, authenticated;
-grant execute on function public.auth_yandex(text), public.auth_vk(text, text, text, text), public.me(text),
-  public.set_builtins(text, text[]), public.add_topic(text, text), public.delete_topic(text, bigint),
-  public.logout(text), public.delete_account(text), public.moderation_list(text),
-  public.moderate(text, bigint, boolean) to anon;
+-- ---------- посещаемость и ошибки ----------
+create or replace function public.hit(p_client text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_day date := (now() at time zone 'Asia/Novosibirsk')::date;
+begin
+  if p_client is null or p_client !~ '^[A-Za-z0-9]{8,64}$' then return 'bad'; end if;
+  if (select count(*) from public.site_visits where day = v_day) >= 20000 then return 'ok'; end if;
+  delete from public.site_visits where day < v_day - 90;
+  insert into public.site_visits values (v_day, public.app_identity('visit', p_client)) on conflict do nothing;
+  return 'ok';
+end $$;
 
--- ПОСЛЕ первого входа на сайт: сделайте себя владельцем. ID аккаунта показан в окне «Профиль».
---   update public.app_users set role = 'owner' where id = 'ваш-id';
+create or replace function public.log_error(p_message text, p_place text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_message text := left(btrim(coalesce(p_message, '')), 200); v_place text := left(coalesce(p_place, ''), 60);
+        v_hash text := public.app_hash(v_message || v_place);
+begin
+  if v_message = '' then return 'bad'; end if;
+  delete from public.site_errors where last_at < now() - interval '30 days';
+  update public.site_errors set hits = hits + 1, last_at = now() where hash = v_hash;
+  if not found and (select count(*) from public.site_errors) < 200 then
+    insert into public.site_errors (hash, message, place) values (v_hash, v_message, v_place) on conflict do nothing;
+  end if;
+  return 'ok';
+end $$;
+
+-- ---------- центр управления (только владелец) ----------
+create or replace function public.admin_summary(p_token text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare v_day date := (now() at time zone 'Asia/Novosibirsk')::date;
+begin
+  if not public.app_is_owner(p_token) then return null; end if;
+  return jsonb_build_object(
+    'users', (select count(*) from public.app_users),
+    'new_today', (select count(*) from public.app_users where (created_at at time zone 'Asia/Novosibirsk')::date = v_day),
+    'visits_today', (select count(*) from public.site_visits where day = v_day),
+    'pending', public.moderation_list(p_token),
+    'run', (select (data->-1) - 'candidates' - 'selected' - 'warnings' from public.app_journal where id = 1),
+    'errors', coalesce((select jsonb_agg(jsonb_build_object('message', message, 'hits', hits, 'at', last_at)
+      order by last_at desc) from (select * from public.site_errors where last_at > now() - interval '3 days'
+      order by last_at desc limit 10) e), '[]'::jsonb));
+end $$;
+
+create or replace function public.admin_stats(p_token text) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare v_day date := (now() at time zone 'Asia/Novosibirsk')::date;
+begin
+  if not public.app_is_owner(p_token) then return null; end if;
+  return public.admin_summary(p_token) || jsonb_build_object(
+    'registration', not public.app_registration_closed(),
+    'active_week', (select count(distinct visitor) from public.site_visits where day > v_day - 7),
+    'sessions', (select count(*) from public.app_sessions where expires_at > now()),
+    'days', (select jsonb_agg(jsonb_build_object('day', d::date,
+        'visits', (select count(*) from public.site_visits where day = d::date),
+        'users', (select count(*) from public.app_users where (created_at at time zone 'Asia/Novosibirsk')::date = d::date))
+      order by d) from generate_series(v_day - 29, v_day, interval '1 day') d),
+    'sources', (select coalesce(jsonb_object_agg(provider, n), '{}'::jsonb)
+      from (select provider, count(*) n from public.app_users group by provider) x),
+    'topics', coalesce((select jsonb_agg(jsonb_build_object('name', name, 'n', n) order by n desc, name)
+      from (select t as name, count(*) n from public.app_users, unnest(builtins) t where role = 'user'
+            group by t order by n desc, t limit 20) x), '[]'::jsonb),
+    'votes', (select jsonb_build_object('up', count(*) filter (where vote in (1, 11)), 'down', count(*) filter (where vote in (-1, 9)),
+      'fav', count(*) filter (where vote >= 9 or vote = 2)) from public.votes where created_at > now() - interval '7 days'),
+    'top', coalesce((select jsonb_agg(jsonb_build_object('title', title, 'url', url, 'category', category, 'n', n) order by n desc)
+      from (select url, max(title) title, max(category) category,
+              sum(case when vote in (1, 11, 10, 2) then 1 when vote in (-1, 9) then -1 else 0 end) n
+            from public.votes where created_at > now() - interval '7 days' group by url
+            having sum(case when vote in (1, 11, 10, 2) then 1 when vote in (-1, 9) then -1 else 0 end) > 0
+            order by n desc limit 10) x), '[]'::jsonb),
+    'people', coalesce((select jsonb_agg(jsonb_build_object('num', num, 'via', provider, 'role', role, 'at', created_at,
+        'builtins', coalesce(array_length(builtins, 1), 0),
+        'plan', (public.app_plan_of(u.id)).title, 'until', case when plan <> 'free' and plan_until > now() then plan_until end,
+        'own', (select count(*) from public.user_topics t where t.user_id = u.id)) order by num desc)
+      from (select * from public.app_users order by num desc limit 200) u), '[]'::jsonb),
+    'user_topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status, 'num', u.num,
+        'items', jsonb_array_length(t.items)) order by t.id desc)
+      from public.user_topics t join public.app_users u on u.id = t.user_id), '[]'::jsonb));
+end $$;
+
+create or replace function public.admin_block(p_token text, p_num bigint, p_block boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  update public.app_users set role = case when p_block then 'blocked' else 'user' end where num = p_num and role <> 'owner';
+  if p_block then delete from public.app_sessions where user_id in
+    (select id from public.app_users where num = p_num and role = 'blocked'); end if;
+  return 'ok';
+end $$;
+
+create or replace function public.admin_topic_delete(p_token text, p_id bigint) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  delete from public.user_topics where id = p_id;
+  return 'ok';
+end $$;
+
+create or replace function public.admin_registration(p_token text, p_open boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  insert into public.app_config (key, value) values ('registration', case when p_open then 'on' else 'off' end)
+    on conflict (key) do update set value = excluded.value;
+  return 'ok';
+end $$;
+
+create or replace function public.admin_clear_errors(p_token text) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  delete from public.site_errors where true;
+  return 'ok';
+end $$;
+
+revoke execute on function public.app_hash(text), public.app_user_id(text), public.app_open_session(text, text),
+  public.app_start_session(uuid), public.app_identity(text, text), public.app_registration_closed(),
+  public.app_too_many(text, int, interval), public.app_ip_key(), public.app_is_owner(text), public.app_plan_of(uuid),
+  public.app_topic_text_ok(text, text[]), public.topics_due(boolean, int)
+  from public, anon, authenticated;
+grant execute on function public.auth_yandex(text), public.auth_vk(text, text, text, text),
+  public.auth_password(text, text, boolean), public.auth_key(text), public.hit(text), public.log_error(text, text),
+  public.me(text), public.set_builtins(text, text[]), public.delete_topic(text, bigint),
+  public.add_topic(text, text, text, text[]), public.edit_topic(text, bigint, text, text[]), public.set_strict(text, int),
+  public.rate(text, text, text, text, int, text, text), public.my_votes(text), public.plans_list(), public.change_plan(text, text),
+  public.plan_quote(text, text), public.redeem(text, text), public.admin_promos(text),
+  public.admin_promo_create(text, text, int, text, int, int, int), public.admin_promo_close(text, text),
+  public.admin_set_plan(text, bigint, text, int), public.admin_journal(text),
+  public.logout(text), public.delete_account(text), public.moderation_list(text),
+  public.moderate(text, bigint, boolean), public.admin_summary(text), public.admin_stats(text),
+  public.admin_block(text, bigint, boolean), public.admin_topic_delete(text, bigint),
+  public.admin_registration(text, boolean), public.admin_clear_errors(text) to anon;
+
+grant execute on function public.topics_due(boolean, int) to service_role;
+-- ---------- этап 6: тон, поддержка, Telegram ----------
+create or replace function public.set_tone(p_token text, p_tone text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token);
+begin
+  if v_user is null then return 'login'; end if;
+  if coalesce(p_tone, '') not in ('plain', 'brief', 'friendly', 'wit', 'expert') then raise exception 'bad request'; end if;
+  if (public.app_plan_of(v_user)).code <> 'pro' then return 'plan'; end if;
+  update public.app_users set tone = p_tone where id = v_user;
+  return 'ok';
+end $$;
+
+-- Обращения в поддержку: пишет любой посетитель, читает только владелец в центре управления. Хранятся полгода.
+create table if not exists public.app_support (
+  id bigint generated always as identity primary key, at timestamptz not null default now(),
+  email text not null, message text not null, num bigint, done boolean not null default false);
+alter table public.app_support enable row level security;
+revoke all on public.app_support from anon, authenticated;
+
+create or replace function public.support_send(p_token text, p_email text, p_message text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_email text := btrim(coalesce(p_email, '')); v_text text := btrim(coalesce(p_message, ''));
+        v_key text := 'support:' || public.app_ip_key(); v_user uuid := public.app_user_id(p_token);
+begin
+  if char_length(v_email) > 120 or v_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then return 'email'; end if;
+  if char_length(v_text) < 10 or char_length(v_text) > 2000 then return 'text'; end if;
+  if public.app_too_many(v_key, 3, interval '1 day') or public.app_too_many('support', 100, interval '1 day') then return 'limit'; end if;
+  insert into public.app_attempts (key) values (v_key), ('support');
+  delete from public.app_support where at < now() - interval '180 days';
+  insert into public.app_support (email, message, num) values (v_email, v_text, (select num from public.app_users where id = v_user));
+  return 'ok';
+end $$;
+
+create or replace function public.admin_support(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case when public.app_is_owner(p_token) then coalesce((select jsonb_agg(to_jsonb(s) order by s.done, s.id desc)
+    from (select * from public.app_support order by done, id desc limit 100) s), '[]'::jsonb) end
+$$;
+
+create or replace function public.admin_support_done(p_token text, p_id bigint, p_delete boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.app_is_owner(p_token) then return 'login'; end if;
+  if p_delete then delete from public.app_support where id = p_id;
+  else update public.app_support set done = true where id = p_id; end if;
+  return 'ok';
+end $$;
+
+-- Подписчики Telegram-бота. Таблицы видит только бот с секретным ключом.
+create table if not exists public.tg_subscribers (chat_id bigint primary key, at timestamptz not null default now());
+create table if not exists public.tg_state (id int primary key check (id = 1), data jsonb not null default '{}');
+alter table public.tg_subscribers enable row level security;
+alter table public.tg_state enable row level security;
+revoke all on public.tg_subscribers, public.tg_state from anon, authenticated;
+grant select, insert, update, delete on public.tg_subscribers to service_role;
+grant select, insert, update on public.tg_state to service_role;
+
+grant execute on function public.set_tone(text, text), public.support_send(text, text, text), public.admin_support(text),
+  public.admin_support_done(text, bigint, boolean) to anon;
+
+-- ---------- привязка Telegram: личные новости из тем приходят в бот ----------
+-- Одноразовый код (10 минут) выдаёт сайт; бот по команде /link КОД привязывает свой чат к аккаунту.
+create table if not exists public.tg_codes (
+  code_hash text primary key, user_id uuid not null references public.app_users on delete cascade,
+  expires_at timestamptz not null);
+create table if not exists public.tg_links (
+  user_id uuid primary key references public.app_users on delete cascade,
+  chat_id bigint not null unique, consent_at timestamptz not null default now(),
+  sent jsonb not null default '[]');
+alter table public.tg_codes enable row level security;
+alter table public.tg_links enable row level security;
+revoke all on public.tg_codes, public.tg_links from anon, authenticated;
+grant select, insert, update, delete on public.tg_codes, public.tg_links to service_role;
+
+create or replace function public.tg_code_create(p_token text, p_consent boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token); v_code text;
+begin
+  if v_user is null then return 'login'; end if;
+  if not coalesce(p_consent, false) then return 'consent'; end if;
+  if public.app_too_many('tgcode:' || v_user::text, 5, interval '1 hour') then return 'limit'; end if;
+  insert into public.app_attempts (key) values ('tgcode:' || v_user::text);
+  delete from public.tg_codes where user_id = v_user or expires_at < now();
+  v_code := upper(encode(extensions.gen_random_bytes(4), 'hex'));
+  insert into public.tg_codes (code_hash, user_id, expires_at) values (public.app_hash(v_code), v_user, now() + interval '10 minutes');
+  return v_code;
+end $$;
+
+create or replace function public.tg_status(p_token text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select jsonb_build_object('linked', true, 'since', l.consent_at) from public.tg_links l
+                   where l.user_id = public.app_user_id(p_token)), jsonb_build_object('linked', false))
+$$;
+
+create or replace function public.tg_unlink(p_token text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token);
+begin
+  if v_user is null then return 'login'; end if;
+  delete from public.tg_links where user_id = v_user;
+  delete from public.tg_codes where user_id = v_user;
+  return 'ok';
+end $$;
+
+-- для бота (только service_role): проверка кода и привязка чата
+create or replace function public.tg_consume(p_code text, p_chat bigint) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid;
+begin
+  select user_id into v_user from public.tg_codes
+   where code_hash = public.app_hash(upper(btrim(coalesce(p_code, '')))) and expires_at > now();
+  if v_user is null then return 'bad'; end if;
+  delete from public.tg_codes where user_id = v_user;
+  delete from public.tg_links where chat_id = p_chat or user_id = v_user;
+  insert into public.tg_links (user_id, chat_id) values (v_user, p_chat);
+  return 'ok';
+end $$;
+
+-- новости из готовых тем, которые входят в тариф (для бота)
+create or replace function public.tg_items(p_user uuid) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('url', i->>'url', 'title', i->>'title', 'lead', i->>'lead',
+                                               'topic', t.name, 'ts', i->>'ts') order by i->>'ts' desc), '[]'::jsonb)
+  from (select x.*, row_number() over (order by (x.status = 'forbidden'), x.id) as n from public.user_topics x
+        where x.user_id = p_user and x.status = 'ready') t
+  cross join lateral public.app_plan_of(p_user) p
+  cross join lateral jsonb_array_elements(case when t.n > p.own then '[]'::jsonb else t.items end) i
+  where i->>'url' is not null
+$$;
+
+revoke execute on function public.tg_consume(text, bigint), public.tg_items(uuid) from public, anon, authenticated;
+grant execute on function public.tg_consume(text, bigint), public.tg_items(uuid) to service_role;
+grant execute on function public.tg_code_create(text, boolean), public.tg_status(text), public.tg_unlink(text) to anon;
+
+notify pgrst, 'reload schema';
+
+-- Если вы ещё не владелец: войдите на сайт, посмотрите свой номер в меню аккаунта и выполните (подставив номер):
+--   update public.app_users set role = 'owner' where num = 1;
+-- затем запустите весь файл ещё раз, чтобы вам вернулись все темы сайта.
