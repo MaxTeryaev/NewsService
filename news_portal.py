@@ -3500,16 +3500,20 @@ AUTH_CSS = """
     box-shadow: 0 0 0 3px #fff; }
   .notice[hidden], .menu[hidden] { display: none; }
   .menu { position: absolute; right: 0; top: calc(100% + 14px); z-index: 60; width: 430px;
-    padding: 14px; box-sizing: border-box; border-radius: 32px; background: #fff; color: #000; text-align: left;
+    padding: 14px; box-sizing: border-box; border-radius: 32px; color: #000; text-align: left; }
+  .menu::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 32px; background: #fff;
     box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); }
-  /* подложка выпадает быстро, пункты проявляются следом внахлёст: край подложки их не режет */
-  .menu.opening { animation: menuDrop .3s cubic-bezier(.2,.8,.2,1) backwards; }
+  /* подложка растёт сверху вниз вместе со скруглениями и тенью, пункты проявляются следом внахлёст */
+  .menu.opening::before { animation: menuGrow .34s cubic-bezier(.2,.8,.2,1) backwards; }
   .menu.opening > * { animation: itemDrop .5s cubic-bezier(.25,.6,.3,1) backwards; animation-delay: calc(var(--k, 0) * 45ms + 140ms); }
-  .menu.closing { animation: menuDrop .22s cubic-bezier(.5,0,.8,.4) .12s reverse forwards; pointer-events: none; }
-  .menu.closing > * { animation: itemDrop .16s ease-in reverse forwards; }
-  @keyframes menuDrop { from { clip-path: inset(0 0 100% 0 round 32px); transform: translateY(-12px); } to { clip-path: inset(-120px -120px -120px -120px round 32px); transform: none; } }
+  .menu.closing { pointer-events: none; }
+  .menu.closing::before { animation: menuShrink .24s cubic-bezier(.5,0,.8,.4) .1s forwards; }
+  .menu.closing > * { animation: itemGone .14s ease-in forwards; }
+  @keyframes menuGrow { from { bottom: calc(100% - 64px); transform: translateY(-10px); } to { bottom: 0; transform: none; } }
+  @keyframes menuShrink { 0% { bottom: 0; opacity: 1; } 70% { opacity: 1; } 100% { bottom: calc(100% - 40px); transform: translateY(-8px); opacity: 0; } }
   @keyframes itemDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .menu, .menu > * { animation-duration: 1ms !important; animation-delay: 0s !important; } }
+  @keyframes itemGone { to { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .menu::before, .menu > * { animation-duration: 1ms !important; animation-delay: 0s !important; } }
   .menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 16px 16px; }
   .menu-head b { font-size: 25px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .menu-head span { flex: none; font-size: 15px; font-weight: 600; color: #8A8A8A; }
@@ -4396,7 +4400,11 @@ AUTH_JS = """
     body.append(list);
   }
 
+  let menuStale = false;
   function drawMenu() {
+    // пока меню выпадает или закрывается, не перерисовываем: пункты мигнули бы второй раз
+    if (menu.classList.contains('opening') || menu.classList.contains('closing')) { menuStale = true; return; }
+    menuStale = false;
     const rows = [make('div', { className: 'menu-head' }, make('b', { textContent: person().full || 'Аккаунт' }),
       make('span', { textContent: me.num ? 'ID ' + me.num : '' }))];
     if (isOwner()) {
@@ -4479,7 +4487,7 @@ AUTH_JS = """
     // на телефоне меню стоит под кнопкой в потоке страницы: вся высота сразу, прокручивается сама страница
     menu.style.top = innerWidth <= 720 ? (account.getBoundingClientRect().bottom + scrollY + 10) + 'px' : '';
     menu.classList.add('opening');
-    menuTimer = setTimeout(() => menu.classList.remove('opening'), 1400);
+    menuTimer = setTimeout(() => { menu.classList.remove('opening'); if (menuStale) drawMenu(); }, 1000);
     account.setAttribute('aria-expanded', 'true');
     if (!isOwner()) return;
     // открыли меню — ошибки просмотрены; темы на одобрение напоминают о себе, пока вы не решите
