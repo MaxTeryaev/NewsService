@@ -7833,5 +7833,717 @@
     "n": "Сеул"
    }
   ]
+ },
+ "луна": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/960px-FullMoon2010.jpg",
+    "w": 960,
+    "h": 912,
+    "c": "Gregory H. Revera, CC BY-SA 3.0",
+    "n": "Луна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Moon_phases_en.jpg/960px-Moon_phases_en.jpg",
+    "w": 960,
+    "h": 384,
+    "c": "Orion 8, CC BY-SA 3.0",
+    "n": "Луна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Luna_3_moon.jpg/960px-Luna_3_moon.jpg",
+    "w": 960,
+    "h": 739,
+    "c": "OKB-1, Public domain",
+    "n": "Луна"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Gibbous_Moon_Highlighting_the_Tycho_and_Copernicus_Craters.jpg/960px-Gibbous_Moon_Highlighting_the_Tycho_and_Copernicus_Craters.jpg",
+    "w": 960,
+    "h": 781,
+    "c": "Msadler13, CC BY 4.0",
+    "n": "Луна"
+   }
+  ]
+ },
+ "амазонский дождевой лес": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "бразилия": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Brazil_topo.jpg/960px-Brazil_topo.jpg",
+    "w": 960,
+    "h": 973,
+    "c": "CC BY-SA 3.0",
+    "n": "Бразилия"
+   }
+  ]
+ },
+ "серраду": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bonfim_047.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.5",
+    "n": "Серраду"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Morro_cabeludo_-_Parque_dos_Pireneus_-_Piren%C3%B3polis_-_Goi%C3%A1s_01.jpg/960px-Morro_cabeludo_-_Parque_dos_Pireneus_-_Piren%C3%B3polis_-_Goi%C3%A1s_01.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Angeladepaula, CC BY-SA 3.0",
+    "n": "Серраду"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Parque_Estadual_do_Cerrado.6.jpg/960px-Parque_Estadual_do_Cerrado.6.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Simplus Menegati, CC BY-SA 4.0",
+    "n": "Серраду"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cerrado_-_Parque_Nacional_Chapada_dos_veadeiros_2.jpg/960px-Cerrado_-_Parque_Nacional_Chapada_dos_veadeiros_2.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Eliane de Castro, CC BY-SA 4.0",
+    "n": "Серраду"
+   }
+  ]
+ },
+ "сша": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "gaganyaan spacecraft": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Integrated_Crew_Module_and_Service_Module_at_Clean_Room.jpg/960px-Integrated_Crew_Module_and_Service_Module_at_Clean_Room.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "ISRO, GODL-India",
+    "n": "Гаганьян"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Simulated_Crew_Module_%28SCM%29_Structure_Assembly_for_the_Gaganyaan_project.jpg/960px-Simulated_Crew_Module_%28SCM%29_Structure_Assembly_for_the_Gaganyaan_project.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "GODL-India",
+    "n": "Гаганьян"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Recovery_trial_operations_of_the_Gaganyaan_mission_with_Crew_Module_Mockup_%28CMRM%29_on_20_July_2023%2C_at_the_Naval_Dockyard%2C_Visakhapatnam._03.webp/960px-Recovery_trial_operations_of_the_Gaganyaan_mission_with_Crew_Module_Mockup_%28CMRM%29_on_20_July_2023%2C_at_the_Naval_Dockyard%2C_Visakhapatnam._03.webp",
+    "w": 960,
+    "h": 720,
+    "c": "GODL-India",
+    "n": "Гаганьян"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/ISRO-SCRE-1-Spacecraft-1.jpg/960px-ISRO-SCRE-1-Spacecraft-1.jpg",
+    "w": 960,
+    "h": 1444,
+    "c": "Intruder, CC BY-SA 2.5",
+    "n": "Гаганьян"
+   }
+  ]
+ },
+ "morgenshtern oxxxymiron varlamov": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "tonino lamborghini": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Ferruccio-lamborghini-ceo-and-vp-tonino-lamborghini-2-20201215184032.jpg/960px-Ferruccio-lamborghini-ceo-and-vp-tonino-lamborghini-2-20201215184032.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "CommunicationTL, CC BY-SA 4.0",
+    "n": "Tonino lamborghini"
+   }
+  ]
+ },
+ "dubai kite beach": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Kite_Beach_in_Dubai.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Lxs, CC BY-SA 4.0",
+    "n": "Dubai kite beach"
+   }
+  ]
+ },
+ "новосибирск бюджет": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Opera-and-Ballet-theatre-Novosibirsk.jpg/960px-Opera-and-Ballet-theatre-Novosibirsk.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Boris Sakic, CC BY-SA 4.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Novosibirsk_train_station_1000px.jpg/960px-Novosibirsk_train_station_1000px.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Jakubszypulka, CC BY 3.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Novosibirsk_skyline_in_winter.jpg/960px-Novosibirsk_skyline_in_winter.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Novosibirsk travel on Al-Ashraf, CC BY-SA 4.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Novosibirsk_Theater_%22Red_Torch%22.jpg/960px-Novosibirsk_Theater_%22Red_Torch%22.jpg",
+    "w": 960,
+    "h": 462,
+    "c": "Bogdanov-62, CC BY-SA 3.0",
+    "n": "Новосибирск"
+   }
+  ]
+ },
+ "novosibirsk hospital": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hospital_%E2%84%96_3_%28Novosibirsk%29_1.jpg/960px-Hospital_%E2%84%96_3_%28Novosibirsk%29_1.jpg",
+    "w": 960,
+    "h": 542,
+    "c": "К.Артём.1, CC BY-SA 4.0",
+    "n": "Novosibirsk hospital"
+   }
+  ]
+ },
+ "благовещенск серебряная": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "ngurah rai": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Anne-Lot_Hoek_about_I_Gusti_Ngurah_Rai_during_%27Freedom_and_Resistance%27_in_De_Rode_Hoed_%28Amsterdam%2C_February_16th%2C_2022%29.jpg/960px-Anne-Lot_Hoek_about_I_Gusti_Ngurah_Rai_during_%27Freedom_and_Resistance%27_in_De_Rode_Hoed_%28Amsterdam%2C_February_16th%2C_2022%29.jpg",
+    "w": 960,
+    "h": 1929,
+    "c": "Ewout12345, CC BY 4.0",
+    "n": "Ngurah rai"
+   }
+  ]
+ },
+ "bali court": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pura_Bratan_Bali.jpg/960px-Pura_Bratan_Bali.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Konstantinos Trovas, CC BY-SA 3.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nyepifest_auf_Bali.jpg/960px-Nyepifest_auf_Bali.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Micnae1965, Public domain",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg/960px-Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg",
+    "w": 960,
+    "h": 686,
+    "c": "CEphoto, Uwe Aranas, CC BY-SA 3.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Dolphins_and_Sunrise_in_Lovina%2C_Indonesia_Bali_-_panoramio.jpg/960px-Dolphins_and_Sunrise_in_Lovina%2C_Indonesia_Bali_-_panoramio.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Michelle Maria, CC BY 3.0",
+    "n": "Бали"
+   }
+  ]
+ },
+ "bali airport tram": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "детская реабилитационная больница в сеуле": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "bee gees": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hollywood_Walk_of_Fame_stars_-_Bee_Gees.jpg/960px-Hollywood_Walk_of_Fame_stars_-_Bee_Gees.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "TentinQuarantino, CC0",
+    "n": "Bee Gees"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/fd/The_Bee_Gees_-_This_is_Tom_Jones%2C_Season_1%2C_Episode_3_%281969%29.jpg",
+    "w": 960,
+    "h": 758,
+    "c": "ABC Television, Public domain",
+    "n": "Bee Gees"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bee_gees_1970.JPG",
+    "w": 960,
+    "h": 642,
+    "c": "Atco Records, Public domain",
+    "n": "Bee Gees"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Bee_Gees_Way_Redcliffe-5_%2821251097474%29.jpg/960px-Bee_Gees_Way_Redcliffe-5_%2821251097474%29.jpg",
+    "w": 960,
+    "h": 643,
+    "c": "Sheba_Also 43,000 photos, CC BY-SA 2.0",
+    "n": "Bee Gees"
+   }
+  ]
+ },
+ "the new england journal of medicine": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/6/62/The_New_England_Journal_of_Medicine_%28cover%29_%E2%80%93_23_February_1928.jpg",
+    "w": 960,
+    "h": 1243,
+    "c": "New England Journal of Medicine, Public domain",
+    "n": "The New England Journal of Medicine"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/dc/The_Medical_Intelligencer_%281823_edition_-_front_cover%29.jpg",
+    "w": 960,
+    "h": 1368,
+    "c": "Public domain",
+    "n": "The New England Journal of Medicine"
+   }
+  ]
+ },
+ "рецензирование": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/In_Peer_Review_We_Trust.jpg/960px-In_Peer_Review_We_Trust.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Sarahmirk, CC BY-SA 4.0",
+    "n": "Рецензирование"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/ScientificReview.jpg/960px-ScientificReview.jpg",
+    "w": 960,
+    "h": 541,
+    "c": "Center for Scientific Review [2], Public domain",
+    "n": "Рецензирование"
+   }
+  ]
+ },
+ "аэс «аккую»": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Akkuyu_Nuclear_Power_Plant.jpg/960px-Akkuyu_Nuclear_Power_Plant.jpg",
+    "w": 960,
+    "h": 652,
+    "c": "CC BY 4.0",
+    "n": "АЭС «Аккую»"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Model_of_the_Akkuyu_Nuclear_Power_Plant.jpg/960px-Model_of_the_Akkuyu_Nuclear_Power_Plant.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "Akkuyu Nükleer A.Ş. (VOA), Public domain",
+    "n": "АЭС «Аккую»"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Akkuyu_Nuclear_Power_Plant_ground-breaking_ceremony_09.jpg/960px-Akkuyu_Nuclear_Power_Plant_ground-breaking_ceremony_09.jpg",
+    "w": 960,
+    "h": 592,
+    "c": "CC BY 4.0",
+    "n": "АЭС «Аккую»"
+   }
+  ]
+ },
+ "турция": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F.jpg/960px-%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "Bright estrellas, CC0",
+    "n": "Турция"
+   }
+  ]
+ },
+ "фейерверк": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Fireworks%2C_Rostov-on-Don%2C_Russia.jpg/960px-Fireworks%2C_Rostov-on-Don%2C_Russia.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "Vyacheslav Argenberg, CC BY 4.0",
+    "n": "Фейерверк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D1%84%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5_3.jpg/960px-%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D1%84%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5_3.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "WM wm WM, CC BY-SA 4.0",
+    "n": "Фейерверк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D1%84%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg/960px-%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D1%84%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "WM wm WM, CC BY-SA 4.0",
+    "n": "Фейерверк"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/31/%D0%A4%D0%B5%D0%B9%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BA_%D0%B2_%D0%A1%D1%83%D0%B1%D0%BE%D1%82%D0%B8%D1%86%D0%B5%2C_1_%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F_2017_%D0%B3%D0%BE%D0%B4%D0%B0.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Daniel Borsos, CC BY-SA 3.0",
+    "n": "Фейерверк"
+   }
+  ]
+ },
+ "праздник": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Maslenitsa_kustodiev.jpg/960px-Maslenitsa_kustodiev.jpg",
+    "w": 960,
+    "h": 697,
+    "c": "Борис Михайлович Кустодиев, Public domain",
+    "n": "Праздник"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg/960px-Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg",
+    "w": 960,
+    "h": 838,
+    "c": "CC BY-SA 4.0",
+    "n": "Праздник"
+   }
+  ]
+ },
+ "steam": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Steam_China_Release_Key_Note_Speech_%28Perfect_World_CEO_Robert_Hong_Xiao%29_01.jpg/960px-Steam_China_Release_Key_Note_Speech_%28Perfect_World_CEO_Robert_Hong_Xiao%29_01.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Tim Eulitz, CC BY-SA 4.0",
+    "n": "Steam"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Steam_China_Release_Event.jpg/960px-Steam_China_Release_Event.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Tim Eulitz, CC BY-SA 4.0",
+    "n": "Steam"
+   }
+  ]
+ },
+ "valve": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Valve_Lobby_2016.jpg/960px-Valve_Lobby_2016.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Tim Eulitz, CC BY 4.0",
+    "n": "Valve"
+   }
+  ]
+ },
+ "сибирский государственный университет геосистем и технологий": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Siberian_Geosystems_University.jpg/960px-Siberian_Geosystems_University.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "AnnSgugit, CC BY-SA 4.0",
+    "n": "Сибирский государственный университет ге"
+   }
+  ]
+ },
+ "стример": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "киберспорт": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/LGD_Gaming_at_the_2015_LPL_Summer_Finals.jpg/960px-LGD_Gaming_at_the_2015_LPL_Summer_Finals.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Bruce Liu, CC BY-SA 3.0",
+    "n": "Киберспорт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Wake_Tech_esports_team_plays_video_games_in_computer_lab_08.jpg/960px-Wake_Tech_esports_team_plays_video_games_in_computer_lab_08.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "waketechcc, CC0",
+    "n": "Киберспорт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2019_SEA_Games_Esports_Tekken_7_THA_vs_PHI_2.jpg/960px-2019_SEA_Games_Esports_Tekken_7_THA_vs_PHI_2.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Hariboneagle927, CC BY-SA 3.0",
+    "n": "Киберспорт"
+   }
+  ]
+ },
+ "аренда жилья": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/%D0%90%D0%BA%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B1%D1%83%D0%BC%D0%B0%D0%B3%D0%B0_%D0%BE_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B5_%D0%B2_%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D1%83_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B0_%D0%B2_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D1%80%D1%83%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%83%D0%B5%D0%B7%D0%B4%D0%B5_4.jpg/960px-%D0%90%D0%BA%D1%82%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B1%D1%83%D0%BC%D0%B0%D0%B3%D0%B0_%D0%BE_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B5_%D0%B2_%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D1%83_%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B0_%D0%B2_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D1%80%D1%83%D0%B4%D1%81%D0%BA%D0%BE%D0%BC_%D1%83%D0%B5%D0%B7%D0%B4%D0%B5_4.jpg",
+    "w": 960,
+    "h": 1546,
+    "c": "Public domain",
+    "n": "Аренда"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Kaohsiung_Mosque_First_Building.JPG",
+    "w": 960,
+    "h": 1279,
+    "c": "Chongkian, CC BY-SA 4.0",
+    "n": "Аренда"
+   }
+  ]
+ },
+ "город-миллионник": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Tokyo_Tower_and_Tokyo_Sky_Tree_2011_January.jpg/960px-Tokyo_Tower_and_Tokyo_Sky_Tree_2011_January.jpg",
+    "w": 960,
+    "h": 590,
+    "c": "Morio, CC BY-SA 3.0",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg/960px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+    "w": 960,
+    "h": 766,
+    "c": "Camille Pissarro, Public domain",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Penang_City_Hall.jpg/960px-Penang_City_Hall.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "Cmglee, CC BY-SA 3.0",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fast-Paced_Streets_of_New_York_City.jpg/960px-Fast-Paced_Streets_of_New_York_City.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Rickmouser45, CC BY-SA 4.0",
+    "n": "Город"
+   }
+  ]
+ },
+ "город": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Tokyo_Tower_and_Tokyo_Sky_Tree_2011_January.jpg/960px-Tokyo_Tower_and_Tokyo_Sky_Tree_2011_January.jpg",
+    "w": 960,
+    "h": 590,
+    "c": "Morio, CC BY-SA 3.0",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg/960px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+    "w": 960,
+    "h": 766,
+    "c": "Camille Pissarro, Public domain",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Penang_City_Hall.jpg/960px-Penang_City_Hall.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "Cmglee, CC BY-SA 3.0",
+    "n": "Город"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Fast-Paced_Streets_of_New_York_City.jpg/960px-Fast-Paced_Streets_of_New_York_City.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Rickmouser45, CC BY-SA 4.0",
+    "n": "Город"
+   }
+  ]
+ },
+ "воронеж": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B2%D0%B5%D1%80-2.JPG/960px-%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B2%D0%B5%D1%80-2.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Надежда Алистратова, CC BY-SA 4.0",
+    "n": "Воронеж"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Voronezh._Russia._stone_Bridge._%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82%29.JPG/960px-Voronezh._Russia._stone_Bridge._%28%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6._%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82%29.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Александров, CC BY-SA 3.0",
+    "n": "Воронеж"
+   }
+  ]
+ },
+ "росстат": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kozlenskaya_40_Rosstat_Vologda_2013.JPG/960px-Kozlenskaya_40_Rosstat_Vologda_2013.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "Skilpaddle, CC BY-SA 3.0",
+    "n": "Росстат"
+   }
+  ]
+ },
+ "данные": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%D0%9A%D0%B8%D0%BD%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C_-_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5.jpg/960px-%D0%9A%D0%B8%D0%BD%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8C_-_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5.jpg",
+    "w": 960,
+    "h": 605,
+    "c": "Dmitry Makeev, CC BY-SA 4.0",
+    "n": "Данные"
+   }
+  ]
+ },
+ "промышленное производство": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Geely_assembly_line_in_Beilun%2C_Ningbo.JPG/960px-Geely_assembly_line_in_Beilun%2C_Ningbo.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Siyuwj, CC BY-SA 3.0",
+    "n": "Промышленное производство"
+   }
+  ]
+ },
+ "gamesir": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/GameSir_X5_Lite.jpg/960px-GameSir_X5_Lite.jpg",
+    "w": 960,
+    "h": 548,
+    "c": "Skyshifter, CC BY-SA 4.0",
+    "n": "Gamesir"
+   }
+  ]
+ },
+ "kailh": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Kailh_PG1511_Gold.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Daniel Beardsmore, Public domain",
+    "n": "Kailh"
+   }
+  ]
+ },
+ "белая дюна (курорт)": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "янтарный": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9%2C%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg/960px-%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9%2C%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.%D0%9F%D1%80%D0%B8%D1%85%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Edward YS, CC BY-SA 4.0",
+    "n": "Янтарный"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/%D0%9F%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%28%D0%BF%D0%BB%D1%8F%D0%B6%29.JPG/960px-%D0%9F%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%28%D0%BF%D0%BB%D1%8F%D0%B6%29.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "APredis, CC BY-SA 4.0",
+    "n": "Янтарный"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%D0%9F%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%28%D0%BF%D0%B0%D1%80%D0%BA%29.JPG/960px-%D0%9F%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B9_%28%D0%BF%D0%B0%D1%80%D0%BA%29.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "APredis, CC BY-SA 4.0",
+    "n": "Янтарный"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/03/%D0%97%D0%BD%D0%B0%D0%BA_%D0%B2_%D0%AF%D0%BD%D1%82%D0%B0%D1%80%D0%BD%D0%BE%D0%BC.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Студия Артемия Лебедева, CC0",
+    "n": "Янтарный"
+   }
+  ]
+ },
+ "завод «контактор»": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/ru/thumb/5/50/Kontaktorfasad2026.jpg/960px-Kontaktorfasad2026.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "CC0 1.0",
+    "n": "Контактор"
+   }
+  ]
+ },
+ "жилой комплекс «правда»": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "деловой туризм": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Aviaodaaircanada.JPG/960px-Aviaodaaircanada.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Andrevruas, CC BY-SA 3.0",
+    "n": "Деловой туризм"
+   }
+  ]
  }
 }
