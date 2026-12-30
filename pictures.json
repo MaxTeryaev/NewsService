@@ -3943,5 +3943,233 @@
     "n": "Кавендишская лаборатория"
    }
   ]
+ },
+ "банк россии": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Moscow_RussiaCentralBank_M00.jpg/960px-Moscow_RussiaCentralBank_M00.jpg",
+    "w": 960,
+    "h": 1004,
+    "c": "Ludvig14, CC BY-SA 4.0",
+    "n": "Банк России"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Yakimanka_District%2C_Moscow%2C_Russia_-_panoramio_%28309%29.jpg/960px-Yakimanka_District%2C_Moscow%2C_Russia_-_panoramio_%28309%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Максим Улитин, CC BY 3.0",
+    "n": "Банк России"
+   }
+  ]
+ },
+ "финансы": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Assorted_United_States_coins.jpg/960px-Assorted_United_States_coins.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Elembis, Public domain",
+    "n": "Финансы"
+   }
+  ]
+ },
+ "банк": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Assorted_United_States_coins.jpg/960px-Assorted_United_States_coins.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Elembis, Public domain",
+    "n": "Банк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/London.bankofengland.arp.jpg/960px-London.bankofengland.arp.jpg",
+    "w": 960,
+    "h": 783,
+    "c": "Adrian Pingstone, Public domain",
+    "n": "Банк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/SunTrust_Bank%2C_Gaithersburg%2C_Maryland%2C_August_25%2C_2015.jpg/960px-SunTrust_Bank%2C_Gaithersburg%2C_Maryland%2C_August_25%2C_2015.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Illegitimate Barrister, CC BY-SA 4.0",
+    "n": "Банк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Halifax_bank%2C_Commercial_Street%2C_Leeds_%2827th_May_2010%29.jpg/960px-Halifax_bank%2C_Commercial_Street%2C_Leeds_%2827th_May_2010%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Mtaylor848, CC BY-SA 3.0",
+    "n": "Банк"
+   }
+  ]
+ },
+ "языковая модель gemini": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "rooppur nuclear": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ruppur_Nuclear_Power_Plant_%2C_Ruppur%2C_Pabna.jpg/960px-Ruppur_Nuclear_Power_Plant_%2C_Ruppur%2C_Pabna.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Sanvi Ahmed Saim, CC BY-SA 4.0",
+    "n": "Rooppur nuclear"
+   }
+  ]
+ },
+ "bytedance": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/ByteDance_1733_Commercial_Space_%2820240731145554%29.jpg/960px-ByteDance_1733_Commercial_Space_%2820240731145554%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "N509FZ, CC BY-SA 4.0",
+    "n": "ByteDance"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fangheng_Fashion_Center_with_ByteDance_markings_%2820220728154237%29.jpg/960px-Fangheng_Fashion_Center_with_ByteDance_markings_%2820220728154237%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "N509FZ, CC BY-SA 4.0",
+    "n": "ByteDance"
+   }
+  ]
+ },
+ "атомная станция": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/4/48/%D0%90%D1%82%D0%BE%D0%BC%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_-_panoramio.jpg",
+    "w": 960,
+    "h": 705,
+    "c": "Евгений Катышев, CC BY-SA 3.0",
+    "n": "Атомная станция"
+   }
+  ]
+ },
+ "венгрия": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Dobos_cake_%28Gerbeaud_Confectionery_Budapest_Hungary%29.jpg/960px-Dobos_cake_%28Gerbeaud_Confectionery_Budapest_Hungary%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Savannah Grandfather, CC BY 2.0",
+    "n": "Венгрия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Balaton_Hungary_Landscape.jpg/960px-Balaton_Hungary_Landscape.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "txd, CC BY 2.0",
+    "n": "Венгрия"
+   }
+  ]
+ },
+ "мост": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/960px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "Франк Шуленбург, CC BY-SA 4.0",
+    "n": "Мост"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%D0%A0%D0%B8%D0%B6%D1%81%D0%BA%D0%B8%D0%B5_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80_%D0%BC%D0%BE%D1%81%D1%82%D1%8B_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%94%D0%B2%D0%B8%D0%BD%D1%83_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BA%D0%B0.jpg/960px-%D0%A0%D0%B8%D0%B6%D1%81%D0%BA%D0%B8%D0%B5_%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80_%D0%BC%D0%BE%D1%81%D1%82%D1%8B_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%94%D0%B2%D0%B8%D0%BD%D1%83_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%BA%D0%B0.jpg",
+    "w": 960,
+    "h": 596,
+    "c": "Unk (в источнике не указан), Public domain",
+    "n": "Мост"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%D0%9F%D0%B5%D1%88%D0%B5%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D0%BA_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D1%83_%D0%B2_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.JPG/960px-%D0%9F%D0%B5%D1%88%D0%B5%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D0%BA_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D1%83_%D0%B2_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "Барвенковский, CC BY-SA 3.0",
+    "n": "Мост"
+   }
+  ]
+ },
+ "аль бано": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Albano_2014.jpg/960px-Albano_2014.jpg",
+    "w": 960,
+    "h": 1242,
+    "c": "Ja Fryta, CC BY-SA 2.0",
+    "n": "Аль Бано"
+   }
+  ]
+ },
+ "санкт-петербург": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Palace_Bridge_SPB_%28img2%29_Crop.jpg/960px-Palace_Bridge_SPB_%28img2%29_Crop.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "CC BY-SA 4.0",
+    "n": "Санкт-Петербург"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Spb_06-2017_img20_StMichael_Castle_%28cropped%29.jpg/960px-Spb_06-2017_img20_StMichael_Castle_%28cropped%29.jpg",
+    "w": 960,
+    "h": 498,
+    "c": "A.Savin, FAL",
+    "n": "Санкт-Петербург"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Kungsboken-karta-sankt-petersburg.jpg/960px-Kungsboken-karta-sankt-petersburg.jpg",
+    "w": 960,
+    "h": 1438,
+    "c": "Unknown, Public domain",
+    "n": "Санкт-Петербург"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hermitage_Museum_in_Saint_Petersburg.jpg/960px-Hermitage_Museum_in_Saint_Petersburg.jpg",
+    "w": 960,
+    "h": 423,
+    "c": "Pedro Szekely, CC BY-SA 2.0",
+    "n": "Санкт-Петербург"
+   }
+  ]
+ },
+ "lz": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "icecube": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/IceCube_Neutrino_Observatory_in_2023_02.jpg/960px-IceCube_Neutrino_Observatory_in_2023_02.jpg",
+    "w": 960,
+    "h": 656,
+    "c": "Кристофер Мичел, CC BY-SA 4.0",
+    "n": "IceCube"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/ICECUBE_dom_taklampa.jpg/960px-ICECUBE_dom_taklampa.jpg",
+    "w": 960,
+    "h": 949,
+    "c": "Amble, CC BY-SA 3.0",
+    "n": "IceCube"
+   }
+  ]
+ },
+ "tmk": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
