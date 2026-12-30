@@ -2897,19 +2897,33 @@ CARDS_JS = """
   // Новая новость: когда карточка впервые на экране, у времени выскакивает звезда, прокручивается и исчезает
   let starred = [];
   try { starred = JSON.parse(localStorage.getItem('snStarred')) || []; } catch (e) { starred = []; }
-  const arrival = new IntersectionObserver(list => list.filter(x => x.isIntersecting).forEach((x, i) => {
+  // звёзды идут по очереди: следующая начинается, когда у предыдущей погасла
+  const starQueue = [];
+  let starBusy = false;
+  function runStars() {
+    if (starBusy || !starQueue.length) return;
+    starBusy = true;
+    const card = starQueue.shift();
+    const when = card.querySelector('.when');
+    when.classList.add('starring');
+    const star = svg('svg', { class: 'newstar', viewBox: '0 0 24 24', 'aria-label': 'Новая новость' }, when);
+    svg('path', { d: 'M12 1c1 6.5 4.5 10 11 11-6.500 1-10 4.500-11 11-1-6.500-4.500-10-11-11C7.500 11 11 7.500 12 1z' }, star);
+    star.style.animationDelay = '.25s';
+    star.addEventListener('animationend', () => {
+      star.remove(); when.classList.remove('starring');
+      starBusy = false;
+      runStars();
+    });
+  }
+  const arrival = new IntersectionObserver(list => list.filter(x => x.isIntersecting).forEach(x => {
     const card = x.target, url = card.dataset.url;
     if (!card.classList.contains('fresh')) return;
     arrival.unobserve(card);
     if (card.classList.contains('read') || starred.includes(url)) return;
     starred = starred.concat(url).slice(-600);
     localStorage.setItem('snStarred', JSON.stringify(starred));
-    const when = card.querySelector('.when');
-    when.classList.add('starring');
-    const star = svg('svg', { class: 'newstar', viewBox: '0 0 24 24', 'aria-label': 'Новая новость' }, when);
-    svg('path', { d: 'M12 1c1 6.5 4.5 10 11 11-6.500 1-10 4.500-11 11-1-6.500-4.500-10-11-11C7.500 11 11 7.500 12 1z' }, star);
-    star.style.animationDelay = (.25 + i * .18) + 's';
-    star.addEventListener('animationend', () => { star.remove(); when.classList.remove('starring'); });
+    starQueue.push(card);
+    runStars();
   }), { threshold: .7 });
   // у личных тем своей страницы нет: их новости видит только владелец
   const canShare = card => !!card.dataset.share && !card.closest('section.mine');
@@ -5019,7 +5033,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   </div>
   <header class="brand">
     {logo_block}
-    <span class="slogan">только те новости, которые я хочу</span>
+    <span class="slogan">мой личный новостной центр</span>
     <span class="updated">Обновлено: {esc(updated)}</span>
   </header>
   <nav class="chips">{chips}</nav>
@@ -5304,7 +5318,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
               if (c.dataset.url === url) c.classList.add('read');
             }});
             updateBadges();
-          }}, 2000));
+          }}, 3000));
         }} else if (dwell.has(url)) {{
           clearTimeout(dwell.get(url));
           dwell.delete(url);
