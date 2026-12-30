@@ -4171,5 +4171,183 @@
  "tmk": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "процентная ставка": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "банковский вклад": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "anthropic claude": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/960px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg",
+    "w": 960,
+    "h": 989,
+    "c": "HaeB, CC BY-SA 4.0",
+    "n": "Anthropic"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Claude_AI_website_screenshot.webp/960px-Claude_AI_website_screenshot.webp",
+    "w": 960,
+    "h": 457,
+    "c": "Public domain",
+    "n": "Anthropic"
+   }
+  ]
+ },
+ "claude (языковая модель)": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "искусственный интеллект": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82_%D0%B2_%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B8_%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2_%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D1%8B_%D0%BF%D0%B5%D0%B4%D0%B8%D0%B0%D1%82%D1%80%D0%B8%D0%B8_%E2%84%962_%D0%9A%D1%83%D0%B1%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.jpg/960px-thumbnail.jpg",
+    "w": 960,
+    "h": 1212,
+    "c": "Lili.colin, CC BY 4.0",
+    "n": "Искусственный интеллект"
+   }
+  ]
+ },
+ "федеральное бюро расследований": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "gemini": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "аэс пакш ii": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Paksi_atomer%C5%91m%C5%B1.JPG/960px-Paksi_atomer%C5%91m%C5%B1.JPG",
+    "w": 960,
+    "h": 661,
+    "c": "Barna Rovács (Rovibroni), CC BY-SA 4.0",
+    "n": "АЭС Пакш"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/09/Paks_Nuclear_Power_Plant_Controlroom.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.0",
+    "n": "АЭС Пакш"
+   }
+  ]
+ },
+ "банковский синдикат": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "а7": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "ускоритель nvidia rubin ultra": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "южно-атлантическая аномалия": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "российский рубль": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Banknote_5_rubles_%281997%29_front.jpg/960px-Banknote_5_rubles_%281997%29_front.jpg",
+    "w": 960,
+    "h": 427,
+    "c": "Public domain",
+    "n": "Российский рубль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Banknote_5_rubles_%281997%29_back.jpg/960px-Banknote_5_rubles_%281997%29_back.jpg",
+    "w": 960,
+    "h": 427,
+    "c": "Public domain",
+    "n": "Российский рубль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Banknote_50_rubles_2004_front.jpg/960px-Banknote_50_rubles_2004_front.jpg",
+    "w": 960,
+    "h": 414,
+    "c": "ЦБРФ, Public domain",
+    "n": "Российский рубль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Banknote_50_rubles_2004_back.jpg/960px-Banknote_50_rubles_2004_back.jpg",
+    "w": 960,
+    "h": 414,
+    "c": "ЦБРФ, Public domain",
+    "n": "Российский рубль"
+   }
+  ]
+ },
+ "экономика россии": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Moscow_City_-_2025-9_1.jpg/960px-Moscow_City_-_2025-9_1.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Юрий Д.К, CC BY 4.0",
+    "n": "Экономика России"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Moscow-City_04.jpg/960px-Moscow-City_04.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "mos.ru, CC BY 4.0",
+    "n": "Экономика России"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/%22Russian_bridge%22_in_Vladivostok_city.jpg/960px-%22Russian_bridge%22_in_Vladivostok_city.jpg",
+    "w": 960,
+    "h": 606,
+    "c": "Баяков Алексей Александрович, CC BY-SA 3.0",
+    "n": "Экономика России"
+   }
+  ]
+ },
+ "магазин apple store": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Today_at_Apple_screen.jpg/960px-Today_at_Apple_screen.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Seasider53, CC BY 4.0",
+    "n": "Apple Store"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fifth_Avenue_-_Apple_Store_exterior.jpg/960px-Fifth_Avenue_-_Apple_Store_exterior.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Kanesue, CC BY 2.0",
+    "n": "Apple Store"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Exterior_of_Apple_store_at_IFC_mall%2C_Hong_Kong.jpg/960px-Exterior_of_Apple_store_at_IFC_mall%2C_Hong_Kong.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Daniel Case, CC BY-SA 3.0",
+    "n": "Apple Store"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Apple_Store_in_Iran.JPG/960px-Apple_Store_in_Iran.JPG",
+    "w": 960,
+    "h": 717,
+    "c": "Hooperag, CC BY-SA 3.0",
+    "n": "Apple Store"
+   }
+  ]
  }
 }
