@@ -2693,16 +2693,19 @@ CARDS_CSS = """
   @media (hover: hover) { .card:hover { scale: 1.012; } }
 
   /* ---------- заливки: расходятся от нажатой кнопки ---------- */
-  .wash { position: absolute; inset: 0; z-index: 0; pointer-events: none; clip-path: circle(0% at var(--ox, 50%) var(--oy, 100%)); }
+  @property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .wash { position: absolute; inset: 0; z-index: 0; pointer-events: none; --r: 0px;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--ox, 50%) var(--oy, 100%), #000 calc(var(--r) * .5), transparent var(--r));
+    mask-image: radial-gradient(circle var(--r) at var(--ox, 50%) var(--oy, 100%), #000 calc(var(--r) * .5), transparent var(--r)); }
   .wash::before { content: ""; position: absolute; inset: 0;
     background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFC233, rgba(255,194,51,0)),
       radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FFAE8C, rgba(255,174,140,0)),
       radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFE27A, rgba(255,226,122,0)),
       radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F6B5EA, rgba(246,181,234,0)), #FFF1CC; }
-  .card.liked .wash.w-like, .card.faved:not([data-hot]) .wash.w-fav, .card.down:not(.faved) .wash.w-dis { clip-path: circle(150% at var(--ox, 50%) var(--oy, 100%)); }
-  .card.liked .wash.w-like::before, .card.faved .wash.w-fav::before { animation: mesh 14s ease-in-out infinite alternate; }
-  .card.anim .wash { transition: clip-path .9s cubic-bezier(.35, .6, .25, 1); }
-  .wash.w-like { -webkit-mask-image: linear-gradient(transparent 38%, #000 68%); mask-image: linear-gradient(transparent 38%, #000 68%); }
+  .card.liked .wash.w-like, .card.faved:not([data-hot]) .wash.w-fav, .card.down:not(.faved) .wash.w-dis { --r: 1200px; }
+  .card.liked .wash.w-like::before, .card.faved .wash.w-fav::before, .card.anim .wash.w-like::before, .card.anim .wash.w-fav::before { animation: mesh 14s ease-in-out infinite alternate; }
+  .card.anim .wash { transition: --r 2.6s cubic-bezier(.25, .7, .3, 1); }
+  .wash.w-like::before { -webkit-mask-image: linear-gradient(transparent 38%, #000 68%); mask-image: linear-gradient(transparent 38%, #000 68%); }
   .wash.w-dis::before { background: linear-gradient(140deg, #E6E6E8, #BFC0C6 38%, #DEDEE0 66%, #C9C6CE); }
   .card.faved:not([data-hot]) .cover .lead, .card.liked .cover .lead { color: rgba(0, 0, 0, .68); }
 
@@ -2731,10 +2734,10 @@ CARDS_CSS = """
   /* избранное: звезда фирменного градиента и подброс монетки */
   .fav.on, .card[data-hot] .fav.on { background: #000; border-color: #000; }
   .fav.on svg path { fill: url(#snBrand); stroke: url(#snBrand); }
-  .fav.pop { animation: coin .9s cubic-bezier(.3, .6, .3, 1); }
+  .fav.pop { animation: coin 1.5s cubic-bezier(.3, .6, .3, 1); }
   @keyframes coin { 0% { transform: translateY(0) perspective(240px) rotateY(0); }
-    45% { transform: translateY(-22px) perspective(240px) rotateY(540deg) scale(1.18); }
-    100% { transform: translateY(0) perspective(240px) rotateY(1080deg); } }
+    45% { transform: translateY(-14px) perspective(240px) rotateY(180deg) scale(1.1); }
+    100% { transform: translateY(0) perspective(240px) rotateY(360deg); } }
   /* у важной карточки вместо заливки по контуру расползается обводка */
   .ring { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
   .ring path { fill: none; stroke: url(#snRing); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
@@ -3353,9 +3356,12 @@ AUTH_CSS = """
     font-size: 15px; font-weight: 600; cursor: pointer; transition: border-color .4s ease; }
   .tuned:hover { border-color: #7D7D7D; }
   .section-head .tuned { margin: 0 auto 0 0; }
-  .why { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    padding: 14px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 14px 44px rgba(0,0,0,.2); animation: whyIn .55s cubic-bezier(.16,1,.3,1) both; }
-  @keyframes whyIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .why { position: absolute; left: 24px; right: 24px; bottom: 100px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 14px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 14px 44px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(18px); pointer-events: none;
+    transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.16,1,.3,1); }
+  .why.show { opacity: 1; transform: none; pointer-events: auto; }
+  @media (max-width: 720px) { .why { bottom: 84px; } }
   .why button { height: 40px; padding: 0 16px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font: inherit;
     font-size: 15px; font-weight: 600; cursor: pointer; }
   .why button:hover { border-color: #000; }
@@ -3809,7 +3815,8 @@ AUTH_JS = """
     if (star || !mark) return;
     const panel = make('div', { className: 'why' });
     const close = () => panel.remove();
-    let timer = setTimeout(close, 7000);
+    let timer = null;
+    setTimeout(() => { panel.classList.add('show'); timer = setTimeout(close, 7000); }, 700);
     REASONS[mark > 0 ? 'up' : 'down'].forEach(([code, label]) => {
       const button = make('button', { type: 'button', textContent: label });
       button.addEventListener('click', () => { rate(card, vote, code, ''); close(); });
@@ -3852,13 +3859,24 @@ AUTH_JS = """
     apply();
   }
 
+  // сбой входа записываем в журнал владельца: только место и код ответа, без ключей и имён
+  const trouble = (place, e) => rpc('log_error', { p_message: 'Вход: ' + place + ' (' + String((e && e.message) || e).slice(0, 40) + ')', p_place: 'login' }).catch(() => {});
+
   async function refresh() {
     if (token) {
-      try {
-        const data = await rpc('me', { p_token: token });
-        if (data) me = data;
-        else { me = null; token = null; forget(); }
-      } catch (e) { return apply(); }
+      // разовый обрыв связи не должен превращать вошедшего в гостя: пробуем до трёх раз
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          const data = await rpc('me', { p_token: token });
+          if (data) me = data;
+          else { me = null; token = null; forget(); }
+          break;
+        } catch (e) {
+          if (attempt >= 3) { trouble('профиль не загрузился', e); return apply(); }
+          await new Promise(r => setTimeout(r, attempt * 1000));
+          if (!token) return apply();
+        }
+      }
     }
     save();
   }
@@ -3905,6 +3923,10 @@ AUTH_JS = """
     localStorage.setItem('snName', JSON.stringify(name));
     localStorage.setItem('snConsent', '1');
     await refresh();
+    if (!me) {   // вход подтверждён, а профиля нет: говорим об этом, а не показываем молча гостевую страницу
+      open('Профиль не загрузился', 'Вход подтверждён, но сервер не ответил. Обновите страницу.', 'Обновить', () => location.reload());
+      return;
+    }
     loadVotes();
     // вошли по кнопке «Создайте свою ленту»: без внезапного перехода, спрашиваем, начинать ли опрос.
     // У кого лента уже настроена, просто остаётся на своей ленте
@@ -4300,9 +4322,15 @@ AUTH_JS = """
   async function finishLogin() {
     const hash = new URLSearchParams(location.hash.slice(1));
     let query = new URLSearchParams(location.search);
-    const returned = hash.has('access_token') || query.has('code') || query.has('payload');
+    const refused = hash.get('error') || query.get('error');
+    const returned = refused || hash.has('access_token') || query.has('code') || query.has('payload');
     if (!returned) return;
     history.replaceState(null, '', location.pathname);  // ключ входа не оставляем в адресной строке
+    if (refused) {
+      sessionStorage.removeItem('snOauth');
+      trouble('сервис входа вернул ошибку', refused);
+      return openLogin('Сервис входа отказал. Попробуйте ещё раз или выберите другой способ.');
+    }
     let saved = null;
     try {
       saved = JSON.parse(sessionStorage.getItem('snOauth'));
@@ -4316,11 +4344,11 @@ AUTH_JS = """
       call = ['auth_vk', { p_code: query.get('code'), p_verifier: saved.verifier, p_device: query.get('device_id') || '',
         p_state: saved.state }];
     }
-    if (!call) return openLogin('Вход не завершён. Попробуйте ещё раз.');
+    if (!call) { trouble('возврат не совпал с запросом', saved ? 'state' : 'no state'); return openLogin('Вход не завершён. Попробуйте ещё раз.'); }
     try {
       const session = await rpc(call[0], call[1]);
       await enter(session, { first: session.first, full: session.full });
-    } catch (e) { return openLogin('Войти не получилось. Попробуйте ещё раз.'); }
+    } catch (e) { trouble(call[0], e); return openLogin('Войти не получилось. Попробуйте ещё раз.'); }
   }
 
   if (feed) feed.querySelector('button').addEventListener('click', () => {
