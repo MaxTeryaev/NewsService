@@ -111,6 +111,7 @@ PAGE = """<!DOCTYPE html>
       <section class="box" id="errors"></section>
       <section class="box" id="topics"></section>
       <section class="box" id="liked"></section>
+      <section class="box wide" id="support"></section>
       <section class="box wide" id="own"></section>
       <section class="box wide" id="promos"></section>
       <section class="box wide" id="people"></section>
@@ -277,6 +278,18 @@ PAGE = """<!DOCTYPE html>
     gate.hidden = false; $('main').hidden = true;
     gate.replaceChildren(make('p', { textContent: text }), make('a', { className: 'btn dark', href: './', textContent: login ? 'Войти на сайте' : 'На сайт' }));
   }
+  async function support() {
+    let list;
+    try { list = await rpc('admin_support', {}); } catch (e) { list = null; }
+    if (!list) return fill('support', 'Поддержка', '', none('Заработает после выполнения нового auth.sql.'));
+    const open = list.filter(x => !x.done).length;
+    fill('support', 'Поддержка', open ? 'ждут ответа: ' + open : 'всё разобрано', ...(list.length ? list.map(x => {
+      const mail = make('a', { textContent: x.email, href: 'mailto:' + encodeURIComponent(x.email).replace('%40', '@') });
+      return line(x.message, date(x.at, true) + (x.num ? ' · аккаунт ' + x.num : ' · гость'), mail,
+        x.done ? button('Удалить', () => rpc('admin_support_done', { p_id: x.id, p_delete: true }))
+          : button('Отвечено', () => rpc('admin_support_done', { p_id: x.id, p_delete: false }), 'dark'));
+    }) : [none('Обращений пока нет.')]));
+  }
   async function load() {
     const data = await rpc('admin_stats', {});
     if (!data) return refuse('Эта страница доступна только владельцу сайта.', true);
@@ -284,6 +297,7 @@ PAGE = """<!DOCTYPE html>
     try { promos = await rpc('admin_promos', {}) || []; } catch (e) { promos = []; }
     gate.hidden = true; $('main').hidden = false;
     draw();
+    await support();
   }
   if (!token) return refuse('Войдите в аккаунт владельца, чтобы открыть центр управления.', true);
   load().then(system).catch(() => refuse('Данные не загрузились. Проверьте, что новый auth.sql выполнен в Supabase, и обновите страницу.'));

@@ -1,0 +1,129 @@
+"""Telegram-бот «в курсе»: присылает подписчикам самые важные новости дня.
+
+    python tg_bot.py          — ответить на команды и разослать новое важное (после сборки сайта)
+    python tg_bot.py --poll   — только ответить на команды (раз в минуту)
+
+Нужны секреты TELEGRAM_BOT_TOKEN и SUPABASE_SERVICE_KEY, без них бот молча выключен.
+Токен стоит в адресе запросов, поэтому тексты сетевых ошибок в журнал не выводим: только их тип.
+"""
+import datetime
+import os
+import sys
+import time
+
+import requests
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+PER_RUN = 3          # не больше стольких новостей за одну сборку
+IMPORTANCE = 9       # только главное
+HELP = ("Пришлю самые важные новости дня из основных тем.\n"
+        "/latest — главное за сегодня\n/stop — отписаться\n\nСайт: https://vkurse.space/")
+
+
+def telegram(method, **body):
+    """(ответ, код ошибки). Сетевой сбой — (None, 0)."""
+    try:
+        data = requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}", json=body, timeout=20).json()
+    except (requests.RequestException, ValueError) as e:
+        print(f"  ! telegram {method}: {type(e).__name__}", file=sys.stderr)
+        return None, 0
+    if data.get("ok"):
+        return data.get("result"), 200
+    return None, int(data.get("error_code") or 0)
+
+
+def db(method, table, params=None, body=None, prefer=""):
+    from news_portal import SUPABASE_URL
+    headers = {"apikey": KEY, "Authorization": f"Bearer {KEY}"}
+    if prefer:
+        headers["Prefer"] = prefer
+    resp = requests.request(method, f"{SUPABASE_URL}/rest/v1/{table}", params=params, json=body, headers=headers, timeout=20)
+    resp.raise_for_status()
+    return resp.json() if method == "GET" else None
+
+
+def important(today):
+    """Сегодняшние главные новости основных тем, прошедшие цензуру, самые важные первыми."""
+    import news_portal as n
+    items = [a for a in n.load_history().get(today, [])
+             if a.get("category") in n.DEFAULT_BUILTINS and int(a.get("importance") or 0) >= IMPORTANCE
+             and str(a.get("url", "")).startswith("http") and not n.forbidden_article(a)
+             and not n.banned_source(a.get("source"), a["url"])]
+    return sorted(items, key=lambda a: -int(a["importance"]))
+
+
+def message(a):
+    lead = str(a.get("lead") or "").strip()
+    return "\n\n".join(x for x in (a["title"], lead, a["url"].split("#")[0]) if x)
+
+
+def send(chat, text):
+    """False — Telegram просит подождать. Кто заблокировал бота, тот удаляется из подписчиков."""
+    _, code = telegram("sendMessage", chat_id=chat, text=text)
+    if code == 403:
+        db("DELETE", "tg_subscribers", {"chat_id": f"eq.{chat}"})
+    time.sleep(.05)
+    return code != 429
+
+
+def answer(state, today):
+    updates, _ = telegram("getUpdates", offset=state.get("offset", 0), timeout=0, allowed_updates=["message"])
+    for u in updates or []:
+        state["offset"] = u["update_id"] + 1
+        msg = u.get("message") or {}
+        chat = (msg.get("chat") or {}).get("id")
+        if not chat or (msg.get("chat") or {}).get("type") != "private":
+            continue
+        words = str(msg.get("text") or "").split()
+        command = words[0].split("@")[0].lower() if words else ""
+        if command == "/start":
+            db("POST", "tg_subscribers", body={"chat_id": chat}, prefer="resolution=ignore-duplicates")
+            send(chat, "Вы подписаны. " + HELP)
+        elif command == "/stop":
+            db("DELETE", "tg_subscribers", {"chat_id": f"eq.{chat}"})
+            send(chat, "Вы отписаны, идентификатор чата удалён. Вернуться: /start")
+        elif command == "/latest":
+            found = important(today)[:5]
+            send(chat, "\n\n———\n\n".join(message(a) for a in found) if found
+                 else "Сегодня самого важного пока не было. Всё остальное: https://vkurse.space/")
+        else:
+            send(chat, HELP)
+
+
+def broadcast(state, today):
+    sent = state.get("sent") or []
+    fresh = [a for a in important(today) if a["url"] not in sent][:PER_RUN]
+    if not fresh:
+        return
+    chats = [r["chat_id"] for r in db("GET", "tg_subscribers", {"select": "chat_id", "limit": "1000"})]
+    for a in fresh:
+        sent.append(a["url"])   # без подписчиков тоже отмечаем: новый подписчик не получит вчерашнее
+        for chat in chats:
+            if not send(chat, message(a)):
+                break
+    state["sent"] = sent[-200:]
+
+
+def main():
+    if not TOKEN or not KEY:
+        return
+    from news_portal import TZ
+    today = datetime.datetime.now(TZ).date().isoformat()
+    try:
+        rows = db("GET", "tg_state", {"select": "data", "id": "eq.1"})
+        state = dict(rows[0]["data"]) if rows else {}
+        before = dict(state)
+        try:
+            answer(state, today)
+            if "--poll" not in sys.argv:
+                broadcast(state, today)
+        finally:   # даже при сбое запоминаем, на что уже ответили и что отправили
+            if state != before:
+                db("POST", "tg_state", body={"id": 1, "data": state}, prefer="resolution=merge-duplicates")
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print(f"  ! бот: {type(e).__name__} (выполнен ли новый auth.sql?)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
