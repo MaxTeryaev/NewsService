@@ -1,9 +1,10 @@
-"""Telegram-бот «в курсе»: присылает подписчикам самые важные новости дня.
+"""Telegram-бот «в курсе»: главные новости дня, личные новости из тем и привязка аккаунта.
 
-    python tg_bot.py          — ответить на команды и разослать новое важное (после сборки сайта)
+    python tg_bot.py          — ответить на команды, разослать главное и личное (после сборки сайта)
     python tg_bot.py --poll   — только ответить на команды (раз в минуту)
 
-Нужны секреты TELEGRAM_BOT_TOKEN и SUPABASE_SERVICE_KEY, без них бот молча выключен.
+Команды: /start, /stop (отписаться от главных), /latest, /link КОД (привязать аккаунт сайта), /unlink (отвязать).
+Нужны секреты TELEGRAM_BOT_TOKEN и SUPABASE_SERVICE_KEY, без них бот выключен.
 Токен стоит в адресе запросов, поэтому тексты сетевых ошибок в журнал не выводим: только их тип.
 """
 import datetime
@@ -15,10 +16,14 @@ import requests
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
-PER_RUN = 3          # не больше стольких новостей за одну сборку
-IMPORTANCE = 9       # только главное
-HELP = ("Пришлю самые важные новости дня из основных тем.\n"
-        "/latest — главное за сегодня\n/stop — отписаться\n\nСайт: https://vkurse.space/")
+PER_RUN = 3          # главных новостей за одну сборку
+PERSONAL_PER_RUN = 5  # личных новостей одному аккаунту за одну сборку
+IMPORTANCE = 9       # главное — только важное
+HELP = ("Пришлю самые важные новости дня и, если вы подключили аккаунт, новости из ваших тем.\n"
+        "/latest — главное за сегодня\n"
+        "/link КОД — подключить аккаунт (код берётся в меню аккаунта на сайте)\n"
+        "/unlink — отключить личные новости\n"
+        "/stop — отписаться от главных новостей\n\nСайт: https://vkurse.space/")
 
 
 def telegram(method, **body):
@@ -43,6 +48,14 @@ def db(method, table, params=None, body=None, prefer=""):
     return resp.json() if method == "GET" else None
 
 
+def rpc(name, **args):
+    from news_portal import SUPABASE_URL
+    headers = {"apikey": KEY, "Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+    resp = requests.post(f"{SUPABASE_URL}/rest/v1/rpc/{name}", json=args, headers=headers, timeout=20)
+    resp.raise_for_status()
+    return resp.json()
+
+
 def important(today):
     """Сегодняшние главные новости основных тем, прошедшие цензуру, самые важные первыми."""
     import news_portal as n
@@ -59,12 +72,23 @@ def message(a):
 
 
 def send(chat, text):
-    """False — Telegram просит подождать. Кто заблокировал бота, тот удаляется из подписчиков."""
+    """False — Telegram просит подождать. Кто заблокировал бота, тот удаляется из подписчиков и из привязки."""
     _, code = telegram("sendMessage", chat_id=chat, text=text)
     if code == 403:
         db("DELETE", "tg_subscribers", {"chat_id": f"eq.{chat}"})
+        db("DELETE", "tg_links", {"chat_id": f"eq.{chat}"})
     time.sleep(.05)
     return code != 429
+
+
+def link(chat, words):
+    """/link КОД: проверяем код на сайте и привязываем чат. Код одноразовый и живёт 10 минут."""
+    if len(words) < 2:
+        return send(chat, "Чтобы подключить аккаунт, возьмите код в меню аккаунта на сайте и отправьте: /link КОД")
+    answer = rpc("tg_consume", p_code=words[1], p_chat=chat)
+    if answer == "ok":
+        return send(chat, "Готово. Буду присылать новости из ваших тем. Отключить: /unlink")
+    return send(chat, "Код не подошёл или устарел. Получите новый в меню аккаунта на сайте.")
 
 
 def answer(state, today):
@@ -82,11 +106,16 @@ def answer(state, today):
             send(chat, "Вы подписаны. " + HELP)
         elif command == "/stop":
             db("DELETE", "tg_subscribers", {"chat_id": f"eq.{chat}"})
-            send(chat, "Вы отписаны, идентификатор чата удалён. Вернуться: /start")
+            send(chat, "Вы отписаны от главных новостей. Вернуться: /start")
         elif command == "/latest":
             found = important(today)[:5]
             send(chat, "\n\n———\n\n".join(message(a) for a in found) if found
                  else "Сегодня самого важного пока не было. Всё остальное: https://vkurse.space/")
+        elif command == "/link":
+            link(chat, words)
+        elif command == "/unlink":
+            db("DELETE", "tg_links", {"chat_id": f"eq.{chat}"})
+            send(chat, "Личные новости отключены. Подключить снова: /link КОД")
         else:
             send(chat, HELP)
 
@@ -105,6 +134,22 @@ def broadcast(state, today):
     state["sent"] = sent[-200:]
 
 
+def personal():
+    """Новые новости из тем каждого подключённого аккаунта. Что уже отправлено, хранится в tg_links.sent."""
+    for link_row in db("GET", "tg_links", {"select": "user_id,chat_id,sent", "limit": "1000"}):
+        items = rpc("tg_items", p_user=link_row["user_id"])
+        sent = list(link_row.get("sent") or [])
+        fresh = [a for a in items if a.get("url") and a["url"] not in sent][:PERSONAL_PER_RUN]
+        if not fresh:
+            continue
+        for a in fresh:
+            text = f"{a.get('topic', '')}\n\n" + "\n\n".join(x for x in (a.get("title"), a.get("lead"), a["url"].split('#')[0]) if x)
+            sent.append(a["url"])
+            if not send(link_row["chat_id"], text.strip()):
+                break
+        db("PATCH", "tg_links", {"user_id": f"eq.{link_row['user_id']}"}, body={"sent": sent[-300:]})
+
+
 def main():
     if not TOKEN or not KEY:
         # молчать нельзя: без строки не видно, почему бот не отвечает
@@ -120,8 +165,10 @@ def main():
             answer(state, today)
             if "--poll" not in sys.argv:
                 broadcast(state, today)
+                personal()
             print(f"  бот: проверено, команд {'есть' if state.get('offset') != before.get('offset') else 'нет'}, "
-                  f"подписчиков {len(db('GET', 'tg_subscribers', {'select': 'chat_id', 'limit': '1000'}))}")
+                  f"подписчиков {len(db('GET', 'tg_subscribers', {'select': 'chat_id', 'limit': '1000'}))}, "
+                  f"привязанных {len(db('GET', 'tg_links', {'select': 'chat_id', 'limit': '1000'}))}")
         finally:   # даже при сбое запоминаем, на что уже ответили и что отправили
             if state != before:
                 db("POST", "tg_state", body={"id": 1, "data": state}, prefer="resolution=merge-duplicates")

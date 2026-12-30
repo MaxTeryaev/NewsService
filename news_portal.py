@@ -2560,7 +2560,8 @@ def card(a, i=0, hot=False):
       <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}" data-imp="{int(a.get('importance') or 0)}"{release}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
         <div class="bars">{bars}</div>
         <div class="deck"><div class="slide cover">
-          <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span><a class="src" href="{esc(a['url'])}" target="_blank" rel="noopener noreferrer">{esc(shown_source(a['source']))}</a></div>
+          <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span></div>
+          <a class="src" href="{esc(a['url'])}" target="_blank" rel="noopener noreferrer">{esc(shown_source(a['source']))}</a>
           <h3 class="t-{size}">{esc(a['title'])}</h3>
           <p class="lead">{esc(lead)}</p>
         </div></div>
@@ -2774,6 +2775,8 @@ CARDS_CSS = """
   .tones button { height: 48px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .tones button:hover { border-color: #000; }
   .tones button.on { border-color: #000; background: #000; color: #fff; }
+  .auth-sheet .tg-code { margin: 6px 0 16px; padding: 18px 12px; border-radius: 24px; background: #F4F4F4; font-size: 26px;
+    font-weight: 800; letter-spacing: .08em; overflow-wrap: anywhere; user-select: all; }
 
   @media (max-width: 720px) { .ring path { stroke-width: 5; } }
   @media (prefers-reduced-motion: reduce) { .slide, .slide.on, .card, .card.anim .wash, .card.anim .ring path, .chip.gold::before { transition: none; }
@@ -3413,6 +3416,7 @@ AUTH_CSS = """
   .auth-tabs button.on { background: #fff; color: #000; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
   .auth-or { display: flex; align-items: center; gap: 14px; margin: 16px 0 !important; color: #A8A8A8; font-size: 14px; }
   .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: #E6E6E6; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
   .auth-key { padding: 20px 12px; border-radius: 24px; background: #F4F4F4; font-size: 23px; font-weight: 700; letter-spacing: .04em;
     overflow-wrap: anywhere; user-select: all; }
   .auth-sheet .auth-body { font-size: 14px; line-height: 1.45; }
@@ -3438,6 +3442,9 @@ AUTH_CSS = """
     height: 20px; margin: 0; padding: 0; border: 1.5px solid #C4C4C4; border-radius: 50%; background: #fff; box-shadow: none;
     cursor: pointer; }
   .auth-sheet .auth-body input[type=checkbox]:checked { border-color: #000; background: radial-gradient(circle, #000 0 4px, transparent 4.5px); }
+  .auth-sheet .auth-body label.nudge { animation: nudge .5s ease 2; }
+  .auth-sheet .auth-body label.nudge input[type=checkbox] { box-shadow: 0 0 0 4px #F29BE3; }
+  @keyframes nudge { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   .auth-sheet .auth-body input[type=checkbox]:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .sheet.auth-sheet { animation: none; } }
@@ -3927,7 +3934,15 @@ AUTH_JS = """
     const link = (href, label) => make('a', { href: href, target: '_blank', textContent: label });
     const agreed = !!localStorage.getItem('snConsent');
     const checks = [0, 1].map(() => make('input', { type: 'checkbox', checked: agreed }));
-    const guard = action => () => (checks.every(c => c.checked) ? action() : fail('Поставьте обе галочки, чтобы продолжить.'));
+    const guard = action => () => {
+      if (checks.every(c => c.checked)) return action();
+      checks.filter(c => !c.checked).forEach(c => {
+        const row = c.closest('label');
+        row.classList.remove('nudge'); void row.offsetWidth; row.classList.add('nudge');
+      });
+      checks.find(c => !c.checked).focus();
+      fail('Поставьте обе галочки, чтобы продолжить.');
+    };
     const main = make('button', { type: 'button', textContent: fresh ? 'Создать аккаунт' : 'Войти' });
     const send = guard(async () => {
       if (!login.value.trim() || !pass.value) return fail('Введите логин и пароль.');
@@ -4122,6 +4137,49 @@ AUTH_JS = """
   };
 
   const TONES = [['plain', 'Обычный'], ['brief', 'Коротко и сухо'], ['friendly', 'Живо и просто'], ['wit', 'С юмором'], ['expert', 'Для эксперта']];
+  function openTelegram() {
+    const bot = CFG.tgBot ? '@' + CFG.tgBot : 'бота вкурсе.';
+    open('Telegram', 'Новости из ваших тем будут приходить в бот. Аккаунт подключается одним кодом.', null, null);
+    const status = make('p', { className: 'empty', textContent: 'Проверяем…' });
+    body.append(status);
+    rpc('tg_status', { p_token: token }).then(st => {
+      status.remove();
+      if (st && st.linked) {
+        body.append(make('p', { textContent: 'Аккаунт подключён. Новости из ваших тем приходят в бот.' }));
+        const off = make('button', { type: 'button', className: 'outline', textContent: 'Отключить' });
+        off.addEventListener('click', async () => {
+          off.disabled = true;
+          try {
+            await rpc('tg_unlink', { p_token: token });
+            body.replaceChildren(make('p', { textContent: 'Личные новости отключены.' }));
+          } catch (e) { off.disabled = false; fail('Не получилось. Попробуйте позже.'); }
+        });
+        body.append(off);
+        return;
+      }
+      const agree = make('input', { type: 'checkbox' });
+      const label = make('label', {}, agree, make('span', {}, 'Присылайте мне новости из моих тем в Telegram-бот. Отключить можно в любой момент.'));
+      const get = make('button', { type: 'button', textContent: 'Получить код' });
+      get.addEventListener('click', async () => {
+        if (!agree.checked) {
+          label.classList.remove('nudge'); void label.offsetWidth; label.classList.add('nudge');
+          return fail('Поставьте галочку, чтобы получить код.');
+        }
+        get.disabled = true;
+        try {
+          const code = await rpc('tg_code_create', { p_token: token, p_consent: true });
+          if (code === 'limit') { get.disabled = false; return fail('Кодов за час уже много: попробуйте позже.'); }
+          if (code === 'login' || code === 'consent') { get.disabled = false; return fail('Не получилось. Войдите заново и попробуйте.'); }
+          text.textContent = ''; text.className = '';   // прячем прежнее сообщение об ошибке
+          body.replaceChildren(
+            make('p', { textContent: 'Откройте ' + bot + ' и отправьте ему команду:' }),
+            make('div', { className: 'tg-code', textContent: '/link ' + code }),
+            make('p', { textContent: 'Код действует 10 минут и работает один раз.' }));
+        } catch (e) { get.disabled = false; fail('Нет связи с сервером.'); }
+      });
+      body.append(label, get);
+    }).catch(() => { status.textContent = 'Не удалось проверить. Попробуйте позже.'; });
+  }
   function openTone() {
     open('Тон моих тем', 'Так будут написаны новые материалы ваших тем. Общая лента не меняется.', null, null);
     const list = make('div', { className: 'tones' });
@@ -4190,6 +4248,7 @@ AUTH_JS = """
       if (me.plan) rows.push(item('Тариф', plan().title + (plan().until ? ' до ' + new Date(plan().until).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) : ''),
         () => location.assign('plans.html')));
     }
+    rows.push(item('Telegram', '', () => { closeMenu(); openTelegram(); }));
     if (me.tone !== undefined && (isOwner() || plan().code === 'pro'))
       rows.push(item('Тон моих тем', TONES.find(t => t[0] === me.tone)[1], () => { closeMenu(); openTone(); }));
     rows.push(item('Выйти', '', () => leave('logout')));
@@ -4344,7 +4403,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         chips = hide_for_guests(chips)
         day_blocks = [hide_for_guests(block) for block in day_blocks]
         config = json.dumps({"yandex": YANDEX_CLIENT_ID, "vk": VK_APP_ID, "site": SITE_URL, "defaults": DEFAULT_BUILTINS,
-                             "catalog": list(survey.CATALOG) if survey else [], "gemini": FREE_CALLS_PER_DAY}, ensure_ascii=False)
+                             "catalog": list(survey.CATALOG) if survey else [], "gemini": FREE_CALLS_PER_DAY,
+                             "tgBot": TG_BOT}, ensure_ascii=False)
         auth_css = AUTH_CSS
         pulse = f"<script>{PULSE_JS}</script>\n"
         auth_html = f"{AUTH_HTML}\n<script>window.SN_AUTH = {config};</script>\n<script>{AUTH_JS}</script>"
@@ -4395,7 +4455,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   {font_face}
   :root {{ --chip-w: 1.5px; --chip-ring-hover: 1px; --chip-ring-active: .5px; --chip-ring-active-hover: 1.5px; }}
   * {{ box-sizing: border-box; font-family: "Coolvetica", sans-serif; }}
-  body {{ margin: 0; background: #fff; color: #000;
+  body {{ margin: 0; background: #fff; color: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
          -webkit-font-smoothing: antialiased; }}
   .wrap {{ max-width: 1840px; margin: 0 auto; padding: 72px 96px 128px; zoom: var(--z, 1); }}
   .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
@@ -4570,14 +4630,20 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .src:hover {{ background: #000; color: #fff; }}
   /* ---------- карточка-презентация ---------- */
   .bars {{ position: absolute; z-index: 3; left: 40px; top: 26px; display: flex; gap: 8px; pointer-events: none; }}
-  .bars i {{ flex: none; width: 30px; height: 7px; border-radius: 999px; background: rgba(0,0,0,.16); transition: background .4s ease; }}
+  .bars i {{ flex: none; width: 30px; height: 7px; border-radius: 999px; background: rgba(0,0,0,.16); transition: background .4s ease;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }}
+  .card.fresh:not(.read) .bars i:first-child {{ background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) 0 0 / 200% 100%;
+    animation: barFlow 1.6s linear infinite; }}
+  .card.fresh:not(.read)[data-hot] .bars i:first-child {{ box-shadow: inset 0 0 0 2px #000; }}
+  @keyframes barFlow {{ to {{ background-position: 200% 0; }} }}
   .bars i.on {{ background: #000; }}
-  .card.light .bars i {{ background: rgba(255,255,255,.3); }}
+  .card.light .bars i {{ background: rgba(255,255,255,.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }}
   .card.light .bars i.on {{ background: #fff; }}
   .deck {{ position: absolute; inset: 0; z-index: 1; }}
   .slide {{ position: relative; flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 56px 40px 124px; overflow: hidden;
            display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; overflow-wrap: anywhere; }}
   .cover .top {{ margin-bottom: auto; }}
+  .cover .src {{ align-self: flex-start; margin: 0 0 18px; }}
   .cover h3 {{ margin: 32px 0 0; font-weight: 700; letter-spacing: -.01em; line-height: 1.06; }}
   .cover .t-l {{ font-size: 50px; }} .cover .t-m {{ font-size: 42px; }} .cover .t-s {{ font-size: 35px; line-height: 1.1; }}
   .cover .lead {{ margin: 22px 0 0; max-width: 380px; font-size: 18px; line-height: 1.4; font-weight: 500; color: #6A6A6A; }}
@@ -4626,7 +4692,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @media (hover: hover) {{ .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }} }}
   .step:disabled {{ opacity: .4; cursor: default; }}
   .card[data-slides] {{ cursor: pointer; }}
-  @media (prefers-reduced-motion: reduce) {{ .deck, .bars i {{ transition: none; }} .s-photo .pic {{ animation: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .deck, .bars i {{ transition: none; }} .card.fresh:not(.read) .bars i:first-child {{ animation: none; }} .s-photo .pic {{ animation: none; }} }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 16px; margin-top: 44px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -6143,6 +6209,7 @@ def apply_topic_requests():
 # ---------- регистрация и личные темы пользователей (таблицы и вход — в auth.sql) ----------
 # Личные темы хранятся только в Supabase: ни в репозиторий, ни в index.html, ни в журналы они не попадают.
 
+TG_BOT = os.environ.get("TG_BOT_USERNAME", "").strip().lstrip("@")   # имя бота без @, для подсказки на сайте
 YANDEX_CLIENT_ID = "822cc186749f404d8fc93af824b65c8a"      # ClientID приложения с oauth.yandex.ru (не секрет). Пусто — входа через Яндекс нет
 VK_APP_ID = ""             # ID приложения с id.vk.ru. Если пусты оба, регистрация выключена и сайт прежний
 SITE_URL = "https://vkurse.space/"
