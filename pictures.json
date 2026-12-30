@@ -1745,5 +1745,36 @@
  "объединённые арабские эмираты": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "эмили в париже": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/P1250559_Paris_V_rue_Fosses_St-Jacques_n18_bis_rwk.jpg/960px-P1250559_Paris_V_rue_Fosses_St-Jacques_n18_bis_rwk.jpg",
+    "w": 960,
+    "h": 545,
+    "c": "Mbzt, CC BY-SA 3.0",
+    "n": "Эмили в Париже"
+   }
+  ]
+ },
+ "лили коллинз": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Lily_Collins_Emily_in_Paris-2.jpg/960px-Lily_Collins_Emily_in_Paris-2.jpg",
+    "w": 960,
+    "h": 1283,
+    "c": "Colleen Sturtevant, CC BY-SA 4.0",
+    "n": "Лили Коллинз"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Lily_Collins_by_Gage_Skidmore%2C_2013.jpg/960px-Lily_Collins_by_Gage_Skidmore%2C_2013.jpg",
+    "w": 960,
+    "h": 1324,
+    "c": "Gage Skidmore, CC BY-SA 2.0",
+    "n": "Лили Коллинз"
+   }
+  ]
  }
 }
