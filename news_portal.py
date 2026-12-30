@@ -1011,11 +1011,13 @@ def call_gemini(body, model_order=None):
     order = list(model_order or (GEMINI_MODELS[::-1] if FREE_MODE else GEMINI_MODELS))
     models = [m for m in order if m not in EXHAUSTED]
     model_idx, attempt, last_error = 0, 0, "все модели Gemini недоступны: квота или отказ"
-    while models and attempt < GEMINI_ATTEMPTS:
+    # новости: быстрый отказ, чтобы не ждать повторов; дальше — OpenRouter и платная модель
+    limit, pause, wait = (2, 0, 60) if NEWS_RUN[0] else (GEMINI_ATTEMPTS, GEMINI_PAUSE, 180)
+    while models and attempt < limit:
         model = models[model_idx]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
-            resp = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=180)
+            resp = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=wait)
             res = resp.json()
         except (requests.RequestException, ValueError) as e:
             last_error = f"{model}: сетевая ошибка {e}"
@@ -1040,9 +1042,9 @@ def call_gemini(body, model_order=None):
                 continue
             model_idx = (model_idx + 1) % len(models)
         attempt += 1
-        print(f"  ! попытка {attempt}/{GEMINI_ATTEMPTS} не удалась: {last_error}", file=sys.stderr)
-        if attempt < GEMINI_ATTEMPTS:
-            time.sleep(GEMINI_PAUSE)
+        print(f"  ! попытка {attempt}/{limit} не удалась: {last_error}", file=sys.stderr)
+        if attempt < limit and pause:
+            time.sleep(pause)
     raise RuntimeError(f"Ошибка API Gemini: {last_error}")
 
 
@@ -1291,6 +1293,8 @@ def openrouter_text(parts):
     raise RuntimeError("бесплатные модели OpenRouter недоступны")
 
 
+PAID_NEWS = os.environ.get("AI_NEWS_FIRST", "0").strip() == "1"   # новости сначала на платной модели; по умолчанию — бесплатные, платная только запасом
+NEWS_RUN = [False]   # True во время новостного запуска (не фан-фактов, не демо, не заявок на темы)
 PAID_FIRST = {"свои темы", "проверка тем"}   # личные темы: платная модель сразу, их расход считается по каждой теме
 
 
@@ -1299,7 +1303,7 @@ def llm_text(parts, prefer="gemini", model_order=None, purpose="отбор", pai
     Личные темы: сначала платная (DeepSeek), иначе бесплатные. При сбое или исчерпанном лимите — следующий провайдер."""
     background = prefer == "openrouter"
     if paid_first is None:
-        paid_first = purpose in PAID_FIRST
+        paid_first = purpose in PAID_FIRST or (PAID_NEWS and NEWS_RUN[0] and purpose in ("отбор", "тексты"))
     if paid_first and paid_ready():
         try:
             return paid_text(parts, purpose, AI_WRITERS if purpose == "проверка тем" else AI_MODELS)
@@ -6594,7 +6598,51 @@ def process_user_topics(refresh):
         print("Личные темы: " + ", ".join(f"{k} — {v}" for k, v in done.items()))
 
 
+def render_only():
+    """Выпуск без сбора: все изменения кода и вёрстки, но новости берём из уже сохранённой истории.
+    Без запросов к источникам и моделям, поэтому занимает минуту. Новые новости выйдут в обычной сборке."""
+    now = datetime.datetime.now(TZ)
+    today = now.date()
+    load_catalog()
+    history = load_history()
+    if not history:   # пустая история: не публикуем пустой сайт поверх готового
+        raise SystemExit("history.json пуст или не найден: перерисовка отменена")
+    shown_days = [(today - datetime.timedelta(days=i)).isoformat() for i in range(DAYS_SHOWN)]
+
+    def plain(arts):
+        return [a for a in arts if a.get("category") in CATEGORIES and not CATEGORIES[a["category"]].get("tab")
+                and not (moderated(a["category"]) and forbidden_article(a))
+                and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+                and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
+
+    # Сохранённые новости дня: картинки и тексты уже в history.json, новых запросов не делаем.
+    raw_days = [(d, plain(history.get(d, []))) for d in shown_days]
+    clean_days = dict(dedupe_days(list(reversed(raw_days))))
+    titles = ["Сегодня", "Вчера", "Позавчера"]
+    days = []
+    for i, d in enumerate(shown_days):
+        arts = sorted(clean_days.get(d, []), key=lambda a: article_dt(a, d), reverse=True)
+        days.append((titles[i] if i == 0 else f"{titles[i]}, {date_label(datetime.date.fromisoformat(d))}", arts))
+    pool = [a for a in month_pool(history, today)
+            if a["category"] != MEME and not CATEGORIES.get(a["category"], {}).get("catalog")
+            and not is_announcement(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))
+            and on_topic(a["category"], a.get("title", ""), " ".join(a.get("summary", [])))]
+    month = curate_month(pool, today, now, use_gemini=False)
+    month = [a for a in month if a["category"] in CATEGORIES and not (moderated(a["category"]) and forbidden_article(a))]
+    month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
+    lanes = update_facts(now, set(), generate=False)
+    fun = fun_feed(history, today, [], now)
+    page = render(days, month_title, month, fun, widgets(), now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
+    OUTPUT_FILE.write_text(page, encoding="utf-8")
+    write_survey_page()
+    write_center_page()
+    write_plans_page()
+    print(f"Перерисовано без сбора новостей: {OUTPUT_FILE}")
+
+
 def main():
+    if "--render" in sys.argv:
+        return render_only()
     if "--memes" in sys.argv:  # категории «Мемы» больше нет
         print("Мемы отключены")
         return
@@ -6625,6 +6673,7 @@ def main():
         published[FUN] = published[FUN][-60:]
 
     fun_only = "--fun" in sys.argv  # часовой запуск: только фан-факты, без новостей и мемов
+    NEWS_RUN[0] = not fun_only and not demo and not topics_mode
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
