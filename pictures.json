@@ -2155,5 +2155,36 @@
  "беговой (район москвы)": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "парк победы (москва)": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Cadets_parade_in_Moscow_2015_28.jpg/960px-Cadets_parade_in_Moscow_2015_28.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "mos.ru, CC BY 4.0",
+    "n": "Парк Победы"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/1941-Moscow-Poklonnaya_Gora.jpg/960px-1941-Moscow-Poklonnaya_Gora.jpg",
+    "w": 960,
+    "h": 954,
+    "c": "Luftwaffe, Public domain",
+    "n": "Парк Победы"
+   }
+  ]
+ },
+ "московский музей современного искусства": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Petrovka25_MMOMA.jpg/960px-Petrovka25_MMOMA.jpg",
+    "w": 960,
+    "h": 735,
+    "c": "Inna vorobyova, CC BY-SA 4.0",
+    "n": "Московский музей современного искусства"
+   }
+  ]
  }
 }
