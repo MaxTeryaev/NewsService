@@ -2345,5 +2345,17 @@
     "n": "Лососёвые"
    }
   ]
+ },
+ "anthropic": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg/960px-Slack_offices%2C_Howard_Street%2C_San_Francisco_%28viewed_from_the_south-west%2C_January_2020%29.jpg",
+    "w": 960,
+    "h": 989,
+    "c": "HaeB, CC BY-SA 4.0",
+    "n": "Anthropic"
+   }
+  ]
  }
 }
