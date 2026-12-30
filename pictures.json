@@ -1339,5 +1339,71 @@
     "n": "Microsoft"
    }
   ]
+ },
+ "xbox": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Xbox-console.jpg/960px-Xbox-console.jpg",
+    "w": 960,
+    "h": 441,
+    "c": "Evan-Amos, Public domain",
+    "n": "Xbox"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Xbox-s-controller.jpg/960px-Xbox-s-controller.jpg",
+    "w": 960,
+    "h": 857,
+    "c": "Evan-Amos, Public domain",
+    "n": "Xbox"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Xbox-Remote-wReceiver.jpg/960px-Xbox-Remote-wReceiver.jpg",
+    "w": 960,
+    "h": 870,
+    "c": "Evan-Amos, Public domain",
+    "n": "Xbox"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Xbox-Duke-Controller.jpg/960px-Xbox-Duke-Controller.jpg",
+    "w": 960,
+    "h": 811,
+    "c": "Evan-Amos, CC0",
+    "n": "Xbox"
+   }
+  ]
+ },
+ "новосибирск": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Opera-and-Ballet-theatre-Novosibirsk.jpg/960px-Opera-and-Ballet-theatre-Novosibirsk.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Boris Sakic, CC BY-SA 4.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Novosibirsk_train_station_1000px.jpg/960px-Novosibirsk_train_station_1000px.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Jakubszypulka, CC BY 3.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Novosibirsk_skyline_in_winter.jpg/960px-Novosibirsk_skyline_in_winter.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Novosibirsk travel on Al-Ashraf, CC BY-SA 4.0",
+    "n": "Новосибирск"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Novosibirsk_Theater_%22Red_Torch%22.jpg/960px-Novosibirsk_Theater_%22Red_Torch%22.jpg",
+    "w": 960,
+    "h": 462,
+    "c": "Bogdanov-62, CC BY-SA 3.0",
+    "n": "Новосибирск"
+   }
+  ]
  }
 }
