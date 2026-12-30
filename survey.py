@@ -458,7 +458,8 @@ PAGE = """<!DOCTYPE html>
   .nav { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
 
   /* страница ленты: белый фон, деликатные заголовки по центру, тонкие линии и серые рамки, как на главной */
-  #result { max-width: 860px; margin: 0 auto; }
+  #result { max-width: 860px; margin: 0 auto; zoom: 1.12; }
+  .bar > * { zoom: 1.1; }
   #result h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
   #result .lead { color: #9A9A9A; font-size: 14px; margin-bottom: 6px; }
   .redo { display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; color: #000; font: inherit;
@@ -467,7 +468,7 @@ PAGE = """<!DOCTYPE html>
     transition: transform .6s cubic-bezier(.16,1,.3,1); }
   .redo:hover svg, .redo:focus-visible svg { transform: rotate(120deg); }
   .block { margin-top: 104px; }
-  #block-feed { margin-top: 56px; }
+  #block-mine { margin-top: 56px; }
   .group { margin: 0 0 10px; font-size: 18px; font-weight: 700; }
   .hint-line { font-size: 12px; line-height: 1.6; color: #9A9A9A; max-width: 460px; margin: 0 auto; }
   .list { margin-top: 32px; text-align: left; border-top: 1px solid #ECECEC; }
@@ -496,16 +497,55 @@ PAGE = """<!DOCTYPE html>
   .marks button { border: 0; background: transparent; color: #B0B0B0; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.2;
     padding: 0 2px 7px; cursor: pointer; transition: color .25s ease; }
   .marks button:hover, .marks button.on { color: #000; }
-  .slider { -webkit-appearance: none; appearance: none; display: block; height: 18px; margin: 0; background: transparent; cursor: pointer;
-    width: calc(100% - 100% / var(--n) + 10px); margin-left: calc(50% / var(--n) - 5px); }
-  .slider::-webkit-slider-runnable-track { height: 1px;
-    background: linear-gradient(90deg, #000 var(--v, 0%), #DCDCDC var(--v, 0%)); }
-  .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4.5px; border: 0; border-radius: 50%;
-    background: #000; transition: transform .25s cubic-bezier(.16,1,.3,1); }
-  .slider:hover::-webkit-slider-thumb, .slider:active::-webkit-slider-thumb { transform: scale(1.4); }
-  .slider::-moz-range-track { height: 1px; background: #DCDCDC; }
-  .slider::-moz-range-progress { height: 1px; background: #000; }
-  .slider::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #000; }
+  .track2 { position: relative; height: 22px; width: calc(100% - 100% / var(--n) + 22px); margin-left: calc(50% / var(--n) - 11px); }
+  .rail, .fill { position: absolute; left: 11px; top: 10.5px; height: 1px; pointer-events: none; }
+  .rail { right: 11px; background: #DCDCDC; }
+  .fill { width: calc((100% - 22px) * var(--v)); background: #000; transition: width .35s cubic-bezier(.16,1,.3,1); }
+  .slider { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    background: transparent; cursor: pointer; }
+  .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; opacity: 0; }
+  .slider::-moz-range-thumb { width: 22px; height: 22px; border: 0; opacity: 0; }
+  /* точка: от простой чёрной до пылающей градиентной на верхнем уровне */
+  .knob { position: absolute; top: 11px; left: calc(11px + (100% - 22px) * var(--v)); width: 10px; height: 10px; border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none; background: #000;
+    transition: left .35s cubic-bezier(.16,1,.3,1), width .35s ease, height .35s ease, box-shadow .5s ease; }
+  .knob[data-lv="1"] { width: 12px; height: 12px; background: linear-gradient(#000, #000) padding-box,
+    linear-gradient(120deg, #FFC233, #FFAE8C 45%, #F29BE3) border-box; border: 2px solid transparent; }
+  .knob[data-lv="2"], .knob[data-lv="3"] { width: 14px; height: 14px; background: linear-gradient(120deg, #FFC233, #FFAE8C, #FFD45C, #F29BE3, #FFC233);
+    background-size: 300% 300%; animation: flow 4s linear infinite; }
+  .knob[data-lv="2"] { box-shadow: 0 0 8px rgba(255,194,51,.45); }
+  .knob[data-lv="3"] { width: 17px; height: 17px; animation: flow 2.2s linear infinite, burn 1.6s ease-in-out infinite; }
+  .knob[data-lv="3"]::before, .knob[data-lv="3"]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 12px;
+    border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); animation: flare 1.9s ease-in-out infinite;
+    background: radial-gradient(closest-side, rgba(255,194,51,.8), rgba(255,255,255,0)); }
+  .knob[data-lv="3"]::after { animation-delay: -.95s; rotate: 70deg; background: radial-gradient(closest-side, rgba(242,155,227,.8), rgba(255,255,255,0)); }
+  .track2:focus-within .knob { outline: 1px solid #000; outline-offset: 3px; }
+  @keyframes flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+  @keyframes burn { 0%, 100% { box-shadow: 0 0 10px rgba(255,194,51,.6), 0 0 18px rgba(246,181,234,.45); }
+    50% { box-shadow: 0 0 18px rgba(255,194,51,.9), 0 0 30px rgba(246,181,234,.75); } }
+  @keyframes flare { 0%, 100% { opacity: 0; scale: .4; } 45% { opacity: 1; scale: 1.15; } }
+  /* шестерёнка с живым фирменным градиентом */
+  .controls.geared { position: relative; }
+  .geared > .set { margin-bottom: 0; }
+  .gear { position: absolute; right: 0; top: 16px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent;
+    padding: 5px; cursor: pointer; }
+  .gear i { display: block; width: 22px; height: 22px; background: linear-gradient(120deg, #FFB300, #FF8A5C, #FFD45C, #EE7FDB, #FFB300);
+    background-size: 300% 300%; animation: flow 6s linear infinite; transition: transform 1.4s cubic-bezier(.22,.8,.24,1), filter .6s ease;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M19.32%209.97%20L22.48%2010.42%20L22.48%2013.58%20L19.32%2014.03%20L18.61%2015.75%20L20.53%2018.29%20L18.29%2020.53%20L15.75%2018.61%20L14.03%2019.32%20L13.58%2022.48%20L10.42%2022.48%20L9.97%2019.32%20L8.25%2018.61%20L5.71%2020.53%20L3.47%2018.29%20L5.39%2015.75%20L4.68%2014.03%20L1.52%2013.58%20L1.52%2010.42%20L4.68%209.97%20L5.39%208.25%20L3.47%205.71%20L5.71%203.47%20L8.25%205.39%20L9.97%204.68%20L10.42%201.52%20L13.58%201.52%20L14.03%204.68%20L15.75%205.39%20L18.29%203.47%20L20.53%205.71%20L18.61%208.25Z%20M15.4%2012a3.4%203.4%200%201%200-6.8%200a3.4%203.4%200%201%200%206.8%200Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M19.32%209.97%20L22.48%2010.42%20L22.48%2013.58%20L19.32%2014.03%20L18.61%2015.75%20L20.53%2018.29%20L18.29%2020.53%20L15.75%2018.61%20L14.03%2019.32%20L13.58%2022.48%20L10.42%2022.48%20L9.97%2019.32%20L8.25%2018.61%20L5.71%2020.53%20L3.47%2018.29%20L5.39%2015.75%20L4.68%2014.03%20L1.52%2013.58%20L1.52%2010.42%20L4.68%209.97%20L5.39%208.25%20L3.47%205.71%20L5.71%203.47%20L8.25%205.39%20L9.97%204.68%20L10.42%201.52%20L13.58%201.52%20L14.03%204.68%20L15.75%205.39%20L18.29%203.47%20L20.53%205.71%20L18.61%208.25Z%20M15.4%2012a3.4%203.4%200%201%200-6.8%200a3.4%203.4%200%201%200%206.8%200Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .gear:hover i { transform: rotate(90deg); }
+  .gear.on i { transform: rotate(180deg); }
+  .gear.on:hover i { transform: rotate(270deg); }
+  .gear.on { animation: warm 2.6s ease-in-out infinite; }
+  @keyframes warm { 0%, 100% { filter: drop-shadow(0 0 2px rgba(255,194,51,.45)); }
+    50% { filter: drop-shadow(0 0 5px rgba(255,170,90,.75)) drop-shadow(0 0 9px rgba(242,155,227,.45)); } }
+  .fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows .65s cubic-bezier(.4,0,.2,1), opacity .45s ease, visibility 0s .65s; }
+  .fold.open { grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows .65s cubic-bezier(.4,0,.2,1), opacity .6s ease .12s, visibility 0s; }
+  .fold-in { min-height: 0; overflow: hidden; padding-top: 0; }
+  .fold.done .fold-in { overflow: visible; }
+  .fold-in > :first-child { margin-top: 26px; }
+  .geared .steps { max-width: 440px; }
   .tags { position: relative; display: flex; flex-wrap: wrap; gap: 10px 8px; align-items: center; }
   .tag, .more { border: 1px solid #E2E2E2; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 12px;
     font-weight: 600; line-height: 1; padding: 8px 13px; cursor: pointer; transition: border-color .25s ease, background .25s ease; }
@@ -523,10 +563,6 @@ PAGE = """<!DOCTYPE html>
     color: #000; font: inherit; font-size: 13px; font-weight: 600; text-align: left; padding: 8px; cursor: pointer; }
   .drop .opts button:hover { background: #000; color: #fff; }
   .drop .opts button.on::after { content: "✓"; }
-  .open { border: 0; background: transparent; color: #A8A8A8; font: inherit; font-size: 11.5px; font-weight: 600; padding: 16px 0 0 100px;
-    cursor: pointer; }
-  .open:hover { color: #000; }
-  .rest { margin-top: 26px; }
   .wait, .none { font-size: 13px; color: #A8A8A8; }
   .none { text-align: center; padding: 20px 0; border-bottom: 1px solid #ECECEC; }
   .add { border: 1px solid #E2E2E2; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 13px; font-weight: 600;
@@ -561,17 +597,20 @@ PAGE = """<!DOCTYPE html>
     h1 { font-size: 28px; } .lead { font-size: 16px; }
     .opt { font-size: 16px; padding: 14px 20px; }
     .black { font-size: 17px; padding: 16px 30px; }
+    #result { zoom: 1.05; } .bar > * { zoom: 1; }
     #result h1 { font-size: 26px; }
-    .block { margin-top: 72px; } #block-feed { margin-top: 40px; }
+    .block { margin-top: 72px; } #block-mine { margin-top: 40px; }
     .item { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding: 28px 0; }
     .set { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
     .set.tall > .set-label { align-self: start; padding: 0; }
-    .open { padding-left: 0; }
+    .gear { top: -38px; }
+    .geared .steps { max-width: none; }
     .drop { width: min(260px, 100%); }
     .pool { gap: 12px 8px; } .pick { height: 40px; padding: 0 15px 0 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .step, .opt.fresh, .item, .pick { animation: none; }
+    .step, .opt.fresh, .item, .pick, .knob, .knob::before, .knob::after, .gear, .gear i { animation: none; }
+    .fold, .fold.open, .gear i, .knob, .fill { transition: none; }
   }
 </style>
 </head>
@@ -604,10 +643,6 @@ PAGE = """<!DOCTYPE html>
       <p class="lead" id="sub"></p>
       <button type="button" class="redo" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5v4.8h-4.8"/></svg><span>Пройти опрос заново</span></button>
     </div>
-    <section class="block" id="block-feed" hidden>
-      <h2 class="group">В ленте</h2>
-      <div class="list" id="keep"></div>
-    </section>
     <section class="block" id="block-mine">
       <h2 class="group">Мои темы</h2>
       <p class="hint-line">Темы, которые вы добавили сами: для каждой свои страны, правило отбора и частота.</p>
@@ -619,6 +654,10 @@ PAGE = """<!DOCTYPE html>
         <button type="submit">Добавить</button>
         <p id="own-note"></p>
       </form>
+    </section>
+    <section class="block" id="block-feed" hidden>
+      <h2 class="group">В ленте</h2>
+      <div class="list" id="keep"></div>
     </section>
     <section class="block" id="block-more" hidden>
       <h2 class="group">Можно добавить</h2>
@@ -798,8 +837,8 @@ PAGE = """<!DOCTYPE html>
   const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 
   const WORDS = { new: 'проверяется', approved: 'собираем', moderation: 'на проверке', forbidden: 'запрещена', failed: 'не получилось' };
-  const COUNTRY_MAIN = [['local', 'По местоположению'], ['world', 'Мир'], ['usa', 'США'], ['china', 'Китай'], ['india', 'Индия']];
-  const COUNTRY_ALL = ['Россия', 'Беларусь', 'Казахстан', 'Армения', 'Грузия', 'Узбекистан', 'Киргизия', 'Германия', 'Франция', 'Италия',
+  const COUNTRY_MAIN = [['world', 'Мир'], ['local', 'Россия'], ['usa', 'США'], ['china', 'Китай'], ['india', 'Индия']];
+  const COUNTRY_ALL = ['Беларусь', 'Казахстан', 'Армения', 'Грузия', 'Узбекистан', 'Киргизия', 'Германия', 'Франция', 'Италия',
     'Испания', 'Великобритания', 'Нидерланды', 'Швейцария', 'Австрия', 'Польша', 'Чехия', 'Сербия', 'Черногория', 'Греция', 'Кипр',
     'Финляндия', 'Швеция', 'Норвегия', 'Дания', 'Португалия', 'Турция', 'ОАЭ', 'Саудовская Аравия', 'Израиль', 'Египет', 'Япония',
     'Южная Корея', 'Таиланд', 'Вьетнам', 'Индонезия', 'Малайзия', 'Сингапур', 'Австралия', 'Новая Зеландия', 'Канада', 'Мексика',
@@ -864,9 +903,13 @@ PAGE = """<!DOCTYPE html>
     const range = make('input', { type: 'range', min: 0, max: options.length - 1, step: 1, className: 'slider' });
     range.setAttribute('aria-label', label);
     let index = Math.max(0, options.findIndex(o => o[0] === current));
+    const track = make('div', { className: 'track2' });
+    const knob = make('i', { className: 'knob' });
+    track.append(make('i', { className: 'rail' }), make('i', { className: 'fill' }), knob, range);
     const paint = i => {
       range.value = i;
-      range.style.setProperty('--v', i / (options.length - 1) * 100 + '%');
+      track.style.setProperty('--v', i / (options.length - 1));
+      knob.dataset.lv = i;
       range.setAttribute('aria-valuetext', options[i][1]);
       [...marks.children].forEach((b, n) => b.classList.toggle('on', n === i));
     };
@@ -884,7 +927,7 @@ PAGE = """<!DOCTYPE html>
     });
     range.addEventListener('input', () => paint(Number(range.value)));
     range.addEventListener('change', () => choose(Number(range.value)));
-    box.append(marks, range);
+    box.append(marks, track);
     paint(index);
     return box;
   }
@@ -931,7 +974,8 @@ PAGE = """<!DOCTYPE html>
         const text = input.value.split(' ').filter(Boolean).join(' ');
         if (!o.pattern.test(text)) { hint.textContent = o.wrong; return; }
         input.value = '';
-        if (!chosen.includes(text)) toggle(text);
+        const known = Object.keys(o.names || {}).find(k => same(o.names[k], text));   // «Россия» — это уже кнопка
+        if (!chosen.includes(known || text)) toggle(known || text);
         hint.textContent = 'Принято: «' + text + '».';
       });
       panel.append(input, hint, list);
@@ -991,6 +1035,36 @@ PAGE = """<!DOCTYPE html>
   const strictSet = name => setting('Строгость', steps('Строгость: ' + name, STRICTNESS, levels[name] || strictAll,
     (level, reset) => saveLevel(name, level, reset)), true);
 
+  // шестерёнка: за ней страны, правило и частота; раскрывается плавно
+  function gear(controls, key, build) {
+    const fold = make('div', { className: 'fold' });
+    const inner = make('div', { className: 'fold-in' });
+    fold.append(inner);
+    const b = make('button', { type: 'button', className: 'gear' });
+    b.setAttribute('aria-label', 'Страны, правило, частота');
+    b.title = 'Страны, правило, частота';
+    b.append(make('i'));
+    const set = (open, now) => {
+      if (open && !inner.children.length) inner.append(...build());
+      b.classList.toggle('on', open);
+      b.setAttribute('aria-expanded', open);
+      fold.classList.remove('done');
+      if (now) { fold.classList.add('open', 'done'); return; }
+      void fold.offsetHeight;
+      fold.classList.toggle('open', open);
+    };
+    fold.addEventListener('transitionend', e => { if (e.target === fold && fold.classList.contains('open')) fold.classList.add('done'); });
+    b.addEventListener('click', () => {
+      const open = !b.classList.contains('on');
+      if (open) opened.add(key); else opened.delete(key);
+      set(open);
+    });
+    b.setAttribute('aria-expanded', false);
+    controls.classList.add('geared');
+    controls.append(b, fold);
+    if (opened.has(key)) set(true, true);
+  }
+
   // страны, правило и частота категории: только у владельца, их читает сборщик сайта
   function catSets(name) {
     const saved = () => cats[name] || {};
@@ -1013,21 +1087,7 @@ PAGE = """<!DOCTYPE html>
     x.addEventListener('click', () => { dropFeed(name); board(true); });
     if (!saved) { controls.append(make('span', { className: 'wait', textContent: 'Добавится после сохранения' })); return item; }
     controls.append(strictSet(name));
-    if (owner) {
-      const rest = make('div', { className: 'rest', hidden: !opened.has(name) });
-      const more = make('button', { type: 'button', className: 'open' });
-      const label = () => { more.textContent = rest.hidden ? 'Страны, правило, частота ↓' : 'Свернуть ↑'; };
-      const build = () => { if (!rest.children.length) rest.append(...catSets(name)); };
-      more.addEventListener('click', () => {
-        build();
-        rest.hidden = !rest.hidden;
-        if (rest.hidden) opened.delete(name); else opened.add(name);
-        label();
-      });
-      if (!rest.hidden) build();
-      label();
-      controls.append(more, rest);
-    }
+    if (owner) gear(controls, name, () => catSets(name));
     return item;
   }
 
@@ -1059,8 +1119,8 @@ PAGE = """<!DOCTYPE html>
     const countrySave = async (list, reset) => {
       if (await call('set_topic_settings', { p_country: list.join(','), p_kind: t.kind || 'all' }, reset)) t.country = list.join(',');
     };
-    controls.append(
-      setting('Строгость', steps('Строгость: ' + t.name, STRICTNESS, t.strict || 1, strictSave), true),
+    controls.append(setting('Строгость', steps('Строгость: ' + t.name, STRICTNESS, t.strict || 1, strictSave), true));
+    const details = [
       setting('Страны', countries(chosen, 1, countrySave)),
       setting('Правило', rules(t.tags || [], Array.isArray(t.ideas) && t.ideas.length ? t.ideas : IDEAS[t.name] || ANY_IDEAS,
         async (list, reset) => { if (await call('set_topic_rules', { p_tags: list }, reset)) t.tags = list; })),
@@ -1069,7 +1129,8 @@ PAGE = """<!DOCTYPE html>
         if (await call('set_topic_schedule', next, reset, v === 'pause' ? 'Тема на паузе: новости не собираются.' : 'Расписание сохранено.')) {
           t.hold = next.p_paused; t.schedule = next.p_schedule;
         }
-      }), true));
+      }), true)];
+    gear(controls, 'topic' + id, () => details);
     // оценка работы и предложение в виде вопроса
     const strict = t.strict || 1;
     const quiet = 'snNoAdvice' + id;
@@ -1104,7 +1165,8 @@ PAGE = """<!DOCTYPE html>
   };
   function ownerRow(name, i) {
     const { item, controls, x } = line(name, i);
-    controls.append(strictSet(name), ...catSets(name));
+    controls.append(strictSet(name));
+    gear(controls, name, () => catSets(name));
     let timer = null;
     const calm = () => { x.textContent = '×'; x.classList.remove('sure'); };
     x.addEventListener('click', async () => {
