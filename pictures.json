@@ -1274,5 +1274,21 @@
  "миша": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "google": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/960px-Googleplex_HQ_%28cropped%29.jpg",
+    "w": 960,
+    "h": 702,
+    "c": "Asoundd, CC BY-SA 4.0",
+    "n": "Google"
+   }
+  ]
+ },
+ "gemini (языковая модель)": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
