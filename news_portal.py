@@ -2751,6 +2751,8 @@ CARDS_CSS = """
   .card.down:not(.faved) .deck { opacity: .45; }
   .card[data-hot].down:not(.faved) .cover::before { opacity: 0; }
   .card[data-hot].down:not(.faved) { box-shadow: none; }
+  .card[data-hot].faved { box-shadow: 0 0 26px 2px rgba(255,170,60,.34), inset 0 0 0 1px rgba(255,150,60,.4); transition: box-shadow 1.2s ease; }
+  .card[data-hot].faved.start { box-shadow: 0 0 48px 12px rgba(255,170,60,.62), inset 0 0 0 1px rgba(255,150,60,.55); }
   .card[data-hot].down:not(.faved) .votes, .card[data-hot].down:not(.faved) .fav:not(.on),
   .card[data-hot].down:not(.faved) .share, .card[data-hot].down:not(.faved) .step { background: #fff; border-color: #D7D7D7; color: #000; }
   .card[data-hot].down:not(.faved) .votes button { color: #000; }
@@ -2784,13 +2786,13 @@ CARDS_CSS = """
   .card.anim .glow { transition: --p 2.4s cubic-bezier(.45, .05, .35, 1), opacity .5s ease; }
   .card:not(.faved) .glow { opacity: 0; }
   .card.anim:not(.faved) .glow { transition: --p .9s ease, opacity .9s ease; }
+  @property --s { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  .glow { animation: spinBack 24s linear infinite; }
+  @keyframes spinBack { to { --s: -360deg; } }
   .glow i, .glow b { position: absolute; inset: 0; border-radius: inherit; padding: 2px;
-    background: radial-gradient(ellipse 60% 60% at var(--ax) var(--ay), #FFB300, rgba(255,179,0,0)),
-      radial-gradient(ellipse 62% 62% at var(--bx) var(--by), #FF7F55, rgba(255,127,85,0)),
-      radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFD21F, rgba(255,210,31,0)),
-      radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F27FDD, rgba(242,127,221,0)), #FFC85C;
+    background: conic-gradient(from var(--s), #FFC233, #FFAE8C 30%, #FFE27A 52%, #F6B5EA 75%, #FFC233);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: mesh 14s ease-in-out infinite alternate; }
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
   /* столкновение волн: от верхней точки по обводке в обе стороны расходятся два всплеска */
   .glow b { padding: 5px; opacity: 0; --w: 0px; }
   @property --w { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -3007,8 +3009,12 @@ CARDS_JS = """
     if (fav && card.dataset.hot) ring(card);
     clearTimeout(splashes.get(card));
     card.classList.remove('splash');
-    if (fav === 1 && card.dataset.hot && e.detail.was.f !== 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (fav === 1 && card.dataset.hot && e.detail.was.f !== 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      card.classList.add('start');
+      setTimeout(() => card.classList.remove('start'), 900);
+      outerBurst(card, 12, 'bottom');
       splashes.set(card, setTimeout(() => splash(card), 1850));
+    }
     card.classList.remove('anim', 'liked', 'faved', 'down');
     const was = e.detail.was;
     card.classList.toggle('liked', was.s > 0); card.classList.toggle('faved', was.f === 1); card.classList.toggle('down', was.s < 0);
@@ -3082,6 +3088,26 @@ CARDS_JS = """
     host.append(node);
   }
   window.snSpark = (host, x, y) => { if (!still.matches) flash(host, x, y, 0); };
+  // искры снаружи карточки: отдельный слой поверх страницы, чтобы карточка их не обрезала
+  function outerBurst(card, count, mode) {
+    if (still.matches) return;
+    const r = card.getBoundingClientRect(), w = r.width, h = r.height;
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + w + 'px;height:' + h + 'px;pointer-events:none;z-index:900';
+    document.body.append(host);
+    for (let k = 0; k < count; k++) {
+      let x, y, turn = 0;
+      if (mode === 'bottom') { x = rnd(24, w - 24); y = h + rnd(2, 12); }
+      else {
+        const side = Math.floor(Math.random() * 4);
+        if (side === 0) { x = rnd(24, w - 24); y = -rnd(2, 12); }
+        else if (side === 2) { x = rnd(24, w - 24); y = h + rnd(2, 12); }
+        else { x = side === 1 ? w + rnd(2, 12) : -rnd(2, 12); y = rnd(24, h - 24); turn = Math.PI / 2; }
+      }
+      flash(host, x, y, turn);
+    }
+    setTimeout(() => host.remove(), 2200);
+  }
   // редкие искры по краям важной избранной карточки, пока она на экране
   setInterval(() => {
     if (document.hidden || still.matches) return;
@@ -3092,7 +3118,8 @@ CARDS_JS = """
       const side = Math.floor(Math.random() * 4);
       const x = side === 0 || side === 2 ? rnd(e, w - e) : side === 1 ? w - 2 : 2;
       const y = side === 1 || side === 3 ? rnd(e, h - e) : side === 0 ? 2 : h - 2;
-      flash(box, x, y, side % 2 ? Math.PI / 2 : 0);
+      if (Math.random() < .5) outerBurst(card, 1, 'edge');
+      else flash(box, x, y, side % 2 ? Math.PI / 2 : 0);
     });
   }, 420);
   function spark() {
