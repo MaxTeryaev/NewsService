@@ -23,6 +23,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import share
+
 import feedparser
 import requests
 
@@ -2547,6 +2549,18 @@ def pick_hot(articles):
 
 
 VOTES_HTML = '''<div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>'''
+# Наш «задумчивый» смайл (не из набора Apple): рука у подбородка, анимация в CARDS_CSS
+THINK_SVG = ('<svg class="think" viewBox="0 0 64 64" aria-hidden="true">'
+             '<defs><radialGradient id="thinkFace" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFEA7A"/>'
+             '<stop offset="1" stop-color="#FFB320"/></radialGradient></defs>'
+             '<circle cx="33" cy="30" r="27" fill="url(#thinkFace)"/>'
+             '<path class="brow" d="M37 15.5q6-4.5 12-1" fill="none" stroke="#6B3A06" stroke-width="3" stroke-linecap="round"/>'
+             '<path d="M17 19q5-1.5 10 0" fill="none" stroke="#6B3A06" stroke-width="3" stroke-linecap="round"/>'
+             '<ellipse cx="23" cy="26.5" rx="3.6" ry="4.4" fill="#5A2F04"/><ellipse cx="43" cy="25" rx="3.6" ry="4.4" fill="#5A2F04"/>'
+             '<path d="M26 40q8-3.5 17-2" fill="none" stroke="#6B3A06" stroke-width="3.2" stroke-linecap="round"/>'
+             '<g class="hand" fill="#F59B12" stroke="#B86A00" stroke-width="1.4" stroke-linejoin="round">'
+             '<path d="M8 62q-3-8 4-13l8-4q3-1.5 8-1l13-1.5q4.5 0 4.5 3.5t-4.5 4l-9 2q4 2 3 5.5t-5 4q-2 4-7 4.5z"/>'
+             '<path d="M16 49q-3-6-1-10q2-3 5-2t2.500 3.500q-1 4 1.500 7z"/></g></svg>')
 STEPS_HTML = '''<div class="steps"><button type="button" class="step" data-step="-1" aria-label="Предыдущий слайд" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="step" data-step="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'''
 
 
@@ -2561,10 +2575,10 @@ def card(a, i=0, hot=False):
     # слайды собирает страница при первом перелистывании: сотни готовых слайдов замедляли бы загрузку
     data = esc(json.dumps(slides, ensure_ascii=False, separators=(",", ":")))
     return f"""
-      <article class="card" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}" data-imp="{int(a.get('importance') or 0)}"{release}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
+      <article class="card" data-share="{share.share_id(a['url'])}" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}" data-imp="{int(a.get('importance') or 0)}"{release}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
         <div class="bars">{bars}</div>
         <div class="deck"><div class="slide cover">
-          <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span><span class="unread"><i></i></span></span></div>
+          <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span></span></div>
           <a class="src" href="{esc(a['url'])}" target="_blank" rel="noopener noreferrer">{esc(shown_source(a['source']))}</a>
           <h3 class="t-{size}">{esc(a['title'])}</h3>
           <p class="lead">{esc(lead)}</p>
@@ -2639,6 +2653,10 @@ TOPICS_CSS = """
   .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #E0E0E0; border-top-color: #7D7D7D;
     animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .loading { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 28px 24px; font-size: 16px; font-weight: 600; color: #7D7D7D; }
+  .loading i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(rgba(255,174,140,0), #FFC233 40%, #FFAE8C 70%, #F6B5EA);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); animation: spin .9s linear infinite; }
   /* Окна в стиле сайта: белая панель, круглые кнопки, чёрный + один акцентный синий */
   .sheet { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
     padding: 16px; box-sizing: border-box; background: rgba(0,0,0,.32); -webkit-backdrop-filter: blur(10px);
@@ -2723,10 +2741,7 @@ CARDS_CSS = """
   /* значок у времени: важная новость или пониженный приоритет */
   .mark { display: none; width: 18px; height: 18px; flex: none; }
   .mark svg { display: none; width: 100%; height: 100%; }
-  .card[data-hot] .mark { display: block; }
-  .card[data-hot] .mark .imp { display: block; fill: #000; }
   .card.down .mark { display: block; }
-  .card.down .mark .imp { display: none; }
   .card.down .mark .low { display: block; fill: none; stroke: #000; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .card.down.anim .mark .low { animation: sink .8s cubic-bezier(.3, .7, .3, 1) 2; }
   @keyframes sink { 0% { transform: translateY(-6px); opacity: 0; } 45% { opacity: 1; } 100% { transform: translateY(3px); } }
@@ -2746,15 +2761,15 @@ CARDS_CSS = """
   .card:not(.faved) .ring path { opacity: 0; }
   .card.anim:not(.faved) .ring path { transition: stroke-dashoffset .6s ease, opacity .5s ease; }
 
-  /* выбранная тема с градиентной рамкой плавно заполняется градиентом */
+  /* выбранная тема с градиентной рамкой: заливки нет, рамка плавно становится толще; текст остаётся чёрным */
   .chip.gold, .chip[data-cat="Хайп"] { isolation: isolate; }
-  .chip.gold::before, .chip[data-cat="Хайп"]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-    background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFD45C 62%, #F29BE3); opacity: 0; transition: opacity .7s ease; }
+  .chip.gold::before, .chip[data-cat="Хайп"]::before { content: ""; position: absolute; inset: calc(-1 * var(--chip-w)); z-index: -1;
+    border-radius: inherit; padding: 4px; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+    background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFD45C 62%, #F29BE3);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
   .chip.gold.active::before, .chip[data-cat="Хайп"].active::before { opacity: 1; }
-  .chip.gold, .chip[data-cat="Хайп"] { transition: transform .4s ease, box-shadow .4s ease, color .5s ease; }
-  .chip.gold.active, .chip.gold.active .chip-x, .chip[data-cat="Хайп"].active, .chip[data-cat="Хайп"].active i,
-  .chip[data-cat="Хайп"].active .chip-x { color: #fff; text-shadow: 0 0 1px rgba(110,50,0,.55), 0 1px 5px rgba(130,60,0,.45); }
-  .chip.gold.active .chip-x:hover, .chip[data-cat="Хайп"].active .chip-x:hover { background: rgba(0,0,0,.18); }
+  .chip.gold, .chip[data-cat="Хайп"] { transition: transform .4s ease, box-shadow .4s ease; }
   .chip .badge { text-shadow: none; }
 
   /* всполохи и звёздочки на рамке выбранной темы */
@@ -2766,12 +2781,24 @@ CARDS_CSS = """
   @keyframes fx { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); } 45% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(50deg); } }
 
+  /* ---------- новая новость и важная новость ---------- */
+  .newstar { flex: none; width: 20px; height: 20px; overflow: visible; opacity: 0; animation: newstar 3.6s cubic-bezier(.3, .7, .3, 1) both; }
+  .newstar path { fill: url(#snRing); }
+  .card[data-hot] .newstar, .card.light .newstar { filter: drop-shadow(0 0 3px #fff); }
+  @keyframes newstar { 0% { opacity: 0; transform: scale(0) rotate(0); } 12% { opacity: 1; transform: scale(1.3) rotate(60deg); } 20% { transform: scale(1) rotate(90deg); }
+    80% { opacity: 1; transform: scale(1) rotate(360deg); } 88% { transform: scale(1.3) rotate(400deg); } 100% { opacity: 0; transform: scale(0) rotate(450deg); } }
+  .important { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #000; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .card.down:not(.faved) .important { display: none; }
+  @keyframes newstar-still { 0%, 100% { opacity: 0; } 10%, 90% { opacity: 1; } }
+
   /* ---------- поделиться ---------- */
-  .share { flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(0,0,0,.35); border-radius: 50%; background: transparent;
+  .share { flex: none; width: 34px; height: 34px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent;
     color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease, color .4s ease; }
-  .share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (hover: hover) { .share:hover { background: #000; color: #fff; } }
   .s-end .share { width: auto; height: 44px; align-self: flex-start; margin-top: 24px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600; }
+
+  /* ---------- всплывающее сообщение ---------- */
   .toast { position: fixed; left: 50%; bottom: 32px; z-index: 1100; transform: translateX(-50%); padding: 14px 24px; border-radius: 999px;
     background: #000; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; animation: whyFade 2.4s ease both; }
   @keyframes whyFade { 0% { opacity: 0; } 12%, 82% { opacity: 1; } 100% { opacity: 0; } }
@@ -2782,12 +2809,19 @@ CARDS_CSS = """
   .tones button { height: 48px; border: 1.5px solid #D7D7D7; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   .tones button:hover { border-color: #000; }
   .tones button.on { border-color: #000; background: #000; color: #fff; }
+  .saved-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #EEE; text-align: left; }
+  .saved-row a { flex: 1; min-width: 0; color: #000; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .saved-row a small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: #7D7D7D; }
+  .auth-sheet .saved-row button { flex: none; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #F4F4F4; color: #000; cursor: pointer; }
+  .auth-sheet .emoji-pick { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 0 0 12px; }
+  .auth-sheet .emoji-pick button { width: auto; height: 36px; min-height: 0; margin: 0; padding: 0; border: 1.5px solid transparent; border-radius: 12px; background: none; font-size: 20px; cursor: pointer; }
+  .auth-sheet .emoji-pick button.on { border-color: #000; }
   .auth-sheet .tg-code { margin: 6px 0 16px; padding: 18px 12px; border-radius: 24px; background: #F4F4F4; font-size: 26px;
     font-weight: 800; letter-spacing: .08em; overflow-wrap: anywhere; user-select: all; }
 
   @media (max-width: 720px) { .ring path { stroke-width: 5; } }
   @media (prefers-reduced-motion: reduce) { .slide, .slide.on, .card, .card.anim .wash, .card.anim .ring path, .chip.gold::before { transition: none; }
-    .fav.pop, .step.press, .arr.press, .card.down.anim .mark .low, .wash::before { animation: none !important; } .fx { display: none; } }
+    .fav.pop, .step.press, .arr.press, .card.down.anim .mark .low, .wash::before { animation: none !important; } .newstar { animation-name: newstar-still; } .fx { display: none; } }
 """
 
 CARDS_JS = """
@@ -2819,20 +2853,44 @@ CARDS_JS = """
     if (when && !when.querySelector('.mark')) {
       const mark = document.createElement('span');
       mark.className = 'mark';
-      const imp = svg('svg', { class: 'imp', viewBox: '0 0 24 24' }, mark);
-      svg('path', { d: 'M12 1c1 6.5 4.5 10 11 11-6.500 1-10 4.500-11 11-1-6.500-4.500-10-11-11C7.500 11 11 7.500 12 1z' }, imp);
       const low = svg('svg', { class: 'low', viewBox: '0 0 24 24' }, mark);
       svg('path', { d: 'M12 4v16M5 13l7 7 7-7' }, low);
       when.append(mark);
     }
-    if (when && !when.querySelector('.share')) {
-      const share = document.createElement('button');
-      share.type = 'button'; share.className = 'share';
-      share.setAttribute('aria-label', 'Поделиться');
-      const icon = svg('svg', { viewBox: '0 0 24 24' }, share);
-      svg('path', { d: 'M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6' }, icon);
-      when.append(share);
+    if (when && !when.querySelector('.share') && canShare(card)) when.append(shareButton());
+    // важная новость: метка в правом верхнем углу обложки
+    const top = card.querySelector('.cover .top');
+    if (card.dataset.hot && top && !top.querySelector('.important')) {
+      const label = document.createElement('span');
+      label.className = 'important'; label.textContent = 'Важное';
+      top.append(label);
     }
+    if (when && !card.dataset.watched) { card.dataset.watched = '1'; arrival.observe(card); }
+  }
+  // Новая новость: когда карточка впервые на экране, у времени выскакивает звезда, прокручивается и исчезает
+  let starred = [];
+  try { starred = JSON.parse(localStorage.getItem('snStarred')) || []; } catch (e) { starred = []; }
+  const arrival = new IntersectionObserver(list => list.filter(x => x.isIntersecting).forEach((x, i) => {
+    const card = x.target, url = card.dataset.url;
+    if (!card.classList.contains('fresh')) return;
+    arrival.unobserve(card);
+    if (card.classList.contains('read') || starred.includes(url)) return;
+    starred = starred.concat(url).slice(-600);
+    localStorage.setItem('snStarred', JSON.stringify(starred));
+    const star = svg('svg', { class: 'newstar', viewBox: '0 0 24 24', 'aria-label': 'Новая новость' }, card.querySelector('.when'));
+    svg('path', { d: 'M12 1c1 6.5 4.5 10 11 11-6.500 1-10 4.500-11 11-1-6.500-4.500-10-11-11C7.500 11 11 7.500 12 1z' }, star);
+    star.style.animationDelay = (.25 + i * .18) + 's';
+    star.addEventListener('animationend', () => star.remove());
+  }), { threshold: .7 });
+  // у личных тем своей страницы нет: их новости видит только владелец
+  const canShare = card => !!card.dataset.share && !card.closest('section.mine');
+  function shareButton() {
+    const share = document.createElement('button');
+    share.type = 'button'; share.className = 'share';
+    share.setAttribute('aria-label', 'Поделиться');
+    const icon = svg('svg', { viewBox: '0 0 24 24' }, share);
+    svg('path', { d: 'M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6' }, icon);
+    return share;
   }
   // Обводка: два пути от значка избранного в разные стороны, каждый на половину контура
   function ring(card) {
@@ -2977,8 +3035,8 @@ CARDS_JS = """
     e.preventDefault(); e.stopPropagation();   // карточка не должна перелистнуться
     const card = b.closest('.card');
     const title = card.querySelector('h3').textContent;
-    const url = card.dataset.url.split('#')[0];
-    const copy = () => navigator.clipboard.writeText(title + '\\n' + url).then(() => toast('Ссылка скопирована'), () => toast('Не получилось скопировать'));
+    const url = new URL('s/' + card.dataset.share + '.html', location.href.split(/[?#]/)[0]).href;
+    const copy = () => navigator.clipboard.writeText(url).then(() => toast('Ссылка скопирована'), () => toast('Не получилось скопировать'));
     if (navigator.share) navigator.share({ title: title, url: url }).catch(err => { if (err.name !== 'AbortError') copy(); });
     else copy();
   }, true);
@@ -3367,7 +3425,11 @@ AUTH_CSS = """
   .why button:hover { border-color: #000; }
   .why button.go { border-color: #000; background: #000; color: #fff; }
   .why button.no { width: 40px; padding: 0; margin-left: auto; border-color: transparent; background: #F4F4F4; }
-  .why input { flex: 1 1 100%; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 18px; border: 1.5px solid #D7D7D7; border-radius: 999px;
+  .why .own { display: flex; flex: 1 1 100%; min-width: 0; align-items: center; gap: 8px; }
+  .why .own small { flex: none; max-width: 64px; font-size: 12px; line-height: 1.15; color: #7D7D7D; }
+  .why .own .go { flex: none; width: 46px; height: 46px; padding: 0; }
+  @media (max-width: 720px) { .why .own input { padding: 0 14px; } .why .own small { max-width: 52px; } }
+  .why input { flex: 1 1 0; width: 0; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 18px; border: 1.5px solid #D7D7D7; border-radius: 999px;
     background: #fff; color: #000; font: inherit; font-size: 16px; outline: 0; }
   .why input:focus { border-color: #000; }
   .menu-pick { display: flex; gap: 4px; margin: 4px 12px 8px; padding: 4px; border-radius: 999px; background: #F4F4F4; }
@@ -3648,7 +3710,7 @@ AUTH_JS = """
     (owner || !me ? [] : me.topics).forEach(topic => {
       let el;
       if (topic.status === 'ready' && !topic.paused) {
-        el = make('button', { type: 'button', className: 'chip chip-mine gold', textContent: topic.name },
+        el = make('button', { type: 'button', className: 'chip chip-mine gold', textContent: topicName(topic) },
           make('span', { className: 'badge', hidden: true }));
         el.dataset.cat = topic.name;
         withCross(el, true);
@@ -3659,7 +3721,7 @@ AUTH_JS = """
         const bad = topic.status === 'forbidden' || topic.status === 'failed';
         const note = topic.paused && !bad ? ' · на паузе' : topic.status === 'forbidden' ? ': запрещена правилами' : topic.status === 'failed' ? ': не получилось'
           : topic.status === 'approved' ? ' · собираем' : ' · на проверке';
-        el = make('div', { className: 'chip-pending chip-mine gold' + (bad ? ' error' : '') }, topic.name + note);
+        el = make('div', { className: 'chip-pending chip-mine gold' + (bad ? ' error' : '') }, topicName(topic) + note);
         if (!bad && !topic.paused) el.append(make('span', { className: 'spinner' }));
         el.append(make('button', { type: 'button', className: 'mine-del', textContent: '×' }));
       }
@@ -3681,6 +3743,9 @@ AUTH_JS = """
       el.dataset.cat = name;
       nav.insertBefore(el, nav.querySelector('.chip-add'));
     });
+    // по каким темам новости ещё собираются: показываем это кольцом в самой ленте
+    const collecting = [...document.querySelectorAll('.chip-mine .spinner')].map(x => x.parentElement.textContent.split(' · ')[0]);
+    loading('collecting', collecting.length ? 'Собираем новости: ' + collecting.join(', ') : '');
     items.sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts));
     mine.querySelector('.row').innerHTML = safeCards(items.map(a => a.html).join(''));
     mine.hidden = !items.length;
@@ -3803,7 +3868,47 @@ AUTH_JS = """
     votes = [{ u: url, v: vote, r: reason, t: title, c: card.dataset.category, at: new Date().toISOString() }].concat(votes.filter(v => v.u !== url)).slice(0, 400);
     localStorage.setItem('snTaste', JSON.stringify(votes));
     return rpc('rate', { p_token: token, p_url: url, p_category: card.dataset.category, p_title: title, p_vote: vote, p_reason: reason, p_note: note })
+      .then(result => {
+        if (result === 'saved_limit') {   // снимаем звёздочку обратно и объясняем почему
+          const star = card.querySelector('.fav');
+          if (star && star.classList.contains('on')) star.click();
+          openLimit('На тарифе «' + (plan().title || 'Базовый') + '» можно сохранить до 20 новостей. Уберите лишние в разделе «Сохранённые» или выберите тариф выше.');
+        }
+        return result;
+      })
       .catch(() => 'offline');
+  }
+
+  const saved = () => votes.filter(v => v.v >= 9);
+  function openSaved() {
+    const list = saved();
+    open('Сохранённые', list.length ? '' : 'Пока пусто. Нажмите звёздочку на карточке, и новость появится здесь.', '', null);
+    list.forEach(v => {
+      const link = make('a', { href: /^https?:[/][/]/i.test(v.u) ? v.u.split('#')[0] : '#', target: '_blank', rel: 'noopener noreferrer' },
+        make('span', { textContent: v.t || v.u }), make('small', { textContent: v.c || '' }));
+      const drop = make('button', { type: 'button', textContent: '×' });
+      drop.setAttribute('aria-label', 'Убрать из сохранённых');
+      const row = make('div', { className: 'saved-row' }, link, drop);
+      drop.addEventListener('click', async () => {
+        drop.disabled = true;
+        const next = v.v - 10;   // оценка остаётся, снимается только звёздочка
+        try {
+          await rpc('rate', { p_token: token, p_url: v.u, p_category: v.c || '', p_title: v.t || '', p_vote: next, p_reason: v.r || '', p_note: '' });
+        } catch (e) { drop.disabled = false; return fail('Нет связи с сервером.'); }
+        v.v = next;
+        myVotes[v.u] = next;
+        localStorage.setItem('snTaste', JSON.stringify(votes));
+        localStorage.setItem('snVotes', JSON.stringify(myVotes));
+        row.remove();
+        document.querySelectorAll('.card[data-url]').forEach(card => {
+          if (card.dataset.url !== v.u) return;
+          const star = card.querySelector('.fav');
+          if (star) star.classList.remove('on');
+        });
+        if (window.snPaint) window.snPaint();
+      });
+      body.append(row);
+    });
   }
 
   // После оценки предлагаем сказать почему: это точнее, чем просто палец вниз
@@ -3816,30 +3921,27 @@ AUTH_JS = """
     const panel = make('div', { className: 'why' });
     const close = () => panel.remove();
     let timer = null;
-    setTimeout(() => { panel.classList.add('show'); timer = setTimeout(close, 7000); }, 700);
+    setTimeout(() => { panel.classList.add('show'); if (!panel.contains(document.activeElement)) timer = setTimeout(close, 7000); }, 700);
     REASONS[mark > 0 ? 'up' : 'down'].forEach(([code, label]) => {
       const button = make('button', { type: 'button', textContent: label });
       button.addEventListener('click', () => { rate(card, vote, code, ''); close(); });
       panel.append(button);
     });
-    if (plan().notes) {
-      const own = make('button', { type: 'button', textContent: 'Своими словами' });
-      own.addEventListener('click', () => {
-        clearTimeout(timer);
-        const input = make('input', { type: 'text', maxLength: 200, placeholder: mark > 0 ? 'Что понравилось?' : 'Что не так?' });
-        const go = make('button', { type: 'button', className: 'go', textContent: 'Отправить' });
-        const send = () => { if (input.value.trim()) rate(card, vote, '', input.value.trim()); close(); };
-        go.addEventListener('click', send);
-        input.addEventListener('keydown', k => { k.stopPropagation(); if (k.key === 'Enter') { k.preventDefault(); send(); } if (k.key === 'Escape') close(); });
-        panel.replaceChildren(input, go, no);
-        input.focus();
-      });
-      panel.append(own);
-    }
     const no = make('button', { type: 'button', className: 'no', textContent: '×' });
     no.setAttribute('aria-label', 'Закрыть');
     no.addEventListener('click', close);
     panel.append(no);
+    if (plan().notes) {
+      const input = make('input', { type: 'text', maxLength: 200, placeholder: mark > 0 ? 'Что именно?' : 'Что не так?' });
+      input.setAttribute('aria-label', 'Своими словами');
+      const go = make('button', { type: 'button', className: 'go', textContent: '→' });
+      go.setAttribute('aria-label', 'Отправить');
+      const send = () => { if (input.value.trim()) { rate(card, vote, '', input.value.trim()); close(); } else input.focus(); };
+      go.addEventListener('click', send);
+      input.addEventListener('focus', () => clearTimeout(timer));   // пока человек пишет, панель не закрывается
+      input.addEventListener('keydown', k => { k.stopPropagation(); if (k.key === 'Enter') { k.preventDefault(); send(); } if (k.key === 'Escape') close(); });
+      panel.append(make('div', { className: 'own' }, make('small', { textContent: 'своими словами' }), input, go));
+    }
     panel.addEventListener('click', x => x.stopPropagation());
     panel.addEventListener('pointerdown', x => x.stopPropagation());
     card.append(panel);
@@ -4090,18 +4192,34 @@ AUTH_JS = """
     input.focus();
   }
 
+  const EMOJI = ['', '🚀','🤖','💻','📱','🎮','🎬','🎵','📚','🎨','📷','⚽','🏎️','✈️','🌍','🏙️','🏠','💰','📈','🧪','🔭','🐾','🍽️','⛵','🏔️','👑','⚡','⭐','❤️','🔥','🧠','⚙️'];
+  const topicName = t => (t.emoji ? t.emoji + ' ' : '') + t.name;
+
   function openEdit(topic) {
-    let fields = null;
+    let fields = null, emoji = topic.emoji || '';
     open(topic.name, 'Уточните, что показывать. Новое описание проходит ту же проверку, что и новая тема: до одобрения новости темы скрыты.',
       'Сохранить', async () => {
         ok.disabled = true;
         try {
-          const result = await rpc('edit_topic', { p_token: token, p_id: topic.id, ...fields() });
-          if (result !== 'ok') return fail(result === 'forbidden' ? 'Описание не подходит: уберите лишние знаки и запрещённые темы.' : ERRORS[result] || 'Не получилось.');
+          if (emoji !== (topic.emoji || '')) await rpc('set_topic_emoji', { p_token: token, p_id: topic.id, p_emoji: emoji });
+          // описание отправляем, только если оно изменилось: иначе тема зря уходит на повторную проверку
+          const next = fields();
+          if (next.p_about !== (topic.about || '') || String(next.p_tags) !== String(topic.tags || [])) {
+            const result = await rpc('edit_topic', { p_token: token, p_id: topic.id, ...next });
+            if (result !== 'ok') return fail(result === 'forbidden' ? 'Описание не подходит: уберите лишние знаки и запрещённые темы.' : ERRORS[result] || 'Не получилось.');
+          }
         } catch (e) { return fail('Нет связи с сервером.'); }
         close();
         refresh();
       });
+    const pick = make('div', { className: 'emoji-pick' });
+    EMOJI.forEach(x => {
+      const b = make('button', { type: 'button', className: x === emoji ? 'on' : '', textContent: x || '∅' });
+      b.setAttribute('aria-label', x || 'Без значка');
+      b.addEventListener('click', () => { emoji = x; pick.querySelectorAll('button').forEach(o => o.classList.toggle('on', o === b)); });
+      pick.append(b);
+    });
+    body.append(pick);
     fields = topicFields(topic);
   }
 
@@ -4274,6 +4392,7 @@ AUTH_JS = """
       if (me.plan) rows.push(item('Тариф', plan().title + (plan().until ? ' до ' + new Date(plan().until).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) : ''),
         () => location.assign('plans.html')));
     }
+    rows.push(item('Сохранённые', saved().length ? String(saved().length) : '', () => { closeMenu(); openSaved(); }));
     rows.push(item('Telegram', '', () => { closeMenu(); openTelegram(); }));
     if (me.tone !== undefined && (isOwner() || plan().code === 'pro'))
       rows.push(item('Тон моих тем', TONES.find(t => t[0] === me.tone)[1], () => { closeMenu(); openTone(); }));
@@ -4318,6 +4437,20 @@ AUTH_JS = """
   box.addEventListener('click', e => { if (e.target === box) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
+  // Кольцо загрузки над лентой; пустой текст убирает его
+  function loading(id, text) {
+    let box = document.querySelector('.loading[data-id="' + id + '"]');
+    if (!text) { if (box) box.remove(); return; }
+    if (!box) {
+      box = make('div', { className: 'loading' }, make('i'), make('span'));
+      box.dataset.id = id;
+      box.setAttribute('role', 'status');
+      const first = document.querySelector('section.day, section.mine') || mine;   // над первой лентой, а не в конце страницы
+      first.parentElement.insertBefore(box, first);
+    }
+    box.querySelector('span').textContent = text;
+  }
+
   // Возврат со страницы Яндекса или VK
   async function finishLogin() {
     const hash = new URLSearchParams(location.hash.slice(1));
@@ -4359,7 +4492,8 @@ AUTH_JS = """
 
   apply();
   finishLogin();
-  refresh().then(() => { loadVotes(); checkAlerts(); });
+  if (token) loading('boot', 'Загружаем вашу ленту');
+  refresh().then(() => { loading('boot', ''); loadVotes(); checkAlerts(); });
   let ticks = 0;
   setInterval(() => {
     ticks += 1;
@@ -4409,15 +4543,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                          recolor=[('fill="white"', 'fill="#000000"'), ('fill="black"', 'fill="white"')])
     foot_logo = f'<img src="{white_logo}" alt="вкурсе.">' if white_logo else "вкурсе."
     year = datetime.datetime.now(TZ).year
-    arrows = ""
-    if (ASSETS / "month-button.svg").exists():
-        m = re.search(r'<path d="(M509\.705[^"]*)"', (ASSETS / "month-button.svg").read_text(encoding="utf-8"))
-        if m:
-            arrows = f'<svg class="arrows" viewBox="493 113 38 30" aria-hidden="true"><path d="{m.group(1)}"/></svg>'
     icon_src = svg_uri("icon.svg")
     logo_block = (f'<a class="logo" href="./"><img src="{logo_svg}" alt="вкурсе."></a>' if logo_svg
                   else f'<a class="logo" href="./">{logo_img}S.News</a>')
-    fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{arrows}'
+    fun_btn = (f'<button class="fun-btn" type="button"><span>{FUN}</span>{THINK_SVG}'
                f'<span class="badge" hidden></span></button>')
     temp = w["temp"].replace(" ", "").replace("-", "−")
     temp = temp + "°" if temp != "—" else temp
@@ -4529,7 +4658,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .fun-btn.on {{ background: #000; border-color: #2A2A2A; color: #fff; text-shadow: none; }}
   .fun-btn.on::before {{ display: none; }}
   .card.pending {{ display: none; }}
-  .fun-btn .arrows {{ height: 15px; width: auto; fill: currentColor; filter: drop-shadow(0 0 2px rgba(120, 55, 0, .55)); transition: transform .9s cubic-bezier(.16,1,.3,1); }}
+  .fun-btn .think {{ flex: none; width: 34px; height: 34px; overflow: visible; }}
+  .think .hand, .think .brow {{ transform-box: view-box; animation: rub 6s ease-in-out infinite; }}
+  .think .brow {{ animation-name: brow; }}
+  @keyframes rub {{ 0%, 34%, 100% {{ transform: none; }} 5% {{ transform: translate(3px, -2px) rotate(2deg); }} 11% {{ transform: translate(-2px, 1px) rotate(-2deg); }}
+    17% {{ transform: translate(3px, -2px) rotate(2deg); }} 23% {{ transform: translate(-2px, 1px) rotate(-2deg); }} 29% {{ transform: translate(1px, -1px); }} }}
+  @keyframes brow {{ 0%, 34%, 100% {{ transform: none; }} 8%, 26% {{ transform: translateY(-2.5px); }} }}
+  @media (prefers-reduced-motion: reduce) {{ .think .hand, .think .brow {{ animation: none; }} }}
   .fun-btn.on .arrows {{ transform: scaleX(-1); filter: none; }}
   .logo {{ display: flex; align-items: center; gap: 28px; font-size: 56px; font-weight: 800; letter-spacing: 0; }}
   .logo img {{ height: 80px; width: auto; display: block; }}
@@ -4597,14 +4732,6 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
            text-align: center; box-sizing: border-box; }}
   .badge[hidden] {{ display: none; }}
   /* Индикатор непрочитанной новости: пульсирует, плавно гаснет, когда новость засчитана */
-  .card .unread {{ display: none; position: relative; z-index: 2; width: 5px; height: 5px;
-                  transition: opacity .8s ease; pointer-events: none; }}
-  .card.fresh .unread {{ display: block; }}
-  .card.fresh.read .unread {{ opacity: 0; }}
-  .card .unread i {{ display: block; width: 100%; height: 100%; border-radius: 50%; background: #000;
-                    animation: unreadPulse 2.8s ease-in-out infinite; }}
-  @keyframes unreadPulse {{ 0%, 100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}
-  @media (prefers-reduced-motion: reduce) {{ .card .unread i {{ animation: none; opacity: .8; }} }}
   .dot {{ width: 10px; height: 10px; background: #ffb300; border-radius: 50%; align-self: center; }}
   .row {{ display: flex; gap: 28px; overflow-x: auto; padding: 24px 0 8px;
          margin-top: -24px; margin-right: 0; scrollbar-width: none; cursor: default; }}
@@ -4656,23 +4783,19 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .card.down {{ opacity: .55; }}
   .top {{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }}
   .time {{ font-size: 16px; font-weight: 600; }}
-  .src {{ border: 1px solid rgba(0, 0, 0, .35); border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 600;
+  .src {{ border: 2px solid currentColor; border-radius: 999px; padding: 7px 17px; font-size: 16px; font-weight: 600;
          color: inherit; text-decoration: none; max-width: 270px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
          transition: background .4s ease, color .4s ease; }}
   .src:hover {{ background: #000; color: #fff; }}
   /* ---------- карточка-презентация ---------- */
-  .bars {{ position: absolute; z-index: 3; left: 40px; top: 26px; display: flex; gap: 8px; pointer-events: none; }}
+  .bars {{ position: absolute; z-index: 3; left: 40px; top: 40px; display: flex; gap: 8px; pointer-events: none; }}
   .bars i {{ flex: none; width: 30px; height: 7px; border-radius: 999px; background: rgba(0,0,0,.16); transition: background .4s ease;
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }}
-  .card.fresh:not(.read) .bars i:first-child {{ background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFE27A 62%, #F6B5EA) 0 0 / 200% 100%;
-    animation: barFlow 1.6s linear infinite; }}
-  .card.fresh:not(.read)[data-hot] .bars i:first-child {{ box-shadow: inset 0 0 0 2px #000; }}
-  @keyframes barFlow {{ to {{ background-position: 200% 0; }} }}
   .bars i.on {{ background: #000; }}
   .card.light .bars i {{ background: rgba(255,255,255,.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }}
   .card.light .bars i.on {{ background: #fff; }}
   .deck {{ position: absolute; inset: 0; z-index: 1; }}
-  .slide {{ position: relative; flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 56px 40px 124px; overflow: hidden;
+  .slide {{ position: relative; flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 70px 40px 124px; overflow: hidden;
            display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; overflow-wrap: anywhere; }}
   .cover .top {{ margin-bottom: auto; }}
   .cover .src {{ align-self: flex-start; margin: 0 0 18px; }}
@@ -4694,11 +4817,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .slide.solo.long .say {{ font-size: 25px; line-height: 1.32; }}
   .s-ink {{ background: #0B0B0B; color: #fff; }}
   .s-paper {{ background: #fff; box-shadow: inset 0 0 0 1.5px #E6E6E6; border-radius: 40px; }}
-  .s-line {{ background: #F4F4F4; justify-content: flex-start; padding-top: 92px; }}
-  .s-line::before {{ content: ""; width: 56px; height: 6px; border-radius: 6px; background: #000; margin-bottom: 32px; flex: none; }}
+  .s-line {{ background: #F4F4F4; justify-content: flex-start; padding-top: 112px; }}
   .s-ink::before {{ content: ""; position: absolute; z-index: -1; right: -120px; top: -120px; width: 380px; height: 380px;
     border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.10), rgba(255,255,255,0) 70%); }}
-  .slide .count {{ position: absolute; left: 40px; top: 56px; font-size: 16px; font-weight: 600; opacity: .5; }}
+  .slide .count {{ position: absolute; left: 40px; top: 70px; font-size: 16px; font-weight: 600; opacity: .5; }}
   .slide .huge {{ margin: 0 0 22px; font-weight: 700; line-height: .95; letter-spacing: -.035em; font-size: 104px; white-space: nowrap; }}
   .slide .huge.m {{ font-size: 76px; }} .slide .huge.s {{ font-size: 54px; }}
   .slide .pic {{ position: absolute; z-index: -1; background: #DADADA center / cover no-repeat; overflow: hidden; }}
@@ -4711,8 +4833,13 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @keyframes slowZoom {{ from {{ transform: scale(1.08); }} to {{ transform: scale(1); }} }}
   .s-split {{ background: #fff; box-shadow: inset 0 0 0 1.5px #E6E6E6; border-radius: 40px; justify-content: flex-start; padding-top: 366px; }}
   .s-split .pic {{ left: 0; right: 0; top: 0; height: 330px; }}
-  .slide .credit {{ position: absolute; right: 24px; top: 44px; font-size: 12px; color: #fff; background: rgba(0,0,0,.45);
+  .slide .credit {{ position: absolute; right: 24px; top: 58px; font-size: 12px; color: #fff; background: rgba(0,0,0,.45);
     border-radius: 999px; padding: 5px 11px; max-width: 78%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+  .slide .via {{ position: absolute; right: 40px; top: 64px; max-width: 55%; box-sizing: border-box; padding: 5px 12px; overflow: hidden; white-space: nowrap;
+    text-overflow: ellipsis; border: 1.5px solid currentColor; border-radius: 999px; color: inherit; font-size: 13px; font-weight: 600; line-height: 1.3; text-decoration: none; }}
+  .slide .via:hover {{ background: #000; border-color: #000; color: #fff; }}
+  .s-photo .via, .s-split .via {{ right: auto; left: 40px; color: #fff; border-color: transparent; background: rgba(0,0,0,.45); opacity: 1; }}
+  .s-ink, .s-paper {{ padding-top: 108px; }}
   .s-end {{ background: #F4F4F4; }}
   .s-end small {{ font-size: 16px; font-weight: 600; color: #6A6A6A; margin-bottom: 12px; }}
   .s-end a {{ color: #000; font-size: 42px; line-height: 1.06; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }}
@@ -4724,7 +4851,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @media (hover: hover) {{ .step:hover:not(:disabled) {{ background: #000; border-color: #000; color: #fff; }} }}
   .step:disabled {{ opacity: .4; cursor: default; }}
   .card[data-slides] {{ cursor: pointer; }}
-  @media (prefers-reduced-motion: reduce) {{ .deck, .bars i {{ transition: none; }} .card.fresh:not(.read) .bars i:first-child {{ animation: none; }} .s-photo .pic {{ animation: none; }} }}
+  @media (prefers-reduced-motion: reduce) {{ .deck, .bars i {{ transition: none; }} .s-photo .pic {{ animation: none; }} }}
   .empty {{ color: #999; font-size: 18px; }}
   .nav {{ display: flex; justify-content: flex-end; gap: 16px; margin-top: 44px; }}
   .arr {{ width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid #D7D7D7; background: #fff;
@@ -4752,7 +4879,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .updated {{ font-size: min(10px, 2.55vw); white-space: nowrap; }}
     .top-actions {{ grid-row: 1; grid-column: 2; gap: 10px; }}
     .fun-btn {{ height: 40px; font-size: 14px; padding: 0 14px; gap: 8px; }}
-    .fun-btn .arrows {{ height: 10px; }}
+    .fun-btn .think {{ width: 24px; height: 24px; }}
     .badge {{ min-width: 22px; height: 22px; line-height: 22px; font-size: 12px; padding: 0 6px; top: -8px; right: -6px; }}
     /* вторая строка: виджеты одной лентой */
     .widgets {{ grid-row: 2; grid-column: 1 / -1; flex-wrap: nowrap; gap: 8px; margin: 32px -20px 0; padding: 0 20px; overflow-x: auto;
@@ -4775,8 +4902,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .empty-note {{ font-size: 16px; }}
     .row {{ margin-right: -20px; margin-top: 0; padding: 0 0 4px; gap: 12px; scroll-padding-left: 20px; scroll-snap-type: x mandatory; }}
     .card {{ flex: 0 0 calc(100vw - 60px); height: min(128vw, 560px); border-radius: 30px; }}
-    .bars {{ left: 24px; top: 18px; }} .bars i {{ width: 24px; height: 6px; }}
-    .slide {{ padding: 38px 24px 92px; }}
+    .bars {{ left: 24px; top: 24px; }} .bars i {{ width: 24px; height: 6px; }}
+    .slide {{ padding: 44px 24px 92px; }}
     .cover h3 {{ margin-top: 20px; }}
     .cover .t-l {{ font-size: min(32px, 8.2vw); }} .cover .t-m {{ font-size: min(28px, 7.2vw); }} .cover .t-s {{ font-size: min(24px, 6.2vw); }}
     .cover .lead {{ margin-top: 16px; font-size: min(15px, 3.9vw); }}
@@ -4784,9 +4911,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .slide .say {{ font-size: 16.5px; }}
     .slide.solo .say {{ font-size: 23px; }} .slide.solo.long .say {{ font-size: 19px; }}
     .slide .huge {{ font-size: 72px; margin-bottom: 14px; }} .slide .huge.m {{ font-size: 54px; }} .slide .huge.s {{ font-size: 40px; }}
-    .slide .count {{ left: 24px; top: 36px; font-size: 14px; }}
-    .slide .credit {{ top: 30px; right: 16px; font-size: 11px; }}
-    .s-line {{ padding-top: 66px; }} .s-line::before {{ margin-bottom: 22px; width: 44px; height: 5px; }}
+    .slide .count {{ left: 24px; top: 42px; font-size: 14px; }}
+    .slide .credit {{ top: 36px; right: 16px; font-size: 11px; }}
+    .slide .via {{ right: 24px; top: 40px; font-size: 11px; padding: 3px 10px; }} .s-photo .via, .s-split .via {{ left: 24px; top: 36px; }}
+    .s-ink, .s-paper {{ padding-top: 72px; }}
+    .s-line {{ padding-top: 72px; }}
     .s-split {{ border-radius: 30px; padding-top: calc(min(128vw, 560px) * .36 + 18px); }}
     .s-split .pic {{ height: 36%; }} .s-split .say {{ font-size: 15.5px; }}
     .s-paper {{ border-radius: 30px; }}
@@ -4808,11 +4937,11 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .foot-col ul {{ font-size: 16px; }}
     .foot-legal {{ grid-template-columns: 1fr; margin-top: 40px; }}
   }}
-  @media (max-width: 350px) {{ .fun-btn .arrows {{ display: none; }} .logo img {{ height: 24px; }}
+  @media (max-width: 350px) {{ .fun-btn .think {{ display: none; }} .logo img {{ height: 24px; }}
     .slide .say {{ font-size: 14px; line-height: 1.36; }} .slide.solo .say {{ font-size: 19px; }} .slide.solo.long .say {{ font-size: 15.5px; }}
     .slide h4 {{ font-size: 23px; }} .slide .huge {{ font-size: 56px; }} .s-split .say {{ font-size: 14px; }}
     .cover h3 {{ margin-top: 12px; }} .cover .t-s {{ font-size: 19px; }} .cover .t-m {{ font-size: 23px; }} .cover .lead {{ margin-top: 10px; }}
-    .s-line {{ padding-top: 48px; }} .s-split {{ padding-top: calc(min(128vw, 560px) * .31 + 16px); }} .s-split .pic {{ height: 31%; }} }}
+    .s-line {{ padding-top: 72px; }} .s-split {{ padding-top: calc(min(128vw, 560px) * .31 + 16px); }} .s-split .pic {{ height: 31%; }} }}
 {TOPICS_CSS}{auth_css}{CARDS_CSS}</style>
 </head>
 <body{guest_class}>
@@ -5165,9 +5294,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         const a = el('a', '', link ? link.textContent : 'Источник');
         a.href = link ? link.href : card.dataset.url;
         a.target = '_blank'; a.rel = 'noopener noreferrer';
-        const share = el('button', 'share', 'Поделиться');
-        share.type = 'button';
-        slide.append(el('small', '', 'Источник'), a, share);
+        slide.append(el('small', '', 'Источник'), a);
+        if (card.dataset.share && !card.closest('section.mine')) {{
+          const again = el('button', 'share', 'Поделиться');
+          again.type = 'button';
+          slide.append(again);
+        }}
       }} else {{
         if (kind === 'photo' || kind === 'split') {{
           // фото грузится тегом img без адреса страницы в запросе; не загрузилось — слайд становится текстовым
@@ -5199,6 +5331,12 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         if (x.h) slide.append(el('h4', '', x.h));
         else if (kind !== 'num' && kind !== 'split' && kind !== 'photo') slide.classList.add('solo', ...(x.t.length > 150 ? ['long'] : []));
         if (x.t) slide.append(el('p', 'say', x.t));
+      }}
+      if (kind !== 'end') {{
+        const via = el('a', 'via', (link ? link.textContent : 'Источник') + ' ↗');
+        via.href = link ? link.href : card.dataset.url;
+        via.target = '_blank'; via.rel = 'noopener noreferrer';
+        slide.append(via);
       }}
       slide.dataset.light = ['photo', 'ink', 'split'].includes(look) ? '1' : '';
       deck.append(slide);
@@ -6323,6 +6461,22 @@ def moderated(cat):
     return bool(info.get("custom") or info.get("catalog"))
 
 
+def write_share_pages(articles, now):
+    """Страницы «поделиться» для всех новостей, что сейчас на сайте (личные темы сюда не попадают)."""
+    pages = {}
+    for a in articles:
+        if not a.get("url"):
+            continue
+        dt = parse_ts(a.get("ts"))
+        date = date_label(dt.astimezone(TZ).date()) if dt else ""
+        pics = card_pictures(a)
+        points = make_slides(a)
+        pages[share.share_id(a["url"])] = share.page(SITE_URL, a, shown_source(a.get("source", "")), date, short_lead(a),
+                                                     points, pics[0] if pics else None)
+    logo = (ASSETS / "logo.svg").read_text(encoding="utf-8") if (ASSETS / "logo.svg").exists() else ""
+    share.write(ROOT / "s", pages, now.date(), re.sub(r'viewBox="[^"]*"', 'viewBox="0 0 345 99"', logo, count=1))
+
+
 def write_survey_page():
     if not (survey and auth_enabled()):
         return
@@ -6632,6 +6786,7 @@ def render_only():
     now = datetime.datetime.now(TZ)
     today = now.date()
     load_catalog()
+    load_pictures()   # без кэша фото перерисовка сняла бы все фотографии со слайдов
     history = load_history()
     if not history:   # пустая история: не публикуем пустой сайт поверх готового
         raise SystemExit("history.json пуст или не найден: перерисовка отменена")
@@ -6659,9 +6814,10 @@ def render_only():
     month = [a for a in month if a["category"] in CATEGORIES and not (moderated(a["category"]) and forbidden_article(a))]
     month_title = f"Главное за {MONTHS_NOM[today.month - 1]}"
     lanes = update_facts(now, set(), generate=False)
-    fun = fun_feed(history, today, [], now)
+    fun = fun_feed(history, today, history.get(today.isoformat(), []), now)
     page = render(days, month_title, month, fun, widgets(), now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
     OUTPUT_FILE.write_text(page, encoding="utf-8")
+    write_share_pages([a for _, arts in days for a in arts] + list(month) + list(fun) + [a for _, items in lanes for a in items], now)
     write_survey_page()
     write_center_page()
     write_plans_page()
@@ -6669,8 +6825,6 @@ def render_only():
 
 
 def main():
-    if "--render" in sys.argv:
-        return render_only()
     if "--memes" in sys.argv:  # категории «Мемы» больше нет
         print("Мемы отключены")
         return
@@ -6821,6 +6975,7 @@ def main():
     page = render(days, month_title, month, fun, widgets(),
                   now.strftime("%d.%m.%Y %H:%M НСК"), lanes)
     OUTPUT_FILE.write_text(page, encoding="utf-8")
+    write_share_pages([a for _, arts in days for a in arts] + list(month) + list(fun) + [a for _, items in lanes for a in items], now)
     write_survey_page()
     write_center_page()
     write_plans_page()
@@ -6932,6 +7087,8 @@ def run():
     if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
         sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting()
                  or set(subscribed_catalog() or []) - set(stored_catalog()) else 1)
+    if "--render" in sys.argv:   # только вёрстка: без личных тем, моделей и записи в журнал запусков
+        return render_only()
     sys.stderr = Collector(sys.stderr)
     if "--fun" in sys.argv and news_retry_due():
         print("Прошлый сбор новостей сорвался, повторяем его")

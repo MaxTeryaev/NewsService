@@ -23,6 +23,7 @@ jobs:
       - run: pip install feedparser requests pillow
       - name: Render pages
         env:
+          IQAIR_API_KEY: ${{ secrets.IQAIR_API_KEY }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
           TG_BOT_USERNAME: ${{ vars.TG_BOT_USERNAME }}

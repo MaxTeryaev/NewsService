@@ -374,6 +374,8 @@ begin
   return p;
 end $$;
 
+alter table public.user_topics add column if not exists emoji text not null default '';
+
 create or replace function public.me(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   -- один запрос без переменных-записей: в plpgsql поля u.* не находились (ошибка 42703)
@@ -382,7 +384,7 @@ language sql stable security definer set search_path = '' as $$
       'notes', p.notes, 'until', case when l.live then u.plan_until end, 'next', case when l.live then u.plan_next end, 'discount', u.discount),
     'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status,
         'items', case when t.n > p.own then '[]'::jsonb else t.items end, 'paused', t.n > p.own,
-        'about', t.about, 'tags', to_jsonb(t.tags)) order by t.id)
+        'about', t.about, 'tags', to_jsonb(t.tags), 'emoji', t.emoji) order by t.id)
       from (select x.*, row_number() over (order by (x.status = 'forbidden'), x.id) as n from public.user_topics x where x.user_id = u.id) t), '[]'::jsonb))
   from public.app_users u
   cross join lateral public.app_plan_of(u.id) p
@@ -473,12 +475,17 @@ begin
      or coalesce(p_reason, '') not in ('', 'great', 'joy', 'like', 'bad', 'dull', 'known', 'offtopic') or char_length(v_note) > 200 then
     raise exception 'bad request'; end if;
   if v_note <> '' and not (public.app_plan_of(v_user)).notes then return 'plan'; end if;
+  -- на бесплатном тарифе можно сохранить до 20 новостей, на платных без ограничения
+  if p_vote >= 9 and (public.app_plan_of(v_user)).level = 0
+     and (select count(*) from public.account_votes where user_id = v_user and vote >= 9 and url <> p_url) >= 20 then
+    return 'saved_limit';
+  end if;
   insert into public.account_votes (user_id, url, vote, reason, note, category, title)
   values (v_user, p_url, p_vote, coalesce(p_reason, ''), v_note, left(coalesce(p_category, ''), 60), left(coalesce(p_title, ''), 300))
   on conflict (user_id, url) do update set vote = excluded.vote, reason = excluded.reason, note = excluded.note, at = now();
   if random() < 0.05 then   -- старое не копим: на ленту влияют последние оценки
     delete from public.account_votes where user_id = v_user and url in
-      (select url from public.account_votes where user_id = v_user order by at desc offset 1500);
+      (select url from public.account_votes where user_id = v_user and vote < 9 order by at desc offset 1500);
   end if;
   return 'ok';
 end $$;
@@ -486,7 +493,7 @@ end $$;
 create or replace function public.my_votes(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('u', url, 'v', vote, 'r', reason, 't', title, 'c', category, 'at', at) order by at desc), '[]'::jsonb)
-  from (select * from public.account_votes where user_id = public.app_user_id(p_token) order by at desc limit 400) x
+  from (select * from public.account_votes where user_id = public.app_user_id(p_token) order by (vote >= 9) desc, at desc limit 400) x
 $$;
 
 -- ---------- тарифы и промокоды ----------
@@ -912,6 +919,20 @@ $$;
 revoke execute on function public.tg_consume(text, bigint), public.tg_items(uuid) from public, anon, authenticated;
 grant execute on function public.tg_consume(text, bigint), public.tg_items(uuid) to service_role;
 grant execute on function public.tg_code_create(text, boolean), public.tg_status(text), public.tg_unlink(text) to anon;
+
+-- ---------- значок своей темы ----------
+create or replace function public.set_topic_emoji(p_token text, p_id bigint, p_emoji text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare v_user uuid := public.app_user_id(p_token);
+begin
+  if v_user is null then return 'login'; end if;
+  -- только значки из списка на сайте: произвольный текст сюда не попадает
+  if p_emoji is null or p_emoji <> all (array['', '🚀','🤖','💻','📱','🎮','🎬','🎵','📚','🎨','📷','⚽','🏎️','✈️','🌍','🏙️','🏠','💰','📈','🧪','🔭','🐾','🍽️','⛵','🏔️','👑','⚡','⭐','❤️','🔥','🧠','⚙️']) then
+    raise exception 'bad request'; end if;
+  update public.user_topics set emoji = p_emoji where id = p_id and user_id = v_user;
+  return case when found then 'ok' else 'missing' end;
+end $$;
+grant execute on function public.set_topic_emoji(text, bigint, text) to anon;
 
 notify pgrst, 'reload schema';
 
