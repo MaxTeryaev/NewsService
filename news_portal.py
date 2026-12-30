@@ -1175,13 +1175,14 @@ def paid_error(resp):
     return (json.dumps(text, ensure_ascii=False) if not isinstance(text, str) else text)[:200]
 
 
-def paid_text(parts, purpose, models=None, limit=16000):
+def paid_text(parts, purpose, models=None, limit=24000):
     """Ответ платной модели. Каждый ответ сразу записывается в расход; потолок проверяется перед каждым запросом."""
     messages = [{"role": "user", "content": parts[0]["text"] if len(parts) == 1 and "text" in parts[0]
                  else to_openai_parts(parts)}]
     last = "нет доступных моделей"
     for model in [m for m in models or AI_MODELS if m not in AI_OFF]:
-        extra = {"temperature": 0.2, "reasoning_effort": "low"}
+        # DeepSeek тратит лимит на внутренние рассуждения: минимум рассуждений, иначе текста не остаётся
+        extra = {"temperature": 0.2, "reasoning_effort": "minimal" if "deepseek" in model else "low"}
         for attempt in range(3):
             if not paid_ready():
                 raise RuntimeError("платные модели: потолок расходов или нет доступа")
@@ -5575,7 +5576,7 @@ def wiki_page(lang, title):
               "gsrlimit": 1, "prop": "extracts|info", "explaintext": 1, "inprop": "url"}
     try:
         data = requests.get(f"https://{lang}.wikipedia.org/w/api.php", params=params, headers=WIKI_HEADERS, timeout=15).json()
-        page = data["query"]["pages"][0]
+        page = (data.get("query", {}).get("pages") or [{}])[0]
     except (requests.RequestException, ValueError, KeyError, IndexError) as e:
         print(f"  ! Википедия «{title}»: {e}", file=sys.stderr)
         return None
