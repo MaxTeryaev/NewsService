@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install feedparser requests
+      - run: pip install feedparser requests pillow
       - name: Fun facts loop
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -36,6 +36,14 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           OWNER_CLIENT_IDS: ${{ secrets.OWNER_CLIENT_IDS }}
           TOPICS_CODE: ${{ secrets.TOPICS_CODE }}
+          PROXYAPI_KEY: ${{ secrets.PROXYAPI_KEY }}
+          # Необязательные настройки: Settings → Secrets and variables → Actions → Variables. Пусто — значения из скрипта
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}     # адрес своего прокси вместо ProxyAPI
+          AI_DAY_RUB: ${{ vars.AI_DAY_RUB }}       # потолок расходов в день, рублей (60)
+          AI_MONTH_RUB: ${{ vars.AI_MONTH_RUB }}   # потолок расходов в месяц, рублей (1500)
+          AI_PICS_DAY: ${{ vars.AI_PICS_DAY }}     # рисунков ИИ в день (2), 0 — не рисовать
+          AI_MODELS: ${{ vars.AI_MODELS }}         # модели отбора через запятую
+          AI_WRITERS: ${{ vars.AI_WRITERS }}       # модели подробных текстов через запятую
         run: |
           git config user.name "News Bot"
           git config user.email "bot@github.com"
