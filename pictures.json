@@ -2097,5 +2097,40 @@
     "n": "San Francisco Chronicle"
    }
   ]
+ },
+ "хабаровский край": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/%D0%9C%D1%83%D1%80%D0%B0%D0%B2%D1%8C%D0%B5%D0%B2%D0%B0-%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C_17_-_%D0%B2%D0%B8%D0%B4_%D0%BD%D0%B0_%D1%84%D0%B0%D1%81%D0%B0%D0%B4.jpg/960px-%D0%9C%D1%83%D1%80%D0%B0%D0%B2%D1%8C%D0%B5%D0%B2%D0%B0-%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C_17_-_%D0%B2%D0%B8%D0%B4_%D0%BD%D0%B0_%D1%84%D0%B0%D1%81%D0%B0%D0%B4.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "KoshkaLaoska, CC BY-SA 4.0",
+    "n": "Хабаровский край"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%D0%94%D1%83%D0%BC%D0%B0_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D1%80%D0%B0%D1%8F.JPG/960px-%D0%94%D1%83%D0%BC%D0%B0_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D1%80%D0%B0%D1%8F.JPG",
+    "w": 960,
+    "h": 540,
+    "c": "CC0",
+    "n": "Хабаровский край"
+   }
+  ]
+ },
+ "дмитрий демешин": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "институт ядерной физики имени г. и. будкера со ран": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Budker_institut_akademgorodok.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Bergi, CC BY-SA 3.0",
+    "n": "Институт ядерной физики имени Г. И. Будк"
+   }
+  ]
  }
 }
