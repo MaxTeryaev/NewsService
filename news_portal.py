@@ -2889,7 +2889,7 @@ CARDS_JS = """
     share.type = 'button'; share.className = 'share';
     share.setAttribute('aria-label', 'Поделиться');
     const icon = svg('svg', { viewBox: '0 0 24 24' }, share);
-    svg('path', { d: 'M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6' }, icon);
+    svg('path', { d: 'M21 3L3 10l7 3.5L13.500 21 21 3zM10 13.500L21 3' }, icon);   // бумажный самолётик, как в Telegram и Direct
     return share;
   }
   // Обводка: два пути от значка избранного в разные стороны, каждый на половину контура
