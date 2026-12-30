@@ -1205,7 +1205,9 @@ def paid_text(parts, purpose, models=None, limit=16000):
                             + (usage.get("completion_tokens") or len(str(text or "")) / 2.5) / 1e6 * price[1], purpose)
                 if isinstance(text, str) and text.strip() and choice.get("finish_reason") != "length":
                     return text
-                last = f"{model}: пустой или оборванный ответ"
+                # диагностика: причина остановки и сколько токенов ушло на рассуждения
+                last = (f"{model}: пустой или оборванный ответ (finish_reason={choice.get('finish_reason')}, "
+                        f"usage={json.dumps(usage, ensure_ascii=False)[:200]}, ответ={str(text)[:80]!r})")
                 break
             last = f"{model}: {resp.status_code} {paid_error(resp)}"
             if resp.status_code in (401, 402, 403):   # ключ, баланс или месячный бюджет ключа
