@@ -49,14 +49,27 @@ jobs:
         run: |
           git config user.name "News Bot"
           git config user.email "bot@github.com"
+          # Публикация: коммит и отправка с повтором. Если отправить не удалось, это видно в журнале как ошибка.
+          # При конфликте rebase берём свою версию: это свежесобранные файлы сайта.
           publish() {
             git add -A
-            git diff --cached --quiet || { git commit -m "$1" && git pull --rebase -X theirs && git push; } || echo "push skipped"
+            git diff --cached --quiet && return 0
+            git commit -q -m "$1" || { echo "::error::commit failed: $1"; return 1; }
+            for try in 1 2 3; do
+              if git pull --rebase -X theirs -q && git push -q; then return 0; fi
+              git rebase --abort 2>/dev/null
+              sleep 5
+            done
+            echo "::error::push failed: $1"
+            return 1
           }
           stop=$(( $(date +%s) + 5 * 3600 ))
           while [ "$(date +%s)" -lt "$stop" ]; do
             git fetch origin main && git reset --hard origin/main
             next=$(( $(date +%s) + 1800 ))
+            # Вёрстка и страницы центра/тарифов: обновляются в начале каждого круга, не дожидаясь новостей.
+            python news_portal.py --render || echo "render failed"
+            publish "Update layout" || true
             # Новости: 5 раз в день (08:00, 13:00, 15:00, 19:00, 22:00 по Новосибирску), в остальное время фан-факты.
             hour=$(TZ=Asia/Novosibirsk date +%-H)
             slot=""
@@ -67,7 +80,7 @@ jobs:
               mode=""; msg="Update news"
             fi
             python news_portal.py $mode || echo "run failed"
-            publish "$msg"
+            publish "$msg" || true
             python tg_bot.py || echo "bot failed"
             # Пока ждём следующий круг, раз в минуту проверяем заявки на новые категории.
             while [ "$(date +%s)" -lt "$next" ]; do
@@ -76,7 +89,7 @@ jobs:
               if python news_portal.py --topics-check; then
                 git fetch origin main && git reset --hard origin/main
                 python news_portal.py --topics || echo "topics run failed"
-                publish "Update topics"
+                publish "Update topics" || true
               fi
             done
           done

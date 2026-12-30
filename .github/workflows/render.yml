@@ -31,4 +31,10 @@ jobs:
           git config user.email "bot@github.com"
           python news_portal.py --render
           git add -A
-          git diff --cached --quiet || { git commit -m "Update layout" && git pull --rebase -X theirs && git push; } || echo "push skipped"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Update layout"
+          for try in 1 2 3; do
+            git pull --rebase -X theirs -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null; sleep 5
+          done
+          echo "::error::push failed"; exit 1
