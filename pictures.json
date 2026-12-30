@@ -6207,5 +6207,185 @@
     "n": "Кения"
    }
   ]
+ },
+ "anthropic biology research": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "anthropic biology": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "предпринимательство": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Ambassador_Verveer_Greets_African_Womens_Entrepreneurship_Program_Participants.jpg/960px-Ambassador_Verveer_Greets_African_Womens_Entrepreneurship_Program_Participants.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Public domain",
+    "n": "Предпринимательство"
+   }
+  ]
+ },
+ "налоги": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Assorted_United_States_coins.jpg/960px-Assorted_United_States_coins.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Elembis, Public domain",
+    "n": "Налог"
+   }
+  ]
+ },
+ "клепач": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/%D0%9A%D1%83%D1%9C%D0%B8_%D0%B2%D0%BE_%D0%9A%D0%BB%D0%B5%D0%BF%D0%B0%D1%87.jpg/960px-%D0%9A%D1%83%D1%9C%D0%B8_%D0%B2%D0%BE_%D0%9A%D0%BB%D0%B5%D0%BF%D0%B0%D1%87.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Kiril Simeonovski, CC BY-SA 4.0",
+    "n": "Клепач"
+   }
+  ]
+ },
+ "forbes": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Forbes_building_in_NYC.jpg/960px-Forbes_building_in_NYC.jpg",
+    "w": 960,
+    "h": 1444,
+    "c": "CC BY-SA 2.5",
+    "n": "Forbes"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Former_Forbes_Headquarters%2C_Manhattan.jpg/960px-Former_Forbes_Headquarters%2C_Manhattan.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "CC BY-SA 3.0",
+    "n": "Forbes"
+   }
+  ]
+ },
+ "glp-1": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "ресторан": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/AntoinesDiningRoom8Oct07A.jpg/960px-AntoinesDiningRoom8Oct07A.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Infrogmation of New Orleans, CC BY 3.0",
+    "n": "Ресторан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%92%D0%B0%D0%B3%D0%BE%D0%BD-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD_%D1%84%D0%B8%D1%80%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0_%22%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B0%22.JPG/960px-%D0%92%D0%B0%D0%B3%D0%BE%D0%BD-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD_%D1%84%D0%B8%D1%80%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0_%22%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B0%22.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Дмитрий Луненко, CC BY-SA 3.0",
+    "n": "Ресторан"
+   }
+  ]
+ },
+ "персонализированный продукт": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "товар": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Mediq_Sverige_Kungsbacka_warehouse.jpg/960px-Mediq_Sverige_Kungsbacka_warehouse.jpg",
+    "w": 960,
+    "h": 717,
+    "c": "Gwan Kho, CC BY-SA 2.0",
+    "n": "Товар"
+   }
+  ]
+ },
+ "центр обработки данных": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%D0%A6%D0%B5%D0%BD%D1%82%D1%80_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%28%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D0%BA%D0%BE%D0%B2%D0%BE%29_20260621_121548.jpg/960px-%D0%A6%D0%B5%D0%BD%D1%82%D1%80_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%28%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D0%BA%D0%BE%D0%B2%D0%BE%29_20260621_121548.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Lesless, CC BY-SA 4.0",
+    "n": "Центр обработки данных"
+   }
+  ]
+ },
+ "ленинградская аэс": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/RIAN_archive_305005_Leningrad_nuclear_power_plant.jpg/960px-RIAN_archive_305005_Leningrad_nuclear_power_plant.jpg",
+    "w": 960,
+    "h": 607,
+    "c": "CC BY-SA 3.0",
+    "n": "Ленинградская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/RIAN_archive_305011_Leningrad_nuclear_power_plant.jpg/960px-RIAN_archive_305011_Leningrad_nuclear_power_plant.jpg",
+    "w": 960,
+    "h": 663,
+    "c": "CC BY-SA 3.0",
+    "n": "Ленинградская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Leningrad_Nuclear_Power_Plant_20JUL2010-4_%28cropped%29.jpg/960px-Leningrad_Nuclear_Power_Plant_20JUL2010-4_%28cropped%29.jpg",
+    "w": 960,
+    "h": 642,
+    "c": "Public domain",
+    "n": "Ленинградская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Leningrad_Nuclear_Power_Plant_%2833164490961%29.jpg/960px-Leningrad_Nuclear_Power_Plant_%2833164490961%29.jpg",
+    "w": 960,
+    "h": 390,
+    "c": "Ler from RU SPb, CC BY-SA 2.0",
+    "n": "Ленинградская АЭС"
+   }
+  ]
+ },
+ "хэфэй": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/%E5%A4%A9%E9%B9%85%E6%B9%96.jpg/960px-%E5%A4%A9%E9%B9%85%E6%B9%96.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "钉钉, CC BY-SA 4.0",
+    "n": "Хэфэй"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Skylines_of_Hefei_at_Tianehu.jpg/960px-Skylines_of_Hefei_at_Tianehu.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "钉钉, CC BY-SA 4.0",
+    "n": "Хэфэй"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Hua_Tuo_Hefei.jpg/960px-Hua_Tuo_Hefei.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Nat Krause, Public domain",
+    "n": "Хэфэй"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Hefei_South_Railway_Station.jpg/960px-Hefei_South_Railway_Station.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Baycrest, CC BY-SA 2.5",
+    "n": "Хэфэй"
+   }
+  ]
  }
 }
