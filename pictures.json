@@ -1405,5 +1405,97 @@
     "n": "Новосибирск"
    }
   ]
+ },
+ "патриаршие пруды": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Moscow_05-2017_img39_Patriarshiy_Pond.jpg/960px-Moscow_05-2017_img39_Patriarshiy_Pond.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Патриаршие пруды"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B9_%D0%BF%D1%80%D1%83%D0%B4.jpg/960px-%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%88%D0%B8%D0%B9_%D0%BF%D1%80%D1%83%D0%B4.jpg",
+    "w": 960,
+    "h": 987,
+    "c": "Гурьянов, Иван Гаврилович, CC0",
+    "n": "Патриаршие пруды"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%9F%D0%90%D0%A2%D0%A0%D0%98%D0%90%D0%A0%D0%A8%D0%98%D0%95_%D0%9F%D0%A0%D0%A3%D0%94%D0%AB_-_panoramio.jpg/960px-%D0%9F%D0%90%D0%A2%D0%A0%D0%98%D0%90%D0%A0%D0%A8%D0%98%D0%95_%D0%9F%D0%A0%D0%A3%D0%94%D0%AB_-_panoramio.jpg",
+    "w": 960,
+    "h": 648,
+    "c": "Андрей Колычев, CC BY 3.0",
+    "n": "Патриаршие пруды"
+   }
+  ]
+ },
+ "москва": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Moscow_1152_%2814384525084%29.jpg/960px-Moscow_1152_%2814384525084%29.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Sergey Norin from Moscow, Russia, CC BY 2.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Moscow_09-13_img11_Tretyakovsky_Passage.jpg/960px-Moscow_09-13_img11_Tretyakovsky_Passage.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "A.Savin, CC BY-SA 3.0",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Moscow_05-2017_img48_Olimpiysky_Arena.jpg/960px-Moscow_05-2017_img48_Olimpiysky_Arena.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Moscow_05-2017_img41_Conservatory.jpg/960px-Moscow_05-2017_img41_Conservatory.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, FAL",
+    "n": "Москва"
+   }
+  ]
+ },
+ "бали": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Pura_Taman_Ayun_terletak_di_Mengwi%2C_Bali.jpg/960px-Pura_Taman_Ayun_terletak_di_Mengwi%2C_Bali.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "Cindi CGJ, CC BY-SA 4.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pura_Bratan_Bali.jpg/960px-Pura_Bratan_Bali.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Konstantinos Trovas, CC BY-SA 3.0",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nyepifest_auf_Bali.jpg/960px-Nyepifest_auf_Bali.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Micnae1965, Public domain",
+    "n": "Бали"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg/960px-Kuta_Bali_Indonesia_Masjid-Agung-Ibnu-Batutah-02.jpg",
+    "w": 960,
+    "h": 686,
+    "c": "CEphoto, Uwe Aranas, CC BY-SA 3.0",
+    "n": "Бали"
+   }
+  ]
  }
 }
