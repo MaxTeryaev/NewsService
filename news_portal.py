@@ -2546,6 +2546,26 @@ def pick_hot(articles):
     return {a["url"] for a in best[:HOT_PER_FEED]}
 
 
+BOOT_JS = '''
+(() => {
+  const root = document.documentElement;
+  let done = false;
+  function reveal() {
+    if (done) return;
+    done = true;
+    root.classList.add('reveal');
+    root.classList.remove('boot');
+    setTimeout(() => root.classList.remove('reveal'), 1400);
+  }
+  let signed = false;
+  try { signed = !!localStorage.getItem('snSession') && !!window.SN_AUTH; } catch (e) { signed = false; }
+  const profile = !signed || window.snReady ? Promise.resolve() : new Promise(ok => document.addEventListener('sn:ready', ok, { once: true }));
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.all([profile, fonts]).then(() => requestAnimationFrame(() => requestAnimationFrame(reveal)));
+  setTimeout(reveal, 3000);   // сеть подвела: показываем как есть
+})();
+'''
+
 VOTES_HTML = '''<div class="votes"><button type="button" data-vote="1" aria-label="Нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></button><span class="vdiv"></span><button type="button" data-vote="-1" aria-label="Не нравится"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg></button></div><button type="button" class="fav" aria-label="В избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>'''
 # Наш «задумчивый» смайл (не из набора Apple): рука у подбородка, анимация в CARDS_CSS
 THINK_SVG = ('<svg class="think" viewBox="0 0 64 64" aria-hidden="true">'
@@ -2732,7 +2752,7 @@ CARDS_CSS = """
   .card[data-hot].down:not(.faved) .cover::before { opacity: 0; }
   .card[data-hot].down:not(.faved) { box-shadow: none; }
   .card[data-hot].down:not(.faved) .votes, .card[data-hot].down:not(.faved) .fav:not(.on),
-  .card[data-hot].down:not(.faved) .step { background: #fff; border-color: #D7D7D7; color: #000; }
+  .card[data-hot].down:not(.faved) .share, .card[data-hot].down:not(.faved) .step { background: #fff; border-color: #D7D7D7; color: #000; }
   .card[data-hot].down:not(.faved) .votes button { color: #000; }
   .card[data-hot].down:not(.faved) .votes .vdiv { background: #D7D7D7; }
 
@@ -2784,13 +2804,10 @@ CARDS_CSS = """
   /* время стоит в правом верхнем углу; пока горит индикатор, сдвинуто влево, потом встаёт на место */
   .time { transition: transform .6s cubic-bezier(.45, 0, .55, 1); }
   .when.starring .time { transform: translateX(-20px); }
-  .important + .when { margin-left: 12px; }
   .newstar path { fill: url(#snRing); }
   .card[data-hot] .newstar, .card.light .newstar { filter: drop-shadow(0 0 3px #fff); }
   @keyframes newstar { 0% { opacity: 0; transform: scale(0) rotate(0); } 12% { opacity: 1; transform: scale(1.3) rotate(60deg); } 20% { transform: scale(1) rotate(90deg); }
     80% { opacity: 1; transform: scale(1) rotate(360deg); } 88% { transform: scale(1.3) rotate(400deg); } 100% { opacity: 0; transform: scale(0) rotate(450deg); } }
-  .important { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #000; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; }
-  .card.down:not(.faved) .important { display: none; }
   @keyframes newstar-still { 0%, 100% { opacity: 0; } 10%, 90% { opacity: 1; } }
 
   /* ---------- поделиться ---------- */
@@ -2798,13 +2815,14 @@ CARDS_CSS = """
     color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease, color .4s ease; }
   .share svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   @media (hover: hover) { .share:hover { background: #000; color: #fff; } }
-  /* кнопка поделиться рядом с источником на обложке: сплошная, со скруглёнными углами */
-  .srcrow { display: flex; align-items: center; gap: 10px; align-self: flex-start; margin: 0 0 18px; }
-  .srcrow .src { margin: 0; align-self: center; }
-  .srcrow > .share { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; flex: none;
-    background: #000; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease; }
-  .srcrow > .share svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
-  @media (hover: hover) { .srcrow > .share:hover { background: #2B2B2B; } }
+  /* поделиться: нижний ряд, справа от избранного, в том же стиле */
+  .card > .share { position: absolute; left: 228px; bottom: 40px; z-index: 3; width: 44px; height: 44px; padding: 0; box-sizing: border-box;
+    border: 1.5px solid #D7D7D7; border-radius: 50%; background: #fff; color: #000; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .card > .share svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .card > .share:hover { background: #EFEFEF; } }
+  /* время и индикатор: в одной строке с индикатором слайдов, справа */
+  .card > .corner { position: absolute; right: 40px; top: 40px; height: 7px; z-index: 3; display: flex; align-items: center; gap: 12px; }
+  .card.light > .corner { color: #fff; }
   .s-end .share { width: auto; height: 44px; align-self: flex-start; margin-top: 24px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600; }
 
   /* ---------- всплывающее сообщение ---------- */
@@ -2866,20 +2884,14 @@ CARDS_JS = """
       svg('path', { d: 'M12 4v16M5 13l7 7 7-7' }, low);
       when.append(mark);
     }
-    const srcEl = card.querySelector('.cover .src');
-    if (srcEl && canShare(card) && !srcEl.parentNode.classList.contains('srcrow')) {
-      const row = document.createElement('div');
-      row.className = 'srcrow';
-      srcEl.before(row);
-      row.append(srcEl, shareButton());
+    if (!card.querySelector(':scope > .share') && canShare(card)) card.append(shareButton());
+    if (when && !card.querySelector(':scope > .corner')) {
+      const box = document.createElement('div');
+      box.className = 'corner';
+      card.append(box);
     }
-    // важная новость: метка в правом верхнем углу обложки
-    const top = card.querySelector('.cover .top');
-    if (card.dataset.hot && top && !top.querySelector('.important')) {
-      const label = document.createElement('span');
-      label.className = 'important'; label.textContent = 'Важное';
-      top.prepend(label);
-    }
+    const corner = card.querySelector(':scope > .corner');
+    if (when && corner && when.parentNode !== corner) corner.append(when);
     if (when && !card.dataset.watched) { card.dataset.watched = '1'; arrival.observe(card); }
   }
   // Новая новость: когда карточка впервые на экране, у времени выскакивает звезда, прокручивается и исчезает
@@ -2906,7 +2918,7 @@ CARDS_JS = """
     share.type = 'button'; share.className = 'share';
     share.setAttribute('aria-label', 'Поделиться');
     const icon = svg('svg', { viewBox: '0 0 24 24' }, share);
-    svg('path', { d: 'M21 3L3 10l7 3.5L13.5 21z' }, icon);   // залитый бумажный самолётик, как в Telegram и Direct
+    svg('path', { d: 'M21 3L3 10l7 3.5L13.5 21z' }, icon);   // бумажный самолётик, контур как у избранного
     return share;
   }
   // Обводка: два пути от значка избранного в разные стороны, каждый на половину контура
@@ -3473,10 +3485,16 @@ AUTH_CSS = """
     border-radius: 999px; background: #000; color: #fff; font-size: 14px; font-weight: 700; line-height: 26px; text-align: center;
     box-shadow: 0 0 0 3px #fff; }
   .notice[hidden], .menu[hidden] { display: none; }
-  .menu { position: absolute; right: 0; top: calc(100% + 14px); z-index: 60; width: 430px; max-height: 76vh; overflow-y: auto;
+  .menu { position: absolute; right: 0; top: calc(100% + 14px); z-index: 60; width: 430px;
     padding: 14px; box-sizing: border-box; border-radius: 32px; background: #fff; color: #000; text-align: left;
-    box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); animation: menuIn .6s cubic-bezier(.16,1,.3,1) both; }
-  @keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+    box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); }
+  .menu.opening { animation: menuDrop .5s cubic-bezier(.2,.8,.2,1) backwards; }
+  .menu.opening > * { animation: itemDrop .45s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--k, 0) * 28ms + 60ms); }
+  .menu.closing { animation: menuDrop .3s cubic-bezier(.5,0,.8,.4) reverse forwards; pointer-events: none; }
+  .menu.closing > * { animation: itemDrop .22s cubic-bezier(.5,0,.8,.4) reverse forwards; }
+  @keyframes menuDrop { from { clip-path: inset(0 0 100% 0 round 32px); transform: translateY(-12px); } to { clip-path: inset(-120px -120px -120px -120px round 32px); transform: none; } }
+  @keyframes itemDrop { from { clip-path: inset(0 0 100% 0); transform: translateY(-14px); } to { clip-path: inset(-12px); transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .menu, .menu > * { animation-duration: 1ms !important; animation-delay: 0s !important; } }
   .menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 16px 16px; }
   .menu-head b { font-size: 25px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .menu-head span { flex: none; font-size: 15px; font-weight: 600; color: #8A8A8A; }
@@ -3551,7 +3569,8 @@ AUTH_CSS = """
     .account { height: 40px; padding: 0 16px; font-size: 14px; }
     .account-name { max-width: 84px; }
     .notice { min-width: 22px; height: 22px; line-height: 22px; font-size: 12px; box-shadow: 0 0 0 2px #fff; }
-    .menu { position: fixed; left: 12px; right: 12px; top: 66px; width: auto; max-height: calc(100dvh - 90px); }
+    .account-box { position: static !important; }
+    .menu { left: 12px; right: 12px; width: auto; }
     .build-feed { margin: 62px 0 56px; gap: 12px; }
     .build-feed button { width: 100%; font-size: 16px; padding: 17px 30px; }
     .sheet { align-items: flex-end; padding: 8px; }
@@ -3982,6 +4001,11 @@ AUTH_JS = """
   const trouble = (place, e) => rpc('log_error', { p_message: 'Вход: ' + place + ' (' + String((e && e.message) || e).slice(0, 40) + ')', p_place: 'login' }).catch(() => {});
 
   async function refresh() {
+    try { await refreshProfile(); }
+    finally { window.snReady = true; document.dispatchEvent(new Event('sn:ready')); }
+  }
+
+  async function refreshProfile() {
     if (token) {
       // разовый обрыв связи не должен превращать вошедшего в гостя: пробуем до трёх раз
       for (let attempt = 1; ; attempt += 1) {
@@ -4418,14 +4442,29 @@ AUTH_JS = """
       closeMenu();
       open('Удалить аккаунт?', 'Аккаунт и ваши темы будут стёрты без возможности восстановления.', 'Удалить', () => leave('delete_account'));
     }, 'quiet'));
+    rows.forEach((row, k) => row.style.setProperty('--k', k));
     menu.replaceChildren(...rows);
   }
 
-  const closeMenu = () => { menu.hidden = true; account.setAttribute('aria-expanded', 'false'); };
+  let menuTimer = 0;
+  function closeMenu() {
+    if (menu.hidden || menu.classList.contains('closing')) return;
+    clearTimeout(menuTimer);
+    menu.classList.remove('opening');
+    menu.classList.add('closing');
+    account.setAttribute('aria-expanded', 'false');
+    menuTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('closing'); }, 300);
+  }
   function toggleMenu() {
-    if (!menu.hidden) return closeMenu();
+    if (!menu.hidden && !menu.classList.contains('closing')) return closeMenu();
+    clearTimeout(menuTimer);
+    menu.classList.remove('closing', 'opening');
     drawMenu();
     menu.hidden = false;
+    // на телефоне меню стоит под кнопкой в потоке страницы: вся высота сразу, прокручивается сама страница
+    menu.style.top = innerWidth <= 720 ? (account.getBoundingClientRect().bottom + scrollY + 10) + 'px' : '';
+    menu.classList.add('opening');
+    menuTimer = setTimeout(() => menu.classList.remove('opening'), 1400);
     account.setAttribute('aria-expanded', 'true');
     if (!isOwner()) return;
     // открыли меню — ошибки просмотрены; темы на одобрение напоминают о себе, пока вы не решите
@@ -4626,6 +4665,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://hlmmxkczocqwfmvlpcfi.supabase.co https://api.bigdatacloud.net https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if (top !== self) top.location = self.location;</script>
+<script>document.documentElement.classList.add('boot');</script>
 <script>document.documentElement.style.setProperty('--z', (innerWidth <= 720 ? 1 : Math.max(.62, Math.min(1, innerWidth / 2200))).toFixed(3));</script>
 <title>вкурсе. — главное за день</title>
 <link rel="icon" type="image/svg+xml" href="{icon_src}">
@@ -4637,6 +4677,15 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
          -webkit-font-smoothing: antialiased; }}
   .wrap {{ max-width: 1840px; margin: 0 auto; padding: 72px 96px 128px; zoom: var(--z, 1); }}
   .topbar {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }}
+  /* проявление при загрузке: пока страница собирается, она скрыта, поэтому ничего не «ползёт» на глазах */
+  html.boot .wrap {{ opacity: 0; animation: bootSafe 0s linear 6s forwards; }}
+  @keyframes bootSafe {{ to {{ opacity: 1; }} }}
+  html.reveal .wrap > :not(.topbar), html.reveal .topbar > * {{ animation: rise .6s cubic-bezier(.2,.7,.2,1) backwards; }}
+  html.reveal .wrap > :nth-child(2) {{ animation-delay: .05s; }} html.reveal .wrap > :nth-child(3) {{ animation-delay: .1s; }}
+  html.reveal .wrap > :nth-child(4) {{ animation-delay: .15s; }} html.reveal .wrap > :nth-child(5) {{ animation-delay: .2s; }}
+  html.reveal .wrap > :nth-child(n+6) {{ animation-delay: .25s; }}
+  @keyframes rise {{ from {{ opacity: 0; transform: translateY(10px); }} }}
+  @media (prefers-reduced-motion: reduce) {{ html.reveal .wrap > *, html.reveal .topbar > * {{ animation: none !important; }} }}
   .brand {{ display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 128px 0 0; }}
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
   .updated {{ color: #E4E4E4; font-size: 18px; letter-spacing: 0; }}
@@ -4822,10 +4871,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .card[data-hot] {{ box-shadow: inset 0 0 0 1px rgba(255, 150, 60, .4); }}
   .card[data-hot] .cover .lead {{ color: rgba(0, 0, 0, .68); }}
   /* на градиентной карточке кнопки лайков, избранного и стрелок — чёрные с белыми символами */
-  .card[data-hot] .votes, .card[data-hot] .fav, .card[data-hot] .step {{ background: #000; border-color: #000; color: #fff; }}
+  .card[data-hot] .votes, .card[data-hot] .fav, .card[data-hot] > .share, .card[data-hot] .step {{ background: #000; border-color: #000; color: #fff; }}
   .card[data-hot] .votes button {{ color: #fff; }}
   .card[data-hot] .votes .vdiv {{ background: rgba(255, 255, 255, .35); }}
-  .card[data-hot] .votes:hover, .card[data-hot] .fav:hover {{ background: #222; border-color: #222; }}
+  .card[data-hot] .votes:hover, .card[data-hot] .fav:hover, .card[data-hot] > .share:hover {{ background: #222; border-color: #222; }}
   @media (hover: hover) {{ .card[data-hot] .step:hover:not(:disabled) {{ background: #222; border-color: #222; color: #fff; }} }}
   .card[data-hot] .fav.on {{ background: #000; color: #FFD400; }}
   .slide h4 {{ margin: 0 0 18px; font-size: 38px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; }}
@@ -4938,8 +4987,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .s-paper {{ border-radius: 30px; }}
     .s-end a {{ font-size: 31px; }}
     .votes, .fav, .steps {{ bottom: 24px; }}
-    .votes {{ left: 24px; height: 44px; }} .votes button {{ width: 48px; }} .votes svg {{ width: 20px; height: 20px; }}
-    .fav {{ left: 132px; }}
+    .votes {{ left: 24px; height: 44px; }} .votes button {{ width: 40px; }} .votes svg {{ width: 20px; height: 20px; }}
+    .fav {{ left: 113px; }} .card[data-share] > .share {{ left: 163px; bottom: 24px; }}
+    .card[data-url] > .corner {{ right: 24px; top: 24px; height: 6px; }}
     .steps {{ right: 24px; gap: 6px; }}
     /* Зерно мельче и чаще, при той же яркости */
     .card::after {{ background-size: 110px 110px; opacity: .085; }}
@@ -5312,11 +5362,6 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         a.href = link ? link.href : card.dataset.url;
         a.target = '_blank'; a.rel = 'noopener noreferrer';
         slide.append(el('small', '', 'Источник'), a);
-        if (card.dataset.share && !card.closest('section.mine')) {{
-          const again = el('button', 'share', 'Поделиться');
-          again.type = 'button';
-          slide.append(again);
-        }}
       }} else {{
         if (kind === 'photo' || kind === 'split') {{
           // фото грузится тегом img без адреса страницы в запросе; не загрузилось — слайд становится текстовым
@@ -5374,7 +5419,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   }}
   document.addEventListener('click', e => {{
     const card = e.target.closest ? e.target.closest('.card[data-slides]') : null;
-    if (!card || e.target.closest('a, .votes, .fav')) return;
+    if (!card || e.target.closest('a, .votes, .fav, .share')) return;
     const button = e.target.closest('.step');
     if (button) return turnSlide(card, button.classList.contains('home') ? -Number(card.dataset.at || 0) : Number(button.dataset.step));
     // нажатие на саму карточку: левая треть — назад, остальное — вперёд, как в историях
@@ -5413,6 +5458,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   applyFilter(document.querySelector('.chip.active')?.dataset.cat);
 </script>
 <script>{CARDS_JS}</script>
+<script>{BOOT_JS}</script>
 <footer class="site-foot">
   <div class="foot-box">
     <div class="foot-grid">
