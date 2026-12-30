@@ -3502,12 +3502,13 @@ AUTH_CSS = """
   .menu { position: absolute; right: 0; top: calc(100% + 14px); z-index: 60; width: 430px;
     padding: 14px; box-sizing: border-box; border-radius: 32px; background: #fff; color: #000; text-align: left;
     box-shadow: 0 24px 80px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); }
-  .menu.opening { animation: menuDrop .5s cubic-bezier(.2,.8,.2,1) backwards; }
-  .menu.opening > * { animation: itemDrop .45s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--k, 0) * 28ms + 60ms); }
-  .menu.closing { animation: menuDrop .3s cubic-bezier(.5,0,.8,.4) reverse forwards; pointer-events: none; }
-  .menu.closing > * { animation: itemDrop .22s cubic-bezier(.5,0,.8,.4) reverse forwards; }
+  /* подложка выпадает быстро, пункты проявляются следом внахлёст: край подложки их не режет */
+  .menu.opening { animation: menuDrop .3s cubic-bezier(.2,.8,.2,1) backwards; }
+  .menu.opening > * { animation: itemDrop .5s cubic-bezier(.25,.6,.3,1) backwards; animation-delay: calc(var(--k, 0) * 45ms + 140ms); }
+  .menu.closing { animation: menuDrop .22s cubic-bezier(.5,0,.8,.4) .12s reverse forwards; pointer-events: none; }
+  .menu.closing > * { animation: itemDrop .16s ease-in reverse forwards; }
   @keyframes menuDrop { from { clip-path: inset(0 0 100% 0 round 32px); transform: translateY(-12px); } to { clip-path: inset(-120px -120px -120px -120px round 32px); transform: none; } }
-  @keyframes itemDrop { from { clip-path: inset(0 0 100% 0); transform: translateY(-14px); } to { clip-path: inset(-12px); transform: none; } }
+  @keyframes itemDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .menu, .menu > * { animation-duration: 1ms !important; animation-delay: 0s !important; } }
   .menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 12px 16px 16px; }
   .menu-head b { font-size: 25px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4467,7 +4468,7 @@ AUTH_JS = """
     menu.classList.remove('opening');
     menu.classList.add('closing');
     account.setAttribute('aria-expanded', 'false');
-    menuTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('closing'); }, 300);
+    menuTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('closing'); }, 350);
   }
   function toggleMenu() {
     if (!menu.hidden && !menu.classList.contains('closing')) return closeMenu();
