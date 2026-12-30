@@ -536,7 +536,7 @@ def read_topics():
     except (OSError, ValueError):
         data = {}
     return {"last_id": int(data.get("last_id", 0)), "topics": data.get("topics", []),
-            "facts": data.get("facts", []), "results": data.get("results", {})}
+            "facts": data.get("facts", []), "results": data.get("results", {}), "waiting": data.get("waiting", [])}
 
 
 def topic_category(topic):
@@ -3351,6 +3351,18 @@ TOPICS_JS = """
     localStorage.setItem('snTopicsDeleted', JSON.stringify(removed));
   }
 
+  // отмена ожидающей темы: та же заявка на удаление, сервер снимает её из очереди
+  function cancelWaiting(item) {
+    const code = localStorage.getItem('snTopicsCode');
+    if (!code) return;
+    const rid = (item.kind === 'fact' ? 'f_' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    fetch(SB_URL + '/rest/v1/topic_requests', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ rid: rid, action: 'delete', name: item.name, code: code })
+    }).catch(() => {});
+  }
+
   function paintTopics() {
     // темы из опроса и аккаунта (chip-mine) рисует скрипт входа: их не трогаем
     document.querySelectorAll('.chip-pending:not(.chip-mine)').forEach(el => el.remove());
@@ -3366,14 +3378,20 @@ TOPICS_JS = """
     if (!signedIn) { pending = []; localStorage.removeItem('snTopicsPending'); }
     pending.forEach(item => {
       const el = document.createElement('div');
+      const waiting = !item.error && !!item.waiting;   // мест нет: создадим, когда освободится место
       el.className = 'chip-pending gold' + (item.error ? ' error' : '');  // создано через «+»
-      const slow = !item.error && Date.now() - item.at > 20 * 60000;
-      el.append(item.error ? item.name + ': ' + ERRORS[item.error] : item.name + (slow ? ' · ждёт сервер' : ' · собираем'));
-      const tail = document.createElement(item.error || slow ? 'button' : 'span');
-      if (item.error || slow) {
+      const slow = !item.error && !waiting && Date.now() - item.at > 20 * 60000;
+      el.append(item.error ? item.name + ': ' + ERRORS[item.error]
+        : waiting ? item.name + ' · ждёт места на сайте'
+        : item.name + (slow ? ' · ждёт сервер' : ' · собираем'));
+      const tail = document.createElement(item.error || slow || waiting ? 'button' : 'span');
+      if (item.error || slow || waiting) {
         tail.type = 'button';
         tail.textContent = '×';
-        tail.addEventListener('click', () => { pending = pending.filter(p => p !== item); saveTopics(); paintTopics(); });
+        tail.addEventListener('click', () => {
+          if (waiting) cancelWaiting(item);
+          pending = pending.filter(p => p !== item); saveTopics(); paintTopics();
+        });
       } else {
         tail.className = 'spinner';
       }
@@ -3457,6 +3475,8 @@ TOPICS_JS = """
     pending = pending.filter(item => {
       if (item.error) return true;
       const state = results[item.rid];
+      item.waiting = state === 'waiting';
+      if (item.waiting) return true;
       if (state && ERRORS[state]) {
         if (state === 'bad_code') localStorage.removeItem('snTopicsCode');
         item.error = state;
@@ -6484,6 +6504,21 @@ def update_facts(now, disliked, only=None, generate=True):
     return lanes
 
 
+def create_topic(data, name, added):
+    """Создаёт категорию: источники подбирает ИИ. Возвращает статус для ответа сайту."""
+    try:
+        brief, feeds = build_topic(name)
+    except Exception as e:  # любой сбой фиксируем в ответе, иначе заявка повторялась бы каждую минуту
+        print(f"  ! категория «{name}»: {e}", file=sys.stderr)
+        return "failed"
+    topic = {"name": name, "brief": brief, "feeds": feeds}
+    data["topics"].append(topic)
+    CATEGORIES[name] = topic_category(topic)
+    added.append(name)
+    print(f"Новая категория «{name}»: источников {len(feeds)}")
+    return "ready"
+
+
 def apply_topic_requests():
     """Обрабатывает новые заявки. Возвращает (были ли заявки, новые категории, новые темы фактов)."""
     data = read_topics()
@@ -6501,6 +6536,7 @@ def apply_topic_requests():
         elif str(r.get("rid", "")).startswith("f_"):  # тема для Fun-facts, а не категория новостей
             status = change_fact_topics(data, r.get("action"), name, added_facts)
         elif r.get("action") == "delete":
+            data["waiting"] = [w for w in data.get("waiting", []) if w["name"].lower() != name.lower()]
             real = custom.get(name.lower())
             if real:
                 data["topics"] = [t for t in data["topics"] if t["name"] != real]
@@ -6513,22 +6549,24 @@ def apply_topic_requests():
         elif name.lower() in {c.lower() for c in [*CATEGORIES, MEME, FUN]}:
             status = "exists"
         elif len(data["topics"]) >= MAX_TOPICS:
-            status = "limit"
+            # мест нет: заявка ждёт, пока освободится место (удаление темы), а не отклоняется навсегда
+            status = "waiting"
+            if not any(w["name"].lower() == name.lower() for w in data.get("waiting", [])):
+                data.setdefault("waiting", []).append({"rid": str(r.get("rid", ""))[:40], "name": name})
         else:
-            try:
-                brief, feeds = build_topic(name)
-            except Exception as e:  # любой сбой фиксируем в ответе, иначе заявка повторялась бы каждую минуту
-                print(f"  ! категория «{name}»: {e}", file=sys.stderr)
-                status = "failed"
-            else:
-                topic = {"name": name, "brief": brief, "feeds": feeds}
-                data["topics"].append(topic)
-                CATEGORIES[name] = topic_category(topic)
-                added.append(name)
-                status = "ready"
-                print(f"Новая категория «{name}»: источников {len(feeds)}")
+            status = create_topic(data, name, added)
         data["results"][str(r.get("rid", ""))[:40]] = status
     if rows:
+        # освободилось место: создаём ожидающие темы по очереди
+        for w in list(data.get("waiting", [])):
+            if len(data["topics"]) >= MAX_TOPICS:
+                break
+            data["waiting"].remove(w)
+            if any(t["name"].lower() == w["name"].lower() for t in data["topics"]) or w["name"].lower() in {c.lower() for c in [*CATEGORIES, MEME, FUN]}:
+                status = "exists"
+            else:
+                status = create_topic(data, w["name"], added)
+            data["results"][w["rid"]] = status
         data["results"] = dict(list(data["results"].items())[-30:])
         TOPICS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return bool(rows), added, added_facts
