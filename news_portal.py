@@ -139,7 +139,6 @@ CATEGORIES = {
         "feeds": [
             ("iXBT ИИ", "https://www.ixbt.com/export/sec_ai.rss", None),
             ("The Decoder", "https://the-decoder.com/feed/", None),
-            ("MIT Technology Review", "https://www.technologyreview.com/topic/artificial-intelligence/feed", None),
             ("404 Media", "https://www.404media.co/rss/", "ai"),
             ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "ai"),
             ("The Verge", "https://www.theverge.com/rss/index.xml", "ai"),
@@ -187,7 +186,6 @@ CATEGORIES = {
             ("DPReview", "https://www.dpreview.com/feeds/news.xml", None),
             ("PetaPixel", "https://petapixel.com/feed/", "gadgets"),
             ("Digital Camera World", "https://www.digitalcameraworld.com/feeds/all", "gadgets"),
-            ("Canon Rumors", "https://www.canonrumors.com/feed/", None),
             ("Nikon Rumors", "https://nikonrumors.com/feed/", None),
             ("Sony Alpha Rumors", "https://www.sonyalpharumors.com/feed/", None),
             ("Newsshooter", "https://www.newsshooter.com/feed/", "gadgets"),
@@ -351,7 +349,6 @@ CATEGORIES = {
             ("PC Gamer", "https://www.pcgamer.com/rss/", None),
             ("Eurogamer", "https://www.eurogamer.net/feed", None),
             ("GameSpot", "https://www.gamespot.com/feeds/mashup/", None),
-            ("Kotaku", "https://www.kotaku.com/rss", None),
             ("Google News Игры RU","https://news.google.com/rss/search?q=" + urllib.parse.quote('(GTA VI OR Rockstar OR PlayStation OR Xbox OR Nintendo OR Ubisoft) (трейлер OR релиз OR перенос OR анонс OR продажи)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
         ],
     },
@@ -367,10 +364,7 @@ CATEGORIES = {
         "per_feed": 40,  # у лент фильмов много однотипных заметок о одном релизе, 8 записей не хватает
         "brief": ('Главные новости мирового кино и сериалов: выход крупных фильмов и сезонов в прокат и на стриминги, первые трейлеры самых ожидаемых фильмов, начало и завершение съёмок больших франшиз, рекорды проката, громкий провал или восторг критиков о блокбастере. Каждый факт — одна новость. Не брать слухи, светскую хронику, малые и фестивальные фильмы.'),
         "feeds": [
-            ("Deadline", "https://deadline.com/feed/", None),
-            ("IndieWire", "https://www.indiewire.com/feed/", None),
             ("Variety", "https://variety.com/feed/", None),
-            ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/", None),
             ("Slashfilm", "https://www.slashfilm.com/feed/", None),
             ("Movies in theaters", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"hits theaters"') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
             ("Box office", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"box office" ("opening weekend" OR "record opening" OR "global debut")') + "+when:7d&hl=en-US&gl=US&ceid=US:en", None),
@@ -389,7 +383,6 @@ CATEGORIES = {
                   "концерты, интервью, личную жизнь, болезни, свадьбы, праздничные чарты и подборки."),
         "feeds": [
             ("Stereogum", "https://www.stereogum.com/feed/", "music_release"),
-            ("Pitchfork", "https://pitchfork.com/feed/feed-news/rss", "music_release"),
             ("Consequence", "https://consequence.net/feed/", "music_release"),
             ("Billboard", "https://www.billboard.com/feed/", "music_release"),
             ("NME", "https://www.nme.com/news/music/feed", "music_release"),
@@ -439,7 +432,6 @@ CATEGORIES = {
         "cap": 6,
         "feeds": [
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
-            ("The New York Times", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", None),
             ("Google News: мир", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en", None),
             ("Google News: наука", "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en", None),
             ("Google News: здоровье", "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en", None),
@@ -460,7 +452,6 @@ CATEGORIES = {
             ("Вирусное", "https://news.google.com/rss/search?q=" + urllib.parse.quote('"goes viral" OR "viral trend" OR "internet sensation"') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("Биткоин", "https://news.google.com/rss/search?q=" + urllib.parse.quote('bitcoin (surges OR plunges OR "record high" OR crash)') + "+when:2d&hl=en-US&gl=US&ceid=US:en", None),
             ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml", None),
-            ("Mashable", "https://mashable.com/feeds/rss/all", None),
         ],
     },
     FUN: {
@@ -481,10 +472,7 @@ CATEGORIES = {
             ("Smithsonian", "https://www.smithsonianmag.com/rss/smart-news/", None),
             ("ScienceDaily", "https://www.sciencedaily.com/rss/top.xml", None),
             ("Mental Floss", "https://www.mentalfloss.com/rss.xml", None),
-            ("Popular Science", "https://www.popsci.com/feed/", None),
-            ("New Atlas", "https://newatlas.com/index.rss", None),
             ("Space.com", "https://www.space.com/feeds/all", None),
-            ("Interesting Engineering", "https://interestingengineering.com/feed", None),
             ("Naked Science", "https://naked-science.ru/feed", None),
             ("N+1", "https://nplus1.ru/rss", None),
             ("Kottke", "https://feeds.kottke.org/main", None),
@@ -493,12 +481,10 @@ CATEGORIES = {
             ("Designboom", "https://www.designboom.com/feed/", None),
             ("Yanko Design", "https://www.yankodesign.com/feed/", None),
             ("Phys.org", "https://phys.org/rss-feed/breaking/", None),
-            ("Earth.com", "https://www.earth.com/feed/", None),
             ("Live Science", "https://www.livescience.com/feeds/all", None),
             ("ZME Science", "https://www.zmescience.com/feed/", None),
             ("Bored Panda", "https://www.boredpanda.com/feed/", None),
             ("My Modern Met", "https://mymodernmet.com/feed/", None),
-            ("Laughing Squid", "https://laughingsquid.com/feed/", None),
             ("Neatorama", "https://www.neatorama.com/feed", None),
             ("Upworthy", "https://www.upworthy.com/feeds/feed.rss", None),
             ("NASA", "https://www.nasa.gov/feed/", None),
@@ -644,8 +630,13 @@ def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
     return items
 
 
+TELEGRAM_READ = False   # Telegram запрещает скрейпинг, а авторство постов не проверить: каналы не читаем
+
+
 def fetch_telegram(source, channel):
     """Публичная страница t.me/s/<канал> отдаёт последние посты без входа."""
+    if not TELEGRAM_READ:
+        return []
     try:
         page = requests.get(f"https://t.me/s/{channel}", headers=HEADERS, timeout=15).text
     except requests.RequestException as e:
@@ -1796,9 +1787,14 @@ def page_text(page):
     return best
 
 
+READ_ARTICLES = False    # полные статьи не скачиваем: ToS многих изданий запрещают автоматический доступ, пейвол не проверяем
+
+
 def read_article(a):
     """(текст статьи, её настоящий адрес). Короткий текст не возвращаем: писать по нему подробности нельзя."""
     url = a["url"]
+    if not READ_ARTICLES:
+        return "", url      # подробные слайды не пишем, остаётся короткий пересказ из ленты
     tg = re.match(r"https://t\.me/([\w]+)/(\d+)$", url)
     if tg:
         page, _ = fetch_page(f"https://t.me/{tg.group(1)}/{tg.group(2)}?embed=1&mode=tme")
@@ -2117,6 +2113,8 @@ def parse_views(text):
 
 def tg_photo_posts(channel):
     """Посты с фото из публичной веб-версии канала t.me/s/<канал>, без ключей."""
+    if not TELEGRAM_READ:
+        return []
     try:
         page = requests.get(f"https://t.me/s/{channel}", headers=HEADERS, timeout=20).text
     except requests.RequestException as e:
@@ -2782,7 +2780,11 @@ CARDS_CSS = """
     100% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(50deg); } }
 
   /* ---------- новая новость и важная новость ---------- */
-  .newstar { flex: none; width: 20px; height: 20px; overflow: visible; opacity: 0; animation: newstar 3.6s cubic-bezier(.3, .7, .3, 1) both; }
+  .newstar { position: absolute; right: 0; top: 50%; margin-top: -6.5px; width: 13px; height: 13px; overflow: visible; opacity: 0; animation: newstar 3.6s cubic-bezier(.3, .7, .3, 1) both; }
+  /* время стоит в правом верхнем углу; пока горит индикатор, сдвинуто влево, потом встаёт на место */
+  .time { transition: transform .6s cubic-bezier(.45, 0, .55, 1); }
+  .when.starring .time { transform: translateX(-20px); }
+  .important + .when { margin-left: 12px; }
   .newstar path { fill: url(#snRing); }
   .card[data-hot] .newstar, .card.light .newstar { filter: drop-shadow(0 0 3px #fff); }
   @keyframes newstar { 0% { opacity: 0; transform: scale(0) rotate(0); } 12% { opacity: 1; transform: scale(1.3) rotate(60deg); } 20% { transform: scale(1) rotate(90deg); }
@@ -2801,7 +2803,7 @@ CARDS_CSS = """
   .srcrow .src { margin: 0; align-self: center; }
   .srcrow > .share { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; flex: none;
     background: #000; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .4s ease; }
-  .srcrow > .share svg { width: 20px; height: 20px; }
+  .srcrow > .share svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
   @media (hover: hover) { .srcrow > .share:hover { background: #2B2B2B; } }
   .s-end .share { width: auto; height: 44px; align-self: flex-start; margin-top: 24px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 600; }
 
@@ -2876,7 +2878,7 @@ CARDS_JS = """
     if (card.dataset.hot && top && !top.querySelector('.important')) {
       const label = document.createElement('span');
       label.className = 'important'; label.textContent = 'Важное';
-      top.append(label);
+      top.prepend(label);
     }
     if (when && !card.dataset.watched) { card.dataset.watched = '1'; arrival.observe(card); }
   }
@@ -2890,10 +2892,12 @@ CARDS_JS = """
     if (card.classList.contains('read') || starred.includes(url)) return;
     starred = starred.concat(url).slice(-600);
     localStorage.setItem('snStarred', JSON.stringify(starred));
-    const star = svg('svg', { class: 'newstar', viewBox: '0 0 24 24', 'aria-label': 'Новая новость' }, card.querySelector('.when'));
+    const when = card.querySelector('.when');
+    when.classList.add('starring');
+    const star = svg('svg', { class: 'newstar', viewBox: '0 0 24 24', 'aria-label': 'Новая новость' }, when);
     svg('path', { d: 'M12 1c1 6.5 4.5 10 11 11-6.500 1-10 4.500-11 11-1-6.500-4.500-10-11-11C7.500 11 11 7.500 12 1z' }, star);
     star.style.animationDelay = (.25 + i * .18) + 's';
-    star.addEventListener('animationend', () => star.remove());
+    star.addEventListener('animationend', () => { star.remove(); when.classList.remove('starring'); });
   }), { threshold: .7 });
   // у личных тем своей страницы нет: их новости видит только владелец
   const canShare = card => !!card.dataset.share && !card.closest('section.mine');
@@ -2902,7 +2906,7 @@ CARDS_JS = """
     share.type = 'button'; share.className = 'share';
     share.setAttribute('aria-label', 'Поделиться');
     const icon = svg('svg', { viewBox: '0 0 24 24' }, share);
-    svg('path', { d: 'M21 3L3 10l7 3.5L13.500 21 21 3zM10 13.500L21 3' }, icon);   // бумажный самолётик, как в Telegram и Direct
+    svg('path', { d: 'M21 3L3 10l7 3.5L13.5 21z' }, icon);   // залитый бумажный самолётик, как в Telegram и Direct
     return share;
   }
   // Обводка: два пути от значка избранного в разные стороны, каждый на половину контура
@@ -4767,7 +4771,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   .card:nth-child(4n+2)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='5;6;7;8' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
   .card:nth-child(4n+3)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='9;10;11;12' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
   .card:nth-child(4n+4)::after {{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch' seed='1'><animate attributeName='seed' values='13;14;15;16' dur='0.4s' calcMode='discrete' repeatCount='indefinite'/></feTurbulence><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }}
-  .when {{ display: flex; align-items: center; gap: 12px; }}
+  .when {{ position: relative; margin-left: auto; display: flex; align-items: center; gap: 12px; }}
   .votes {{ position: absolute; left: 40px; bottom: 40px; z-index: 3; display: inline-flex; align-items: center;
            height: 44px; border: 1.5px solid #D7D7D7; border-radius: 999px; overflow: hidden; background: #fff;
            transition: background .4s ease, border-color .4s ease; }}
