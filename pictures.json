@@ -2037,5 +2037,42 @@
  "grand theft auto vi": {
   "at": "2026-12-30",
   "pics": []
+ },
+ "rockstar games": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "konami": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Konami_HQ.jpg/960px-Konami_HQ.jpg",
+    "w": 960,
+    "h": 1344,
+    "c": "Akonnchiroll, CC BY-SA 4.0",
+    "n": "Konami"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Konami_booth%2C_Taipei_Game_Show_20170123a.jpg/960px-Konami_booth%2C_Taipei_Game_Show_20170123a.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Solomon203, CC BY-SA 4.0",
+    "n": "Konami"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Konami_Digital_Entertainment_Headquarters_Hawthorne_California_2021.jpg/960px-Konami_Digital_Entertainment_Headquarters_Hawthorne_California_2021.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "DigitalIceAge, CC BY 4.0",
+    "n": "Konami"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/KONAMI_SPORTS_CLUB_Toyohashi.jpg/960px-KONAMI_SPORTS_CLUB_Toyohashi.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Cakoko23, CC BY-SA 4.0",
+    "n": "Konami"
+   }
+  ]
  }
 }
