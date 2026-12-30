@@ -3521,6 +3521,10 @@ AUTH_CSS = """
     border-radius: 18px; background: transparent; color: #000; font: inherit; font-size: 18px; font-weight: 600; text-align: left;
     text-decoration: none; box-sizing: border-box; cursor: pointer; }
   .menu-item:hover { background: #F4F4F4; }
+  .menu-item .switch { flex: none; position: relative; width: 46px; height: 28px; border-radius: 999px; background: #D7D7D7; transition: background .25s ease; }
+  .menu-item .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .menu-item .switch.on { background: #000; }
+  .menu-item .switch.on::after { transform: translateX(18px); }
   .menu-item small { font-size: 15px; font-weight: 500; color: #8A8A8A; }
   .menu-item.main { justify-content: center; margin: 8px 0; background: #000; color: #fff; border-radius: 999px; }
   .menu-item.main:hover { background: #2B2B2B; }
@@ -3966,13 +3970,14 @@ AUTH_JS = """
     });
   }
 
-  // После оценки предлагаем сказать почему: это точнее, чем просто палец вниз
+  // После оценки предлагаем сказать почему: это точнее, чем просто палец вниз. Тумблер в меню: «Спрашивать почему»
+  const askWhy = () => localStorage.getItem('snAskWhy') !== '0';
   document.addEventListener('snvote', e => {
     const { card, vote, mark, star } = e.detail;
     document.querySelectorAll('.why').forEach(x => x.remove());
     if (!me) return;
     rate(card, vote, '', '');
-    if (star || !mark) return;
+    if (star || !mark || !askWhy()) return;
     const panel = make('div', { className: 'why' });
     const close = () => panel.remove();
     let timer = null;
@@ -4458,6 +4463,17 @@ AUTH_JS = """
     }
     rows.push(item('Сохранённые', saved().length ? String(saved().length) : '', () => { closeMenu(); openSaved(); }));
     rows.push(item('Telegram', '', () => { closeMenu(); openTelegram(); }));
+    const toggle = make('button', { type: 'button', className: 'menu-item' }, make('span', { textContent: 'Спрашивать почему' }));
+    toggle.setAttribute('role', 'switch');
+    toggle.setAttribute('aria-checked', String(askWhy()));
+    const knob = make('i', { className: 'switch' + (askWhy() ? ' on' : '') });
+    toggle.append(knob);
+    toggle.addEventListener('click', () => {
+      localStorage.setItem('snAskWhy', askWhy() ? '0' : '1');
+      document.querySelectorAll('.why').forEach(x => x.remove());
+      drawMenu();
+    });
+    rows.push(toggle);
     if (me.tone !== undefined && (isOwner() || plan().code === 'pro'))
       rows.push(item('Тон моих тем', TONES.find(t => t[0] === me.tone)[1], () => { closeMenu(); openTone(); }));
     rows.push(item('Выйти', '', () => leave('logout')));
