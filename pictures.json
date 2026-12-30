@@ -1902,5 +1902,28 @@
     "n": "Алюминий"
    }
   ]
+ },
+ "эффект холла": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "тяньваньская аэс": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%E7%94%B0%E6%B9%BE%E6%A0%B8%E7%94%B5%E7%AB%99%E6%A0%B8%E5%B2%9B%E4%BF%AF%E7%9E%B0%E5%9B%BE.jpg/960px-%E7%94%B0%E6%B9%BE%E6%A0%B8%E7%94%B5%E7%AB%99%E6%A0%B8%E5%B2%9B%E4%BF%AF%E7%9E%B0%E5%9B%BE.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "WPTO, CC BY 4.0",
+    "n": "Тяньваньская АЭС"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_second_phase_construction_of_Tianwan_Nuclear_Power_Plant.JPG/960px-The_second_phase_construction_of_Tianwan_Nuclear_Power_Plant.JPG",
+    "w": 960,
+    "h": 540,
+    "c": "风之清扬, CC BY-SA 3.0",
+    "n": "Тяньваньская АЭС"
+   }
+  ]
  }
 }
