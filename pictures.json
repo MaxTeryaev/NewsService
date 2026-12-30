@@ -2357,5 +2357,90 @@
     "n": "Anthropic"
    }
   ]
+ },
+ "конгресс сша": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/United_States_Congress_circa_1915.jpeg/960px-United_States_Congress_circa_1915.jpeg",
+    "w": 960,
+    "h": 769,
+    "c": "Harris & Ewing, photographer, Public domain",
+    "n": "Конгресс США"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/United_States_Capitol_seen_from_the_United_States_Supreme_Court%2C_Washington%2C_DC_-_20080326.jpg/960px-United_States_Capitol_seen_from_the_United_States_Supreme_Court%2C_Washington%2C_DC_-_20080326.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "debaird, CC BY-SA 2.0",
+    "n": "Конгресс США"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg/960px-Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg",
+    "w": 960,
+    "h": 619,
+    "c": "Howard Chandler Christy, Public domain",
+    "n": "Конгресс США"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Congress_Hall_committee_room_2.jpg/960px-Congress_Hall_committee_room_2.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Ben Franske, CC BY-SA 4.0",
+    "n": "Конгресс США"
+   }
+  ]
+ },
+ "капитолий (вашингтон)": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/United_States_Capitol_west_front_edit2.jpg/960px-United_States_Capitol_west_front_edit2.jpg",
+    "w": 960,
+    "h": 497,
+    "c": "Public domain",
+    "n": "Капитолий"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/US_Capitol_and_visitor_centre.jpg/960px-US_Capitol_and_visitor_centre.jpg",
+    "w": 960,
+    "h": 1707,
+    "c": "Raydann, CC BY-SA 4.0",
+    "n": "Капитолий"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/ac/US_Capitol_1922.jpg",
+    "w": 960,
+    "h": 870,
+    "c": "Public domain",
+    "n": "Капитолий"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/USA-US_Capitol2.JPG/960px-USA-US_Capitol2.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "Ingfbruno, CC BY-SA 3.0",
+    "n": "Капитолий"
+   }
+  ]
+ },
+ "sk hynix": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/SK_Hynix_DDR5_Tall_MRDIMM.jpg/960px-SK_Hynix_DDR5_Tall_MRDIMM.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "4300streetcar, CC BY 4.0",
+    "n": "SK Hynix"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Intenso_2.5-_128_GB_SATA_III_SSD_-_board_-_SK_Hynix_H27QEG8VEE8R-40584.jpg/960px-Intenso_2.5-_128_GB_SATA_III_SSD_-_board_-_SK_Hynix_H27QEG8VEE8R-40584.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Raimond Spekking, CC BY-SA 4.0",
+    "n": "SK Hynix"
+   }
+  ]
  }
 }
