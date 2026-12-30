@@ -2132,5 +2132,28 @@
     "n": "Институт ядерной физики имени Г. И. Будк"
    }
   ]
+ },
+ "вэпп-2000": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/VEPP-2000_electron-positron_collider.jpg/960px-VEPP-2000_electron-positron_collider.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Eto shorcy, CC BY-SA 4.0",
+    "n": "ВЭПП-2000"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/BEP_900_MeV_booster_of_electrons_and_positrons.jpg/960px-BEP_900_MeV_booster_of_electrons_and_positrons.jpg",
+    "w": 960,
+    "h": 658,
+    "c": "Eto shorcy, CC BY-SA 3.0",
+    "n": "ВЭПП-2000"
+   }
+  ]
+ },
+ "беговой (район москвы)": {
+  "at": "2026-12-30",
+  "pics": []
  }
 }
