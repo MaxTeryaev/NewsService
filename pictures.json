@@ -1601,5 +1601,75 @@
     "n": "Кольцово"
    }
   ]
+ },
+ "великий устюг": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3.jpg/960px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Артур Пиражкаф, CC BY-SA 4.0",
+    "n": "Великий Устюг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F._%D0%9F%D0%BB%D0%B0%D0%BD_%D0%B3%D1%80%D0%B0%D0%B4%D0%B0_%D0%A3%D1%81%D1%82%D1%8E%D0%B3%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D0%B3%D0%BE._parts1%262_%D1%80%D0%B8%D1%81.%D1%81%D0%B5%D1%80.XVIII%D0%B2_%D0%93%D0%98%D0%9C_v1a.jpg/960px-%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F._%D0%9F%D0%BB%D0%B0%D0%BD_%D0%B3%D1%80%D0%B0%D0%B4%D0%B0_%D0%A3%D1%81%D1%82%D1%8E%D0%B3%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D0%B3%D0%BE._parts1%262_%D1%80%D0%B8%D1%81.%D1%81%D0%B5%D1%80.XVIII%D0%B2_%D0%93%D0%98%D0%9C_v1a.jpg",
+    "w": 960,
+    "h": 384,
+    "c": "НеизвестенUnknown author, Public domain",
+    "n": "Великий Устюг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3._%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2.%D0%9F%D1%80%D0%BE%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg/960px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3._%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2.%D0%9F%D1%80%D0%BE%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F.jpg",
+    "w": 960,
+    "h": 706,
+    "c": "Витольд Муратов, CC BY-SA 3.0",
+    "n": "Великий Устюг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3%2C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%802.jpg/960px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%A3%D1%81%D1%82%D1%8E%D0%B3%2C_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%802.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "Hamerani, CC BY-SA 4.0",
+    "n": "Великий Устюг"
+   }
+  ]
+ },
+ "дом.рф": {
+  "at": "2026-12-30",
+  "pics": []
+ },
+ "лимасол": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Limassol_Montage_1.jpg/960px-Limassol_Montage_1.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Karpouzi, CC BY-SA 3.0",
+    "n": "Лимасол"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Skyscrapers_in_Limassol.jpg/960px-Skyscrapers_in_Limassol.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Στέφανος Νικολάου, CC BY-SA 4.0",
+    "n": "Лимасол"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fasouri_Watermania_Water_Park_Limassol.jpg/960px-Fasouri_Watermania_Water_Park_Limassol.jpg",
+    "w": 960,
+    "h": 645,
+    "c": "Peter Clarke, CC BY-SA 3.0",
+    "n": "Лимасол"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Cranes_Limassol_Harbour_20110703.jpg/960px-Cranes_Limassol_Harbour_20110703.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "HG32, CC BY-SA 3.0",
+    "n": "Лимасол"
+   }
+  ]
  }
 }
