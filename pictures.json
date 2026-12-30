@@ -2186,5 +2186,69 @@
     "n": "Московский музей современного искусства"
    }
   ]
+ },
+ "кончаловский, пётр петрович": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Pyotr_Konchalovsky_Self-Portrait_%28in_a_Yellow_Shirt%29.jpg/960px-Pyotr_Konchalovsky_Self-Portrait_%28in_a_Yellow_Shirt%29.jpg",
+    "w": 960,
+    "h": 1181,
+    "c": "Alexey Yakovlev, CC0",
+    "n": "Пётр Петрович Кончаловский"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Pyotr_Konchalovsky_natasha-on-a-chair-portrait-of-n-p-konchalovskaya-in-childhood-1910.jpg/960px-Pyotr_Konchalovsky_natasha-on-a-chair-portrait-of-n-p-konchalovskaya-in-childhood-1910.jpg",
+    "w": 960,
+    "h": 948,
+    "c": "Pyotr Konchalovsky, Public domain",
+    "n": "Пётр Петрович Кончаловский"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pyotr_Konchalovsky_house-in-abramtsevo-1911.jpg",
+    "w": 960,
+    "h": 812,
+    "c": "Pyotr Konchalovsky, Public domain",
+    "n": "Пётр Петрович Кончаловский"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Pyotr_Konchalovsky_cassis-the-view-from-the-window-1913.jpg",
+    "w": 960,
+    "h": 770,
+    "c": "Pyotr Konchalovsky, Public domain",
+    "n": "Пётр Петрович Кончаловский"
+   }
+  ]
+ },
+ "youtube": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Jordan_Hoffner_at_the_68th_Annual_Peabody_Awards_for_YouTube.jpg/960px-Jordan_Hoffner_at_the_68th_Annual_Peabody_Awards_for_YouTube.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "The Peabody Awards, CC BY 2.0",
+    "n": "YouTube"
+   }
+  ]
+ },
+ "amazon": {
+  "at": "2026-12-30",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Amazon_Tower_I_topped_out%2C_June_2015.jpg/960px-Amazon_Tower_I_topped_out%2C_June_2015.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "SounderBruce, CC BY-SA 2.0",
+    "n": "Amazon"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Amazon_Espa%C3%B1a_por_dentro_%28San_Fernando_de_Henares%29.JPG/960px-Amazon_Espa%C3%B1a_por_dentro_%28San_Fernando_de_Henares%29.JPG",
+    "w": 960,
+    "h": 593,
+    "c": "Álvaro Ibáñez from Madrid, Spain, CC BY 2.0",
+    "n": "Amazon"
+   }
+  ]
  }
 }
