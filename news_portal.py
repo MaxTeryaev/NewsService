@@ -599,12 +599,77 @@ def entry_image(e):
 GAP_SOURCE = "Проверка пропусков"
 
 
-def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
+# ---- здоровье лент: молчащие источники видно владельцу, и они не тормозят выпуск ----
+FEEDS_FILE = ROOT / "feeds.json"     # лента -> сбоев подряд, с какого дня, последняя причина, когда проверяли
+FEED_DEAD = 6                        # после стольких сбоев подряд ленту проверяем раз в сутки
+FEED_HEALTH, FEED_LOCK = {}, threading.Lock()
+GOOGLE_GATE = threading.Semaphore(3)   # Google News отвечает 429 на залп из 70 запросов: ходим по трое
+GOOGLE_WAITS = (6, 15)                 # паузы перед повтором после 429
+GOOGLE_REFUSED = [0]                   # отказы Google подряд: если он закрылся совсем, не ждём на каждой ленте
+
+
+def feed_note(source, url, error=""):
+    """Запоминаем исход запроса ленты. Успех стирает запись."""
+    with FEED_LOCK:
+        if not error:
+            FEED_HEALTH.pop(url, None)
+            return
+        rec = FEED_HEALTH.setdefault(url, {"name": source, "fails": 0, "since": later(0)})
+        rec.update(fails=rec["fails"] + 1, error=error, at=later(0))
+
+
+def feed_sleeps(url):
+    rec = FEED_HEALTH.get(url)
+    at = parse_ts(rec.get("at")) if rec else None
+    return bool(rec and rec.get("fails", 0) >= FEED_DEAD and at
+                and datetime.datetime.now(datetime.timezone.utc) - at < datetime.timedelta(hours=23))
+
+
+def load_feed_health():
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-    except requests.RequestException as e:
-        print(f"  ! {source}: {e}", file=sys.stderr)
+        data = json.loads(FEEDS_FILE.read_text(encoding="utf-8"))
+        FEED_HEALTH.update({k: v for k, v in data.items() if isinstance(v, dict)})
+    except (OSError, ValueError, AttributeError):
+        pass
+
+
+def save_feed_health():
+    FEEDS_FILE.write_text(json.dumps(FEED_HEALTH, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    for rec in FEED_HEALTH.values():
+        if rec.get("fails", 0) >= FEED_DEAD:   # попадает в журнал владельца
+            print(f"  ! источник молчит: {rec['name']}, сбоев подряд {rec['fails']}, {rec['error']}", file=sys.stderr)
+
+
+def feed_get(source, url):
+    """Ответ ленты или None. 429 у Google повторяем с паузой: это временный отказ, а не поломка источника."""
+    google = "news.google.com" in url
+    if feed_sleeps(url):
+        return None
+    for wait in (GOOGLE_WAITS if google else ()) + (None,):
+        try:
+            with GOOGLE_GATE if google else contextlib.nullcontext():
+                resp = requests.get(url, headers=HEADERS, timeout=15)
+            if google and resp.status_code == 429:
+                GOOGLE_REFUSED[0] += 1
+                if wait and GOOGLE_REFUSED[0] < 40:
+                    time.sleep(wait)
+                    continue
+            resp.raise_for_status()
+        except requests.RequestException as e:
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            print(f"  ! {source}: {e}", file=sys.stderr)
+            if not (google and code == 429):
+                feed_note(source, url, str(code or type(e).__name__))
+            return None
+        if google:
+            GOOGLE_REFUSED[0] = 0
+        feed_note(source, url)
+        return resp
+
+
+def fetch_rss(source, url, kw, max_age_hours=MAX_AGE_HOURS, per_feed=PER_FEED):
+    resp = feed_get(source, url)
+    if resp is None:
         return []
     feed = feedparser.parse(resp.content)
     cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=max_age_hours)
@@ -696,11 +761,51 @@ def collect(only=None):
 
 ANNOUNCE_RE = re.compile(
     r"\b(анонс\w*|состоится|состоятся|ожидается|ожидаем\w*|готовится|в январе|в феврале|в марте|в апреле|в мае|"
-    r"в июне|в июле|в августе|в сентябре|в октябре|в ноябре|в декабре|2027|будет показан\w*|выйдет|выйдут|"
+    r"в июне|в июле|в августе|в сентябре|в октябре|в ноябре|в декабре|будет показан\w*|выйдет|выйдут|"
     r"трейлер\w*|тизер\w*|кастинг\w*|слух\w*|coming|upcoming|will|to premiere|set to|announc\w*|teaser|trailer|"
-    r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere|premieres? (in|on) \w+ 20\d\d)\b", re.I)
+    r"first look|casting|slated|next (year|month|week)|later this year|coming soon|release date|rumou?rs?|sets? premiere)\b", re.I)
 # Эти категории не публикуют анонсы и слухи: заголовок или описание с такими словами отбрасываем.
-NO_ANNOUNCE = {"Музыка", "Гаджеты", "Хайп", "Авто"}
+NO_ANNOUNCE = {"Музыка", "Гаджеты", "Хайп"}   # «Авто» анонсы берёт: так просит правило этой категории
+
+
+# ---- подробности: Google News отдаёт один заголовок, а то же событие часто есть в прямой ленте с описанием ----
+RICH_CHARS = 90    # столько знаков описания сверх заголовка — уже есть о чём рассказать
+
+
+def extra_text(it):
+    """Описание без повтора заголовка и названия издания (у Google News кроме них обычно ничего нет)."""
+    text = it.get("desc") or ""
+    for part in (it.get("title") or "", re.sub(r"\s+[-–—]\s+[^-–—]+$", "", it.get("title") or ""), it.get("source") or ""):
+        if part:
+            text = text.replace(part, " ")
+    return re.sub(r"\s+", " ", text).strip(" -–—.")
+
+
+def is_rich(it):
+    return len(extra_text(it)) >= RICH_CHARS
+
+
+def enrich(raw):
+    """Голый заголовок меняем на новость о том же событии с описанием, если она есть в другой ленте этого сбора.
+    Меняем целиком, вместе со ссылкой: факты на карточке всегда из того издания, которое на ней подписано."""
+    rich = [(it, title_key(it["title"])) for items in raw.values() for it in items if is_rich(it)]
+    index, helped = {}, 0
+    for i, (_, key) in enumerate(rich):
+        for w in key:
+            index.setdefault(w, []).append(i)
+    for cat, items in raw.items():
+        for it in items:
+            if is_rich(it):
+                continue
+            key = title_key(re.sub(r"\s+[-–—]\s+[^-–—]+$", "", it["title"]))   # без « - Издание» в конце
+            near = Counter(i for w in key for i in index.get(w, ()))
+            for i, common in near.most_common(1):
+                if common >= 4 and common / max(1, min(len(key), len(rich[i][1]))) >= .6:
+                    it.update({k: rich[i][0].get(k, "") for k in ("title", "desc", "link", "source", "ts", "time", "image")})
+                    helped += 1
+        links = set()
+        raw[cat] = [it for it in items if not (it["link"] in links or links.add(it["link"]))]
+    print(f"Голые заголовки заменены подробными новостями: {helped}")
 
 
 # ---- проверка «по теме»: категория принимает новость, только если в тексте есть признаки нужного типа события ----
@@ -734,10 +839,10 @@ GADGET_PRODUCT_RE = re.compile(r"(phone|смартфон|iphone|galaxy|camera|к
                                r"колонк|велосипед|bike|console|консол|playstation|xbox|drone|дрон|mirrorless|беззеркальн|"
                                r"eos|nikon z|sony a)", re.I)
 GADGET_EXCLUDE_RE = re.compile(r"(чип|chip|процессор|processor|gpu|видеокарт|оперативн|\bram\b|память|firmware|прошивк|"
-                               r"обновлен|update|патч|patch|уязвим|vulnerab|security|безопасн|\bios\b|android|macos|"
+                               r"обновлен|update|патч|\bpatch|уязвим|vulnerab|security|безопасн|\bios\b|android|macos|"
                                r"windows|подкаст|podcast|моддер|mod\b|raspberry|софт|software|приложени|app\b|подписк|"
-                               r"subscription|скидк|discount|распродаж|sale\b|сделк|deal|покупк|acquisition|buyout|"
-                               r"lawsuit|суд|выставк|ces 20|concept|концепт|ии-движок|ai engine|nvidia|intel|amd|"
+                               r"subscription|скидк|discount|распродаж|sale\b|сделк|\bdeals?\b|покупк|acquisition|buyout|"
+                               r"lawsuit|\bсуд(а|у|е|ом|ы|ов|ебн\w*)?\b|выставк|ces 20|concept|концепт|ии-движок|ai engine|nvidia|\bintel\b|\bamd\b|"
                                r"review|обзор|emulat|эмулятор|special edition|limited edition|спецсери|лимитирован|"
                                r"collab|коллаборац|discontinu|снят\w* с производств|больше не выпуска|прекращ\w*|"
                                r"award|награ|премия|hack\w*|взлом|save \$|save \d|sale|распрод|product of the year)", re.I)
@@ -763,8 +868,8 @@ CAR_BRAND_RE = re.compile(r"(audi|mercedes|бенц|bmw|порше|porsche|alfa 
                          r"nissan|ниссан|rolls|роллс|li auto|li xiang|lixiang|ли сян|zeekr|зикр|polestar|поларстар|volvo|вольво|"
                          r"toyota|тойота|ferrari|феррари|lamborghini|ламборгини|maserati|мазерати|geely|джили|\btank\b|voyah|воя[ж]|"
                          r"hongqi|хунци|exeed|эксид|chery|черри|aurus|аурус|\blada\b|лада|москвич)", re.I)
-CAR_EVENT_RE = re.compile(r"(новинк|премьер|представ|анонс|дебют|концепт|unveil|reveal|debut|launch|concept|new model|electric|электромобил|флагман)", re.I)
-CAR_EXCLUDE_RE = re.compile(r"(обзор|тест-драйв|review|road test|скидк|распродаж|б/у|подержан|used|штраф|дтп|авари|crash|рекламн)", re.I)
+CAR_EVENT_RE = re.compile(r"(новинк|премьер|представ|анонс|дебют|концепт|слияни|альянс|\bmerger|\balliance|takeover|back together|unveil|reveal|debut|launch|concept|new model|electric|электромобил|флагман)", re.I)
+CAR_EXCLUDE_RE = re.compile(r"(обзор|тест-драйв|\breviews?\b|road test|скидк|распродаж|б/у|подержан|\bused\b|штраф|дтп|авари|\bcrash|рекламн)", re.I)
 GAME_PUB_RE = re.compile(r"(\bgta\b|rockstar|playstation|\bps5\b|xbox|nintendo|switch 2|ubisoft|electronic arts|\bea\b|activision|call of duty|take-two|valve|final fantasy|elder scrolls|resident evil)", re.I)
 GAME_EVENT_RE = re.compile(r"(трейлер|релиз|перенос|анонс|продаж|trailer|release|delay|reveal|announc|sales|launch)", re.I)
 GAME_EXCLUDE_RE = re.compile(r"(мобильн|mobile|гача|бесплатн|free-to-play|инди|indie|скидк|распродаж|\bsale\b|обзор|review|патч|patch)", re.I)
@@ -817,8 +922,13 @@ def on_topic(cat, *texts):
     return True
 
 
-def is_announcement(cat, *texts):
-    return cat in NO_ANNOUNCE and bool(ANNOUNCE_RE.search(" ".join(t for t in texts if t)))
+def is_announcement(cat, title, *more):
+    """Анонс виден по заголовку. По описанию не судим: «компания объявила» и «будет стоить» есть почти в любой
+    новости о вышедшем продукте; такие случаи отсеивает редактор. Следующий год в заголовке — тоже анонс."""
+    if cat not in NO_ANNOUNCE:
+        return False
+    title = title or ""
+    return bool(ANNOUNCE_RE.search(title)) or str(datetime.datetime.now(TZ).year + 1) in title
 
 
 def link_key(link):
@@ -1596,7 +1706,7 @@ def ask_by_category(candidates, published=None, limits=None):
         for cat in group:
             items = candidates.get(cat) or []
             batch = items[:FUN_BATCH] if CATEGORIES[cat].get("tab") else sorted(
-                items, key=lambda it: it.get("ts", ""), reverse=True)[:10 if CATEGORIES[cat].get("catalog") else GEMINI_BATCH]
+                items, key=lambda it: (is_rich(it), it.get("ts", "")), reverse=True)[:10 if CATEGORIES[cat].get("catalog") else GEMINI_BATCH]
             if batch:
                 part[cat] = batch
         if not part:
@@ -1670,7 +1780,7 @@ def top_up(raw, chosen, published, published_urls, disliked, today_cats):
     for cat, items in fresh_candidates(raw, {}, published_urls, 0).items():
         items = [it for it in items if it["link"] not in disliked and it["link"] not in links]
         if items and have[cat] < 2:
-            pool[cat] = sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:TOP_UP_PER_CAT]
+            pool[cat] = sorted(items, key=lambda it: (is_rich(it), it.get("ts", "")), reverse=True)[:TOP_UP_PER_CAT]
     # сначала темы, в которых сегодня ещё ничего не было
     order = sorted(pool, key=lambda c: (have[c] + today_cats.get(c, 0), c))
     small, total = {}, 0
@@ -1688,7 +1798,8 @@ def top_up(raw, chosen, published, published_urls, disliked, today_cats):
             + (" В первую очередь закрой категории, где сегодня ещё нет новостей: " + ", ".join(empty) + "." if empty else ""))
     done = {c: (published.get(c, []) + [a["title"] for a in chosen if a["category"] == c])[-30:] for c in small}
     rows = ask_gemini(small, task=task, published=done, prefix="t", paid_first=paid_ready())
-    extra = validate(rows, small, limit=2)
+    old = [{"category": c, "title": t} for c, titles in done.items() for t in titles]
+    extra = [a for a in validate(rows, small, limit=2) if not any(same_event(a, k) for k in old)]
     extra.sort(key=lambda a: (have[a["category"]] + today_cats.get(a["category"], 0) > 0, -a["importance"]))
     print(f"Добор: нужно {need}, взято {len(extra[:need])} из {total} кандидатов")
     return extra[:need]
@@ -2075,7 +2186,7 @@ def validate(articles, candidates, limit=None, limits=None):
         if it["link"] in used or count.get(cat, 0) >= (limit or (limits or {}).get(cat, PER_CATEGORY)):
             drops["дубль или лимит категории"] += 1
             continue
-        if is_announcement(cat, it["title"], it.get("desc", ""), a.get("title", "")):
+        if (is_announcement(cat, it["title"]) or is_announcement(cat, a.get("title", ""))):
             drops["анонс"] += 1
             continue
         if not on_topic(cat, it["title"], it.get("desc", ""), a.get("title", ""), " ".join(a.get("summary") or [])):
@@ -2171,6 +2282,24 @@ def same_event(a, b):
     ka, kb = title_key(a.get("title", "")), title_key(b.get("title", ""))
     common = len(ka & kb)
     return common >= 3 and common / max(1, min(len(ka), len(kb))) >= 0.5
+
+
+TWINS = {}   # ссылка -> номер события, о котором есть новости в разных категориях
+
+
+def mark_twins(arts):
+    """Одно событие в двух категориях: обе карточки остаются (читатель мог выбрать только одну тему),
+    но страница показывает вторую, лишь если первой в ленте нет. Порог строже, чем внутри категории."""
+    TWINS.clear()
+    # «подвели итоги 2026 года и назвали…» — оборот, а не событие
+    common_words = {"подве", "итоги", "назва", "издан", "главн", "лучши"}
+    keys = [(a, {w for w in title_key(a.get("title", "")) if w not in common_words and not re.fullmatch(r"20\d\d", w)}) for a in arts]
+    for i, (a, ka) in enumerate(keys):
+        for b, kb in keys[:i]:
+            common = len(ka & kb)
+            if a["url"] != b["url"] and a["category"] != b["category"] and common >= 4 and common / max(1, min(len(ka), len(kb))) >= .5:
+                TWINS[a["url"]] = TWINS.setdefault(b["url"], len(TWINS) + 1)
+                break
 
 
 def dedupe_days(days):
@@ -2673,7 +2802,8 @@ STEPS_HTML = '''<div class="steps"><button type="button" class="step" data-step=
 def site_mark(a):
     """Когда новость появилась на сайте: по этому страница считает новые в выпуске."""
     at = parse_ts(a.get("site_ts"))
-    return f' data-at="{int(at.timestamp())}"' if at else ""
+    twin = f' data-twin="{TWINS[a["url"]]}"' if a["url"] in TWINS else ""
+    return (f' data-at="{int(at.timestamp())}"' if at else "") + twin
 
 
 def card(a, i=0, hot=False):
@@ -4178,6 +4308,12 @@ AUTH_JS = """
       if (on && why) counts[card.dataset.category] = (counts[card.dataset.category] || 0) + 1;
       card.classList.toggle('off', !on || (!!why && !showAll));
     });
+    // одно событие в двух темах показываем один раз; если первая тема не выбрана, остаётся вторая
+    const told = new Set();
+    document.querySelectorAll('section.day .card[data-twin]:not(.off)').forEach(card => {
+      if (told.has(card.dataset.twin) && !myVotes[card.dataset.url]) card.classList.add('off');
+      else told.add(card.dataset.twin);
+    });
     document.querySelectorAll('section:not(.fun) .row').forEach(row => {
       const cards = [...row.children];
       cards.forEach((c, i) => { if (!order.has(c)) order.set(c, i); });
@@ -4902,6 +5038,7 @@ def hide_for_guests(markup):
 
 def render(days, month_title, month, fun, w, updated, lanes=()):
     """days: список (заголовок, новости) для лент «Сегодня», «Вчера», «Позавчера»."""
+    mark_twins([a for _, arts in days for a in arts])
     def chip(i, c):
         own = CATEGORIES[c].get("custom")
         catalog = ' data-catalog="1"' if CATEGORIES[c].get("catalog") else ""
@@ -5578,7 +5715,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     const unseen = {{}};
     const today = nskToday();
     document.querySelectorAll('section.today .card').forEach(card => {{
-      if (card.dataset.day !== today || seen.has(card.dataset.url)) return;
+      if (card.dataset.day !== today || seen.has(card.dataset.url) || card.classList.contains('off')) return;
       (unseen[card.dataset.category] ||= new Set()).add(card.dataset.url);
     }});
     chips.forEach(chip => {{
@@ -7352,7 +7489,10 @@ def main():
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
+    load_feed_health()
     raw = collect(new_topics if topics_mode else [FUN] if "--fun" in sys.argv else None)
+    save_feed_health()
+    enrich(raw)
     if not demo and not fun_only and not topics_mode and os.environ.get("GEMINI_API_KEY") and optional_allowed():
         gaps = audit_gaps(raw, published, now)
         raw = add_gap_sources(raw, gaps, now)
@@ -7399,6 +7539,12 @@ def main():
             articles = [] if FREE_MODE else [a for a in demo_pick(candidates, limits) if a["category"] != FUN]
             fallback = True
         if NEWS_RUN[0]:
+            # событие, которое уже было на сайте в эти дни, страница скроет: новым его не считаем и добираем другое
+            shown_before = [a for d in shown_days for a in history.get(d, [])]
+            repeat = [a for a in articles if a["category"] != FUN and any(same_event(a, k) for k in shown_before)]
+            if repeat:
+                print(f"Повторы уже вышедших событий: {len(repeat)}")
+                articles = [a for a in articles if a not in repeat]
             try:
                 extra = top_up(raw, [a for a in articles if a["category"] != FUN], published, published_urls, disliked,
                                Counter(a["category"] for a in history.get(today.isoformat(), [])))
