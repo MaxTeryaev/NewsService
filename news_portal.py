@@ -3795,6 +3795,8 @@ AUTH_JS = """
     const info = (me && me.refresh) || { total: 1, left: 1 };
     if (info.left <= 0) return noLimit(info.total);
     const started = Date.now();
+    const newsFingerprint = list => JSON.stringify((list || []).map(t => [t.id, (t.items || []).map(a => a.url).join('|')]));
+    const before = newsFingerprint(me && me.topics);   // состояние лент до сборки: по нему поймём, что новости вышли
     refreshNow.classList.add('busy');
     commenting = false;
     caption().textContent = 'идёт сборка';
@@ -3813,13 +3815,23 @@ AUTH_JS = """
       return;
     }
     if (me) me.refresh = { total: res.total, left: res.left };
+    // страница сама обновится, когда сборщик выложит новости личных тем (проверка раз в 15 секунд, до 15 минут)
+    let polls = 0;
+    const watch = setInterval(async () => {
+      polls += 1;
+      if (polls > 60) return clearInterval(watch);
+      try {
+        const fresh = await rpc('me', { p_token: token });
+        if (fresh && newsFingerprint(fresh.topics) !== before) { clearInterval(watch); location.reload(); }
+      } catch (e) { /* связь не важна: попробуем в следующий раз */ }
+    }, 15000);
     await pause(700);
     useOneCell();                                        // медленное гашение ячейки
     if (res.left === 0) refreshStatus.classList.add('out');
     await pause(1400);
     collapse();
     await pause(500);
-    say('Заявка принята: новости появятся в ленте в течение нескольких минут. Осталось сегодня: ' + res.left);
+    say('Заявка принята: страница обновится сама, когда новости появятся. Осталось сегодня: ' + res.left);
   });
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
