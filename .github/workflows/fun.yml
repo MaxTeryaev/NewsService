@@ -79,7 +79,9 @@ jobs:
             if [ -n "$slot" ] && [ "${last:-0}" -lt "$(TZ=Asia/Novosibirsk date -d "today $slot:00" +%s)" ]; then
               mode=""; msg="Update news"
             fi
-            python news_portal.py $mode || echo "run failed"
+            # Общий предел на сбор: если Gemini отвечает с таймаутами или квоты исчерпаны, сбор не стоит часами.
+            # По истечении лимита сбор прерывается: новости в этом круге не выйдут, цикл идёт дальше и повторит сбор в следующем.
+            timeout 45m python news_portal.py $mode || echo "run failed or stopped by 45-minute limit"
             publish "$msg" || true
             python tg_bot.py || echo "bot failed"
             # Пока ждём следующий круг, раз в минуту проверяем заявки на новые категории.
