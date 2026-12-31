@@ -10035,5 +10035,114 @@
  "москва суд штраф": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "марс": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mars_Valles_Marineris_EDIT.jpg/960px-Mars_Valles_Marineris_EDIT.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Public domain",
+    "n": "Марс"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/PIA23513-Mars-DustTower-20101130.jpg/960px-PIA23513-Mars-DustTower-20101130.jpg",
+    "w": 960,
+    "h": 624,
+    "c": "NASA/JPL-Caltech/MSSS",
+    "n": "Марс"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/NextSTEP_mars-soil-excavation.jpg/960px-NextSTEP_mars-soil-excavation.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "NASA, Public domain",
+    "n": "Марс"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mars_mission.jpg/960px-Mars_mission.jpg",
+    "w": 960,
+    "h": 658,
+    "c": "Public domain",
+    "n": "Марс"
+   }
+  ]
+ },
+ "микробы": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Shift_of_microbial-host_coevolution_from_separation_theories_to_a_holistic_approach.webp/960px-Shift_of_microbial-host_coevolution_from_separation_theories_to_a_holistic_approach.webp",
+    "w": 960,
+    "h": 649,
+    "c": "CC BY-SA 4.0",
+    "n": "Микробиом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Principal-coordinate_analysis_of_animal_microbiome_data_sets.jpg/960px-Principal-coordinate_analysis_of_animal_microbiome_data_sets.jpg",
+    "w": 960,
+    "h": 905,
+    "c": "CC BY-SA 4.0",
+    "n": "Микробиом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Microbiome_as_microbiota_plus_their_theatre_of_activity.webp/960px-Microbiome_as_microbiota_plus_their_theatre_of_activity.webp",
+    "w": 960,
+    "h": 629,
+    "c": "CC BY-SA 4.0",
+    "n": "Микробиом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Microbial_interactions_visualized_through_microbial_co-occurrence_networks.webp/960px-Microbial_interactions_visualized_through_microbial_co-occurrence_networks.webp",
+    "w": 960,
+    "h": 1171,
+    "c": "CC BY-SA 4.0",
+    "n": "Микробиом"
+   }
+  ]
+ },
+ "космические исследования": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "наука": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Researchers_in_laboratory.jpg/960px-Researchers_in_laboratory.jpg",
+    "w": 960,
+    "h": 782,
+    "c": "Rhoda Baer (Photographer), Public domain",
+    "n": "Наука"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Dinosaur_exhibit_-_Houston_Museum_of_Natural_Science_-_DSC01881.JPG/960px-Dinosaur_exhibit_-_Houston_Museum_of_Natural_Science_-_DSC01881.JPG",
+    "w": 960,
+    "h": 707,
+    "c": "Daderot, CC0",
+    "n": "Наука"
+   }
+  ]
+ },
+ "google cloud": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Google_Cloud_Shell_Editor_ASCII.webp/960px-Google_Cloud_Shell_Editor_ASCII.webp",
+    "w": 960,
+    "h": 497,
+    "c": "Wikideas1, CC0",
+    "n": "Google cloud"
+   }
+  ]
+ },
+ "spannercg": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "ии-агент": {
+  "at": "2026-12-31",
+  "pics": []
  }
 }
