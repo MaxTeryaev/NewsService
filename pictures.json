@@ -11552,5 +11552,174 @@
  "qwen-audio-4": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "детектор частиц": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "экспериментальная установка": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%9F%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D1%82%D0%B8.jpg/960px-%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%9F%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D1%82%D0%B8.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Aquifer11, CC BY-SA 3.0",
+    "n": "Экспериментальная установка"
+   }
+  ]
+ },
+ "вселенная": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Galaxies_of_the_Infrared_Sky_.jpg/960px-Galaxies_of_the_Infrared_Sky_.jpg",
+    "w": 960,
+    "h": 480,
+    "c": "Public domain",
+    "n": "Вселенная"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hubble_ultra_deep_field_high_rez_edit1.jpg/960px-Hubble_ultra_deep_field_high_rez_edit1.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Public domain",
+    "n": "Вселенная"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/6/64/Observable_universe_r2.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "CC BY-SA 4.0",
+    "n": "Вселенная"
+   }
+  ]
+ },
+ "клубный дом «никитский 6»": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "r4s": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "девелопер": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/A_TYPICAL_DEVELOPER%27S_SIGN_IN_THE_FLORIDA_KEYS_-_NARA_-_548730.jpg/960px-A_TYPICAL_DEVELOPER%27S_SIGN_IN_THE_FLORIDA_KEYS_-_NARA_-_548730.jpg",
+    "w": 960,
+    "h": 1430,
+    "c": "Flip Schulke, Public domain",
+    "n": "Девелопмент"
+   }
+  ]
+ },
+ "apple tv": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/%E7%AC%AC%EF%BC%94%E4%B8%96%E4%BB%A3_AppleTV%E6%9C%AC%E4%BD%93.jpg/960px-%E7%AC%AC%EF%BC%94%E4%B8%96%E4%BB%A3_AppleTV%E6%9C%AC%E4%BD%93.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Yuji.K hokkaido, CC BY-SA 4.0",
+    "n": "Apple TV"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Apple_TV_3rd_gen_front_view.jpg/960px-Apple_TV_3rd_gen_front_view.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Omitted sounds, CC BY-SA 4.0",
+    "n": "Apple TV"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Apple_TV_2nd_Generation_back.jpg/960px-Apple_TV_2nd_Generation_back.jpg",
+    "w": 960,
+    "h": 605,
+    "c": "User:Mikepanhu, CC0",
+    "n": "Apple TV"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Apple_TV_2nd_Generation.jpg/960px-Apple_TV_2nd_Generation.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Mike L, Public domain",
+    "n": "Apple TV"
+   }
+  ]
+ },
+ "эстер перель": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "thermaltake": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Thermaltake_TT-8025A-0974.jpg/960px-Thermaltake_TT-8025A-0974.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Raimond Spekking, CC BY-SA 4.0",
+    "n": "Thermaltake"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Thermaltake_Meka_G1.jpg/960px-Thermaltake_Meka_G1.jpg",
+    "w": 960,
+    "h": 371,
+    "c": "Morn, CC BY-SA 4.0",
+    "n": "Thermaltake"
+   }
+  ]
+ },
+ "star citizen": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/5/56/First_Five_of_Star_Citizen.jpg",
+    "w": 960,
+    "h": 1038,
+    "c": "CC BY-SA 4.0",
+    "n": "Star Citizen"
+   }
+  ]
+ },
+ "cloud imperium games": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "крис робертс": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "московская неделя моды": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F_%D0%BC%D0%BE%D0%B4%D1%8B.jpg/960px-%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F_%D0%BC%D0%BE%D0%B4%D1%8B.jpg",
+    "w": 960,
+    "h": 621,
+    "c": "Svklimkin, CC BY 4.0",
+    "n": "Московская неделя моды"
+   }
+  ]
+ },
+ "культура": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/9_Bisonte_Magdaleniense_pol%C3%ADcromo.jpg/960px-9_Bisonte_Magdaleniense_pol%C3%ADcromo.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "Museo de Altamira y D. Rodríguez, CC BY-SA 3.0",
+    "n": "Культура"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Manifestation_D%C3%A9fense_du_service_public_et_de_la_culture_Nantes_-_5_d%C3%A9cembre_2024_%2854185059095%29.jpg/960px-Manifestation_D%C3%A9fense_du_service_public_et_de_la_culture_Nantes_-_5_d%C3%A9cembre_2024_%2854185059095%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "ActuaLitté, CC BY-SA 2.0",
+    "n": "Культура"
+   }
+  ]
  }
 }
