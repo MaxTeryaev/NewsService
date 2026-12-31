@@ -3799,22 +3799,24 @@ AUTH_CSS = """
   .build-feed .refresh-now:active { transform: scale(.92); }
   .build-feed .refresh-now.busy { background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFD45C 62%, #F29BE3); transform: scale(.94); }
   .build-feed .refresh-now svg { transition: transform .3s ease; }
-  .build-feed .refresh-now.busy svg { animation: snSpin 1.1s linear infinite; }
+  .build-feed .refresh-now.busy svg { animation: snSpin 3s linear infinite; }
   @keyframes snSpin { to { transform: rotate(360deg); } }
   .build-feed .refresh-wrap { position: relative; width: 52px; height: 52px; flex: none; }
   .build-feed .refresh-wrap[hidden] { display: none; }
   .build-feed .refresh-now.shake { animation: snShake .45s ease; }
   @keyframes snShake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
-  .refresh-status { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 4px; white-space: nowrap;
-    opacity: 0; transform: translateY(-4px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
-  .refresh-status.show { opacity: 1; transform: none; }
-  .refresh-status i { display: block; width: 8px; height: 6px; border-radius: 3px; background: #E6E6E6; transition: background .9s ease; }
+  .refresh-status { position: absolute; top: calc(100% + 10px); left: 50%; display: flex; gap: 4px; white-space: nowrap;
+    opacity: 0; transform: translate(-50%, -4px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
+  .refresh-status.show { opacity: 1; transform: translate(-50%, 0); }
+  .refresh-status i { display: block; width: 12px; height: 8px; border-radius: 3px; border: 1.5px solid #000; background: #fff;
+    transition: background .6s ease, border-color .6s ease; }
   .refresh-status i.on { background: #000; }
-  .refresh-status.out i { background: #C62828; }
+  .refresh-status i.out { background: #C62828; border-color: #C62828; }
   .refresh-status.blink i { animation: snBlink .5s steps(1, end) 3; }
   @keyframes snBlink { 50% { opacity: .1; } }
-  .refresh-status.text { font-size: 13px; color: #000; }
-  .build-feed small { font-size: 13px; color: #A8A8A8; }
+  .feed-msg { display: flex; align-items: center; text-align: left; min-height: 52px; max-width: 340px; }
+  .build-feed small { font-size: 13px; color: #A8A8A8; line-height: 1.35; }
+  .build-feed small.say { color: #000; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .account-box { position: relative; }
   .account { position: relative; display: flex; align-items: center; height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
@@ -3982,46 +3984,50 @@ AUTH_JS = """
   const pause = ms => new Promise(r => setTimeout(r, ms));
   const SPIN_MIN = 5000;          // круг крутится не меньше 5 секунд
   let statusTimer = null, commenting = false;
-  // индикатор лимита: по одной ячейке на обновление, остаток — чёрным
-  const showCells = (total, filled, cls) => {
+  // индикатор лимита: 5 ячеек под кнопкой; заполненные чёрные, опустевшие остаются контуром
+  const CELLS = 5;
+  const cellsFor = (left, total) => total > 0 ? Math.round(CELLS * Math.max(0, left) / total) : 0;
+  const showCells = (filled, cls) => {
     clearTimeout(statusTimer);
     refreshStatus.className = 'refresh-status ' + (cls || '');
-    refreshStatus.replaceChildren(...Array.from({ length: total }, (_, i) => {
+    refreshStatus.replaceChildren(...Array.from({ length: CELLS }, (_, i) => {
       const c = document.createElement('i');
       if (i < filled) c.className = 'on';
       return c;
     }));
     requestAnimationFrame(() => refreshStatus.classList.add('show'));
   };
-  const useOneCell = () => {
-    const on = refreshStatus.querySelectorAll('i.on');
-    if (on.length) on[on.length - 1].classList.remove('on');
+  // ячейки гаснут справа налево, по одной; при исчерпании последняя окрашивается красным
+  const setCells = (filled, red) => {
+    const gone = [...refreshStatus.querySelectorAll('i.on')].slice(filled).reverse();
+    gone.forEach((c, k) => setTimeout(() => {
+      c.classList.remove('on');
+      if (red && k === 0) c.classList.add('out');
+    }, k * 220));
   };
   const collapse = () => refreshStatus.classList.remove('show');
-  // комментарий на месте индикатора: 7 секунд, затем возвращается базовая подпись
+  // комментарий вместо базовой подписи: 7 секунд, затем возвращается базовая подпись
   const say = text => {
     clearTimeout(statusTimer);
     commenting = true;
-    caption().textContent = '';
-    refreshStatus.className = 'refresh-status text';
-    refreshStatus.textContent = text;
-    requestAnimationFrame(() => refreshStatus.classList.add('show'));
+    caption().textContent = text;
+    caption().classList.add('say');
     statusTimer = setTimeout(() => {
-      collapse();
       commenting = false;
+      caption().classList.remove('say');
       caption().textContent = captionIdle();
     }, 7000);
   };
   // лимит исчерпан: кнопка дрожит, пустые ячейки мигают и сворачиваются
-  const noLimit = total => {
+  const noLimit = () => {
     refreshNow.classList.remove('shake'); void refreshNow.offsetWidth; refreshNow.classList.add('shake');
-    showCells(total, 0, 'blink');
+    showCells(0, 'blink');
     statusTimer = setTimeout(collapse, 2200);
   };
   if (refreshNow) refreshNow.addEventListener('click', async () => {
     if (refreshNow.classList.contains('busy')) return;
     const info = (me && me.refresh) || { total: 1, left: 1 };
-    if (info.left <= 0) return noLimit(info.total);
+    if (info.left <= 0) return noLimit();
     const started = Date.now();
     const newsFingerprint = list => JSON.stringify((list || []).map(t => [t.id, (t.items || []).map(a => a.url).join('|')]));
     const before = newsFingerprint(me && me.topics);   // состояние лент до сборки: по нему поймём, что новости вышли
@@ -4034,17 +4040,18 @@ AUTH_JS = """
     const markRead = readDone();   // читаем в фоне: анимацию это не задерживает
     const onPage = cat => Math.max(0, ...[...document.querySelectorAll('section.today .card[data-at]')]
       .filter(c => c.dataset.category === cat).map(c => Number(c.dataset.at)));
+    caption().classList.remove('say');
     caption().textContent = 'идёт сборка';
-    showCells(info.total, info.left);
+    showCells(cellsFor(info.left, info.total));
     let res = {};
     try { res = token ? await rpc('request_refresh', { p_token: token }) : { status: 'login' }; } catch (e) { res = { status: 'error' }; }
     await pause(Math.max(0, SPIN_MIN - (Date.now() - started)));   // круг не короче 5 секунд
-    refreshNow.classList.remove('busy');
     if (res.status !== 'ok') {
+      refreshNow.classList.remove('busy');
       collapse();
       if (res.status === 'none') {
         if (me && me.refresh) me.refresh.left = 0;
-        return noLimit(res.total || info.total);
+        return noLimit();
       }
       say(REFRESH_TEXT[res.status] || REFRESH_TEXT.error);
       return;
@@ -4055,7 +4062,8 @@ AUTH_JS = """
     let polls = 0;
     const watch = setInterval(async () => {
       polls += 1;
-      if (polls > 60) return clearInterval(watch);
+      // кнопка крутится до самой перезагрузки страницы; если новости не вышли за 15 минут, круг останавливается
+      if (polls > 60) { clearInterval(watch); refreshNow.classList.remove('busy'); return say('Новости ещё не вышли: обновите страницу чуть позже'); }
       const done = await readDone();
       const asked = (done.cats || []).filter(c => mineCats.has(c));
       if (done.at && done.at !== mark && asked.length) {
@@ -4064,7 +4072,7 @@ AUTH_JS = """
           const u = new URL(location.href); u.searchParams.set('v', Date.now());
           return location.replace(u);
         }
-        if (!hasOwn) { clearInterval(watch); return say('Свежих новостей по вашим темам пока нет: всё уже в ленте'); }
+        if (!hasOwn) { clearInterval(watch); refreshNow.classList.remove('busy'); return say('Свежих новостей по вашим темам пока нет: всё уже в ленте'); }
       }
       try {
         const fresh = await rpc('me', { p_token: token });
@@ -4072,8 +4080,7 @@ AUTH_JS = """
       } catch (e) { /* связь не важна: попробуем в следующий раз */ }
     }, 15000);
     await pause(700);
-    useOneCell();                                        // медленное гашение ячейки
-    if (res.left === 0) refreshStatus.classList.add('out');
+    setCells(cellsFor(res.left, res.total), res.left === 0);   // ячейка гаснет с анимацией
     await pause(1400);
     collapse();
     await pause(500);
@@ -5115,8 +5122,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
             feed_button = ('<div class="build-feed"><div class="feed-row"><button type="button">Создайте свою ленту</button>'
                            '<div class="refresh-wrap" hidden><button type="button" class="refresh-now" title="Обновить ленту вне очереди: тратит дневной лимит обновлений" aria-label="Обновить ленту">'
                            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="refresh-status" aria-live="polite"></div></div></div>'
-                           '<small>Опрос займёт 3–5 минут</small></div>'
+                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="refresh-status" aria-live="polite"></div></div>'
+                           '<div class="feed-msg"><small>Опрос займёт 3–5 минут</small></div></div></div>'
                            "<script>if (localStorage.getItem('snSession')) "
                            "document.querySelector('.build-feed').hidden = true;</script>")
         # Лента личных тем пустая: её заполняет страница после входа
