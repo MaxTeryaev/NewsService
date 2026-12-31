@@ -12161,5 +12161,62 @@
  "доктор дум (робер дауни-младший)": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "mox fuel": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Construction_of_MOX_Project_%284688700134%29.jpg",
+    "w": 960,
+    "h": 637,
+    "c": "Savannah River Site, Public domain",
+    "n": "Mox fuel"
+   }
+  ]
+ },
+ "boron carbide": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Boron_carbide.JPG/960px-Boron_carbide.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Preslav, Public domain",
+    "n": "Карбид бора"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Plastic_with_boron_carbide.jpg/960px-Plastic_with_boron_carbide.jpg",
+    "w": 960,
+    "h": 633,
+    "c": "Unknown authorUnknown author, CC BY 4.0",
+    "n": "Карбид бора"
+   }
+  ]
+ },
+ "gadolinium": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Gadolinium-4.jpg/960px-Gadolinium-4.jpg",
+    "w": 960,
+    "h": 486,
+    "c": "Unknown authorUnknown author, CC BY 3.0",
+    "n": "Гадолиний"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gadolinium-2.jpg/960px-Gadolinium-2.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Jurii, CC BY 3.0",
+    "n": "Гадолиний"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gadolinitas.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Гадолиний"
+   }
+  ]
  }
 }
