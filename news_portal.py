@@ -3578,9 +3578,9 @@ AUTH_CSS = """
   .build-feed .refresh-now.shake { animation: snShake .45s ease; }
   @keyframes snShake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
   .refresh-status { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 4px; white-space: nowrap;
-    opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+    opacity: 0; transform: translateY(-4px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
   .refresh-status.show { opacity: 1; transform: none; }
-  .refresh-status i { display: block; width: 8px; height: 6px; border-radius: 3px; background: #E6E6E6; transition: background .45s ease; }
+  .refresh-status i { display: block; width: 8px; height: 6px; border-radius: 3px; background: #E6E6E6; transition: background .9s ease; }
   .refresh-status i.on { background: #000; }
   .refresh-status.out i { background: #C62828; }
   .refresh-status.blink i { animation: snBlink .5s steps(1, end) 3; }
@@ -3744,13 +3744,16 @@ AUTH_JS = """
   const ownerChips = [...nav.querySelectorAll('.chip.custom')];
   const feed = document.querySelector('.build-feed');
   const refreshNow = feed && feed.querySelector('.refresh-now');
-  // подпись под лентой без сборки и без текста-комментария
+  // подпись под лентой: базовая, «идёт сборка» или комментарий; базовая не показывается вместе с комментарием
   const captionIdle = () => feedDone() ? 'Уберите лишнее, добавьте новое или пройдите опрос заново' : 'Опрос займёт 3–5 минут';
   const refreshWrap = feed && feed.querySelector('.refresh-wrap');
   const refreshStatus = feed && feed.querySelector('.refresh-status');
+  const caption = () => feed.querySelector('small');
   const REFRESH_TEXT = { moderation: 'Темы на проверке: соберём, как только их одобрят', empty: 'Личных тем пока нет: добавьте тему через «+»',
     none: 'Лимит обновлений на сегодня исчерпан', login: 'Войдите заново', error: 'Не получилось обновить. Попробуйте позже' };
-  let statusTimer = null;
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const SPIN_MIN = 5000;          // круг крутится не меньше 5 секунд
+  let statusTimer = null, commenting = false;
   // индикатор лимита: по одной ячейке на обновление, остаток — чёрным
   const showCells = (total, filled, cls) => {
     clearTimeout(statusTimer);
@@ -3767,48 +3770,56 @@ AUTH_JS = """
     if (on.length) on[on.length - 1].classList.remove('on');
   };
   const collapse = () => refreshStatus.classList.remove('show');
-  // текст-комментарий на месте индикатора, 7 секунд
+  // комментарий на месте индикатора: 7 секунд, затем возвращается базовая подпись
   const say = text => {
     clearTimeout(statusTimer);
-    refreshStatus.className = 'refresh-status text show';
+    commenting = true;
+    caption().textContent = '';
+    refreshStatus.className = 'refresh-status text';
     refreshStatus.textContent = text;
-    statusTimer = setTimeout(collapse, 7000);
+    requestAnimationFrame(() => refreshStatus.classList.add('show'));
+    statusTimer = setTimeout(() => {
+      collapse();
+      commenting = false;
+      caption().textContent = captionIdle();
+    }, 7000);
   };
   // лимит исчерпан: кнопка дрожит, пустые ячейки мигают и сворачиваются
   const noLimit = total => {
     refreshNow.classList.remove('shake'); void refreshNow.offsetWidth; refreshNow.classList.add('shake');
     showCells(total, 0, 'blink');
-    statusTimer = setTimeout(collapse, 2000);
+    statusTimer = setTimeout(collapse, 2200);
   };
   if (refreshNow) refreshNow.addEventListener('click', async () => {
     if (refreshNow.classList.contains('busy')) return;
     const info = (me && me.refresh) || { total: 1, left: 1 };
     if (info.left <= 0) return noLimit(info.total);
+    const started = Date.now();
     refreshNow.classList.add('busy');
-    feed.querySelector('small').textContent = 'идёт сборка';
+    commenting = false;
+    caption().textContent = 'идёт сборка';
     showCells(info.total, info.left);
     let res = {};
     try { res = token ? await rpc('request_refresh', { p_token: token }) : { status: 'login' }; } catch (e) { res = { status: 'error' }; }
+    await pause(Math.max(0, SPIN_MIN - (Date.now() - started)));   // круг не короче 5 секунд
+    refreshNow.classList.remove('busy');
     if (res.status !== 'ok') {
-      refreshNow.classList.remove('busy');
-      feed.querySelector('small').textContent = captionIdle();
+      collapse();
       if (res.status === 'none') {
         if (me && me.refresh) me.refresh.left = 0;
         return noLimit(res.total || info.total);
       }
-      collapse();
       say(REFRESH_TEXT[res.status] || REFRESH_TEXT.error);
       return;
     }
     if (me) me.refresh = { total: res.total, left: res.left };
-    setTimeout(() => { useOneCell(); if (res.left === 0) refreshStatus.classList.add('out'); }, 350);
-    statusTimer = setTimeout(collapse, 2800);
-    // сборка идёт в фоне: через несколько минут кнопка успокаивается и подпись возвращается
-    setTimeout(() => {
-      refreshNow.classList.remove('busy');
-      feed.querySelector('small').textContent = captionIdle();
-      say('Готово: обновите страницу, если новости ещё не появились');
-    }, 180000);
+    await pause(700);
+    useOneCell();                                        // медленное гашение ячейки
+    if (res.left === 0) refreshStatus.classList.add('out');
+    await pause(1400);
+    collapse();
+    await pause(500);
+    say('Заявка принята: новости появятся в ленте в течение нескольких минут. Осталось сегодня: ' + res.left);
   });
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
@@ -3917,7 +3928,7 @@ AUTH_JS = """
       feed.hidden = false;
       feed.querySelector('button').textContent = done ? 'Настроить ленту' : 'Создайте свою ленту';
       if (refreshWrap) refreshWrap.hidden = !(done && me);
-      if (!(refreshNow && refreshNow.classList.contains('busy'))) feed.querySelector('small').textContent = captionIdle();   // во время сборки подпись не трогаем
+      if (!(refreshNow && refreshNow.classList.contains('busy')) && !commenting) feed.querySelector('small').textContent = captionIdle();   // во время сборки и комментария подпись не трогаем
     }
     // золотая рамка только у тем, созданных через «+»
     ownerChips.forEach(chip => { chip.classList.toggle('off', !owner); chip.classList.add('gold'); });
