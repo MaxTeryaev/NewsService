@@ -10003,5 +10003,37 @@
     "n": "Водо-водяной энергетический реактор"
    }
   ]
+ },
+ "белая икра": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "revivo": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Itamar_Revivo_02.jpg/960px-Itamar_Revivo_02.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "Nizzan Cohen, CC BY 4.0",
+    "n": "Revivo"
+   }
+  ]
+ },
+ "dean allen": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/The_grave_of_Allen_Thomson%2C_Dean_Cemetery%2C_Edinburgh.jpg/960px-The_grave_of_Allen_Thomson%2C_Dean_Cemetery%2C_Edinburgh.jpg",
+    "w": 960,
+    "h": 1442,
+    "c": "Stephencdickson, CC BY-SA 4.0",
+    "n": "Dean allen"
+   }
+  ]
+ },
+ "москва суд штраф": {
+  "at": "2026-12-31",
+  "pics": []
  }
 }
