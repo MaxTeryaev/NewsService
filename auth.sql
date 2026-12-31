@@ -512,7 +512,8 @@ begin
   update public.user_topics set refresh_asked = true, next_try = now()
     where user_id = uid and status in ('new', 'approved', 'ready') and not paused;
   get diagnostics n = row_count;
-  if n = 0 then
+  -- готовые темы ленты тоже обновляются: сборщик узнаёт о просьбе по refresh_at
+  if n = 0 and not exists (select 1 from public.app_users where id = uid and cardinality(builtins) > 0) then
     return jsonb_build_object('status', case when exists (select 1 from public.user_topics where user_id = uid and status = 'moderation')
       then 'moderation' else 'empty' end, 'total', p.refresh_day, 'left', left_now);
   end if;

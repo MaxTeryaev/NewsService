@@ -1769,10 +1769,10 @@ TOP_UP_PER_CAT = 6      # столько свежих кандидатов ка�
 TOP_UP_POOL = 90        # и столько всего
 
 
-def top_up(raw, chosen, published, published_urls, disliked, today_cats):
+def top_up(raw, chosen, published, published_urls, disliked, today_cats, want=None):
     """Добор до MIN_RELEASE: выпуск не выходит пустым. Берём лучшее из свежего, что ещё не опубликовано,
     включая отклонённое раньше. Запреты тем, свежесть и порог категории проверяются как обычно."""
-    need = MIN_RELEASE - len(chosen)
+    need = (want or MIN_RELEASE) - len(chosen)
     if need <= 0:
         return []
     have, links = Counter(a["category"] for a in chosen), {a["url"] for a in chosen}
@@ -3976,7 +3976,7 @@ AUTH_JS = """
   const refreshWrap = feed && feed.querySelector('.refresh-wrap');
   const refreshStatus = feed && feed.querySelector('.refresh-status');
   const caption = () => feed.querySelector('small');
-  const REFRESH_TEXT = { moderation: 'Темы на проверке: соберём, как только их одобрят', empty: 'Личных тем пока нет: добавьте тему через «+»',
+  const REFRESH_TEXT = { moderation: 'Темы на проверке: соберём, как только их одобрят', empty: 'Тем в ленте пока нет: выберите их в «Настроить ленту»',
     none: 'Лимит обновлений на сегодня исчерпан', login: 'Войдите заново', error: 'Не получилось обновить. Попробуйте позже' };
   const pause = ms => new Promise(r => setTimeout(r, ms));
   const SPIN_MIN = 5000;          // круг крутится не меньше 5 секунд
@@ -4026,6 +4026,13 @@ AUTH_JS = """
     const before = newsFingerprint(me && me.topics);   // состояние лент до сборки: по нему поймём, что новости вышли
     refreshNow.classList.add('busy');
     commenting = false;
+    // отметка сборщика о готовых темах: что изменилось после нажатия, то и есть наш результат
+    const readDone = () => fetch('refresh.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const mineCats = new Set((me && me.builtins) || []);
+    const hasOwn = !!(me && (me.topics || []).some(t => t.status === 'new' || t.status === 'approved' || t.status === 'ready'));
+    const markRead = readDone();   // читаем в фоне: анимацию это не задерживает
+    const onPage = cat => Math.max(0, ...[...document.querySelectorAll('section.today .card[data-at]')]
+      .filter(c => c.dataset.category === cat).map(c => Number(c.dataset.at)));
     caption().textContent = 'идёт сборка';
     showCells(info.total, info.left);
     let res = {};
@@ -4043,10 +4050,21 @@ AUTH_JS = """
     }
     if (me) me.refresh = { total: res.total, left: res.left };
     // страница сама обновится, когда сборщик выложит новости личных тем (проверка раз в 15 секунд, до 15 минут)
+    const mark = (await markRead).at || '';
     let polls = 0;
     const watch = setInterval(async () => {
       polls += 1;
       if (polls > 60) return clearInterval(watch);
+      const done = await readDone();
+      const asked = (done.cats || []).filter(c => mineCats.has(c));
+      if (done.at && done.at !== mark && asked.length) {
+        if (asked.some(c => (done.latest || {})[c] > onPage(c))) {
+          clearInterval(watch);
+          const u = new URL(location.href); u.searchParams.set('v', Date.now());
+          return location.replace(u);
+        }
+        if (!hasOwn) { clearInterval(watch); return say('Свежих новостей по вашим темам пока нет: всё уже в ленте'); }
+      }
       try {
         const fresh = await rpc('me', { p_token: token });
         if (fresh && newsFingerprint(fresh.topics) !== before) { clearInterval(watch); location.reload(); }
@@ -7454,15 +7472,22 @@ def main():
     if "--memes" in sys.argv:  # категории «Мемы» больше нет
         print("Мемы отключены")
         return
-    topics_mode = "--topics" in sys.argv  # заявки с сайта: собираем новости только для новых категорий
+    topics_mode = "--topics" in sys.argv  # заявки с сайта: новые категории и «обновить ленту»
     new_topics, new_facts = [], []
+    asked_cats, asked_at, refresh_cats = [], "", []
     if topics_mode:
         pending, new_topics, new_facts = apply_topic_requests()
         added = load_catalog()
         new_topics = new_topics + added
-        if not pending and not added:
+        asked_cats, asked_at = refresh_requests()
+        if asked_at:
+            refresh_cats = start_refresh(asked_cats, asked_at, datetime.datetime.now(TZ))
+        if not pending and not added and not refresh_cats:
+            if asked_at:   # всё это уже собрано только что: сообщаем странице
+                finish_refresh(asked_cats, [], load_history().get(datetime.datetime.now(TZ).date().isoformat(), []))
             print("Новых заявок на категории нет")
             return
+        new_topics = new_topics + [c for c in refresh_cats if c not in new_topics]
     else:
         load_catalog()
     apply_owner_settings()
@@ -7482,9 +7507,10 @@ def main():
         published[FUN] = published[FUN][-60:]
 
     fun_only = "--fun" in sys.argv  # часовой запуск: только фан-факты, без новостей и мемов
-    NEWS_RUN[0] = not fun_only and not demo and not topics_mode
-    NEWS_STARTED[0] = time.time()
-    if NEWS_RUN[0]:
+    release = not fun_only and not demo and not topics_mode
+    NEWS_RUN[0] = release or bool(refresh_cats)   # по просьбе читателя — те же правила, что и для выпуска
+    NEWS_STARTED[0] = time.time() - (NEWS_PATIENCE - REFRESH_PATIENCE if refresh_cats else 0)
+    if release:
         start_release(now)
     quota = fun_quota(history, now)
     limits = {FUN: quota}
@@ -7547,7 +7573,8 @@ def main():
                 articles = [a for a in articles if a not in repeat]
             try:
                 extra = top_up(raw, [a for a in articles if a["category"] != FUN], published, published_urls, disliked,
-                               Counter(a["category"] for a in history.get(today.isoformat(), [])))
+                               Counter(a["category"] for a in history.get(today.isoformat(), [])),
+                               want=min(2 * len(refresh_cats), REFRESH_TARGET) if refresh_cats else None)
                 articles += extra
                 fallback = fallback and not extra   # добор ответил: выпуск настоящий, не резервный
             except Exception as e:   # добор не должен срывать выпуск
@@ -7566,7 +7593,7 @@ def main():
     RUN["selected"] = dict(Counter(a["category"] for a in articles))
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = merge_today(articles, previous, today)
-    if NEWS_RUN[0] and not fallback:
+    if release and not fallback:
         added = sum(1 for a in articles if a["url"] not in published_urls and a["category"] != FUN)
         finish_release(added)
         print(f"Выпуск {current_slot(now):%H:%M}: новых {added}")
@@ -7575,6 +7602,9 @@ def main():
     if not fallback:
         # В резервном режиме историю не пишем, чтобы сырые новости не попали в ленту месяца.
         history = save_history(history, today, articles)
+
+    if asked_at:
+        finish_refresh(asked_cats, [] if fallback else refresh_cats, history.get(today.isoformat(), []))
 
     # Разовое наполнение ленты месяца (только декабрь 2026): только с Gemini и только пока не собрана версия 2.
     if not fallback and not fun_only and not topics_mode and backfill_needed(today):
@@ -7612,7 +7642,7 @@ def main():
     # после сорвавшегося сбора запросы не тратим на факты: ленты показываются из очереди
     broken = RUN.get("retry") or (fun_only and news_failures())
     with low_priority():
-        lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not (demo or broken or NEWS_RUN[0]))   # факты готовит обычный круг: выпуск не ждёт
+        lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not (demo or broken or release))   # факты готовит обычный круг: выпуск не ждёт
     fun = fun_feed(history, today, articles, now)
     try:
         shown = {a["url"]: a for a in [a for _, arts in days for a in arts] + list(month) + list(fun)
@@ -7836,6 +7866,65 @@ ISSUE_JS = r"""
 """
 
 
+# ---------- Обновление готовых тем по кнопке читателя ----------
+# Нажатие пишет в базе app_users.refresh_at; сборщик видит это раз в минуту, добирает новости по готовым темам
+# нажавших и отмечает в refresh.json, что готово: по этому файлу страница перезагружается сама.
+REFRESH_FILE = ROOT / "refresh.json"
+REFRESH_PAUSE_MIN = 30     # тему, собранную по просьбе недавно, повторно не собираем
+REFRESH_CATS = 30          # не больше стольких тем за один заход
+REFRESH_TARGET = 8         # нашлось меньше — добираем лучшее из оставшегося
+REFRESH_PATIENCE = 120     # столько секунд ждём бесплатные модели: читатель смотрит на экран
+
+
+def read_refresh():
+    try:
+        data = json.loads(REFRESH_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def refresh_requests():
+    """Новые просьбы обновить ленту: (готовые темы этих читателей, время последней просьбы) или ([], "")."""
+    if not (auth_enabled() and os.environ.get("SUPABASE_SERVICE_KEY", "").strip()):
+        return [], ""
+    try:
+        rows = service_get("app_users", {"select": "builtins,refresh_at", "role": "neq.blocked",
+                                         "refresh_at": f"gt.{read_refresh().get('asked') or later(-60)}",
+                                         "order": "refresh_at.asc", "limit": "50"})
+        if not rows:
+            return [], ""
+        return list(dict.fromkeys(n for r in rows for n in r.get("builtins") or [])), rows[-1]["refresh_at"]
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as e:
+        print(f"  ! обновление по просьбе: {type(e).__name__}", file=sys.stderr)
+        return [], ""
+
+
+def start_refresh(cats, asked, now):
+    """Просьбу отмечаем до сбора (сорвавшийся не повторяется по кругу). Возвращает темы, которые пора собрать."""
+    state = dict(read_refresh(), asked=asked)
+    REFRESH_FILE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    recent = now - datetime.timedelta(minutes=REFRESH_PAUSE_MIN)
+    done = state.get("done") or {}
+    return [c for c in cats if c in CATEGORIES and not CATEGORIES[c].get("tab")
+            and not (parse_ts(done.get(c)) and parse_ts(done[c]) > recent)][:REFRESH_CATS]
+
+
+def finish_refresh(cats, collected, today_news):
+    """cats — темы просивших, collected — собранные сейчас. latest — когда в теме последний раз появилась новость:
+    по нему страница понимает, есть ли на сайте то, чего на ней ещё нет."""
+    state = read_refresh()
+    done = state.setdefault("done", {})
+    done.update({c: later(0) for c in collected})
+    latest = {}
+    for a in today_news:
+        at = parse_ts(a.get("site_ts"))
+        if at and a.get("category") in cats:
+            latest[a["category"]] = max(latest.get(a["category"], 0), int(at.timestamp()))
+    state.update(at=later(0), cats=cats, latest=latest)
+    REFRESH_FILE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+
+
 NEWS_RETRIES = 6    # столько раз подряд повторяем сорвавшийся сбор новостей
 
 
@@ -7863,7 +7952,7 @@ def news_retry_due():
 def run():
     if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
         sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting()
-                 or set(subscribed_catalog() or []) - set(stored_catalog()) else 1)
+                 or set(subscribed_catalog() or []) - set(stored_catalog()) or refresh_requests()[1] else 1)
     if "--slot" in sys.argv:   # какой выпуск пора собирать: печатает время или ничего
         slot = slot_due(datetime.datetime.now(TZ))
         if slot:
