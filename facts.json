@@ -1267,7 +1267,7 @@
     "RBMK"
    ]
   ],
-  "next": 12
+  "next": 15
  },
  "Как работает ВВЭР": {
   "items": [
@@ -2323,8 +2323,124 @@
    [
     "en",
     "Suzun"
+   ],
+   [
+    "ru",
+    "Тогучинский район"
+   ],
+   [
+    "ru",
+    "Баганский район"
+   ],
+   [
+    "ru",
+    "Венгеровский район"
+   ],
+   [
+    "ru",
+    "Кыштовский район"
+   ],
+   [
+    "ru",
+    "Коченёвский район"
+   ],
+   [
+    "ru",
+    "Маслянинский район"
+   ],
+   [
+    "ru",
+    "Карасукский район"
+   ],
+   [
+    "ru",
+    "Чановский район"
+   ],
+   [
+    "ru",
+    "Купинский район"
+   ],
+   [
+    "ru",
+    "Камень-на-Оби"
+   ],
+   [
+    "ru",
+    "Чаны (озеро)"
+   ],
+   [
+    "ru",
+    "Барабинская степь"
+   ],
+   [
+    "ru",
+    "Кулундинская степь"
+   ],
+   [
+    "ru",
+    "Целина"
+   ],
+   [
+    "ru",
+    "Новосибирская ГЭС"
+   ],
+   [
+    "en",
+    "Bagansky District"
+   ],
+   [
+    "en",
+    "Venguerovsky District"
+   ],
+   [
+    "en",
+    "Kyshtovsky District"
+   ],
+   [
+    "en",
+    "Kochenyovsky District"
+   ],
+   [
+    "en",
+    "Maslyaninsky District"
+   ],
+   [
+    "en",
+    "Karasuksky District"
+   ],
+   [
+    "en",
+    "Chanovsky District"
+   ],
+   [
+    "en",
+    "Kupinsky District"
+   ],
+   [
+    "en",
+    "Kamen-on-Obi"
+   ],
+   [
+    "en",
+    "Lake Chany"
+   ],
+   [
+    "en",
+    "Baraba steppe"
+   ],
+   [
+    "en",
+    "Kulunda Steppe"
+   ],
+   [
+    "en",
+    "Virgin Lands campaign"
+   ],
+   [
+    "en",
+    "Chulym River"
    ]
   ],
-  "next": 104
+  "next": 107
  }
 }
