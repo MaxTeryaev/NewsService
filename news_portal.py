@@ -266,6 +266,7 @@ CATEGORIES = {
                   "коммунальные и бытовые новости, новости для обывателя."),
         "feeds": [
             ("Google News", "https://news.google.com/rss/search?q=" + urllib.parse.quote('Москва (небоскрёб OR высотка OR стройка OR снос OR реконструкция OR ресторан OR фестиваль OR концерт OR открытие OR закрытие)') + "+when:2d&hl=ru&gl=RU&ceid=RU:ru", None),
+            ("mos.ru", "https://www.mos.ru/rss", None),
         ],
     },
     "Бали": {
