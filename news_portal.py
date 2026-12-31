@@ -3814,9 +3814,11 @@ AUTH_CSS = """
   .refresh-status i.out { background: #C62828; border-color: #C62828; }
   .refresh-status.blink i { animation: snBlink .5s steps(1, end) 3; }
   @keyframes snBlink { 50% { opacity: .1; } }
-  .feed-msg { display: flex; align-items: center; text-align: left; min-height: 52px; max-width: 340px; }
-  .build-feed small { font-size: 13px; color: #A8A8A8; line-height: 1.35; }
-  .build-feed small.say { color: #000; }
+  .feed-say { position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); width: max-content; max-width: 280px;
+    text-align: left; font-size: 13px; line-height: 1.35; color: #A8A8A8; pointer-events: none; }
+  .feed-say.say { color: #000; }
+  .build-feed small { display: block; text-align: center; font-size: 13px; color: #A8A8A8; line-height: 1.35; margin-top: 28px; }
+  @media (max-width: 720px) { .feed-say { left: auto; right: 0; top: calc(100% + 28px); transform: none; max-width: 260px; text-align: right; } }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .account-box { position: relative; }
   .account { position: relative; display: flex; align-items: center; height: 52px; padding: 0 26px; border: 0; border-radius: 999px;
@@ -3979,6 +3981,14 @@ AUTH_JS = """
   const refreshWrap = feed && feed.querySelector('.refresh-wrap');
   const refreshStatus = feed && feed.querySelector('.refresh-status');
   const caption = () => feed.querySelector('small');
+  // сообщение о сборке справа от кнопки; пока оно видно, базовая подпись под лентой спрятана
+  const note = (text, strong) => {
+    const box = feed.querySelector('.feed-say');
+    if (!box) return;
+    box.textContent = text;
+    box.classList.toggle('say', !!strong);
+    caption().style.visibility = text ? 'hidden' : '';
+  };
   const REFRESH_TEXT = { moderation: 'Темы на проверке: соберём, как только их одобрят', empty: 'Тем в ленте пока нет: выберите их в «Настроить ленту»',
     none: 'Лимит обновлений на сегодня исчерпан', login: 'Войдите заново', error: 'Не получилось обновить. Попробуйте позже' };
   const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -4010,17 +4020,17 @@ AUTH_JS = """
   const say = text => {
     clearTimeout(statusTimer);
     commenting = true;
-    caption().textContent = text;
-    caption().classList.add('say');
+    note(text, true);
     statusTimer = setTimeout(() => {
       commenting = false;
-      caption().classList.remove('say');
+      note('');
       caption().textContent = captionIdle();
     }, 7000);
   };
   // лимит исчерпан: кнопка дрожит, пустые ячейки мигают и сворачиваются
   const noLimit = () => {
     refreshNow.classList.remove('shake'); void refreshNow.offsetWidth; refreshNow.classList.add('shake');
+    note('');
     showCells(0, 'blink');
     statusTimer = setTimeout(collapse, 2200);
   };
@@ -4040,8 +4050,7 @@ AUTH_JS = """
     const markRead = readDone();   // читаем в фоне: анимацию это не задерживает
     const onPage = cat => Math.max(0, ...[...document.querySelectorAll('section.today .card[data-at]')]
       .filter(c => c.dataset.category === cat).map(c => Number(c.dataset.at)));
-    caption().classList.remove('say');
-    caption().textContent = 'идёт сборка';
+    note('идёт сборка');
     showCells(cellsFor(info.left, info.total));
     let res = {};
     try { res = token ? await rpc('request_refresh', { p_token: token }) : { status: 'login' }; } catch (e) { res = { status: 'error' }; }
@@ -5122,8 +5131,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
             feed_button = ('<div class="build-feed"><div class="feed-row"><button type="button">Создайте свою ленту</button>'
                            '<div class="refresh-wrap" hidden><button type="button" class="refresh-now" title="Обновить ленту вне очереди: тратит дневной лимит обновлений" aria-label="Обновить ленту">'
                            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="refresh-status" aria-live="polite"></div></div>'
-                           '<div class="feed-msg"><small>Опрос займёт 3–5 минут</small></div></div></div>'
+                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="refresh-status" aria-live="polite"></div>'
+                           '<span class="feed-say" aria-live="polite"></span></div></div>'
+                           '<small>Опрос займёт 3–5 минут</small></div>'
                            "<script>if (localStorage.getItem('snSession')) "
                            "document.querySelector('.build-feed').hidden = true;</script>")
         # Лента личных тем пустая: её заполняет страница после входа
@@ -5866,7 +5876,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
             pic.remove(); note.remove();
             slide.className = 'slide s-' + (kind === 'photo' ? 'ink' : 'paper') + (x.h || x.n ? '' : ' solo' + (x.t.length > 150 ? ' long' : ''));
             slide.dataset.light = kind === 'photo' ? '1' : '';
-            if (deck.children[Number(card.dataset.at || 0)] === slide) card.classList.toggle('light', kind === 'photo');
+            if (deck.children[Number(card.dataset.pos || 0)] === slide) card.classList.toggle('light', kind === 'photo');
           }};
           if (src) {{
             const img = new Image();
@@ -5894,10 +5904,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   function turnSlide(card, step) {{
     buildSlides(card);
     const slides = card.querySelectorAll('.slide');
-    const now = Number(card.dataset.at || 0);
+    const now = Number(card.dataset.pos || 0);
     const next = Math.min(slides.length - 1, Math.max(0, now + step));
     if (next === now) return;
-    card.dataset.at = next;
+    card.dataset.pos = next;
     card.style.setProperty('--in', (next > now ? 10 : -10) + 'px');
     slides.forEach((s, k) => {{ s.classList.toggle('on', k === next); if (!k) s.classList.toggle('gone', next !== 0); }});
     card.querySelectorAll('.bars i').forEach((bar, k) => bar.classList.toggle('on', k <= next));
@@ -5914,7 +5924,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     const card = e.target.closest ? e.target.closest('.card[data-slides]') : null;
     if (!card || e.target.closest('a, .votes, .fav, .share')) return;
     const button = e.target.closest('.step');
-    if (button) return turnSlide(card, button.classList.contains('home') ? -Number(card.dataset.at || 0) : Number(button.dataset.step));
+    if (button) return turnSlide(card, button.classList.contains('home') ? -Number(card.dataset.pos || 0) : Number(button.dataset.step));
     // нажатие на саму карточку: левая треть — назад, остальное — вперёд, как в историях
     const r = card.getBoundingClientRect();
     turnSlide(card, e.clientX - r.left < r.width / 3 ? -1 : 1);
