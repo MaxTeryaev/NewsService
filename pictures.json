@@ -10148,5 +10148,574 @@
  "инструмент для разработки": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "playstation": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/PlayStation-Model-Backs.jpg/960px-PlayStation-Model-Backs.jpg",
+    "w": 960,
+    "h": 739,
+    "c": "Evan-Amos, CC0",
+    "n": "PlayStation"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sony-PlayStation-SCPH-1000-Motherboard-Top.jpg/960px-Sony-PlayStation-SCPH-1000-Motherboard-Top.jpg",
+    "w": 960,
+    "h": 849,
+    "c": "Evan-Amos, Public domain",
+    "n": "PlayStation"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Sony-PlayStation-Link-Cables.jpg/960px-Sony-PlayStation-Link-Cables.jpg",
+    "w": 960,
+    "h": 503,
+    "c": "Evan-Amos, Public domain",
+    "n": "PlayStation"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Sony-PSone-Console-wScreen-Open-FL.jpg/960px-Sony-PSone-Console-wScreen-Open-FL.jpg",
+    "w": 960,
+    "h": 1071,
+    "c": "Evan-Amos, Public domain",
+    "n": "PlayStation"
+   }
+  ]
+ },
+ "человеческий мозг": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "мозг": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chimp_Brain_in_a_jar.jpg/960px-Chimp_Brain_in_a_jar.jpg",
+    "w": 960,
+    "h": 1209,
+    "c": "CC BY 2.0",
+    "n": "Мозг"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Brain_model_-_Insula.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "GreenFlames09 from United States, CC BY 2.0",
+    "n": "Мозг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/1543%2C_Andreas_Vesalius%27_Fabrica%2C_Base_Of_The_Brain.jpg/960px-1543%2C_Andreas_Vesalius%27_Fabrica%2C_Base_Of_The_Brain.jpg",
+    "w": 960,
+    "h": 1075,
+    "c": "User Ancheta Wis on en.wikipedia, Public domain",
+    "n": "Мозг"
+   }
+  ]
+ },
+ "учёные": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/InvestigadoresUR.JPG/960px-InvestigadoresUR.JPG",
+    "w": 960,
+    "h": 480,
+    "c": "Urcomunicacion, CC BY 3.0",
+    "n": "Учёный"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pierre_and_Marie_Curie.jpg/960px-Pierre_and_Marie_Curie.jpg",
+    "w": 960,
+    "h": 772,
+    "c": "Unknown photographer, Public domain",
+    "n": "Учёный"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Thomas_Phillips_-_Mary_Fairfax%2C_Mrs_William_Somerville%2C_1780_-_1872._Writer_on_science_-_Google_Art_Project.jpg/960px-Thomas_Phillips_-_Mary_Fairfax%2C_Mrs_William_Somerville%2C_1780_-_1872._Writer_on_science_-_Google_Art_Project.jpg",
+    "w": 960,
+    "h": 1167,
+    "c": "Thomas Phillips, Public domain",
+    "n": "Учёный"
+   }
+  ]
+ },
+ "московский метрополитен": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Metro%2C_thousands_of_sculptures_of_Lenin_%287427587294%29.jpg/960px-Metro%2C_thousands_of_sculptures_of_Lenin_%287427587294%29.jpg",
+    "w": 960,
+    "h": 682,
+    "c": "CC BY 2.0",
+    "n": "Московский метрополитен"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/D_subway_train_in_Moscow.jpg/960px-D_subway_train_in_Moscow.jpg",
+    "w": 960,
+    "h": 664,
+    "c": "Xansme, CC BY-SA 4.0",
+    "n": "Московский метрополитен"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bitsevskiy_park_%28Moscow_metro%29.jpg/960px-Bitsevskiy_park_%28Moscow_metro%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Paulanders, CC BY-SA 4.0",
+    "n": "Московский метрополитен"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/81-765-766-767_on_Barrikadnaya_metro_station.jpg/960px-81-765-766-767_on_Barrikadnaya_metro_station.jpg",
+    "w": 960,
+    "h": 692,
+    "c": "Kirill Borisenko, CC BY-SA 4.0",
+    "n": "Московский метрополитен"
+   }
+  ]
+ },
+ "инфраструктура": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ferry_Building_at_night.jpg/960px-Ferry_Building_at_night.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Dllu, CC BY-SA 4.0",
+    "n": "Инфраструктура"
+   }
+  ]
+ },
+ "нью-йорк": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/960px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Dllu, CC BY-SA 4.0",
+    "n": "Нью-Йорк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Facade_of_the_New_York_Public_Library_Main_Branch_2.jpg/960px-Facade_of_the_New_York_Public_Library_Main_Branch_2.jpg",
+    "w": 960,
+    "h": 614,
+    "c": "bryansjs, CC BY-SA 2.0",
+    "n": "Нью-Йорк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Core_of_New_York_City_by_Sentinel-2.jpg/960px-Core_of_New_York_City_by_Sentinel-2.jpg",
+    "w": 960,
+    "h": 1176,
+    "c": "Copernicus Sentinel-2, ESA, CC BY-SA 3.0 igo",
+    "n": "Нью-Йорк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chinatown%2C_New_York_%2818076448908%29.jpg/960px-Chinatown%2C_New_York_%2818076448908%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Bryan Ledgard, CC BY 2.0",
+    "n": "Нью-Йорк"
+   }
+  ]
+ },
+ "кондоминиум": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/View_of_condominiums_in_Minato_Mirai_21.JPG/960px-View_of_condominiums_in_Minato_Mirai_21.JPG",
+    "w": 960,
+    "h": 1445,
+    "c": "Nikm, Public domain",
+    "n": "Кондоминиум"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Condominium_in_Kypseli.jpg/960px-Condominium_in_Kypseli.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Χρήστης:Dimboukas, Public domain",
+    "n": "Кондоминиум"
+   }
+  ]
+ },
+ "newmark": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Craig_Newmark%2C_2011.jpg/960px-Craig_Newmark%2C_2011.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "JD Lasica, CC BY 2.0",
+    "n": "Newmark"
+   }
+  ]
+ },
+ "компания": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/%D0%A4%D1%80%D0%B8%D0%BB%D0%B0%D0%BD%D1%81_%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F_IT%2B.jpg/960px-%D0%A4%D1%80%D0%B8%D0%BB%D0%B0%D0%BD%D1%81_%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F_IT%2B.jpg",
+    "w": 960,
+    "h": 965,
+    "c": "Риторика Айти, CC BY-SA 4.0",
+    "n": "Компания"
+   }
+  ]
+ },
+ "препарат группы glp-1": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "spacex ai": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/CRS-20_Dragon%E2%80%93Enhanced.jpg/960px-CRS-20_Dragon%E2%80%93Enhanced.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Public domain",
+    "n": "Spacex ai"
+   }
+  ]
+ },
+ "ии-модель": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "землетрясение": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kahramanmara%C5%9F_after_7.8_magnitude_earthquake_in_T%C3%BCrkiye_5.jpg/960px-Kahramanmara%C5%9F_after_7.8_magnitude_earthquake_in_T%C3%BCrkiye_5.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Əziz Kərimov (VOA), Public domain",
+    "n": "Землетрясение"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Haiti_earthquake_damage.jpg/960px-Haiti_earthquake_damage.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY 2.0",
+    "n": "Землетрясение"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/1755_Lisbon_earthquake.jpg/960px-1755_Lisbon_earthquake.jpg",
+    "w": 960,
+    "h": 570,
+    "c": "Unknown authorUnknown author, Public domain",
+    "n": "Землетрясение"
+   }
+  ]
+ },
+ "стихийное бедствие": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/SH-60B_helicopter_flies_over_Sendai.jpg/960px-SH-60B_helicopter_flies_over_Sendai.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "U.S. Navy photo, Public domain",
+    "n": "Стихийное бедствие"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Global_Multihazard_Proportional_Economic_Loss_Risk_Deciles_%285457317101%29.jpg/960px-Global_Multihazard_Proportional_Economic_Loss_Risk_Deciles_%285457317101%29.jpg",
+    "w": 960,
+    "h": 757,
+    "c": "SEDACMaps, CC BY 2.0",
+    "n": "Стихийное бедствие"
+   }
+  ]
+ },
+ "индийский океан": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Indian_Ocean_surface.jpg/960px-Indian_Ocean_surface.jpg",
+    "w": 960,
+    "h": 937,
+    "c": "Public domain",
+    "n": "Индийский океан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Indian_Ocean_Monsoon.jpg/960px-Indian_Ocean_Monsoon.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Public domain",
+    "n": "Индийский океан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Color_etopo1_ice_low_indian_ocean_westward_routes.jpg/960px-Color_etopo1_ice_low_indian_ocean_westward_routes.jpg",
+    "w": 960,
+    "h": 1042,
+    "c": "NASA, Public domain",
+    "n": "Индийский океан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Color_etopo1_ice_low_indian_ocean_eastward_routes.jpg/960px-Color_etopo1_ice_low_indian_ocean_eastward_routes.jpg",
+    "w": 960,
+    "h": 1042,
+    "c": "NASA, Public domain",
+    "n": "Индийский океан"
+   }
+  ]
+ },
+ "сибирь": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Baikal%2C_Cape_Burhan%2C_Olkhon_Island%2C_Lake_Baikal%2C_Russia.jpg/960px-Baikal%2C_Cape_Burhan%2C_Olkhon_Island%2C_Lake_Baikal%2C_Russia.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "Vyacheslav Argenberg, CC BY 4.0",
+    "n": "Сибирь"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D1%85_%D0%B8%D0%BD%D0%BE%D1%80%D0%BE%D0%B4%D1%86%D0%B5%D0%B2_%D0%BF%D0%BE%D0%B4_%D0%B2%D1%8B%D1%81%D0%BE%D0%BA%D1%83%D1%8E_%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D1%83%D1%8E_%D1%80%D1%83%D0%BA%D1%83.jpg/960px-%D0%9F%D0%BE%D0%B4%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D1%85_%D0%B8%D0%BD%D0%BE%D1%80%D0%BE%D0%B4%D1%86%D0%B5%D0%B2_%D0%BF%D0%BE%D0%B4_%D0%B2%D1%8B%D1%81%D0%BE%D0%BA%D1%83%D1%8E_%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D1%83%D1%8E_%D1%80%D1%83%D0%BA%D1%83.jpg",
+    "w": 960,
+    "h": 553,
+    "c": "Николай Николаевич Каразин, Public domain",
+    "n": "Сибирь"
+   }
+  ]
+ },
+ "погода": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Thunder_lightning_Garajau_Madeira_289985700.jpg/960px-Thunder_lightning_Garajau_Madeira_289985700.jpg",
+    "w": 960,
+    "h": 708,
+    "c": "CC BY 2.0",
+    "n": "Погода"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/960px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Maxime Raynal from France, CC BY 2.0",
+    "n": "Погода"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Cumulus_clouds_in_fair_weather.jpeg",
+    "w": 960,
+    "h": 720,
+    "c": "Michael Jastremski, CC BY-SA 2.0",
+    "n": "Погода"
+   }
+  ]
+ },
+ "sony": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Sony_headquaters_1.jpg/960px-Sony_headquaters_1.jpg",
+    "w": 960,
+    "h": 883,
+    "c": "Akonnchiroll, CC BY-SA 4.0",
+    "n": "Sony"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vintage_Sony_Model_TR-730_Transistor_Radio%2C_Broadcast_Band_Only_%28MW%29%2C_7_Transistors%2C_Made_In_Japan%2C_Circa_1960_%2815836828772%29.jpg/960px-Vintage_Sony_Model_TR-730_Transistor_Radio%2C_Broadcast_Band_Only_%28MW%29%2C_7_Transistors%2C_Made_In_Japan%2C_Circa_1960_%2815836828772%29.jpg",
+    "w": 960,
+    "h": 1182,
+    "c": "Joe Haupt from USA, CC BY-SA 2.0",
+    "n": "Sony"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sony_Ericsson_W800i.jpg/960px-Sony_Ericsson_W800i.jpg",
+    "w": 960,
+    "h": 1075,
+    "c": "CC BY-SA 3.0",
+    "n": "Sony"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sony_A77.jpg/960px-Sony_A77.jpg",
+    "w": 960,
+    "h": 727,
+    "c": "SkywalkerPL, CC BY 3.0",
+    "n": "Sony"
+   }
+  ]
+ },
+ "космонавт": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuri-Gagarin-1961-Helsinki-crop.jpg",
+    "w": 960,
+    "h": 1441,
+    "c": "Public domain",
+    "n": "Космонавт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/A_Man_on_the_Moon%2C_AS11-40-5903.jpg/960px-A_Man_on_the_Moon%2C_AS11-40-5903.jpg",
+    "w": 960,
+    "h": 1152,
+    "c": "Neil Armstrong, Public domain",
+    "n": "Космонавт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg/960px-%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1174,
+    "c": "ТАСС, CC BY 4.0",
+    "n": "Космонавт"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Fallen_Astronaut.jpg/960px-Fallen_Astronaut.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "NASA, Public domain",
+    "n": "Космонавт"
+   }
+  ]
+ },
+ "открытый космос": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/45_%D0%BB%D0%B5%D1%82_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D1%83_%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D1%83_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0_%D0%B2_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%2C_%D0%BF%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82.jpg/960px-45_%D0%BB%D0%B5%D1%82_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D1%83_%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D1%83_%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0_%D0%B2_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%B9_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81%2C_%D0%BF%D0%BE%D1%87%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%82.jpg",
+    "w": 960,
+    "h": 475,
+    "c": "Public domain",
+    "n": "Открытый космос"
+   }
+  ]
+ },
+ "национальное управление по аэронавтике и исследованию космич": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "артемида iii": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/NASA_Moves_Core_Stage_3_Intertank_%28MAF_20221027_CS3_IT_lifttoG-epb_004%281%29%29.jpeg/960px-NASA_Moves_Core_Stage_3_Intertank_%28MAF_20221027_CS3_IT_lifttoG-epb_004%281%29%29.jpeg",
+    "w": 960,
+    "h": 640,
+    "c": "Public domain",
+    "n": "Артемида iii"
+   }
+  ]
+ },
+ "ракета": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/c6/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%BF%D1%83%D1%81%D0%BA_%D1%81_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B3%D0%BE.jpg",
+    "w": 960,
+    "h": 1439,
+    "c": "Владислав Ларкин, CC BY-SA 4.0",
+    "n": "Ракета"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%D0%94%D0%B2%D1%83%D1%85%D1%81%D1%82%D1%83%D0%BF%D0%B5%D0%BD%D1%87%D0%B0%D1%82%D0%B0%D1%8F_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D0%B0.jpg/960px-%D0%94%D0%B2%D1%83%D1%85%D1%81%D1%82%D1%83%D0%BF%D0%B5%D0%BD%D1%87%D0%B0%D1%82%D0%B0%D1%8F_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D0%B0.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Public domain",
+    "n": "Ракета"
+   }
+  ]
+ },
+ "лавина": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Avalanche_on_Everest.jpg/960px-Avalanche_on_Everest.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Chagai из английский Википедия, Public domain",
+    "n": "Лавина"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/PIA24035-Mars-Avalanche-20190529.jpg/960px-PIA24035-Mars-Avalanche-20190529.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Wikimedia Commons",
+    "n": "Лавина"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Avalanche_warning_Banff.jpg/960px-Avalanche_warning_Banff.jpg",
+    "w": 960,
+    "h": 616,
+    "c": "Yooperz, CC BY-SA 4.0",
+    "n": "Лавина"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Avalanche_testing_snow_pit.JPG/960px-Avalanche_testing_snow_pit.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Clayoquot, CC BY-SA 3.0",
+    "n": "Лавина"
+   }
+  ]
+ },
+ "горы": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ural_mountains_3_448122223_93fa978a6d_b.jpg/960px-Ural_mountains_3_448122223_93fa978a6d_b.jpg",
+    "w": 960,
+    "h": 681,
+    "c": "ugraland [1], CC BY 2.0",
+    "n": "Горы"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/df/%D0%93%D0%BE%D1%80%D1%8B_%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D0%B0_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F_%D0%9F%D0%BE%D0%BB%D1%8F%D0%BD%D0%B0_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Roma643, CC0",
+    "n": "Горы"
+   }
+  ]
+ },
+ "человек": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Homo_sapiens_sapiens_%28Fundort_Jebel_Irhoud_Marokko%29.jpg/960px-Homo_sapiens_sapiens_%28Fundort_Jebel_Irhoud_Marokko%29.jpg",
+    "w": 960,
+    "h": 1438,
+    "c": "Neanderthal-Museum, Mettmann, CC BY-SA 4.0",
+    "n": "Человек"
+   }
+  ]
+ },
+ "российская федерация": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "туркменистан": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Historical_turkmen_wedding_of_the_bride.jpg/960px-Historical_turkmen_wedding_of_the_bride.jpg",
+    "w": 960,
+    "h": 654,
+    "c": "Gulzar Nurlyyeva, CC BY-SA 4.0",
+    "n": "Туркменистан"
+   }
+  ]
+ },
+ "чернобыль. зона отчуждения": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "ликвидаторы последствий аварии на чернобыльской аэс": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/IAEA_02790019_%285613119300%29.jpg/960px-IAEA_02790019_%285613119300%29.jpg",
+    "w": 960,
+    "h": 704,
+    "c": "IAEA Imagebank, CC BY-SA 2.0",
+    "n": "Ликвидаторы последствий аварии на Черноб"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%93%D0%B5%D1%80%D0%BE%D1%8F%D0%BC_%D0%BB%D0%B8%D0%BA%D0%B2%D0%B8%D0%B4%D0%B0%D1%82%D0%BE%D1%80%D0%B0%D0%BC-%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%B1%D1%8B%D0%BB%D1%8C%D1%86%D0%B0%D0%BC_%D0%B2_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80%D0%B5.jpg/960px-%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%93%D0%B5%D1%80%D0%BE%D1%8F%D0%BC_%D0%BB%D0%B8%D0%BA%D0%B2%D0%B8%D0%B4%D0%B0%D1%82%D0%BE%D1%80%D0%B0%D0%BC-%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%B1%D1%8B%D0%BB%D1%8C%D1%86%D0%B0%D0%BC_%D0%B2_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80%D0%B5.jpg",
+    "w": 960,
+    "h": 1279,
+    "c": "Sultan152008, CC BY-SA 4.0",
+    "n": "Ликвидаторы последствий аварии на Черноб"
+   }
+  ]
  }
 }
