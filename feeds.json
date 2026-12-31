@@ -1,9 +1,23 @@
 {
+ "https://ngs.ru/rss-feeds/rss.xml": {
+  "at": "2026-12-31T14:39:36.354725+00:00",
+  "error": "ConnectionError",
+  "fails": 1,
+  "name": "НГС",
+  "since": "2026-12-31T14:39:36.354703+00:00"
+ },
  "https://rssexport.rbc.ru/rbcnews/news/30/full.rss": {
   "at": "2026-12-31T14:28:18.881255+00:00",
   "error": "ConnectionError",
   "fails": 6,
   "name": "РБК Новости",
   "since": "2026-12-31T10:07:44.678631+00:00"
+ },
+ "https://www.sammobile.com/feed/": {
+  "at": "2026-12-31T14:39:32.269030+00:00",
+  "error": "403",
+  "fails": 1,
+  "name": "SamMobile",
+  "since": "2026-12-31T14:39:32.269007+00:00"
  }
 }
