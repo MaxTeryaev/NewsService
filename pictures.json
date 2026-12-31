@@ -11757,5 +11757,101 @@
     "n": "Индийское искусство"
    }
   ]
+ },
+ "солнечная система": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Solar_System%2C_with_the_orbits_of_5_remarkable_comets._LOC_2013593161_%28cropped%29.jpg/960px-The_Solar_System%2C_with_the_orbits_of_5_remarkable_comets._LOC_2013593161_%28cropped%29.jpg",
+    "w": 960,
+    "h": 998,
+    "c": "Bowen, Emanuel, Public domain",
+    "n": "Солнечная система"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Solar_system.jpg/960px-Solar_system.jpg",
+    "w": 960,
+    "h": 1195,
+    "c": "NASA/JPL, Public domain",
+    "n": "Солнечная система"
+   }
+  ]
+ },
+ "девятая планета": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Artist%27s_impression_of_the_planet_orbiting_Proxima_Centauri.jpg/960px-Artist%27s_impression_of_the_planet_orbiting_Proxima_Centauri.jpg",
+    "w": 960,
+    "h": 624,
+    "c": "ESO/M. Kornmesser, CC BY 4.0",
+    "n": "Девятая планета"
+   }
+  ]
+ },
+ "nsa": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "агентство национальной безопасности": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg/960px-National_Security_Agency_headquarters%2C_Fort_Meade%2C_Maryland.jpg",
+    "w": 960,
+    "h": 749,
+    "c": "National Security Agency, Public domain",
+    "n": "Агентство национальной безопасности"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/National_Security_Agency%2C_2013.jpg/960px-National_Security_Agency%2C_2013.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Trevor Paglen, CC0",
+    "n": "Агентство национальной безопасности"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Black_Chamber_cryptanalytic_work_sheet_for_solving_Japanese_diplomatic_cipher%2C_1919_-_National_Cryptologic_Museum_-_DSC07698.JPG/960px-Black_Chamber_cryptanalytic_work_sheet_for_solving_Japanese_diplomatic_cipher%2C_1919_-_National_Cryptologic_Museum_-_DSC07698.JPG",
+    "w": 960,
+    "h": 1501,
+    "c": "Daderot, CC0",
+    "n": "Агентство национальной безопасности"
+   }
+  ]
+ },
+ "nist": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "национальный институт стандартов и технологий": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/c1/NIST_AML_building.jpg",
+    "w": 960,
+    "h": 603,
+    "c": "Gail Porter, Public domain",
+    "n": "Национальный институт стандартов и техно"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Headquarters_of_the_National_Bureau_of_Standards_under_construction_in_Gaithersburg%2C_Maryland_%281964%29.jpg/960px-Headquarters_of_the_National_Bureau_of_Standards_under_construction_in_Gaithersburg%2C_Maryland_%281964%29.jpg",
+    "w": 960,
+    "h": 578,
+    "c": "Mel Meyerson, Public domain",
+    "n": "Национальный институт стандартов и техно"
+   }
+  ]
+ },
+ "аэс эль-дабаа": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Al-Dabaa_Reactor_5.jpg/960px-Al-Dabaa_Reactor_5.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "CC BY 4.0",
+    "n": "АЭС Эль-Дабаа"
+   }
+  ]
  }
 }
