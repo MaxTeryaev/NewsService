@@ -1,8 +1,8 @@
 {
  "https://rssexport.rbc.ru/rbcnews/news/30/full.rss": {
-  "at": "2026-12-31T11:27:37.567157+00:00",
+  "at": "2026-12-31T11:38:50.847151+00:00",
   "error": "ConnectionError",
-  "fails": 3,
+  "fails": 4,
   "name": "РБК Новости",
   "since": "2026-12-31T10:07:44.678631+00:00"
  }
