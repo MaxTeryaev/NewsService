@@ -12997,5 +12997,21 @@
  "ритейлер": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "metro 2039": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ankara_Metro_CSR_2039_Ext.jpg/960px-Ankara_Metro_CSR_2039_Ext.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Emreoyun, CC BY-SA 4.0",
+    "n": "Metro 2039"
+   }
+  ]
+ },
+ "concord (игра)": {
+  "at": "2026-12-31",
+  "pics": []
  }
 }
