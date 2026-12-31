@@ -6958,8 +6958,9 @@ def twin_topic(row, key):
     return found[0] if fresh else None
 
 
-def find_user_news(name, brief, feeds, skip=(), taste="", days=7):
+def find_user_news(name, brief, feeds, skip=(), taste="", days=7, loose=False):
     """Новые материалы темы. skip — уже показанные и уже отклонённые: за них второй раз не платим.
+    loose — обновление по просьбе читателя: больше материалов и мягче значимость. Запреты тем те же.
     Возвращает (отобранное, номера всех просмотренных материалов)."""
     week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)
     raw = gather([(name, src, url, kw, 24 * days, PER_FEED) for src, url, kw in feeds]).get(name, [])
@@ -6970,11 +6971,11 @@ def find_user_news(name, brief, feeds, skip=(), taste="", days=7):
     def hits(it):
         text = (it["title"] + " " + it["desc"]).lower()
         return sum(1 for w in words if w in text)
-    raw = sorted(raw, key=lambda it: (hits(it), parse_ts(it["ts"]) or week_ago), reverse=True)[:20]
+    raw = sorted(raw, key=lambda it: (hits(it), parse_ts(it["ts"]) or week_ago), reverse=True)[:(30 if loose else 20)]
     if not raw:
         return [], []
     listing = [{"id": i, "title": it["title"], "text": it["desc"]} for i, it in enumerate(raw)]
-    prompt = f"""Ты редактор новостного сайта. Отбери до 8 значимых материалов по теме читателя.
+    prompt = f"""Ты редактор новостного сайта. Отбери до {12 if loose else 8} {'материалов' if loose else 'значимых материалов'} по теме читателя.
 Правило отбора: {brief}{taste}
 Строго запрещено брать всё про политику, власть, чиновников, армию, военные действия, протесты, выборы, санкции,
 происшествия с насилием, секс, наркотики, ЛГБТ, азартные игры. Не добавляй ничего, чего нет в тексте.
@@ -6997,7 +6998,7 @@ slides — от 2 до 4 слайдов с новыми мыслями, без �
                    "lead": clean(str(row.get("lead") or ""), 140).rstrip("."), "slides": read_slides(row),
                    "digest": digest_of(row, read_slides(row)), "url": it["link"], "source": it["source"],
                    "importance": importance, "images": read_images(row), "time": it["time"], "ts": it["ts"]}
-        if title and importance >= 3 and not forbidden_article(article) and not forbidden(article["source"]):
+        if title and importance >= (2 if loose else 3) and not forbidden_article(article) and not forbidden(article["source"]):
             found.append(article)
     return found, [short_id(it["link"]) for it in raw]
 
@@ -7105,7 +7106,7 @@ def process_user_topic(row):
         checked = list((twin.get("state") or {}).get("seen") or [])
     else:
         found, checked = find_user_news(name, brief, feeds, {short_id(a["url"]) for a in old} | set(looked), taste + style,
-                                        days=TOPIC_WINDOW_DAYS.get(row.get("kind") or "all", 7))
+                                        days=TOPIC_WINDOW_DAYS.get(row.get("kind") or "all", 7), loose=bool(row.get("refresh_asked")))
     urls = {a["url"] for a in found}
     window = TOPIC_WINDOW_DAYS.get(row.get("kind") or "all", 7)
     week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=window)

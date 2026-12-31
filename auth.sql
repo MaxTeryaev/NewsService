@@ -680,7 +680,7 @@ $$;
 create or replace function public.topics_due(p_refresh boolean, p_limit int) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(to_jsonb(d) - 'n' - 'own'), '[]'::jsonb) from (
-    select t.id, t.user_id, t.name, t.status, t.brief, t.feeds, t.items, t.about, t.tags, t.country, t.kind, t.strict, t.paused, t.schedule, t.state, t.n, p.own,
+    select t.id, t.user_id, t.name, t.status, t.brief, t.feeds, t.items, t.about, t.tags, t.country, t.kind, t.strict, t.paused, t.schedule, t.state, t.refresh_asked, t.n, p.own,
            p.refresh_hours as hours, u.strict,
            case when p.code = 'pro' then u.tone else 'plain' end as tone
     from (select x.*, row_number() over (partition by x.user_id order by (x.status = 'forbidden'), x.id) as n from public.user_topics x) t
