@@ -10795,5 +10795,517 @@
  "чернобыль (мини-сериал)": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "биткоин": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/De_Waag_Bitcoin.jpg/960px-De_Waag_Bitcoin.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Targaryen, CC BY-SA 3.0",
+    "n": "Биткоин"
+   }
+  ]
+ },
+ "dash": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "онтарио": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Algonquin_Cache_Lake_Lookout.JPG/960px-Algonquin_Cache_Lake_Lookout.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Онтарио"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/2007_Ontario_Sault_Ste._Marie_Algoma_Steel.jpg/960px-2007_Ontario_Sault_Ste._Marie_Algoma_Steel.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Nicholas Hartmann, CC BY-SA 4.0",
+    "n": "Онтарио"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/1997_Ontario_license_plate_CAJA%E2%99%94723.jpg/960px-1997_Ontario_license_plate_CAJA%E2%99%94723.jpg",
+    "w": 960,
+    "h": 480,
+    "c": "Dirk YUL, CC BY-SA 4.0",
+    "n": "Онтарио"
+   }
+  ]
+ },
+ "darlington nuclear generating station": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Darlington_Nuclear_Generating_Station_IMG_7476_%28cropped%29.jpg/960px-Darlington_Nuclear_Generating_Station_IMG_7476_%28cropped%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY 2.0",
+    "n": "АЭС Дарлингтон"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/5/56/Darlington_Nuclear_Unit_Capability_2003-2011.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Zatoichi26, CC BY-SA 3.0",
+    "n": "АЭС Дарлингтон"
+   }
+  ]
+ },
+ "малый модульный реактор (smr)": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Figure_4_Illustration_of_a_light_water_small_modular_nuclear_reactor_%28SMR%29_%2820848048201%29.jpg",
+    "w": 960,
+    "h": 735,
+    "c": "Public domain",
+    "n": "Малый модульный реактор"
+   }
+  ]
+ },
+ "радиотелескоп": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg/960px-CSIRO_ScienceImage_4350_CSIROs_Parkes_Radio_Telescope_with_moon_in_the_background.jpg",
+    "w": 960,
+    "h": 1198,
+    "c": "division, CSIRO, CC BY 3.0",
+    "n": "Радиотелескоп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/RIAN_archive_930415_Russian_Spektr_R_space-born_radio_telescope.jpg/960px-RIAN_archive_930415_Russian_Spektr_R_space-born_radio_telescope.jpg",
+    "w": 960,
+    "h": 655,
+    "c": "Oleg Urusov / Олег Урусов, CC BY-SA 3.0",
+    "n": "Радиотелескоп"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Ooty_Radio_Telescope.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Own work, CC BY 3.0",
+    "n": "Радиотелескоп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lovell_Telescope_5.jpg/960px-Lovell_Telescope_5.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY-SA 4.0",
+    "n": "Радиотелескоп"
+   }
+  ]
+ },
+ "галактика": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/NGC_4414_%28NASA-med%29.jpg/960px-NGC_4414_%28NASA-med%29.jpg",
+    "w": 960,
+    "h": 792,
+    "c": "Public domain",
+    "n": "Галактика"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Young_Galaxy_Accreting_Material.jpg/960px-Young_Galaxy_Accreting_Material.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "ESO/L. Calçada, CC BY 4.0",
+    "n": "Галактика"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/NGC_3923_Elliptical_Shell_Galaxy.jpg/960px-NGC_3923_Elliptical_Shell_Galaxy.jpg",
+    "w": 960,
+    "h": 967,
+    "c": "NASA/ESA Hubble Space telescope, Public domain",
+    "n": "Галактика"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Galaxy_Cluster_Abell_1413.jpg/960px-Galaxy_Cluster_Abell_1413.jpg",
+    "w": 960,
+    "h": 515,
+    "c": "NASA Hubble, CC BY 2.0",
+    "n": "Галактика"
+   }
+  ]
+ },
+ "сетчатка глаза": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "страна": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Oceania_without_Asian_country_codes.jpg",
+    "w": 960,
+    "h": 621,
+    "c": "Júlio Reis, CC BY-SA 3.0",
+    "n": "Страна"
+   }
+  ]
+ },
+ "брэдли купер": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bradley_Cooper_Is_This_Thing_On-41_%28cropped%29.jpg/960px-Bradley_Cooper_Is_This_Thing_On-41_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Bryan Berlin, CC BY-SA 4.0",
+    "n": "Брэдли Купер"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bradley_Cooper_and_Alex_Proyas_at_SDCC_2011_%285967418430%29_%28cropped_2%29.jpg/960px-Bradley_Cooper_and_Alex_Proyas_at_SDCC_2011_%285967418430%29_%28cropped_2%29.jpg",
+    "w": 960,
+    "h": 1344,
+    "c": "Count3D from Vancouver, Canada, CC BY-SA 2.0",
+    "n": "Брэдли Купер"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bradley_Cooper_TIFF_2012.jpg/960px-Bradley_Cooper_TIFF_2012.jpg",
+    "w": 960,
+    "h": 1342,
+    "c": "Tony Shek, CC BY-SA 2.0",
+    "n": "Брэдли Купер"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bradley_Cooper_2023_%28cropped%29.jpg/960px-Bradley_Cooper_2023_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1147,
+    "c": "Raph_PH, CC BY 2.0",
+    "n": "Брэдли Купер"
+   }
+  ]
+ },
+ "g.i. joe": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "boeing starliner": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Boeing%27s_Starliner_crew_ship_approaches_the_space_station_%28iss067e066735%29_%28cropped%29.jpg/960px-Boeing%27s_Starliner_crew_ship_approaches_the_space_station_%28iss067e066735%29_%28cropped%29.jpg",
+    "w": 960,
+    "h": 663,
+    "c": "NASA, Johnson Space Center, Public domain",
+    "n": "CST-100 Starliner"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Starliner_Capsule_and_SM.jpg/960px-Starliner_Capsule_and_SM.jpg",
+    "w": 960,
+    "h": 1100,
+    "c": "Photo credited to Boeing, Public domain",
+    "n": "CST-100 Starliner"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/CST-100_Starliner_drop.jpg/960px-CST-100_Starliner_drop.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "NASA, Public domain",
+    "n": "CST-100 Starliner"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Boeing%E2%80%99s_Wind_Tunnel_testing_of_the_CST-100.jpg/960px-Boeing%E2%80%99s_Wind_Tunnel_testing_of_the_CST-100.jpg",
+    "w": 960,
+    "h": 451,
+    "c": "NASA, Public domain",
+    "n": "CST-100 Starliner"
+   }
+  ]
+ },
+ "альпинист": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Summitting_Island_Peak.jpg/960px-Summitting_Island_Peak.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Mountaineer, CC BY 3.0",
+    "n": "Альпинизм"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/M_Rainier.jpg/960px-M_Rainier.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "Troymason, CC BY 2.0",
+    "n": "Альпинизм"
+   }
+  ]
+ },
+ "вершина": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "noaa": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "информационные технологии": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/CSIRO_ScienceImage_8130_The_computer_lab_on_RV_Southern_Surveyor.jpg/960px-CSIRO_ScienceImage_8130_The_computer_lab_on_RV_Southern_Surveyor.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "James Porteous, CSIRO, CC BY 3.0",
+    "n": "Информационные технологии"
+   }
+  ]
+ },
+ "информационные технологии в россии": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/CSIRO_ScienceImage_8130_The_computer_lab_on_RV_Southern_Surveyor.jpg/960px-CSIRO_ScienceImage_8130_The_computer_lab_on_RV_Southern_Surveyor.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "James Porteous, CSIRO, CC BY 3.0",
+    "n": "Информационные технологии"
+   }
+  ]
+ },
+ "final fantasy": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Final_Fantasy_Ultimanias%2C_Kinokuniya_SF.JPG/960px-Final_Fantasy_Ultimanias%2C_Kinokuniya_SF.JPG",
+    "w": 960,
+    "h": 539,
+    "c": "BrokenSphere, CC BY-SA 3.0",
+    "n": "Final Fantasy"
+   }
+  ]
+ },
+ "square enix": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Square_Enix_HQ_%28Shinjuku_Eastside_Square%29.jpg/960px-Square_Enix_HQ_%28Shinjuku_Eastside_Square%29.jpg",
+    "w": 960,
+    "h": 1445,
+    "c": "Wirtz, CC BY-SA 3.0",
+    "n": "Square Enix"
+   }
+  ]
+ },
+ "большая садовая улица": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Bolshaya_Sadovaya_Street_%282015%29_by_shakko_02.jpg/960px-Bolshaya_Sadovaya_Street_%282015%29_by_shakko_02.jpg",
+    "w": 960,
+    "h": 551,
+    "c": "Shakko, CC BY-SA 4.0",
+    "n": "Большая Садовая улица"
+   }
+  ]
+ },
+ "доходный дом": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0%2C_38%D0%B0%2C_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%2C_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.JPG/960px-%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0%2C_38%D0%B0%2C_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%2C_%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9.JPG",
+    "w": 960,
+    "h": 686,
+    "c": "Ютилайен, CC BY-SA 4.0",
+    "n": "Доходный дом"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D1%96%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_4.jpg/960px-%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D1%96%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_4.jpg",
+    "w": 960,
+    "h": 690,
+    "c": "Pedro J Pacheco, CC BY-SA 3.0",
+    "n": "Доходный дом"
+   }
+  ]
+ },
+ "мкс": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "ракапоши": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rakaposhi.Pakistan.JPG/960px-Rakaposhi.Pakistan.JPG",
+    "w": 960,
+    "h": 391,
+    "c": "Razaashrafsbs, CC BY-SA 4.0",
+    "n": "Ракапоши"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Rakaposhi_%26_Autumn.jpg/960px-Rakaposhi_%26_Autumn.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "mhtoori, CC BY-SA 4.0",
+    "n": "Ракапоши"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Rakaposhi_mountain%2C_Pakistan_134035584.jpg/960px-Rakaposhi_mountain%2C_Pakistan_134035584.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Mohsin ali khushall, CC BY-SA 4.0",
+    "n": "Ракапоши"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Rakaposhi_bagrote_valley_gilgit.jpg/960px-Rakaposhi_bagrote_valley_gilgit.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Mohsin ali khushall, CC BY-SA 4.0",
+    "n": "Ракапоши"
+   }
+  ]
+ },
+ "броуд-пик": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/7_15_BroadPeak.jpg/960px-7_15_BroadPeak.jpg",
+    "w": 960,
+    "h": 617,
+    "c": "Kogo, CC BY-SA 3.0",
+    "n": "Броуд-Пик"
+   }
+  ]
+ },
+ "обувь": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Brockhaus_and_Efron_Encyclopedic_Dictionary_b56_380-4.jpg/960px-Brockhaus_and_Efron_Encyclopedic_Dictionary_b56_380-4.jpg",
+    "w": 960,
+    "h": 1406,
+    "c": "Public domain",
+    "n": "Обувь"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/King_Street_Sneak.JPG/960px-King_Street_Sneak.JPG",
+    "w": 960,
+    "h": 669,
+    "c": "Samuelchoong, CC BY-SA 3.0",
+    "n": "Обувь"
+   }
+  ]
+ },
+ "розничная торговля": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%A2%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BC%D0%B0.jpg/960px-%D0%A2%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BB_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BC%D0%B0.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Sergey Konegen, CC BY-SA 3.0",
+    "n": "Розничная торговля"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Comercio_en_la_plaza_del_9_de_abril_de_1947%2C_T%C3%A1nger%2C_Marruecos%2C_2015-12-11%2C_DD_78.JPG/960px-Comercio_en_la_plaza_del_9_de_abril_de_1947%2C_T%C3%A1nger%2C_Marruecos%2C_2015-12-11%2C_DD_78.JPG",
+    "w": 960,
+    "h": 1259,
+    "c": "Diego Delso, CC BY-SA 4.0",
+    "n": "Розничная торговля"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/06/Retail_mix.jpg",
+    "w": 960,
+    "h": 749,
+    "c": "BronHiggs, CC BY-SA 4.0",
+    "n": "Розничная торговля"
+   }
+  ]
+ },
+ "медицинская техника": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/38/%D0%9C%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "CC BY-SA 3.0",
+    "n": "Медицинская техника"
+   }
+  ]
+ },
+ "протезирование": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/0b/WorkNC-Knee_prosthesis.jpg",
+    "w": 960,
+    "h": 642,
+    "c": "Sescoi CAD/CAM, CC BY-SA 2.0",
+    "n": "Протезирование"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Myoelectric_prosthetic_arm.jpg",
+    "w": 960,
+    "h": 1098,
+    "c": "Public domain",
+    "n": "Протезирование"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ambroise_Pare%3B_prosthetics%2C_mechanical_hand_Wellcome_L0023364.jpg/960px-Ambroise_Pare%3B_prosthetics%2C_mechanical_hand_Wellcome_L0023364.jpg",
+    "w": 960,
+    "h": 1626,
+    "c": "CC BY 4.0",
+    "n": "Протезирование"
+   }
+  ]
+ },
+ "информационная безопасность": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/7/7a/%D0%A6%D0%B8%D0%BA%D0%BB_%D0%94%D0%B5%D0%BC%D0%B8%D0%BD%D0%B3%D0%B0_%D0%B4%D0%BB%D1%8F_%D0%A1%D0%9E%D0%98%D0%91.JPG",
+    "w": 960,
+    "h": 629,
+    "c": "Банк России",
+    "n": "Информационная безопасность"
+   }
+  ]
+ },
+ "перламутровые облака": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/09/Arctic_stratospheric_cloud.jpg",
+    "w": 960,
+    "h": 704,
+    "c": "Public domain",
+    "n": "Перламутровые облака"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nacreous_clouds_Antarctica.jpg/960px-Nacreous_clouds_Antarctica.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.0",
+    "n": "Перламутровые облака"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Polar_stratospheric_cloud_type_2.jpg/960px-Polar_stratospheric_cloud_type_2.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Public domain",
+    "n": "Перламутровые облака"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Polar_stratospheric_cloud_seen_from_Brissago%2C_Ticino%2C_Switzerland.jpg/960px-Polar_stratospheric_cloud_seen_from_Brissago%2C_Ticino%2C_Switzerland.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "Karin Switzerland, CC BY-SA 4.0",
+    "n": "Перламутровые облака"
+   }
+  ]
+ },
+ "северная европа": {
+  "at": "2026-12-31",
+  "pics": []
  }
 }
