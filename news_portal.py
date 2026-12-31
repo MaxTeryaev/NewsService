@@ -3565,6 +3565,11 @@ AUTH_CSS = """
   .build-feed button { border: 0; border-radius: 999px; background: #000; color: #fff; font: inherit; font-size: 20px;
     font-weight: 600; padding: 19px 44px; cursor: pointer; transition: transform .45s cubic-bezier(.16,1,.3,1); }
   .build-feed button:hover { transform: translateY(-2px); }
+  .feed-row { display: flex; align-items: center; gap: 12px; justify-content: center; }
+  .build-feed .refresh-now { width: 52px; height: 52px; padding: 0; flex: none; display: grid; place-items: center;
+    background: #fff; color: #000; border: 1.5px solid #000; }
+  .build-feed .refresh-now:disabled { opacity: .4; transform: none; }
+  .build-feed .refresh-now[hidden] { display: none; }
   .build-feed small { font-size: 13px; color: #A8A8A8; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .account-box { position: relative; }
@@ -3722,6 +3727,18 @@ AUTH_JS = """
   const menu = document.querySelector('.menu');
   const ownerChips = [...nav.querySelectorAll('.chip.custom')];
   const feed = document.querySelector('.build-feed');
+  const refreshNow = feed && feed.querySelector('.refresh-now');
+  if (refreshNow) refreshNow.addEventListener('click', async () => {
+    const note = feed.querySelector('small');
+    refreshNow.disabled = true;
+    let res = '';
+    try { res = token ? await rpc('request_refresh', { p_token: token }) : 'login'; } catch (e) { res = 'error'; }
+    note.textContent = res === 'ok' ? 'Лента обновится в течение нескольких минут: обновите страницу через пару минут'
+      : res === 'wait' ? 'Обновить можно не чаще раза в 15 минут'
+      : res === 'empty' ? 'Нет готовых тем для обновления'
+      : 'Не получилось обновить. Попробуйте позже';
+    setTimeout(() => { refreshNow.disabled = false; }, 3000);
+  });
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
     tries: 'На сегодня изменений достаточно: попробуйте завтра.', full: 'Сейчас новые темы не принимаются: все места на сайте заняты.' };
@@ -3828,6 +3845,7 @@ AUTH_JS = """
       const done = feedDone();
       feed.hidden = false;
       feed.querySelector('button').textContent = done ? 'Настроить ленту' : 'Создайте свою ленту';
+      if (refreshNow) refreshNow.hidden = !(done && me);
       feed.querySelector('small').textContent = done ? 'Уберите лишнее, добавьте новое или пройдите опрос заново'
                                                      : 'Опрос займёт 3–5 минут';
     }
@@ -4747,7 +4765,10 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
                         '<div class="menu" hidden></div></div>')
         if survey:
             # вошедшим кнопку вернёт скрипт с нужной надписью: «Создайте…» до опроса, «Изменить…» после
-            feed_button = ('<div class="build-feed"><button type="button">Создайте свою ленту</button>'
+            feed_button = ('<div class="build-feed"><div class="feed-row"><button type="button">Создайте свою ленту</button>'
+                           '<button type="button" class="refresh-now" hidden title="Обновить ленту вне очереди: тратит дневной лимит ИИ по вашим темам" aria-label="Обновить ленту">'
+                           '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>'
                            '<small>Опрос займёт 3–5 минут</small></div>'
                            "<script>if (localStorage.getItem('snSession')) "
                            "document.querySelector('.build-feed').hidden = true;</script>")
@@ -6976,7 +6997,7 @@ def process_user_topic(row):
         return "запрещена" if refusal else "проверена"
     user_topics_api("PATCH", target, {"next_try": later(60)})  # при сбое повторим через час, а не каждую минуту
     if row.get("schedule") == "weekdays" and datetime.datetime.now(MSK_TZ).weekday() >= 5:
-        user_topics_api("PATCH", target, {"next_try": later(60)})   # по расписанию: в выходные не собираем
+        user_topics_api("PATCH", target, {"next_try": later(60), "refresh_asked": False})   # по расписанию: в выходные не собираем
         return "по расписанию"
     hours = row.get("hours", USER_REFRESH_HOURS)
     if row.get("schedule") == "every2":
@@ -7029,7 +7050,7 @@ def process_user_topic(row):
     if RUN_RUB[0] > before_art:
         for a in items:
             a["html"] = card(a)
-    body = {"status": "ready", "brief": brief, "feeds": feeds, "items": items, "next_try": later(hours * 60 - 10)}
+    body = {"status": "ready", "brief": brief, "feeds": feeds, "items": items, "next_try": later(hours * 60 - 10), "refresh_asked": False}
     if TOPIC_IDEAS.get(name):
         body["ideas"] = TOPIC_IDEAS[name]
     if "state" in row:

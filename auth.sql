@@ -389,6 +389,8 @@ alter table public.user_topics add constraint user_topics_schedule_check check (
 alter table public.app_users add column if not exists cat_levels jsonb not null default '{}';
 alter table public.app_users add column if not exists cat_settings jsonb not null default '{}';
 alter table public.user_topics add column if not exists ideas jsonb not null default '[]';
+alter table public.user_topics add column if not exists refresh_asked boolean not null default false;   -- обновить вне очереди
+alter table public.app_users add column if not exists refresh_at timestamptz;                           -- когда последний раз просили обновление
 
 create or replace function public.me(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -481,6 +483,22 @@ begin
   if p_level is null or p_level not between 1 and 3 then raise exception 'bad request'; end if;
   update public.app_users set strict = p_level where id = public.app_user_id(p_token);
   return case when found then 'ok' else 'login' end;
+end $$;
+
+-- Обновить свои темы вне очереди: темы попадут в ближайший круг сборщика. Не чаще раза в 15 минут.
+create or replace function public.request_refresh(p_token text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := public.app_user_id(p_token); last timestamptz; n int;
+begin
+  if uid is null then return 'login'; end if;
+  select refresh_at into last from public.app_users where id = uid;
+  if last is not null and last > now() - interval '15 minutes' then return 'wait'; end if;
+  update public.user_topics set refresh_asked = true, next_try = now()
+    where user_id = uid and status = 'ready' and not paused;
+  get diagnostics n = row_count;
+  if n = 0 then return 'empty'; end if;
+  update public.app_users set refresh_at = now() where id = uid;
+  return 'ok';
 end $$;
 
 -- Оценка новости: -1, 0, 1 и +10, если новость в избранном. Свои слова — на тарифе, где они разрешены.
@@ -649,7 +667,7 @@ language sql stable security definer set search_path = '' as $$
     join public.app_users u on u.id = t.user_id and u.role <> 'blocked'
     cross join lateral public.app_plan_of(u.id) p
     where t.next_try <= now() and t.n <= p.own and not t.paused
-      and (t.status in ('new', 'approved') or (p_refresh and t.status = 'ready'))
+      and (t.status in ('new', 'approved') or (p_refresh and t.status = 'ready') or (t.status = 'ready' and t.refresh_asked))
     order by (t.status = 'ready'), t.next_try limit least(p_limit, 50)) d
 $$;
 
@@ -794,7 +812,7 @@ revoke execute on function public.app_hash(text), public.app_user_id(text), publ
 grant execute on function public.auth_yandex(text), public.auth_vk(text, text, text, text),
   public.auth_password(text, text, boolean), public.auth_key(text), public.hit(text), public.log_error(text, text),
   public.me(text), public.set_builtins(text, text[]), public.delete_topic(text, bigint),
-  public.add_topic(text, text, text, text[]), public.edit_topic(text, bigint, text, text[]), public.set_strict(text, int),
+  public.add_topic(text, text, text, text[]), public.edit_topic(text, bigint, text, text[]), public.set_strict(text, int), public.request_refresh(text),
   public.rate(text, text, text, text, int, text, text), public.my_votes(text), public.plans_list(), public.change_plan(text, text),
   public.plan_quote(text, text), public.redeem(text, text), public.admin_promos(text),
   public.admin_promo_create(text, text, int, text, int, int, int), public.admin_promo_close(text, text),
