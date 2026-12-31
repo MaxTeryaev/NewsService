@@ -13025,5 +13025,128 @@
     "n": "Медиакомпания"
    }
   ]
+ },
+ "кардиостимулятор": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "медицинское оборудование": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "шёлк": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bombyx_mori_Cocon_02.jpg/960px-Bombyx_mori_Cocon_02.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "CC BY-SA 3.0",
+    "n": "Шёлк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Silk_raw_01a.jpg/960px-Silk_raw_01a.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Kuebi = Armin Kübelbeck, CC BY-SA 3.0",
+    "n": "Шёлк"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/4/49/Weaving_the_silk_%28Sericulture_by_Liang_Kai%2C_1200s%29.jpg",
+    "w": 960,
+    "h": 530,
+    "c": "Attributed to Liang Kai, Public domain",
+    "n": "Шёлк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Thai_man_spools_silk_at_Jim_Thompson_House_photo_Don_Ramey_Logan.jpg/960px-Thai_man_spools_silk_at_Jim_Thompson_House_photo_Don_Ramey_Logan.jpg",
+    "w": 960,
+    "h": 1201,
+    "c": "Don Ramey Logan, CC BY-SA 3.0",
+    "n": "Шёлк"
+   }
+  ]
+ },
+ "сердце": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.jpg/960px-%D0%9C%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.jpg",
+    "w": 960,
+    "h": 2043,
+    "c": "Monoklon из русский Википедия, CC0",
+    "n": "Сердце"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/4/46/Heart_diseccion.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Kenshinb, CC BY-SA 3.0",
+    "n": "Сердце"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/2037_Embryonic_Development_of_Heart.jpg/960px-2037_Embryonic_Development_of_Heart.jpg",
+    "w": 960,
+    "h": 827,
+    "c": "OpenStax College, CC BY 3.0",
+    "n": "Сердце"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/2029_Cardiac_Cycle_vs_Heart_Sounds.jpg/960px-2029_Cardiac_Cycle_vs_Heart_Sounds.jpg",
+    "w": 960,
+    "h": 726,
+    "c": "OpenStax College, CC BY 3.0",
+    "n": "Сердце"
+   }
+  ]
+ },
+ "секунда": {
+  "at": "2026-12-31",
+  "pics": []
+ },
+ "метрология": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/NIST-4_Kibble_balance.jpg/960px-NIST-4_Kibble_balance.jpg",
+    "w": 960,
+    "h": 1335,
+    "c": "Public domain",
+    "n": "Метрология"
+   }
+  ]
+ },
+ "земля": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/960px-Meteosat-12-fci-march-equinox-2025-noon.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "EUMETSAT, Attribution",
+    "n": "Земля"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Red_Giant_Earth_warm.jpg",
+    "w": 960,
+    "h": 649,
+    "c": "Celestia, GPL",
+    "n": "Земля"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ocean_world_Earth.jpg/960px-Ocean_world_Earth.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "NASA, Apollo 11, Public domain",
+    "n": "Земля"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Earth_heat_flow.jpg/960px-Earth_heat_flow.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "J. H. Davies and D. R. Davies, CC BY 3.0",
+    "n": "Земля"
+   }
+  ]
  }
 }
