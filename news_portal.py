@@ -1018,6 +1018,7 @@ def call_gemini(body, model_order=None):
         else:
             if "candidates" in res:
                 record_usage(res, model)
+                GEMINI_MISSES[0] = 0
                 print(f"Gemini ({model})")
                 RUN.setdefault("models", []).append(model)
                 return res
@@ -1038,6 +1039,7 @@ def call_gemini(body, model_order=None):
         print(f"  ! попытка {attempt}/{limit} не удалась: {last_error}", file=sys.stderr)
         if attempt < limit and pause:
             time.sleep(pause)
+    GEMINI_MISSES[0] += 1
     raise RuntimeError(f"Ошибка API Gemini: {last_error}")
 
 
@@ -1192,7 +1194,7 @@ def paid_text(parts, purpose, models=None, limit=24000):
                 raise RuntimeError("платные модели: потолок расходов или нет доступа")
             try:
                 resp = paid_post("/chat/completions", {"model": model, "messages": messages,
-                                                       "max_completion_tokens": limit, **extra}, 180)
+                                                       "max_completion_tokens": limit, **extra}, 120 if NEWS_RUN[0] else 180)
             except requests.RequestException as e:
                 last = f"{model}: сеть {type(e).__name__}"
                 break
@@ -1287,6 +1289,17 @@ def openrouter_text(parts):
 
 
 PAID_NEWS = os.environ.get("AI_NEWS_FIRST", "0").strip() == "1"   # новости сначала на платной модели; по умолчанию — бесплатные, платная только запасом
+NEWS_STARTED = [0.0]  # начало новостного запуска
+GEMINI_MISSES = [0]   # временные отказы Gemini подряд в этом запуске
+NEWS_PATIENCE = 8 * 60   # столько секунд новостной запуск ждёт бесплатные модели, дальше отвечает платная
+
+
+def free_is_slow():
+    """Новостям пора на платную модель: бесплатные отказывают подряд или тянут время. Выпуск не ждёт."""
+    return NEWS_RUN[0] and not LOW_PRIORITY and paid_ready() and (
+        GEMINI_MISSES[0] >= 2 or time.time() - NEWS_STARTED[0] > NEWS_PATIENCE)
+
+
 NEWS_RUN = [False]   # True во время новостного запуска (не фан-фактов, не демо, не заявок на темы)
 PAID_FIRST = {"свои темы", "проверка тем"}   # личные темы: платная модель сразу, их расход считается по каждой теме
 
@@ -1296,7 +1309,8 @@ def llm_text(parts, prefer="gemini", model_order=None, purpose="отбор", pai
     Личные темы: сначала платная (DeepSeek), иначе бесплатные. При сбое или исчерпанном лимите — следующий провайдер."""
     background = prefer == "openrouter"
     if paid_first is None:
-        paid_first = purpose in PAID_FIRST or (PAID_NEWS and NEWS_RUN[0] and purpose in ("отбор", "тексты"))
+        paid_first = (purpose in PAID_FIRST or (PAID_NEWS and NEWS_RUN[0] and purpose in ("отбор", "тексты"))
+                      or free_is_slow())
     if paid_first and paid_ready():
         try:
             return paid_text(parts, purpose, AI_WRITERS if purpose == "проверка тем" else AI_MODELS)
@@ -1590,6 +1604,7 @@ def ask_by_category(candidates, published=None, limits=None):
         extra = all(CATEGORIES[c].get("tab") for c in part)  # фан-факты: уступают новостям
         if extra and errors:
             continue
+        rub_before = RUN_RUB[0]
         try:
             with low_priority(extra):
                 rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
@@ -1604,7 +1619,16 @@ def ask_by_category(candidates, published=None, limits=None):
                 break  # модели лежат: не ждём по каждой группе, сбор повторится через полчаса
             continue
         total = sum(map(len, part.values()))
-        if not rows and total >= 5 and not all(CATEGORIES[c].get("tab") for c in part):
+        by_paid = RUN_RUB[0] > rub_before
+        if not rows and total >= 3 and not extra and not by_paid and NEWS_RUN[0] and paid_ready():
+            # слабая бесплатная модель часто отвечает [] на всё подряд: для выпуска это отказ, спрашиваем платную
+            print(f"  ! пустой отбор бесплатной модели ({total} кандидатов); переходим на платную", file=sys.stderr)
+            try:
+                rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
+                                  limits=limits, prefix=f"c{i}_", paid_first=True)
+            except Exception as e:
+                print(f"  ! повторный запрос не удался: {type(e).__name__}: {e}", file=sys.stderr)
+        elif not rows and total >= 5 and not by_paid and not all(CATEGORIES[c].get("tab") for c in part):
             # ноль из многих кандидатов похож на сбой ответа: показываем его в логе и спрашиваем другую модель
             print(f"  ! пустой отбор, ответ модели: {json.dumps(gemini_last, ensure_ascii=False)[:400]}", file=sys.stderr)
             if or_available() and not extra:
@@ -1613,6 +1637,13 @@ def ask_by_category(candidates, published=None, limits=None):
                                       limits=limits, prefix=f"c{i}_", prefer="openrouter")
                 except Exception as e:
                     print(f"  ! повторный запрос не удался: {type(e).__name__}: {e}", file=sys.stderr)
+        if rows and not extra and RUN_RUB[0] == rub_before and NEWS_RUN[0] and paid_ready() and thin_story(rows):
+            print("  ! куцый пересказ бесплатной модели; переписывает платная", file=sys.stderr)
+            try:
+                rows = ask_gemini(part, published={c: (published or {}).get(c, []) for c in part},
+                                  limits=limits, prefix=f"c{i}_", paid_first=True) or rows
+            except Exception as e:   # остаётся то, что есть
+                print(f"  ! повторный запрос не удался: {type(e).__name__}: {e}", file=sys.stderr)
         print(f"  {', '.join(part)}: отобрано {len(rows)} из {total}")
         if rows:
             result += rows
@@ -1624,7 +1655,46 @@ def ask_by_category(candidates, published=None, limits=None):
     return result, answered
 
 
-def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", prefer="gemini"):
+TOP_UP_PER_CAT = 6      # столько свежих кандидатов категории смотрит добор
+TOP_UP_POOL = 90        # и столько всего
+
+
+def top_up(raw, chosen, published, published_urls, disliked, today_cats):
+    """Добор до MIN_RELEASE: выпуск не выходит пустым. Берём лучшее из свежего, что ещё не опубликовано,
+    включая отклонённое раньше. Запреты тем, свежесть и порог категории проверяются как обычно."""
+    need = MIN_RELEASE - len(chosen)
+    if need <= 0:
+        return []
+    have, links = Counter(a["category"] for a in chosen), {a["url"] for a in chosen}
+    pool = {}
+    for cat, items in fresh_candidates(raw, {}, published_urls, 0).items():
+        items = [it for it in items if it["link"] not in disliked and it["link"] not in links]
+        if items and have[cat] < 2:
+            pool[cat] = sorted(items, key=lambda it: it.get("ts", ""), reverse=True)[:TOP_UP_PER_CAT]
+    # сначала темы, в которых сегодня ещё ничего не было
+    order = sorted(pool, key=lambda c: (have[c] + today_cats.get(c, 0), c))
+    small, total = {}, 0
+    for cat in order:
+        if total >= TOP_UP_POOL:
+            break
+        small[cat] = pool[cat]
+        total += len(pool[cat])
+    if not small:
+        return []
+    empty = [c for c in small if not have[c] and not today_cats.get(c)]
+    task = (f"Это добор к выпуску: нужно ещё {need} новостей, всего верни до {need + 4}, не больше двух из одной категории. "
+            "Самое крупное уже отобрано, теперь возьми лучшее из оставшегося: конкретное событие, о котором интересно узнать, "
+            "подходит и с оценкой 4–6. Оценку ставь честно. Рекламу, советы, слухи, анонсы и запрещённые темы не бери."
+            + (" В первую очередь закрой категории, где сегодня ещё нет новостей: " + ", ".join(empty) + "." if empty else ""))
+    done = {c: (published.get(c, []) + [a["title"] for a in chosen if a["category"] == c])[-30:] for c in small}
+    rows = ask_gemini(small, task=task, published=done, prefix="t", paid_first=paid_ready())
+    extra = validate(rows, small, limit=2)
+    extra.sort(key=lambda a: (have[a["category"]] + today_cats.get(a["category"], 0) > 0, -a["importance"]))
+    print(f"Добор: нужно {need}, взято {len(extra[:need])} из {total} кандидатов")
+    return extra[:need]
+
+
+def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", prefer="gemini", paid_first=None):
     """Каждому кандидату даём короткий номер: длинные ссылки Google News модель переписывает с ошибками."""
     limits = limits or {}
     n = 0
@@ -1651,7 +1721,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", p
     slides_field = "" if short else """
   "slides": [{"h": "заголовок слайда, 2–5 слов", "t": "1–2 предложения, до 220 символов"}],"""
     slides_rule = "" if short else """
-Поле slides — это мини-презентация новости из 3–5 слайдов, как карусель в соцсетях. Вместе слайды передают всё, о чём говорит статья: что произошло, кто участвует, цифры и даты, причины, последствия и что будет дальше, если это есть в описании. Каждый слайд — новая мысль, без повторов заголовка. Если есть яркая цифра, посвяти ей отдельный слайд. Только факты из описания, без домыслов и без цитат. Если фактов мало, сделай меньше слайдов и не пиши, чего в описании не хватает.
+Поле slides — это мини-презентация новости из 3–5 слайдов, как карусель в соцсетях. Вместе слайды передают всё, о чём говорит статья: что произошло, кто участвует, цифры и даты, причины, последствия и что будет дальше, если это есть в описании. Каждый слайд — новая мысль, без повторов заголовка. Если есть яркая цифра, посвяти ей отдельный слайд. Только факты из описания, без домыслов и без цитат. Каждый слайд — 120–220 символов: конкретика и контекст из описания, а не одна короткая фраза. Не делай слайдов про источник и о том, где опубликована новость. Если фактов мало, сделай меньше слайдов и не пиши, чего в описании не хватает. При равной значимости бери кандидата, у которого описание подробнее.
 """
     prompt = f"""Ты главный редактор новостного сайта для взыскательного читателя. {task}
 Если о событии пишут несколько кандидатов, возьми одну новость — из лучшего первоисточника. Каждое событие — не больше одной новости. Если в категории нет достойных новостей, верни для неё меньше или ни одной.
@@ -1680,7 +1750,7 @@ def ask_gemini(candidates, task=None, published=None, limits=None, prefix="n", p
 {RELIABILITY}
 
 Кандидаты по категориям: {json.dumps(slim, ensure_ascii=False)}"""
-    result = as_list(gemini_json(prompt, prefer=prefer))
+    result = as_list(gemini_json(prompt, prefer=prefer, paid_first=paid_first))
     if not result and not FREE_MODE and sum(len(v) for v in candidates.values()) >= 5:
         print("  ! ответ Gemini без записей; повторяю на более сильной модели " + GEMINI_MODELS[-1], file=sys.stderr)
         try:
@@ -1948,11 +2018,29 @@ def write_details(articles, purpose="тексты", limit=None, models=None, sty
                       "all": RUN.get("details", {}).get("all", 0) + len(todo)}
 
 
+# слайд «Источник: информация опубликована порталом …» ничего не рассказывает: издание и так подписано на карточке
+SOURCE_SLIDE_RE = re.compile(r"^(информаци\w+|материал\w*|сообщени\w+|прогноз\w*|интервью|новость|данные|стать\w+|публикаци\w+)"
+                             r"\s[^.]{0,20}(опубликован|предоставлен|подтвержд|размещ)\w*\s[^!?]{0,110}$", re.I)
+
+
+def empty_slide(x):
+    return "источник" in str(x.get("h") or "").lower() and bool(SOURCE_SLIDE_RE.match(str(x.get("t") or "").strip()))
+
+
+THIN_SLIDE = 110     # средняя длина слайда меньше — пересказ куцый (хороший выпуск 30.12.2026: 165 знаков)
+
+
+def thin_story(rows):
+    """Бесплатная модель отписалась короткими фразами: такой пересказ в выпуск не годится."""
+    texts = [str(x.get("t") or "") for r in rows for x in read_slides(r)]
+    return bool(rows) and (not texts or sum(map(len, texts)) / len(texts) < THIN_SLIDE)
+
+
 def read_slides(row):
     """Слайды из ответа модели в безопасном виде: список {"h": заголовок, "t": текст}."""
     out = []
     for x in row.get("slides") if isinstance(row.get("slides"), list) else []:
-        if isinstance(x, dict) and str(x.get("t") or "").strip():
+        if isinstance(x, dict) and str(x.get("t") or "").strip() and not empty_slide(x):
             out.append({"h": fit_text(str(x.get("h") or ""), 60).rstrip("."), "t": fit_text(str(x["t"]), SLIDE_TEXT)})
     return out[:SLIDES_MAX + 1]
 
@@ -2454,7 +2542,7 @@ def shown_source(name):
 def slide_texts(a):
     """Мысли новости по одной на слайд: от модели или, для старых новостей, из пересказа по предложениям."""
     if a.get("slides"):
-        return [dict(x) for x in a["slides"]]
+        return [dict(x) for x in a["slides"] if not empty_slide(x)]
     lead = tokens_of(short_lead(a), "")
     parts = []
     for sentence in SENTENCE_RE.split(str(a.get("digest") or "").strip()):
@@ -2582,6 +2670,12 @@ THINK_SVG = ('<svg class="think" viewBox="0 0 64 64" aria-hidden="true">'
 STEPS_HTML = '''<div class="steps"><button type="button" class="step" data-step="-1" aria-label="Предыдущий слайд" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="step" data-step="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'''
 
 
+def site_mark(a):
+    """Когда новость появилась на сайте: по этому страница считает новые в выпуске."""
+    at = parse_ts(a.get("site_ts"))
+    return f' data-at="{int(at.timestamp())}"' if at else ""
+
+
 def card(a, i=0, hot=False):
     slides = make_slides(a)
     bars = "".join('<i class="on"></i>' if k == 0 else "<i></i>" for k in range(len(slides) + 1))
@@ -2593,7 +2687,7 @@ def card(a, i=0, hot=False):
     # слайды собирает страница при первом перелистывании: сотни готовых слайдов замедляли бы загрузку
     data = esc(json.dumps(slides, ensure_ascii=False, separators=(",", ":")))
     return f"""
-      <article class="card" data-share="{share.share_id(a['url'])}" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}" data-imp="{int(a.get('importance') or 0)}"{release}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
+      <article class="card" data-share="{share.share_id(a['url'])}" data-category="{esc(a['category'])}" data-url="{esc(a['url'])}" data-day="{card_day(a)}"{site_mark(a)} data-imp="{int(a.get('importance') or 0)}"{release}{' data-hot="1"' if hot else ''} data-slides="{data}" style="--i:{i};--n:{len(slides) + 1};{card_style(a['url'])}">
         <div class="bars">{bars}</div>
         <div class="deck"><div class="slide cover">
           <div class="top"><span class="when"><span class="time">{esc(a.get('time', ''))}</span></span></div>
@@ -2739,7 +2833,7 @@ CARDS_CSS = """
       radial-gradient(ellipse 66% 66% at var(--cx) var(--cy), #FFE27A, rgba(255,226,122,0)),
       radial-gradient(ellipse 56% 56% at var(--dx) var(--dy), #F6B5EA, rgba(246,181,234,0)), #FFF1CC; }
   .card.liked .wash.w-like, .card.faved:not([data-hot]) .wash.w-fav, .card.down:not(.faved) .wash.w-dis { --r: 1200px; }
-  .card.liked .wash.w-like::before, .card.faved .wash.w-fav::before, .card.anim .wash.w-like::before, .card.anim .wash.w-fav::before { animation: mesh 14s ease-in-out infinite alternate; }
+  .card.liked .wash.w-like::before, .card.faved .wash.w-fav::before, .card.anim .wash.w-like::before, .card.anim .wash.w-fav::before { animation: mesh var(--dur, 14s) ease-in-out infinite alternate; animation-delay: calc(var(--delay, 0s) * -1); }
   .card.anim .wash { transition: --r 2.6s cubic-bezier(.25, .7, .3, 1); }
   .wash.w-like::before { -webkit-mask-image: linear-gradient(transparent 38%, #000 68%); mask-image: linear-gradient(transparent 38%, #000 68%); }
   .wash.w-dis::before { background: linear-gradient(140deg, #E6E6E8, #BFC0C6 38%, #DEDEE0 66%, #C9C6CE); }
@@ -2903,6 +2997,9 @@ CARDS_JS = """
       ['dis', 'like', 'fav'].forEach(kind => {
         const wash = document.createElement('div');
         wash.className = 'wash w-' + kind;
+        // у каждой карточки свой ход пятен: длительность и фаза, иначе лайки и избранное совпадают по местам
+        wash.style.setProperty('--dur', (11 + Math.random() * 8).toFixed(1) + 's');
+        wash.style.setProperty('--delay', (Math.random() * 14).toFixed(1) + 's');
         card.prepend(wash);
       });
     }
@@ -4090,6 +4187,7 @@ AUTH_JS = """
     document.querySelectorAll('.section-head .tuned').forEach(b => b.remove());
     try { localStorage.setItem('snHiddenToday', JSON.stringify({ day: new Date().toDateString(), counts })); } catch (e) {}
     mine.hidden = !mine.querySelector('.card:not(.off)') && !mine.querySelector('.tuned');
+    if (window.snIssue) window.snIssue();
   }
   window.snMinor = cat => (showAll ? 0 : [...document.querySelectorAll('section.day.today .card')]
     .filter(c => c.dataset.why === 'minor' && (c.dataset.theme === '1' || c.closest('section.mine')) && (!cat || c.dataset.category === cat)).length);
@@ -4919,7 +5017,8 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   @media (prefers-reduced-motion: reduce) {{ html.reveal .wrap > *, html.reveal .topbar > * {{ animation: none !important; }} }}
   .brand {{ display: flex; flex-direction: column; align-items: center; gap: 24px; margin: 128px 0 0; }}
   .top-actions {{ display: flex; align-items: center; gap: 14px; }}
-  .updated {{ color: #E4E4E4; font-size: 18px; letter-spacing: 0; }}
+  .updated {{ color: #8C8C8C; font-size: 18px; letter-spacing: 0; }}
+  .updated button {{ border: 0; padding: 0; background: none; font: inherit; color: #000; cursor: pointer; }}
   .fun-btn {{ display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px 0 26px; border-radius: 999px;
               background: #FFF1CC; border: 1px solid rgba(0, 0, 0, .06); color: #fff; cursor: pointer; font-family: inherit;
               text-shadow: 0 0 1px rgba(110, 50, 0, .55), 0 1px 5px rgba(130, 60, 0, .5);
@@ -5173,7 +5272,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
     .logo {{ font-size: 24px; gap: 8px; }}
     .slogan {{ font-size: 12px; margin-top: -4px; max-width: 165px; line-height: 1.3; }}
     .logo img {{ height: 29px; }}
-    .updated {{ font-size: min(10px, 2.55vw); white-space: nowrap; }}
+    .updated {{ font-size: min(12px, 3.1vw); white-space: nowrap; }}
     .top-actions {{ grid-row: 1; grid-column: 2; gap: 10px; }}
     .fun-btn {{ height: 40px; font-size: 14px; padding: 0 14px; gap: 8px; }}
     .fun-btn .think {{ width: 24px; height: 24px; }}
@@ -5251,7 +5350,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
   <header class="brand">
     {logo_block}
     <span class="slogan">мой личный новостной центр</span>
-    <span class="updated">Обновлено: {esc(updated)}</span>
+    {release_label(updated)}
   </header>
   <nav class="chips">{chips}</nav>
   {feed_button}
@@ -5756,6 +5855,7 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
 {TOPICS_HTML}
 <script>{TOPICS_JS}</script>
 {auth_html}
+<script>{ISSUE_JS}</script>
 </body>
 </html>"""
 
@@ -7246,6 +7346,9 @@ def main():
 
     fun_only = "--fun" in sys.argv  # часовой запуск: только фан-факты, без новостей и мемов
     NEWS_RUN[0] = not fun_only and not demo and not topics_mode
+    NEWS_STARTED[0] = time.time()
+    if NEWS_RUN[0]:
+        start_release(now)
     quota = fun_quota(history, now)
     limits = {FUN: quota}
     seen = load_seen(today)
@@ -7295,6 +7398,14 @@ def main():
             print(f"! Gemini недоступен, резервный режим без отбора: {e}", file=sys.stderr)
             articles = [] if FREE_MODE else [a for a in demo_pick(candidates, limits) if a["category"] != FUN]
             fallback = True
+        if NEWS_RUN[0]:
+            try:
+                extra = top_up(raw, [a for a in articles if a["category"] != FUN], published, published_urls, disliked,
+                               Counter(a["category"] for a in history.get(today.isoformat(), [])))
+                articles += extra
+                fallback = fallback and not extra   # добор ответил: выпуск настоящий, не резервный
+            except Exception as e:   # добор не должен срывать выпуск
+                print(f"  ! добор не удался: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"Отобрано: {len(articles)}{' (резервный режим)' if fallback else ''}, Fun-facts в очередь: "
           f"{sum(a['category'] == FUN for a in articles)} из {quota}")
     if fallback:
@@ -7309,6 +7420,10 @@ def main():
     RUN["selected"] = dict(Counter(a["category"] for a in articles))
     schedule_fun([a for a in articles if a["category"] == FUN], history, now)
     articles = merge_today(articles, previous, today)
+    if NEWS_RUN[0] and not fallback:
+        added = sum(1 for a in articles if a["url"] not in published_urls and a["category"] != FUN)
+        finish_release(added)
+        print(f"Выпуск {current_slot(now):%H:%M}: новых {added}")
     print(f"На сайте за сегодня: {len(articles)}")
     RUN["on_site"] = len(articles)
     if not fallback:
@@ -7351,7 +7466,7 @@ def main():
     # после сорвавшегося сбора запросы не тратим на факты: ленты показываются из очереди
     broken = RUN.get("retry") or (fun_only and news_failures())
     with low_priority():
-        lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not (demo or broken))
+        lanes = update_facts(now, disliked, only=new_facts if topics_mode else None, generate=not (demo or broken or NEWS_RUN[0]))   # факты готовит обычный круг: выпуск не ждёт
     fun = fun_feed(history, today, articles, now)
     try:
         shown = {a["url"]: a for a in [a for _, arts in days for a in arts] + list(month) + list(fun)
@@ -7449,6 +7564,132 @@ def write_status(mode, started, error=""):
     (ROOT / "status.html").unlink(missing_ok=True)   # раньше журнал был открытой страницей
 
 
+# ---------- Выпуски новостей ----------
+# Читатель ждёт новости ровно к этим часам (Новосибирск), поэтому сбор начинается заранее.
+# release.json: какой выпуск стоит на сайте, сколько в нём новостей и сколько раз его собирали.
+SLOTS = (8, 13, 15, 19, 22)
+SLOT_LEAD_MIN = 45       # за столько минут до часа начинаем собирать выпуск
+SLOT_TRIES = 3           # столько попыток на выпуск, если новостей не нашлось или сбор сорвался
+SLOT_PAUSE_MIN = 10      # пауза между попытками
+SLOT_LATE_HOURS = 3      # пропущенный выпуск догоняем не позже, чем через столько часов
+MIN_RELEASE = 12         # меньше стольких новостей в выпуске — добираем лучшее из оставшегося
+RELEASE_FILE = ROOT / "release.json"
+
+
+def slot_list(now):
+    start = datetime.datetime.combine(now.date(), datetime.time(0), tzinfo=TZ)
+    return [start + datetime.timedelta(days=d, hours=h) for d in (-1, 0, 1) for h in SLOTS]
+
+
+def current_slot(now):
+    """Выпуск, который уже пора собирать или который уже вышел."""
+    return [t for t in slot_list(now) if t - datetime.timedelta(minutes=SLOT_LEAD_MIN) <= now][-1]
+
+
+def read_release():
+    try:
+        data = json.loads(RELEASE_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) and parse_ts(data.get("slot")) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def slot_due(now):
+    """Выпуск, который пора собрать сейчас, или None."""
+    slot, rel = current_slot(now), read_release()
+    if now - slot > datetime.timedelta(hours=SLOT_LATE_HOURS):
+        return None
+    if rel.get("slot") != slot.isoformat():
+        return slot
+    tried = parse_ts(rel.get("tried"))
+    waited = not tried or now - tried >= datetime.timedelta(minutes=SLOT_PAUSE_MIN)
+    return slot if not rel.get("new") and rel.get("tries", 0) < SLOT_TRIES and waited else None
+
+
+def start_release(now):
+    """Попытку записываем до сбора: сорвавшийся сбор не повторяется бесконечно."""
+    slot, rel = current_slot(now).isoformat(), read_release()
+    if rel.get("slot") != slot:
+        rel = {"slot": slot, "since": now.isoformat(), "new": 0, "tries": 0, "shown": rel.get("shown") or {}}
+    rel["tries"], rel["tried"] = rel.get("tries", 0) + 1, now.isoformat()
+    RELEASE_FILE.write_text(json.dumps(rel), encoding="utf-8")
+
+
+def finish_release(added):
+    """Выпуск готов. shown — последний выпуск с новостями: его и называет страница."""
+    rel = read_release()
+    if not rel or not added:
+        return
+    rel["new"] = rel.get("new", 0) + added
+    rel["shown"] = {"slot": rel["slot"], "since": rel["since"], "new": rel["new"]}
+    RELEASE_FILE.write_text(json.dumps(rel), encoding="utf-8")
+
+
+def release_label(updated):
+    """Строка под логотипом: какой выпуск на сайте и когда следующий. Число новых в своей ленте дописывает страница."""
+    shown = read_release().get("shown") or {}
+    slot = parse_ts(shown.get("slot"))
+    if not slot:
+        return f'<span class="updated">Обновлено: {esc(updated)}</span>'
+    slot = slot.astimezone(TZ)
+    after = next(t for t in slot_list(slot) if t > slot)
+    ahead = ",".join(str(int(t.timestamp())) for t in slot_list(slot + datetime.timedelta(days=1)) if t > slot)
+    return (f'<span class="updated" data-slot="{int(slot.timestamp())}" data-since="{int(parse_ts(shown["since"]).timestamp())}" '
+            f'data-key="{esc(shown["slot"])}|{int(shown.get("new") or 0)}" data-ahead="{ahead}">'
+            f'Выпуск {slot:%H:%M} НСК · следующий в {after:%H:%M}</span>')
+
+
+ISSUE_JS = r"""
+(() => {
+  const line = document.querySelector('.updated[data-slot]');
+  if (!line) return;
+  const opened = Date.now();
+  const clock = sec => new Date(sec * 1000).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
+  const ahead = line.dataset.ahead.split(',').map(Number);
+  const LATE = 300;          // через столько секунд после часа выпуск считается опаздывающим
+  let waiting = false;       // на сайте уже есть выпуск новее открытой страницы
+  const word = n => n % 10 === 1 && n % 100 !== 11 ? 'новая' : 'новых';
+  // считаем только то, что читатель видит в своей ленте
+  const mineNew = () => new Set([...document.querySelectorAll('section.today:not(.fun) .card[data-at]:not(.off)')]
+    .filter(c => Number(c.dataset.at) >= Number(line.dataset.since)).map(c => c.dataset.url)).size;
+  function paint() {
+    if (waiting) return;
+    const now = Date.now() / 1000, n = mineNew();
+    const late = ahead.filter(t => t + LATE < now).pop();
+    const next = ahead.find(t => t + LATE >= now);
+    line.textContent = 'Выпуск ' + clock(line.dataset.slot) + ' · ' + (n ? n + ' ' + word(n) : 'в ваших темах без новостей')
+      + (late ? ' · выпуск ' + clock(late) + ' задерживается' : next ? ' · следующий в ' + clock(next) : '');
+  }
+  const reload = () => { const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u); };
+  // браузер и сеть хранят страницу до 10 минут: сверяемся с release.json и показываем свежий выпуск сразу
+  async function check() {
+    try {
+      const r = await fetch('release.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const shown = (await r.json()).shown || {};
+      const key = shown.slot + '|' + shown.new;
+      if (!shown.slot || key === line.dataset.key || Date.parse(shown.slot) / 1000 < Number(line.dataset.slot)) return;
+      const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '');
+      if ((Date.now() - opened < 10000 || document.hidden) && !typing && sessionStorage.getItem('snIssue') !== key) {
+        sessionStorage.setItem('snIssue', key);
+        return reload();
+      }
+      if (waiting) return;
+      waiting = true;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Вышли новые новости · показать';
+      b.addEventListener('click', reload);
+      line.replaceChildren(b);
+    } catch (e) { /* нет связи: проверим через минуту */ }
+  }
+  window.snIssue = paint;
+  paint(); check();
+  setInterval(() => { paint(); check(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); check(); } });
+})();
+"""
+
+
 NEWS_RETRIES = 6    # столько раз подряд повторяем сорвавшийся сбор новостей
 
 
@@ -7477,18 +7718,25 @@ def run():
     if "--topics-check" in sys.argv:  # быстрый опрос из цикла: есть ли новые заявки
         sys.exit(0 if topic_requests(read_topics()["last_id"]) or user_topics_waiting()
                  or set(subscribed_catalog() or []) - set(stored_catalog()) else 1)
+    if "--slot" in sys.argv:   # какой выпуск пора собирать: печатает время или ничего
+        slot = slot_due(datetime.datetime.now(TZ))
+        if slot:
+            print(f"{slot:%H:%M}")
+        return
     if "--render" in sys.argv:   # только вёрстка: без личных тем, моделей и записи в журнал запусков
         return render_only()
     sys.stderr = Collector(sys.stderr)
     if "--fun" in sys.argv and news_retry_due():
         print("Прошлый сбор новостей сорвался, повторяем его")
         sys.argv.remove("--fun")
-    mode = "темы" if "--topics" in sys.argv else "фан-факты" if "--fun" in sys.argv else "новости"
+    user_only = "--user-topics" in sys.argv   # личные темы отдельным шагом, когда выпуск уже опубликован
+    mode = "темы" if "--topics" in sys.argv or user_only else "фан-факты" if "--fun" in sys.argv else "новости"
     started, error = datetime.datetime.now(TZ), ""
     try:
-        main()
-        if mode != "фан-факты" and "--demo" not in sys.argv:
-            process_user_topics(refresh=mode == "новости")
+        if not user_only:
+            main()
+        if user_only or mode == "темы" or mode == "новости" and "--release" not in sys.argv and "--demo" not in sys.argv:
+            process_user_topics(refresh=user_only or mode == "новости")
     except Exception as ex:
         error = f"{type(ex).__name__}: {ex}"
         raise

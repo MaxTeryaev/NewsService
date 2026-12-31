@@ -6,7 +6,7 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
-# Цикл сам обновляет сайт каждые 30 минут (около 5 часов) и в конце запускает следующий.
+# Цикл сам обновляет сайт каждые 30 минут (около 4,5 часов) и в конце запускает следующий.
 # Расписание раз в 6 часов остаётся только страховкой на случай, если цепочка прервётся.
 concurrency:
   group: fun-loop
@@ -63,30 +63,34 @@ jobs:
             echo "::error::push failed: $1"
             return 1
           }
-          stop=$(( $(date +%s) + 5 * 3600 ))
+          stop=$(( $(date +%s) + 9 * 1800 ))   # 4,5 часа: последний круг успевает до предела задачи, и цепочка не рвётся
           while [ "$(date +%s)" -lt "$stop" ]; do
             git fetch origin main && git reset --hard origin/main
             next=$(( $(date +%s) + 1800 ))
             # Вёрстка и страницы центра/тарифов: обновляются в начале каждого круга, не дожидаясь новостей.
             python news_portal.py --render || echo "render failed"
             publish "Update layout" || true
-            # Новости: 5 раз в день (08:00, 13:00, 15:00, 19:00, 22:00 по Новосибирску), в остальное время фан-факты.
-            hour=$(TZ=Asia/Novosibirsk date +%-H)
-            slot=""
-            if [ "$hour" -ge 22 ]; then slot=22; elif [ "$hour" -ge 19 ]; then slot=19; elif [ "$hour" -ge 15 ]; then slot=15; elif [ "$hour" -ge 13 ]; then slot=13; elif [ "$hour" -ge 8 ]; then slot=8; fi
-            last=$(git log -E --grep='^Update (news|dashboard)' -1 --format=%ct)
-            mode="--fun"; msg="Update site"
-            if [ -n "$slot" ] && [ "${last:-0}" -lt "$(TZ=Asia/Novosibirsk date -d "today $slot:00" +%s)" ]; then
-              mode=""; msg="Update news"
+            # Новости: к 08:00, 13:00, 15:00, 19:00 и 22:00 по Новосибирску выпуск уже должен стоять на сайте,
+            # поэтому сбор начинается за 45 минут. Расписание и повторы — в news_portal.py (SLOTS, slot_due).
+            slot=$(python news_portal.py --slot || true)
+            if [ -n "$slot" ]; then
+              echo "Выпуск $slot"
+              # предел 35 минут — крайняя мера: сбор сам переходит на платную модель, если бесплатные тянут время
+              timeout 35m python news_portal.py --release || echo "::error::выпуск $slot сорвался, будет повтор"
+              publish "Update news" || true
+              # личные темы — после публикации, чтобы не задерживать выпуск
+              timeout 20m python news_portal.py --user-topics || echo "user topics failed"
+              msg="Update topics"
+            else
+              timeout 20m python news_portal.py --fun || echo "run failed"
+              msg="Update site"
             fi
-            # Общий предел на сбор: если Gemini отвечает с таймаутами или квоты исчерпаны, сбор не стоит часами.
-            # По истечении лимита сбор прерывается: новости в этом круге не выйдут, цикл идёт дальше и повторит сбор в следующем.
-            timeout 45m python news_portal.py $mode || echo "run failed or stopped by 45-minute limit"
             publish "$msg" || true
             python tg_bot.py || echo "bot failed"
             # Пока ждём следующий круг, раз в минуту проверяем заявки на новые категории.
             while [ "$(date +%s)" -lt "$next" ]; do
               sleep 60
+              if [ -n "$(python news_portal.py --slot || true)" ]; then break; fi   # пора собирать выпуск: круг не ждём
               python tg_bot.py --poll || true
               if python news_portal.py --topics-check; then
                 git fetch origin main && git reset --hard origin/main

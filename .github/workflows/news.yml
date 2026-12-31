@@ -1,7 +1,11 @@
-# Разовый сбор новостей по кнопке, не дожидаясь расписания.
+# Разовый сбор новостей по кнопке и сторож: если к часу выпуска обычный цикл его не собрал, собирает сам
+# и заново запускает цикл. Время в UTC: Новосибирск минус 7 часов.
 name: News now
 
 on:
+  schedule:
+    - cron: '57 0,5,7,11,14 * * *'
+    - cron: '12 1,6,8,12,15 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -9,11 +13,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # чтобы сторож мог запустить остановившийся цикл
 
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +27,13 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install feedparser requests pillow
+      - name: Restart the loop if it stopped
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          alive=$(gh run list --workflow fun.yml -L 10 --json status -q '[.[] | select(.status != "completed")] | length') || exit 0
+          if [ "$alive" = "0" ]; then gh workflow run fun.yml --ref main; fi
       - name: Collect news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -55,5 +67,12 @@ jobs:
             echo "::error::push failed: $1"
             return 1
           }
-          python news_portal.py
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ -z "$(python news_portal.py --slot)" ]; then
+            echo "Выпуск уже на сайте"; exit 0
+          fi
+          code=0
+          timeout 35m python news_portal.py --release || code=$?
           publish "Update news"
+          timeout 20m python news_portal.py --user-topics || echo "user topics failed"
+          publish "Update topics"
+          exit $code
