@@ -390,12 +390,23 @@ alter table public.app_users add column if not exists cat_levels jsonb not null 
 alter table public.app_users add column if not exists cat_settings jsonb not null default '{}';
 alter table public.user_topics add column if not exists ideas jsonb not null default '[]';
 alter table public.user_topics add column if not exists refresh_asked boolean not null default false;   -- обновить вне очереди
-alter table public.app_users add column if not exists refresh_at timestamptz;                           -- когда последний раз просили обновление
+alter table public.app_users add column if not exists refresh_at timestamptz;
+-- дневной лимит обновлений личных тем по тарифу (сутки по Москве)
+alter table public.app_plans add column if not exists refresh_day int not null default 1 check (refresh_day between 0 and 50);
+update public.app_plans set refresh_day = case code when 'free' then 1 when 'plus' then 3 when 'pro' then 6 else refresh_day end;
+alter table public.app_users add column if not exists refresh_date date;
+alter table public.app_users add column if not exists refresh_used int not null default 0;
+
+create or replace function public.refresh_left(p_user uuid) returns int
+language sql stable security definer set search_path = '' as $$
+  select greatest(0, p.refresh_day - case when u.refresh_date = (now() at time zone 'Europe/Moscow')::date then u.refresh_used else 0 end)
+  from public.app_users u cross join lateral public.app_plan_of(u.id) p where u.id = p_user
+$$;                           -- когда последний раз просили обновление
 
 create or replace function public.me(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   -- один запрос без переменных-записей: в plpgsql поля u.* не находились (ошибка 42703)
-  select jsonb_build_object('num', u.num, 'role', u.role, 'via', u.provider, 'builtins', u.builtins, 'strict', u.strict, 'levels', u.cat_levels, 'cats', case when u.role = 'owner' then u.cat_settings else '{}'::jsonb end, 'tone', u.tone,
+  select jsonb_build_object('num', u.num, 'role', u.role, 'via', u.provider, 'builtins', u.builtins, 'strict', u.strict, 'levels', u.cat_levels, 'cats', case when u.role = 'owner' then u.cat_settings else '{}'::jsonb end, 'tone', u.tone, 'refresh', jsonb_build_object('total', p.refresh_day, 'left', public.refresh_left(u.id)),
     'plan', jsonb_build_object('code', p.code, 'title', p.title, 'level', p.level, 'own', p.own, 'ready', p.ready, 'hours', p.refresh_hours,
       'notes', p.notes, 'until', case when l.live then u.plan_until end, 'next', case when l.live then u.plan_next end, 'discount', u.discount),
     'topics', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'name', t.name, 'status', t.status,
@@ -485,20 +496,29 @@ begin
   return case when found then 'ok' else 'login' end;
 end $$;
 
--- Обновить свои темы вне очереди: темы попадут в ближайший круг сборщика. Не чаще раза в 15 минут.
-create or replace function public.request_refresh(p_token text) returns text
+-- Обновить свои темы вне очереди: темы попадут в ближайший круг сборщика. Дневной лимит по тарифу.
+-- drop: прежняя версия возвращала text, а тип результата create or replace не меняет
+drop function if exists public.request_refresh(text);
+create or replace function public.request_refresh(p_token text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare uid uuid := public.app_user_id(p_token); last timestamptz; n int;
+declare uid uuid := public.app_user_id(p_token); p public.app_plans; left_now int; n int;
+  today date := (now() at time zone 'Europe/Moscow')::date;
 begin
-  if uid is null then return 'login'; end if;
-  select refresh_at into last from public.app_users where id = uid;
-  if last is not null and last > now() - interval '15 minutes' then return 'wait'; end if;
+  if uid is null then return jsonb_build_object('status', 'login'); end if;
+  p := public.app_plan_of(uid);
+  left_now := public.refresh_left(uid);
+  if left_now <= 0 then return jsonb_build_object('status', 'none', 'total', p.refresh_day, 'left', 0); end if;
+  -- готовые темы обновляются, новые и одобренные — собираются сейчас; на проверке ждут владельца
   update public.user_topics set refresh_asked = true, next_try = now()
-    where user_id = uid and status = 'ready' and not paused;
+    where user_id = uid and status in ('new', 'approved', 'ready') and not paused;
   get diagnostics n = row_count;
-  if n = 0 then return 'empty'; end if;
-  update public.app_users set refresh_at = now() where id = uid;
-  return 'ok';
+  if n = 0 then
+    return jsonb_build_object('status', case when exists (select 1 from public.user_topics where user_id = uid and status = 'moderation')
+      then 'moderation' else 'empty' end, 'total', p.refresh_day, 'left', left_now);
+  end if;
+  update public.app_users set refresh_used = case when refresh_date = today then refresh_used + 1 else 1 end,
+    refresh_date = today, refresh_at = now() where id = uid;
+  return jsonb_build_object('status', 'ok', 'total', p.refresh_day, 'left', left_now - 1);
 end $$;
 
 -- Оценка новости: -1, 0, 1 и +10, если новость в избранном. Свои слова — на тарифе, где они разрешены.

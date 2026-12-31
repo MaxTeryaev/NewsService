@@ -3567,9 +3567,25 @@ AUTH_CSS = """
   .build-feed button:hover { transform: translateY(-2px); }
   .feed-row { display: flex; align-items: center; gap: 12px; justify-content: center; }
   .build-feed .refresh-now { width: 52px; height: 52px; padding: 0; flex: none; display: grid; place-items: center;
-    background: #fff; color: #000; border: 1.5px solid #000; }
-  .build-feed .refresh-now:disabled { opacity: .4; transform: none; }
-  .build-feed .refresh-now[hidden] { display: none; }
+    background: #000; color: #fff; border: 0; transition: background .6s ease, transform .15s ease; }
+  .build-feed .refresh-now:active { transform: scale(.92); }
+  .build-feed .refresh-now.busy { background: linear-gradient(120deg, #FFC233, #FFAE8C 35%, #FFD45C 62%, #F29BE3); transform: scale(.94); }
+  .build-feed .refresh-now svg { transition: transform .3s ease; }
+  .build-feed .refresh-now.busy svg { animation: snSpin 1.1s linear infinite; }
+  @keyframes snSpin { to { transform: rotate(360deg); } }
+  .build-feed .refresh-wrap { position: relative; width: 52px; height: 52px; flex: none; }
+  .build-feed .refresh-wrap[hidden] { display: none; }
+  .build-feed .refresh-now.shake { animation: snShake .45s ease; }
+  @keyframes snShake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+  .refresh-status { position: absolute; top: calc(100% + 12px); right: 0; display: flex; gap: 4px; white-space: nowrap;
+    opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+  .refresh-status.show { opacity: 1; transform: none; }
+  .refresh-status i { display: block; width: 8px; height: 6px; border-radius: 3px; background: #E6E6E6; transition: background .45s ease; }
+  .refresh-status i.on { background: #000; }
+  .refresh-status.out i { background: #C62828; }
+  .refresh-status.blink i { animation: snBlink .5s steps(1, end) 3; }
+  @keyframes snBlink { 50% { opacity: .1; } }
+  .refresh-status.text { font-size: 13px; color: #000; }
   .build-feed small { font-size: 13px; color: #A8A8A8; }
   body.guest .fact-chips, body.guest section.lane { display: none !important; }
   .account-box { position: relative; }
@@ -3728,16 +3744,71 @@ AUTH_JS = """
   const ownerChips = [...nav.querySelectorAll('.chip.custom')];
   const feed = document.querySelector('.build-feed');
   const refreshNow = feed && feed.querySelector('.refresh-now');
+  // подпись под лентой без сборки и без текста-комментария
+  const captionIdle = () => feedDone() ? 'Уберите лишнее, добавьте новое или пройдите опрос заново' : 'Опрос займёт 3–5 минут';
+  const refreshWrap = feed && feed.querySelector('.refresh-wrap');
+  const refreshStatus = feed && feed.querySelector('.refresh-status');
+  const REFRESH_TEXT = { moderation: 'Темы на проверке: соберём, как только их одобрят', empty: 'Личных тем пока нет: добавьте тему через «+»',
+    none: 'Лимит обновлений на сегодня исчерпан', login: 'Войдите заново', error: 'Не получилось обновить. Попробуйте позже' };
+  let statusTimer = null;
+  // индикатор лимита: по одной ячейке на обновление, остаток — чёрным
+  const showCells = (total, filled, cls) => {
+    clearTimeout(statusTimer);
+    refreshStatus.className = 'refresh-status ' + (cls || '');
+    refreshStatus.replaceChildren(...Array.from({ length: total }, (_, i) => {
+      const c = document.createElement('i');
+      if (i < filled) c.className = 'on';
+      return c;
+    }));
+    requestAnimationFrame(() => refreshStatus.classList.add('show'));
+  };
+  const useOneCell = () => {
+    const on = refreshStatus.querySelectorAll('i.on');
+    if (on.length) on[on.length - 1].classList.remove('on');
+  };
+  const collapse = () => refreshStatus.classList.remove('show');
+  // текст-комментарий на месте индикатора, 7 секунд
+  const say = text => {
+    clearTimeout(statusTimer);
+    refreshStatus.className = 'refresh-status text show';
+    refreshStatus.textContent = text;
+    statusTimer = setTimeout(collapse, 7000);
+  };
+  // лимит исчерпан: кнопка дрожит, пустые ячейки мигают и сворачиваются
+  const noLimit = total => {
+    refreshNow.classList.remove('shake'); void refreshNow.offsetWidth; refreshNow.classList.add('shake');
+    showCells(total, 0, 'blink');
+    statusTimer = setTimeout(collapse, 2000);
+  };
   if (refreshNow) refreshNow.addEventListener('click', async () => {
-    const note = feed.querySelector('small');
-    refreshNow.disabled = true;
-    let res = '';
-    try { res = token ? await rpc('request_refresh', { p_token: token }) : 'login'; } catch (e) { res = 'error'; }
-    note.textContent = res === 'ok' ? 'Лента обновится в течение нескольких минут: обновите страницу через пару минут'
-      : res === 'wait' ? 'Обновить можно не чаще раза в 15 минут'
-      : res === 'empty' ? 'Нет готовых тем для обновления'
-      : 'Не получилось обновить. Попробуйте позже';
-    setTimeout(() => { refreshNow.disabled = false; }, 3000);
+    if (refreshNow.classList.contains('busy')) return;
+    const info = (me && me.refresh) || { total: 1, left: 1 };
+    if (info.left <= 0) return noLimit(info.total);
+    refreshNow.classList.add('busy');
+    feed.querySelector('small').textContent = 'идёт сборка';
+    showCells(info.total, info.left);
+    let res = {};
+    try { res = token ? await rpc('request_refresh', { p_token: token }) : { status: 'login' }; } catch (e) { res = { status: 'error' }; }
+    if (res.status !== 'ok') {
+      refreshNow.classList.remove('busy');
+      feed.querySelector('small').textContent = captionIdle();
+      if (res.status === 'none') {
+        if (me && me.refresh) me.refresh.left = 0;
+        return noLimit(res.total || info.total);
+      }
+      collapse();
+      say(REFRESH_TEXT[res.status] || REFRESH_TEXT.error);
+      return;
+    }
+    if (me) me.refresh = { total: res.total, left: res.left };
+    setTimeout(() => { useOneCell(); if (res.left === 0) refreshStatus.classList.add('out'); }, 350);
+    statusTimer = setTimeout(collapse, 2800);
+    // сборка идёт в фоне: через несколько минут кнопка успокаивается и подпись возвращается
+    setTimeout(() => {
+      refreshNow.classList.remove('busy');
+      feed.querySelector('small').textContent = captionIdle();
+      say('Готово: обновите страницу, если новости ещё не появились');
+    }, 180000);
   });
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
   const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
@@ -3845,9 +3916,8 @@ AUTH_JS = """
       const done = feedDone();
       feed.hidden = false;
       feed.querySelector('button').textContent = done ? 'Настроить ленту' : 'Создайте свою ленту';
-      if (refreshNow) refreshNow.hidden = !(done && me);
-      feed.querySelector('small').textContent = done ? 'Уберите лишнее, добавьте новое или пройдите опрос заново'
-                                                     : 'Опрос займёт 3–5 минут';
+      if (refreshWrap) refreshWrap.hidden = !(done && me);
+      if (!(refreshNow && refreshNow.classList.contains('busy'))) feed.querySelector('small').textContent = captionIdle();   // во время сборки подпись не трогаем
     }
     // золотая рамка только у тем, созданных через «+»
     ownerChips.forEach(chip => { chip.classList.toggle('off', !owner); chip.classList.add('gold'); });
@@ -4766,9 +4836,9 @@ def render(days, month_title, month, fun, w, updated, lanes=()):
         if survey:
             # вошедшим кнопку вернёт скрипт с нужной надписью: «Создайте…» до опроса, «Изменить…» после
             feed_button = ('<div class="build-feed"><div class="feed-row"><button type="button">Создайте свою ленту</button>'
-                           '<button type="button" class="refresh-now" hidden title="Обновить ленту вне очереди: тратит дневной лимит ИИ по вашим темам" aria-label="Обновить ленту">'
+                           '<div class="refresh-wrap" hidden><button type="button" class="refresh-now" title="Обновить ленту вне очереди: тратит дневной лимит обновлений" aria-label="Обновить ленту">'
                            '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>'
+                           '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="refresh-status" aria-live="polite"></div></div></div>'
                            '<small>Опрос займёт 3–5 минут</small></div>'
                            "<script>if (localStorage.getItem('snSession')) "
                            "document.querySelector('.build-feed').hidden = true;</script>")
