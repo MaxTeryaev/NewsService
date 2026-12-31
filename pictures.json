@@ -13013,5 +13013,17 @@
  "concord (игра)": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "медиакомпания": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Schwarzach-Medienhaus-02ASD.jpg/960px-Schwarzach-Medienhaus-02ASD.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "Asurnipal, CC BY-SA 4.0",
+    "n": "Медиакомпания"
+   }
+  ]
  }
 }
