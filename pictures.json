@@ -11721,5 +11721,41 @@
     "n": "Культура"
    }
   ]
+ },
+ "тёмная материя": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D1%8F_%D0%B8_%D1%82%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D1%8F%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Kot Da Vinchi, CC BY-SA 3.0",
+    "n": "Тёмная материя"
+   }
+  ]
+ },
+ "разработка программного обеспечения": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B8_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0.jpg/960px-%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BE%D0%B1%D0%B5%D1%81%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B8_%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Maxsusenergogaz, CC BY-SA 4.0",
+    "n": "Разработка программного обеспечения"
+   }
+  ]
+ },
+ "индийское искусство": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%D0%98%D0%BD%D0%B4%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B5_%D1%82%D0%B0%D0%BD%D1%86%D1%8B_%D0%B2_%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5.jpg/960px-%D0%98%D0%BD%D0%B4%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B5_%D1%82%D0%B0%D0%BD%D1%86%D1%8B_%D0%B2_%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5.jpg",
+    "w": 960,
+    "h": 483,
+    "c": "Indiainspb, CC BY-SA 4.0",
+    "n": "Индийское искусство"
+   }
+  ]
  }
 }
