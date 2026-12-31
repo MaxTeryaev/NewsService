@@ -10729,5 +10729,17 @@
  "медицинское исследование": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "трибека": {
+  "at": "2026-12-31",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/2008_Subaru_Tribeca.jpg/960px-2008_Subaru_Tribeca.jpg",
+    "w": 960,
+    "h": 534,
+    "c": "IFCAR, Public domain",
+    "n": "Трибека"
+   }
+  ]
  }
 }
