@@ -1,5 +1,5 @@
 {
- "last_id": 26,
+ "last_id": 27,
  "topics": [
   {
    "name": "Ядерные испытания",
@@ -333,7 +333,8 @@
   "f_mycr54i6kvkq37": "ready",
   "f_mycx92z7e0yv4r": "ready",
   "f_mycx9dm6q3l37p": "limit",
-  "f_mycxx9byxyr41t": "deleted"
+  "f_mycxx9byxyr41t": "deleted",
+  "myd849u0jxd34j": "forbidden"
  },
  "waiting": []
 }
