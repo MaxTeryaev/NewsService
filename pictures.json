@@ -15891,5 +15891,118 @@
     "n": "Бульварное кольцо"
    }
   ]
+ },
+ "щенок чау-чау": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "собака": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Collage_of_Nine_Dogs.jpg/960px-Collage_of_Nine_Dogs.jpg",
+    "w": 960,
+    "h": 844,
+    "c": "CC BY-SA 3.0",
+    "n": "Собака"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Lengthy_body_Kanni.jpg/960px-Lengthy_body_Kanni.jpg",
+    "w": 960,
+    "h": 759,
+    "c": "Crkuberan, CC BY-SA 4.0",
+    "n": "Собака"
+   }
+  ]
+ },
+ "папа римский": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/%D0%93%D0%BB%D0%B0%D0%B2%D0%B0_%D0%94%D0%A1%D0%95%D0%93_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%9F%D0%B8%D1%80%D0%B1%D0%B0%D1%80%D0%B8_%D0%B8_%D0%9F%D0%B0%D0%BF%D0%B0_%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%81%D0%BA.jpg/960px-%D0%93%D0%BB%D0%B0%D0%B2%D0%B0_%D0%94%D0%A1%D0%95%D0%93_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%9F%D0%B8%D1%80%D0%B1%D0%B0%D1%80%D0%B8_%D0%B8_%D0%9F%D0%B0%D0%BF%D0%B0_%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%81%D0%BA.jpg",
+    "w": 960,
+    "h": 1441,
+    "c": "L’Osservatore Romano, CC BY-SA 4.0",
+    "n": "Папа римский"
+   }
+  ]
+ },
+ "ватикан": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%D0%92%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BD.jpg/960px-%D0%92%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%D0%BD.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Михаил Бернгардт, CC BY-SA 4.0",
+    "n": "Ватикан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Vatican_City_annex.jpg/960px-Vatican_City_annex.jpg",
+    "w": 960,
+    "h": 767,
+    "c": "Public domain",
+    "n": "Ватикан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Vatican_City_and_St._Peter_Square_evening_twilight_aerial_view.jpg/960px-Vatican_City_and_St._Peter_Square_evening_twilight_aerial_view.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "lafiguradelpadre Congreso, CC BY 2.0",
+    "n": "Ватикан"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Vatican_City_-_main_entrance_with_Swiss_Guard.jpg/960px-Vatican_City_-_main_entrance_with_Swiss_Guard.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "User:Mattes, CC BY-SA 4.0",
+    "n": "Ватикан"
+   }
+  ]
+ },
+ "виниловая пластинка": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%B2%D0%B8%D0%BD%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%BA%D0%B0.jpg/960px-%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%B2%D0%B8%D0%BD%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%BA%D0%B0.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Alexander Klepnev, CC BY 4.0",
+    "n": "Виниловая пластинка"
+   }
+  ]
+ },
+ "секонд-хенд": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Tampere_-_Kirpputori_0313.jpg/960px-Tampere_-_Kirpputori_0313.jpg",
+    "w": 960,
+    "h": 643,
+    "c": "Phyrexian, CC BY-SA 3.0",
+    "n": "Секонд-хенд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Yard_Sale_Northern_CA_2005.JPG/960px-Yard_Sale_Northern_CA_2005.JPG",
+    "w": 960,
+    "h": 643,
+    "c": "Public domain",
+    "n": "Секонд-хенд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Used_books_001.jpg/960px-Used_books_001.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "007 Tanuki, CC BY-SA 2.0",
+    "n": "Секонд-хенд"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lono_Avenue_Value_Center_Used_Car_Lot.JPG/960px-Lono_Avenue_Value_Center_Used_Car_Lot.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "293.xx.xxx.xx, CC BY-SA 3.0",
+    "n": "Секонд-хенд"
+   }
+  ]
  }
 }
