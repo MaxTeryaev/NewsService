@@ -15766,5 +15766,25 @@
     "n": "Пенелопа"
    }
   ]
+ },
+ "сервер": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/960px-First_Web_Server.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "User:Coolcaesar at en.wikipedia, CC BY-SA 3.0",
+    "n": "Сервер"
+   }
+  ]
+ },
+ "экран компьютера": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "анастасия ивлеева": {
+  "at": "2027-01-01",
+  "pics": []
  }
 }
