@@ -1,6 +1,6 @@
 {
  "month": "2027-01",
- "built": "2027-01-01T03:24:18.993671+07:00",
+ "built": "2027-01-01T23:48:00.335133+07:00",
  "items": {
   "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/": {
    "category": "Искусственный интеллект",
@@ -325,6 +325,7 @@
    "image_query": "ИИ-подход MIT обещает создать более мощные магниты для термоядерного синтеза",
    "source_ts": "2026-12-31T16:00:00+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxPckFkVndHMlpjOUV2NWxIcnhyZmh2VU1NYkxhUmgwQUNjUXBqSHpfWG4xV3BxdEdTUjNnLUNKZXE1bVh2UGVwTlMzZFM0ZUpZSlBEeDF1T1VpczVaal81QVFac255aW5semtTNmFab3hpbTRXcVpwdWhKckZBVGFfQ2N2a2ozc2M3dmlVMFZ3cGh0V0hsTkpQLUJ2bUM3UlFvazMw?oc=5": {
@@ -362,6 +363,7 @@
    "image_query": "Выручка Росатома за рубежом достигнет $15,7 млрд, портфель заказов — $206 млрд",
    "source_ts": "2026-12-31T12:27:49+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://9to5mac.com/2026/12/31/hbo-max-paramount-subscribers-can-now-access-select-shows-from-both-streamers/": {
@@ -440,6 +442,7 @@
    "image_query": "Ракета Artemis III SLS вывезена на стартовую площадку для лунной миссии",
    "source_ts": "2026-12-31T15:38:20+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://news.google.com/rss/articles/CBMizAFBVV95cUxOby1aZ0llbHZtNWZBb2REamUxV1lDUS1YSlNBVzJRQkJDNURobVJFNWZ0TFBFbkk2NC0zZ0FGUUFaSGxEdmVTU014T3QzWk5EanRKaldkWXhxcjZnY1V0dGlJdzVfRWxRTHlhaDM1WTdCQkI4UzZFTnFVRHhCY1dNekpuZVlrcG96d0VkOFlMaUJzaFVsSDI1aFZZT0tfcWh4Q182S1l5b3NYNHBJbDA0OEE2S1NNV1JiTWhyUm82SEpCUC1sRjFSNmtIdU0?oc=5": {
@@ -477,6 +480,7 @@
    "image_query": "В Китае зафиксирована передача MERS от человека к человеку",
    "source_ts": "2026-12-31T14:33:19+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://news.google.com/rss/articles/CBMieEFVX3lxTE92RmlxSVNJS2NfMUVUVFM1R2ZuMlpDZXJoOTZ2OFU0bWYwZ3I0SjdpM0I0eE0yX2xTc2JtNnpNc0VsSUMwaUF6NzdIUTJ2Yml3M09SbFZOcW5lYndkWTVDMG9qcnhKbklBUFNTSTV0ekt0YjVDc010Zw?oc=5": {
@@ -551,6 +555,7 @@
    "image_query": "Число заболевших корью в США приближается к 10 000",
    "source_ts": "2026-12-31T11:00:00+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
@@ -627,6 +632,7 @@
    "image_query": "Sony a7 V стала самой продаваемой камерой 2026 года",
    "source_ts": "2026-12-31T16:09:37+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "full": 0,
    "day": "2027-01-01"
   },
   "https://news.google.com/rss/articles/CBMiugFBVV95cUxQS1ZHTmZfMTBSR2dLT1RDYmwwLVpVSlp3MjhmMlJDbWhEOHlzc0hWUEN4S3I1cmFVNmZvVVF4MktmZ1lJLUxRN3puaXlXa0NkUXFFZVhORzVLUDU4UG9CM1pGaTMxamRoWnNoTFdJYU93ZjF4QUVqNkdsYUNJbmFSZTVhWEMtX0o3Nlo0V0dTVGU2a01xTl96ajl1UFFpV0RvQlc2bFEyUlpia0JiWnZnQnRNS3EtU0gxbGc?oc=5": {
@@ -883,6 +889,704 @@
    "image_query": "Стримеры FANDER и другие переживают аномальный рост онлайна на Twitch",
    "source_ts": "2026-12-31T09:20:34+00:00",
    "site_ts": "2027-01-01T03:32:03.153199+07:00",
+   "day": "2027-01-01"
+  },
+  "https://www.ixbt.com/news/2027/01/01/claude-spionil-za-polzovateliami-vladelcy-platnyx-i-besplatnyx-akkauntov-podali-v-sud.html": {
+   "category": "Искусственный интеллект",
+   "source": "iXBT ИИ",
+   "title": "Против Anthropic подали коллективный иск из-за скрытого сбора данных в Claude",
+   "summary": [
+    "тезис 1: Пользователи Claude подали коллективный иск против компании Anthropic из-за компонента Umber Finch",
+    "тезис 2: По данным истцов, программа скрытно собирала данные о компьютерах и действиях пользователей без согласия",
+    "тезис 3: В иске указано, что встроенный модуль фактически выполнял функции шпионского ПО"
+   ],
+   "lead": "Пользователи обвинили разработчика ИИ в использовании шпионского компонента Umber Finch",
+   "slides": [
+    {
+     "h": "Коллективный иск",
+     "t": "Владельцы платных и бесплатных аккаунтов Claude подали коллективный иск против компании Anthropic из-за функции Umber Finch."
+    },
+    {
+     "h": "Скрытый сбор данных",
+     "t": "Согласно заявлению истцов, скрытый компонент собирал подробные данные о компьютерах и действиях пользователей без их согласия."
+    },
+    {
+     "h": "Обвинения в шпионаже",
+     "t": "Пользователи считают, что внедрённый разработчиками модуль фактически выполнял функции шпионского программного обеспечения."
+    }
+   ],
+   "digest": "Владельцы платных и бесплатных аккаунтов Claude подали коллективный иск против компании Anthropic из-за функции Umber Finch. Согласно заявлению истцов, скрытый компонент собирал подробные данные о компьютерах и действиях пользователей без их согласия. Пользователи считают, что внедрённый разработчиками модуль фактически выполнял функции шпионского программного обеспечения.",
+   "url": "https://www.ixbt.com/news/2027/01/01/claude-spionil-za-polzovateliami-vladelcy-platnyx-i-besplatnyx-akkauntov-podali-v-sud.html",
+   "importance": 8,
+   "time": "07:27",
+   "ts": "2027-01-01T07:27:36.206506+07:00",
+   "images": [
+    "Anthropic | Искусственный интеллект",
+    "Claude | Искусственный интеллект"
+   ],
+   "image_query": "Против Anthropic подали коллективный иск из-за скрытого сбора данных в Claude",
+   "source_ts": "2026-12-31T23:54:00+00:00",
+   "site_ts": "2027-01-01T07:27:36.206506+07:00",
+   "full": 0,
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXI3MnlVTG14NV9FT3ZyXzhiV0Iyb1pqWTVXZTJRSDl0LXJfaHNRb1l6R3RTc1AwbzZ4NnFDQ1A3NFFWTmh0b2YxT01adDlFZDh0ME1obU1SQ3hTNTNFbVBZMkFYaUNuX1hNQi1WYW1fYUNHTU9EdWE1TU91TjdhTVdjTW9aS1hVMUMtTHNUalUwb3NEN21BV2ZpWFJCcndpM1FSWWlHblJiSXJZckN5SV9pU2FjbVdnTFp0X2pYTTlsLW4tb0VubndLSUZYWTdNQTBBZnZhTEFWZw?oc=5": {
+   "category": "Кино",
+   "source": "SMH.com.au",
+   "title": "«Дюна: Часть третья» выходит в Китае после отмены премьеры из-за отсылок к Далай-ламе",
+   "summary": [
+    "Фильм «Дюна: Часть третья» начал показ в Китае",
+    "Премьера была отменена из-за обвинений в использовании образа Далай-ламы"
+   ],
+   "lead": "Политический скандал вокруг премьеры блокбастера",
+   "slides": [
+    {
+     "h": "Выход в Китае",
+     "t": "Фильм «Дюна: Часть третья» вышел в китайский прокат, хотя официальная премьера была отменена."
+    },
+    {
+     "h": "Причина отмены",
+     "t": "Причиной отмены премьеры стало то, что цензоры усмотрели в фильме вдохновение образом Далай-ламы."
+    }
+   ],
+   "digest": "Фильм «Дюна: Часть третья» вышел в китайский прокат, хотя официальная премьера была отменена. Причиной отмены премьеры стало то, что цензоры усмотрели в фильме вдохновение образом Далай-ламы.",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXI3MnlVTG14NV9FT3ZyXzhiV0Iyb1pqWTVXZTJRSDl0LXJfaHNRb1l6R3RTc1AwbzZ4NnFDQ1A3NFFWTmh0b2YxT01adDlFZDh0ME1obU1SQ3hTNTNFbVBZMkFYaUNuX1hNQi1WYW1fYUNHTU9EdWE1TU91TjdhTVdjTW9aS1hVMUMtTHNUalUwb3NEN21BV2ZpWFJCcndpM1FSWWlHblJiSXJZckN5SV9pU2FjbVdnTFp0X2pYTTlsLW4tb0VubndLSUZYWTdNQTBBZnZhTEFWZw?oc=5",
+   "importance": 9,
+   "time": "07:27",
+   "ts": "2027-01-01T07:27:36.206506+07:00",
+   "images": [
+    "Дюна: Часть третья | Дюна (франшиза)",
+    "Китай | кинопрокат"
+   ],
+   "image_query": "«Дюна: Часть третья» выходит в Китае после отмены премьеры из-за отсылок к Далай",
+   "full": 0,
+   "source_ts": "2026-12-31T21:17:05+00:00",
+   "site_ts": "2027-01-01T07:27:36.206506+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMiggJBVV95cUxOTVUwT2RYNGlwRzVtZnNPNUZlNU5mcmgzaUZpX3Yzak8tZmVUUGRHRU5xa1k5ODFJd2ctYzkzLXhrN3VqZTlMSEw3ZzFSQ0x6M3Rndmgxb1pqaGZlbGxsM3czVGRScTVIcHNLVkl0Q0dhTDhhbDl0Q21CTm9KQ21Ka0p4dDRCcUJkbDd4TU9MWXg4Mkk3dTAzakoyUGt0eUlHTm12YW90RjRHMHZyX01RcW85OHNzcVlpTzVHNHZ3RUtILVpVSk5fTnFIazVLTlFtc25abm14YVExRUtvZHkwSHhRUTRkdDJTV0lidkw1RzhlalBsNjMxdl9URnBfVmU3ZGc?oc=5": {
+   "category": "Кино",
+   "source": "NPR for Oregonians",
+   "title": "Кассовые сборы в США достигли лучших показателей с 2019 года",
+   "summary": [
+    "Внутренние кассовые сборы в США показали лучший результат с 2019 года",
+    "Независимые кинотеатры внедряют инновации и программы для привлечения зрителей"
+   ],
+   "lead": "Рекордные сборы и стратегии indie-кинотеатров",
+   "slides": [
+    {
+     "h": "Рекордные сборы",
+     "t": "По данным отчётов, кассовые сборы в США стали самыми высокими с 2019 года, что говорит о восстановлении киноиндустрии."
+    },
+    {
+     "h": "Indie-кинотеатры",
+     "t": "Независимые кинотеатры активно используют инновационные форматы и программы лояльности, чтобы конкурировать с крупными сетями."
+    }
+   ],
+   "digest": "По данным отчётов, кассовые сборы в США стали самыми высокими с 2019 года, что говорит о восстановлении киноиндустрии. Независимые кинотеатры активно используют инновационные форматы и программы лояльности, чтобы конкурировать с крупными сетями.",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOTVUwT2RYNGlwRzVtZnNPNUZlNU5mcmgzaUZpX3Yzak8tZmVUUGRHRU5xa1k5ODFJd2ctYzkzLXhrN3VqZTlMSEw3ZzFSQ0x6M3Rndmgxb1pqaGZlbGxsM3czVGRScTVIcHNLVkl0Q0dhTDhhbDl0Q21CTm9KQ21Ka0p4dDRCcUJkbDd4TU9MWXg4Mkk3dTAzakoyUGt0eUlHTm12YW90RjRHMHZyX01RcW85OHNzcVlpTzVHNHZ3RUtILVpVSk5fTnFIazVLTlFtc25abm14YVExRUtvZHkwSHhRUTRkdDJTV0lidkw1RzhlalBsNjMxdl9URnBfVmU3ZGc?oc=5",
+   "importance": 8,
+   "time": "07:27",
+   "ts": "2027-01-01T07:27:36.206506+07:00",
+   "images": [
+    "кассовые сборы | киноиндустрия США"
+   ],
+   "image_query": "Кассовые сборы в США достигли лучших показателей с 2019 года",
+   "full": 0,
+   "source_ts": "2026-12-31T22:51:00+00:00",
+   "site_ts": "2027-01-01T07:27:36.206506+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGVCNU1iOGtEUXlHOTR0ZGhBTHRJTHZwVnRSMnNmSG5iVEE0N3NWS3F3Q0pUUG85clh0YUNRSC1EZkktNXJOWUFRM1BuUjViSklvVGpWeU1WZlhuX3hfTkoxekxEMGZpUW1vZmpDUWxYbkdmUFUyS1B6dGlUN2VwU2xkMFVaek5BUkZkTVN4OWp3X0lNRHljM0JUYkQ?oc=5": {
+   "category": "Чернобыль",
+   "source": "Newsweek",
+   "title": "На Чернобыльской АЭС произошло отключение электроэнергии, ядерный регулятор бьёт тревогу",
+   "summary": [
+    "На Чернобыльской АЭС зафиксировано отключение электроэнергии",
+    "Ядерный надзорный орган подал сигнал тревоги в связи с инцидентом"
+   ],
+   "lead": "Отключение электроэнергии на ЧАЭС вызвало тревогу ядерного регулятора",
+   "slides": [
+    {
+     "h": "Отключение на ЧАЭС",
+     "t": "На Чернобыльской атомной электростанции произошло отключение электроэнергии. Подробности инцидента пока не раскрыты."
+    },
+    {
+     "h": "Реакция регулятора",
+     "t": "Ядерный надзорный орган подал сигнал тревоги в связи с отключением, подчеркнув необходимость срочного контроля ситуации."
+    }
+   ],
+   "digest": "На Чернобыльской атомной электростанции произошло отключение электроэнергии. Подробности инцидента пока не раскрыты. Ядерный надзорный орган подал сигнал тревоги в связи с отключением, подчеркнув необходимость срочного контроля ситуации.",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGVCNU1iOGtEUXlHOTR0ZGhBTHRJTHZwVnRSMnNmSG5iVEE0N3NWS3F3Q0pUUG85clh0YUNRSC1EZkktNXJOWUFRM1BuUjViSklvVGpWeU1WZlhuX3hfTkoxekxEMGZpUW1vZmpDUWxYbkdmUFUyS1B6dGlUN2VwU2xkMFVaek5BUkZkTVN4OWp3X0lNRHljM0JUYkQ?oc=5",
+   "importance": 8,
+   "time": "07:27",
+   "ts": "2027-01-01T07:27:36.206506+07:00",
+   "images": [
+    "Чернобыльская АЭС | ЧАЭС",
+    "Новый безопасный конфайнмент | ЧАЭС"
+   ],
+   "image_query": "На Чернобыльской АЭС произошло отключение электроэнергии, ядерный регулятор бьёт",
+   "full": 0,
+   "source_ts": "2026-12-31T15:00:00+00:00",
+   "site_ts": "2027-01-01T07:27:36.206506+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaFJEdV9hTHBSOGNuOFpOWkYydXN6d0t0SDZmSW1JdEdiRHF0OWZvTEp6S1JtZ2cxRERacnpncjFBSkRpMlA0N044bGpIalh6R3RCOFZSTFYyaTVTYjdDUF9PTzFSYzZyY0p6eXMxenRvdXN3bkNIdXEzd3BpUEhNdTRaNWFSZDRaX210N2hKdHd1S0h1Y0VBc0NGQQ?oc=5": {
+   "category": "Альпинизм",
+   "source": "Vietnam.vn",
+   "title": "Лавина в Индии: число жертв достигло 65 человек",
+   "summary": [
+    "В Индии лавина засыпала деревню, число погибших достигло 65 человек"
+   ],
+   "lead": "Крупная лавина в Индии унесла жизни 65 человек",
+   "slides": [
+    {
+     "h": "Лавина в Индии",
+     "t": "В Индии лавина засыпала деревню. По последним данным, число погибших возросло до 65 человек."
+    },
+    {
+     "h": "Число жертв",
+     "t": "65 человек погибли в результате схода лавины. Это одна из крупнейших лавинных трагедий в регионе за последние годы."
+    }
+   ],
+   "digest": "В Индии лавина засыпала деревню. По последним данным, число погибших возросло до 65 человек. 65 человек погибли в результате схода лавины. Это одна из крупнейших лавинных трагедий в регионе за последние годы.",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaFJEdV9hTHBSOGNuOFpOWkYydXN6d0t0SDZmSW1JdEdiRHF0OWZvTEp6S1JtZ2cxRERacnpncjFBSkRpMlA0N044bGpIalh6R3RCOFZSTFYyaTVTYjdDUF9PTzFSYzZyY0p6eXMxenRvdXN3bkNIdXEzd3BpUEhNdTRaNWFSZDRaX210N2hKdHd1S0h1Y0VBc0NGQQ?oc=5",
+   "importance": 9,
+   "time": "07:27",
+   "ts": "2027-01-01T07:27:36.206506+07:00",
+   "images": [
+    "Гималаи | горная система",
+    "лавина"
+   ],
+   "image_query": "Лавина в Индии: число жертв достигло 65 человек",
+   "full": 0,
+   "source_ts": "2026-12-31T14:24:08+00:00",
+   "site_ts": "2027-01-01T07:27:36.206506+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZGQ2UjgwWGJ5WHhlT3pRUmE5Mjhueko4a01ZWkU1VW9PbFdtTjB6RmotOE9ILWlBb1hqel9WVTdEWGZLVWpCUmZDTW9vTUVUM0xkeVk5SER0SzdveTB2ZmxFMmtEczQtWWNOeDRtdW81TmRJSGhnNVlubW13MVhrbGxhR0h3dGF3cWtnN1ZLQ2tuLTdSM0JGZXEtMGlaRTA?oc=5": {
+   "category": "Игры",
+   "source": "DJ.RU",
+   "title": "Новый трейлер GTA 6: 26 минут геймплея и заметный музыкальный саундтрек",
+   "summary": [
+    "Опубликован 26-минутный геймплейный трейлер Grand Theft Auto VI",
+    "В трейлере представлен новый музыкальный саундтрек, привлекший внимание"
+   ],
+   "lead": "Rockstar выпустила крупный геймплейный трейлер долгожданной игры",
+   "slides": [
+    {
+     "h": "Релиз трейлера",
+     "t": "Rockstar Games опубликовала новый трейлер GTA 6, демонстрирующий 26 минут геймплея."
+    },
+    {
+     "h": "Геймплей и музыка",
+     "t": "В трейлере показаны игровые сцены и представлен новый музыкальный саундтрек."
+    },
+    {
+     "h": "Значение",
+     "t": "Это первый столь продолжительный геймплейный трейлер после выхода игры, подогревающий интерес."
+    }
+   ],
+   "digest": "Rockstar Games опубликовала новый трейлер GTA 6, демонстрирующий 26 минут геймплея. В трейлере показаны игровые сцены и представлен новый музыкальный саундтрек. Это первый столь продолжительный геймплейный трейлер после выхода игры, подогревающий интерес.",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZGQ2UjgwWGJ5WHhlT3pRUmE5Mjhueko4a01ZWkU1VW9PbFdtTjB6RmotOE9ILWlBb1hqel9WVTdEWGZLVWpCUmZDTW9vTUVUM0xkeVk5SER0SzdveTB2ZmxFMmtEczQtWWNOeDRtdW81TmRJSGhnNVlubW13MVhrbGxhR0h3dGF3cWtnN1ZLQ2tuLTdSM0JGZXEtMGlaRTA?oc=5",
+   "importance": 8,
+   "time": "12:27",
+   "ts": "2027-01-01T12:27:55.216712+07:00",
+   "images": [
+    "Grand Theft Auto VI | Grand Theft Auto",
+    "Rockstar Games | Take-Two Interactive"
+   ],
+   "image_query": "Новый трейлер GTA 6: 26 минут геймплея и заметный музыкальный саундтрек",
+   "full": 0,
+   "source_ts": "2026-12-31T09:46:34+00:00",
+   "site_ts": "2027-01-01T12:27:55.216712+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQWd0MEJRcTN1R2JBOVc0R0NFOXcxeGIwdzl3U0hJOFdUM2pIRmNkSms4XzZpWW9Odkoxc0xTY2x0VUpLbHM1R0VhUmtSQkQtMzRvc2ZhNEk0ZGFWdDJReWo2V1h6QlYteHI5TXZBNWt6TzJXVEJ6a01JT29aMkV3T1dsWEpfajhyLWVabmE0emFvU191SDRHdGdoS1pXQkNFclAwNzlfUU5aRzB2TTZtMFBNWlRjOWtNR3laRTVvcDd2QdIBxwFBVV95cUxNZ3hkZVZycWp4Z0hFMTdYT3pEMGNCcDNZNUlKNzFDT0lhODRpOEdlZEltZS1ZTU4xcDdOcGFobVR6eFdrZF9yNUJkR2lTZ0c3bEhVb1R4V2dIWmRxME4wTTIxb0g5UkQtX04yTnNXWDN0NjktMTgzZ1lwYjFIaEtHTEpyTHlqY1lmTHBiVFU4cmFOX1pha0lnS3JoWEhaT3NONkJjdFJJWnVhaGlzNG5IRDZFdnNibEwyeVFZSEJVb3lXSXpic2hv?oc=5": {
+   "category": "Apple",
+   "source": "Клуб DNS",
+   "title": "xAI подала в суд на Apple и OpenAI из-за монополии в ИИ",
+   "summary": [
+    "xAI Илона Маска подала иск против Apple и OpenAI",
+    "Компания обвиняет их в монополии на рынке искусственного интеллекта",
+    "Судебный процесс может изменить баланс сил в отрасли"
+   ],
+   "lead": "Илон Маска компания обвинила Apple и OpenAI в монополизации рынка искусственного интеллекта",
+   "slides": [
+    {
+     "h": "Иск против гигантов",
+     "t": "Компания xAI Илона Маска подала в суд на Apple и OpenAI. Иск касается обвинений в монополии на рынке искусственного интеллекта."
+    },
+    {
+     "h": "Участники спора",
+     "t": "Истцом выступает xAI Илона Маска. Ответчиками по делу являются Apple и OpenAI. Претензии связаны с монополией в сфере ИИ."
+    }
+   ],
+   "digest": "Компания xAI Илона Маска подала в суд на Apple и OpenAI. Иск касается обвинений в монополии на рынке искусственного интеллекта. Истцом выступает xAI Илона Маска. Ответчиками по делу являются Apple и OpenAI. Претензии связаны с монополией в сфере ИИ.",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQWd0MEJRcTN1R2JBOVc0R0NFOXcxeGIwdzl3U0hJOFdUM2pIRmNkSms4XzZpWW9Odkoxc0xTY2x0VUpLbHM1R0VhUmtSQkQtMzRvc2ZhNEk0ZGFWdDJReWo2V1h6QlYteHI5TXZBNWt6TzJXVEJ6a01JT29aMkV3T1dsWEpfajhyLWVabmE0emFvU191SDRHdGdoS1pXQkNFclAwNzlfUU5aRzB2TTZtMFBNWlRjOWtNR3laRTVvcDd2QdIBxwFBVV95cUxNZ3hkZVZycWp4Z0hFMTdYT3pEMGNCcDNZNUlKNzFDT0lhODRpOEdlZEltZS1ZTU4xcDdOcGFobVR6eFdrZF9yNUJkR2lTZ0c3bEhVb1R4V2dIWmRxME4wTTIxb0g5UkQtX04yTnNXWDN0NjktMTgzZ1lwYjFIaEtHTEpyTHlqY1lmTHBiVFU4cmFOX1pha0lnS3JoWEhaT3NONkJjdFJJWnVhaGlzNG5IRDZFdnNibEwyeVFZSEJVb3lXSXpic2hv?oc=5",
+   "importance": 8,
+   "time": "12:27",
+   "ts": "2027-01-01T12:27:55.216712+07:00",
+   "images": [
+    "Илон Маск | xAI",
+    "Apple | Apple Inc.",
+    "OpenAI | OpenAI"
+   ],
+   "image_query": "xAI подала в суд на Apple и OpenAI из-за монополии в ИИ",
+   "full": 0,
+   "source_ts": "2026-12-31T05:13:44+00:00",
+   "site_ts": "2027-01-01T12:27:55.216712+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSmpoNmNhakNVdGJaXzFYT3RmTUxyT2I4SV9VQncyM2FsRFJEbTJWTjVVWGNFR01SLWl5WW9YdEVNdHdULWtWNTZuNm0tR3hKM2lMUjN6bW9oSTJKSkhaUjl6OUxZVHBmWmI4MXBiZkVyMzdpNmlJZFRkTU1HaXpQbmJib09LRlhlNkhyaUtlRG1HQQ?oc=5": {
+   "category": "Атомная энергетика",
+   "source": "Projects Today",
+   "title": "Индия одобрила строительство АЭС в штате Хариана",
+   "summary": [
+    "NPCIL получила одобрение на строительство АЭС в штате Хариана",
+    "Проект расширяет ядерную энергетику Индии",
+    "Это новый крупный реактор в стране"
+   ],
+   "lead": "Компания NPCIL получила разрешение на строительство атомной станции в Хариане",
+   "slides": [
+    {
+     "h": "Одобрение строительства",
+     "t": "Индийская компания NPCIL получила разрешение на строительство атомной электростанции в штате Хариана. Это новый проект в сфере ядерной энергетики страны."
+    },
+    {
+     "h": "Проект в Хариане",
+     "t": "Разрешение получено для строительства АЭС в штате Хариана. Проект относится к индийской ядерной энергетике."
+    }
+   ],
+   "digest": "Индийская компания NPCIL получила разрешение на строительство атомной электростанции в штате Хариана. Это новый проект в сфере ядерной энергетики страны. Разрешение получено для строительства АЭС в штате Хариана. Проект относится к индийской ядерной энергетике.",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSmpoNmNhakNVdGJaXzFYT3RmTUxyT2I4SV9VQncyM2FsRFJEbTJWTjVVWGNFR01SLWl5WW9YdEVNdHdULWtWNTZuNm0tR3hKM2lMUjN6bW9oSTJKSkhaUjl6OUxZVHBmWmI4MXBiZkVyMzdpNmlJZFRkTU1HaXpQbmJib09LRlhlNkhyaUtlRG1HQQ?oc=5",
+   "importance": 7,
+   "time": "12:27",
+   "ts": "2027-01-01T12:27:55.216712+07:00",
+   "images": [
+    "NPCIL | Nuclear Power Corporation of India",
+    "АЭС | Атомная электростанция",
+    "Хариана | Индия"
+   ],
+   "image_query": "Индия одобрила строительство АЭС в штате Хариана",
+   "source_ts": "2026-12-31T17:54:53+00:00",
+   "site_ts": "2027-01-01T12:27:55.216712+07:00",
+   "full": 0,
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYm5TQ3pGanhhY2ZCY0MzclhRR1pvQ2NaamljRXREazA4d3FRUjktcTVuei1aX2xkZ1dtT2NPUXZER2RJMGd0OXd1cTNieVBqal9IMDI2aFhkUnJvSlJXaFhVLXN1NW85aWRrQjlCOWlKemkzRzJBSEp2X2JyWVNkYmpOeFp3Z0M3a2JTM2JPbDFESzJk?oc=5": {
+   "category": "Кино",
+   "source": "www.thepostathens.com",
+   "title": "«Мстители: Судный день» вышли в прокат и получили смешанные отзывы",
+   "summary": [
+    "Фильм «Мстители: Судный день» стартовал в мировом прокате",
+    "Первые отзывы зрителей разделились: от восторгов до разочарования",
+    "Лента продолжает сюжетную линию с Доктором Думом в исполнении Роберта Дауни-младшего"
+   ],
+   "lead": "Долгожданный блокбастер Marvel наконец в кинотеатрах",
+   "slides": [
+    {
+     "h": "Премьера состоялась",
+     "t": "Фильм «Мстители: Судный день» вышел в мировой прокат, став одним из главных кинособытий 2026 года."
+    },
+    {
+     "h": "Смешанная реакция",
+     "t": "Зрители разделились во мнениях: часть хвалит экшн и возвращение Роберта Дауни-младшего, другая критикует сценарий и затянутость."
+    },
+    {
+     "h": "Значение для Marvel",
+     "t": "Это первый фильм новой фазы киновселенной, где Доктор Дум становится центральным антагонистом после событий «Секретных войн»."
+    }
+   ],
+   "digest": "Фильм «Мстители: Судный день» вышел в мировой прокат, став одним из главных кинособытий 2026 года. Зрители разделились во мнениях: часть хвалит экшн и возвращение Роберта Дауни-младшего, другая критикует сценарий и затянутость. Это первый фильм новой фазы киновселенной, где Доктор Дум становится центральным антагонистом после событий «Секретных войн».",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYm5TQ3pGanhhY2ZCY0MzclhRR1pvQ2NaamljRXREazA4d3FRUjktcTVuei1aX2xkZ1dtT2NPUXZER2RJMGd0OXd1cTNieVBqal9IMDI2aFhkUnJvSlJXaFhVLXN1NW85aWRrQjlCOWlKemkzRzJBSEp2X2JyWVNkYmpOeFp3Z0M3a2JTM2JPbDFESzJk?oc=5",
+   "importance": 10,
+   "time": "12:27",
+   "ts": "2027-01-01T12:27:55.216712+07:00",
+   "images": [
+    "Мстители: Судный день (фильм) | Кинематографическая вселенная Marvel",
+    "Роберт Дауни-младший | актёр"
+   ],
+   "image_query": "«Мстители: Судный день» вышли в прокат и получили смешанные отзывы",
+   "full": 0,
+   "source_ts": "2027-01-01T03:30:00+00:00",
+   "site_ts": "2027-01-01T12:27:55.216712+07:00",
+   "day": "2027-01-01"
+  },
+  "https://www.nasa.gov/news-release/nasa/": {
+   "category": "Космос",
+   "source": "NASA News Releases",
+   "title": "Президент США подписал Закон об авторизации NASA на 2027 год",
+   "summary": [
+    "30 декабря Дональд Трамп подписал двухпартийный закон NASA Authorization Act 2026",
+    "Закон определяет финансирование и законодательные направления для агентства на 2027 финансовый год",
+    "Документ направлен на укрепление лидерства США в космосе, науке и аэронавтике"
+   ],
+   "lead": "Бюджет и приоритеты NASA утверждены на уровне закона",
+   "slides": [
+    {
+     "h": "Подписание закона",
+     "t": "30 декабря президент США Дональд Трамп подписал двухпартийный Закон об авторизации NASA 2026 года, который устанавливает правовые рамки работы агентства"
+    },
+    {
+     "h": "Финансирование на 2027 год",
+     "t": "Закон авторизует объём финансирования NASA на 2027 финансовый год, обеспечивая выполнение ключевых программ и миссий"
+    },
+    {
+     "h": "Цели и приоритеты",
+     "t": "Документ закрепляет лидерство США в исследовании космоса, развитии науки и аэронавтики, а также задаёт стратегические направления"
+    }
+   ],
+   "digest": "30 декабря президент США Дональд Трамп подписал двухпартийный Закон об авторизации NASA 2026 года, который устанавливает правовые рамки работы агентства Закон авторизует объём финансирования NASA на 2027 финансовый год, обеспечивая выполнение ключевых программ и миссий Документ закрепляет лидерство США в исследовании космоса, развитии науки и аэронавтики, а также задаёт стратегические направления",
+   "url": "https://www.nasa.gov/news-release/nasa/",
+   "importance": 8,
+   "time": "12:27",
+   "ts": "2027-01-01T12:27:55.216712+07:00",
+   "images": [
+    "Дональд Трамп | Президент США",
+    "NASA | Космическое агентство"
+   ],
+   "image_query": "Президент США подписал Закон об авторизации NASA на 2027 год",
+   "source_ts": "2027-01-01T03:02:03+00:00",
+   "site_ts": "2027-01-01T12:27:55.216712+07:00",
+   "full": 0,
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdlVGTlNiN1NuNmVPbXgwd25UNDI0bHZlN091UEU3SWJ1RHJsQ1plMUZqdllvanVIc2EwMjhTaGhrcGRfM0lfbDN6VDg5UWxuNWRac1NDelpGY3FiTHp3TDhEWGhmc01OcDVDd3d1RmJrYnZlY0VJQUtWbjljVHVnM2dNRHprNXVfMEw5TkFDVjktbGF1ak10cUJvb25NejQyVVpfV2Z5NGxJeVJRYXhjNF84bw?oc=5": {
+   "category": "Игры",
+   "source": "GameGPU",
+   "title": "Доходы Resident Evil Requiem достигли $558 млн",
+   "summary": [
+    "тезис 1: Проект Resident Evil Requiem принёс создателям $558 млн выручки",
+    "тезис 2: Игра уступила по доходам только гигантам индустрии GTA VI и EA Sports FC 27"
+   ],
+   "lead": "Новая часть хоррор-франшизы показала впечатляющие финансовые результаты на мировом рынке",
+   "slides": [
+    {
+     "h": "Рекордная выручка проекта",
+     "t": "Игра Resident Evil Requiem заработала $558 млн выручки, показав один из самых успешных финансовых результатов в игровой индустрии."
+    },
+    {
+     "h": "Позиции среди лидеров",
+     "t": "По совокупному объёму доходов проект уступил лишь крупнейшим релизам года — Grand Theft Auto VI и футбольным симуляторам EA Sports FC 27."
+    }
+   ],
+   "digest": "Игра Resident Evil Requiem заработала $558 млн выручки, показав один из самых успешных финансовых результатов в игровой индустрии. По совокупному объёму доходов проект уступил лишь крупнейшим релизам года — Grand Theft Auto VI и футбольным симуляторам EA Sports FC 27.",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdlVGTlNiN1NuNmVPbXgwd25UNDI0bHZlN091UEU3SWJ1RHJsQ1plMUZqdllvanVIc2EwMjhTaGhrcGRfM0lfbDN6VDg5UWxuNWRac1NDelpGY3FiTHp3TDhEWGhmc01OcDVDd3d1RmJrYnZlY0VJQUtWbjljVHVnM2dNRHprNXVfMEw5TkFDVjktbGF1ak10cUJvb25NejQyVVpfV2Z5NGxJeVJRYXhjNF84bw?oc=5",
+   "importance": 8,
+   "time": "14:21",
+   "ts": "2027-01-01T14:21:03.943725+07:00",
+   "images": [
+    "Resident Evil | Capcom",
+    "Grand Theft Auto VI | Rockstar Games"
+   ],
+   "image_query": "Доходы Resident Evil Requiem достигли $558 млн",
+   "full": 0,
+   "source_ts": "2027-01-01T07:02:18+00:00",
+   "site_ts": "2027-01-01T14:21:03.943725+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOXRLN0JBdktHVXR3VGE2N2tzeWpBTlBqM1cwdU55V0pEY0hFNUZvOHRtQk5BQ0dhdDJUaWxoTWpvSm5TMjdETVpaVDVNVTFCbkVyVjYyZmswRFRkOG9jQnBHQVdObE1SVHMxM3A4YUo5NVY0S05qRkJZZTRQbDJiSGg3SEJUMzI5UWJhMQ?oc=5": {
+   "category": "Эль-Ниньо",
+   "source": "Manila Standard",
+   "title": "ООН объявила текущее потепление Эль-Ниньо самым сильным за всю историю наблюдений",
+   "summary": [
+    "Организация Объединенных Наций зафиксировала рекордные показатели потепления в рамках явления Эль-Ниньо",
+    "Текущая фаза Эль-Ниньо признана самой мощной за всю историю метеорологических наблюдений"
+   ],
+   "lead": "ООН зафиксировала рекордную интенсивность климатического явления Эль-Ниньо в мировом океане",
+   "slides": [
+    {
+     "h": "Рекордное потепление",
+     "t": "Согласно официальным данным ООН, текущий период потепления, вызванный климатическим феноменом Эль-Ниньо, стал самым сильным за всю историю ведения наблюдений."
+    },
+    {
+     "h": "Масштаб климатического сдвига",
+     "t": "Организация Объединенных Наций указывает на беспрецедентные аномалии температуры, подчеркивая глобальное влияние нынешней фазы на климат планеты."
+    }
+   ],
+   "digest": "Согласно официальным данным ООН, текущий период потепления, вызванный климатическим феноменом Эль-Ниньо, стал самым сильным за всю историю ведения наблюдений. Организация Объединенных Наций указывает на беспрецедентные аномалии температуры, подчеркивая глобальное влияние нынешней фазы на климат планеты.",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOXRLN0JBdktHVXR3VGE2N2tzeWpBTlBqM1cwdU55V0pEY0hFNUZvOHRtQk5BQ0dhdDJUaWxoTWpvSm5TMjdETVpaVDVNVTFCbkVyVjYyZmswRFRkOG9jQnBHQVdObE1SVHMxM3A4YUo5NVY0S05qRkJZZTRQbDJiSGg3SEJUMzI5UWJhMQ?oc=5",
+   "importance": 9,
+   "time": "14:21",
+   "ts": "2027-01-01T14:21:03.943725+07:00",
+   "images": [
+    "Эль-Ниньо | Организация Объединённых Наций",
+    "Тихий океан | Климатические изменения"
+   ],
+   "image_query": "ООН объявила текущее потепление Эль-Ниньо самым сильным за всю историю наблюдени",
+   "full": 0,
+   "source_ts": "2027-01-01T04:03:21+00:00",
+   "site_ts": "2027-01-01T14:21:03.943725+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LUTN1c2ZtVkpfN3hKbEpWMTlLNEhWVlE2dkRJbWN2RkpVNGowenhsWktsNWl1RlVDZUpnMTU5RnNyc0luNXVaNmJHNk9ILU1BYjh2YlZnb0ZXOS1PTkxCdA?oc=5": {
+   "category": "Бизнес в России",
+   "source": "MSK1.RU",
+   "title": "Малый бизнес России оказался под налоговым ударом, лишившись льгот",
+   "summary": [
+    "Малые предприятия потеряли налоговые льготы",
+    "Потери сопоставимы с половиной годовой прибыли, по данным MSK1.RU"
+   ],
+   "lead": "Потери малого бизнеса от отмены льгот достигли половины годовой прибыли",
+   "slides": [
+    {
+     "h": "Налоговый удар",
+     "t": "Малый бизнес в России лишился налоговых льгот. По данным MSK1.RU, ущерб для предпринимателей сопоставим с половиной годовой прибыли."
+    },
+    {
+     "h": "Масштаб",
+     "t": "Отмена преференций затронула широкий круг малых предприятий по всей стране. Точные последствия пока не определены."
+    }
+   ],
+   "digest": "Малый бизнес в России лишился налоговых льгот. По данным MSK1.RU, ущерб для предпринимателей сопоставим с половиной годовой прибыли. Отмена преференций затронула широкий круг малых предприятий по всей стране. Точные последствия пока не определены.",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LUTN1c2ZtVkpfN3hKbEpWMTlLNEhWVlE2dkRJbWN2RkpVNGowenhsWktsNWl1RlVDZUpnMTU5RnNyc0luNXVaNmJHNk9ILU1BYjh2YlZnb0ZXOS1PTkxCdA?oc=5",
+   "importance": 7,
+   "time": "14:21",
+   "ts": "2027-01-01T14:21:03.943725+07:00",
+   "images": [
+    "малый бизнес | предприниматели | Россия",
+    "налоговая отчетность | налоги | ФНС"
+   ],
+   "image_query": "Малый бизнес России оказался под налоговым ударом, лишившись льгот",
+   "source_ts": "2026-12-31T03:00:00+00:00",
+   "site_ts": "2027-01-01T14:21:03.943725+07:00",
+   "full": 0,
+   "day": "2027-01-01"
+  },
+  "https://www.ixbt.com/news/2027/01/01/cetyre-celoveka-za-60-dnei-obucili-ii-model-na-266-trln-parametrov-kotoraia-obxodit-deepseek-v4-pro.html": {
+   "category": "Искусственный интеллект",
+   "source": "iXBT ИИ",
+   "title": "Четыре человека за 60 дней обучили открытую ИИ-модель на 2,66 трлн параметров",
+   "summary": [
+    "Компания River AI бывшего соучредителя xAI Игоря Бабушкина представила открытую базовую ИИ-модель River-1-Base.",
+    "Модель объёмом 2,66 трлн параметров команда из четырёх человек разработала и обучила примерно за 60 дней.",
+    "В отдельных тестах River-1-Base превзошла DeepSeek V4 Pro Base."
+   ],
+   "lead": "Разработка River AI Игоря Бабушкина обошла DeepSeek V4 Pro Base в отдельных тестах",
+   "slides": [
+    {
+     "h": "Новый игрок в открытом ИИ",
+     "t": "Компания River AI от бывшего соучредителя xAI Игоря Бабушкина представила открытую базовую ИИ-модель River-1-Base. Модель выпущена именно в формате открытой базовой версии."
+    },
+    {
+     "h": "2,66 трлн параметров за 60 дней",
+     "t": "Объём River-1-Base достигает 2,66 трлн параметров. При этом разработкой и обучением столь крупной базовой модели команда из четырёх человек занималась примерно 60 дней."
+    },
+    {
+     "h": "Победа в отдельных тестах",
+     "t": "В отдельных тестах новинка River AI сумела превзойти базовую модель DeepSeek V4 Pro Base, продемонстрировав конкурентоспособные результаты для проекта небольшой команды."
+    }
+   ],
+   "digest": "Компания River AI от бывшего соучредителя xAI Игоря Бабушкина представила открытую базовую ИИ-модель River-1-Base. Модель выпущена именно в формате открытой базовой версии. Объём River-1-Base достигает 2,66 трлн параметров. При этом разработкой и обучением столь крупной базовой модели команда из четырёх человек занималась примерно 60 дней. В отдельных тестах новинка River AI сумела превзойти базовую модель DeepSeek V4 Pro Base, продемонстрировав конкурентоспособные результаты для проекта небольшой команды.",
+   "url": "https://www.ixbt.com/news/2027/01/01/cetyre-celoveka-za-60-dnei-obucili-ii-model-na-266-trln-parametrov-kotoraia-obxodit-deepseek-v4-pro.html",
+   "importance": 8,
+   "time": "18:30",
+   "ts": "2027-01-01T18:30:18.023349+07:00",
+   "images": [
+    "Игорь Бабушкин | xAI",
+    "DeepSeek | искусственный интеллект"
+   ],
+   "image_query": "Четыре человека за 60 дней обучили открытую ИИ-модель на 2,66 трлн параметров",
+   "full": 0,
+   "source_ts": "2027-01-01T09:31:00+00:00",
+   "site_ts": "2027-01-01T18:30:18.023349+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbjkwd0RSUmlmR1J5c0dpYmlwWVM2bWFjbjgzbElVSVBWVUVNLVo5cGZZSm40R1NKalRZa0pOWkRCWjgtTW5jaDlLVmhVdEo1anRlQ3pBLXQ5LVUyM3Bvd0ZGYkNOaV95aVRPczVYY1dpZHZlVTl6MG01UEZ4Q2pDR1R1ejlyQmpraE5KYzJOeGgyTVVILW1vc1dlS3FyNTg3OEN3bGpCdElKTjdUanRRR25FVDZibmYycjdkc3hIQUhUTzFLZEY0?oc=5": {
+   "category": "Кремниевая долина",
+   "source": "WSJ",
+   "title": "Стартап по бурению скважин оценен в $4,1 млрд",
+   "summary": [
+    "Стартап по бурению скважин получил оценку в $4,1 млрд",
+    "Кремниевая долина проявляет интерес к необычному проекту",
+    "Оценка подтверждает интерес к технологическому стартапу"
+   ],
+   "lead": "Стартап по бурению скважин из Кремниевой долины оценен в $4,1 млрд",
+   "slides": [
+    {
+     "h": "Оценка стартапа",
+     "t": "Стартап, занимающийся бурением скважин, оценен в $4,1 млрд. Кремниевая долина видит в проекте значительную ценность. Оценка подтверждает интерес к стартапу."
+    },
+    {
+     "h": "Инвестиционный интерес",
+     "t": "Оценка в $4,1 млрд делает компанию заметным проектом в технологической отрасли. Бурение скважин привлекает внимание инвесторов."
+    },
+    {
+     "h": "Будущее проекта",
+     "t": "Кремниевая долина продолжает инвестировать в необычные технологические решения. Стартап по бурению стал примером такого подхода."
+    }
+   ],
+   "digest": "Стартап, занимающийся бурением скважин, оценен в $4,1 млрд. Кремниевая долина видит в проекте значительную ценность. Оценка подтверждает интерес к стартапу. Оценка в $4,1 млрд делает компанию заметным проектом в технологической отрасли. Бурение скважин привлекает внимание инвесторов. Кремниевая долина продолжает инвестировать в необычные технологические решения. Стартап по бурению стал примером такого подхода.",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbjkwd0RSUmlmR1J5c0dpYmlwWVM2bWFjbjgzbElVSVBWVUVNLVo5cGZZSm40R1NKalRZa0pOWkRCWjgtTW5jaDlLVmhVdEo1anRlQ3pBLXQ5LVUyM3Bvd0ZGYkNOaV95aVRPczVYY1dpZHZlVTl6MG01UEZ4Q2pDR1R1ejlyQmpraE5KYzJOeGgyTVVILW1vc1dlS3FyNTg3OEN3bGpCdElKTjdUanRRR25FVDZibmYycjdkc3hIQUhUTzFLZEY0?oc=5",
+   "importance": 8,
+   "time": "18:30",
+   "ts": "2027-01-01T18:30:18.023349+07:00",
+   "images": [
+    "Бурильный стартап | Технологическая компания",
+    "Кремниевая долина | Технологический регион",
+    "$4,1 млрд | Инвестиционная оценка"
+   ],
+   "image_query": "Стартап по бурению скважин оценен в $4,1 млрд",
+   "full": 0,
+   "source_ts": "2027-01-01T10:33:45+00:00",
+   "site_ts": "2027-01-01T18:30:18.023349+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR0dQeHlySTdpbXQtMFRnV0dOam5XVWJvaUk5US15WGFrLVdObi1jeFZaSDc1VnZ0bm1nN2tIX0g5d0R4bE82VDdxdHpyNFFsb3Vob0pTai03STBhckRxM3QybDdjOVE3ampVUXVjdTJ5d3BRNkc0WmlSaEd5M01SdG5IMV82a3JWYzBNeGVDcnRhZHFwQnprMl9GUUNWU3MyNWN2OUpURGxzanVaNFhOYWpHd9IBtwFBVV95cUxPOUwtTWxTOVk3WjZDanhuZEw3VjVGSU1fSG1USXJVRW5iQ01vTVdnc0JJenI1VWI5NWFpQUFwbG42Znl4Q0dMbU9BVzNwTUd6akJtU1J2T2UzR3UwbE1qUzhTdko1S0dPV2RSQlhic2NjMjBzamUtTm1CYVBzOU90ekNRVHlWc2FCaEpDaHZ5N1BoWmxHVEo2alM4T043MUd4TUF0d0pqd3lYTXJveWlncWZuSEt5VFE?oc=5": {
+   "category": "Москва",
+   "source": "EADaily",
+   "title": "Почти 190 исков подали в суды Москвы из-за сорванного концерта Канье Уэста",
+   "summary": [
+    "Концерт Канье Уэста в Москве сорван",
+    "Подано почти 190 исков в суды Москвы"
+   ],
+   "lead": "Массовые судебные иски после отмены концерта Канье Уэста в Москве",
+   "slides": [
+    {
+     "h": "Сорванный концерт",
+     "t": "Концерт Канье Уэста в Москве не состоялся, что привело к подаче исков в суды."
+    },
+    {
+     "h": "190 исков",
+     "t": "Почти 190 исков подано в суды Москвы в связи с отменой концерта."
+    }
+   ],
+   "digest": "Концерт Канье Уэста в Москве не состоялся, что привело к подаче исков в суды. Почти 190 исков подано в суды Москвы в связи с отменой концерта.",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR0dQeHlySTdpbXQtMFRnV0dOam5XVWJvaUk5US15WGFrLVdObi1jeFZaSDc1VnZ0bm1nN2tIX0g5d0R4bE82VDdxdHpyNFFsb3Vob0pTai03STBhckRxM3QybDdjOVE3ampVUXVjdTJ5d3BRNkc0WmlSaEd5M01SdG5IMV82a3JWYzBNeGVDcnRhZHFwQnprMl9GUUNWU3MyNWN2OUpURGxzanVaNFhOYWpHd9IBtwFBVV95cUxPOUwtTWxTOVk3WjZDanhuZEw3VjVGSU1fSG1USXJVRW5iQ01vTVdnc0JJenI1VWI5NWFpQUFwbG42Znl4Q0dMbU9BVzNwTUd6akJtU1J2T2UzR3UwbE1qUzhTdko1S0dPV2RSQlhic2NjMjBzamUtTm1CYVBzOU90ekNRVHlWc2FCaEpDaHZ5N1BoWmxHVEo2alM4T043MUd4TUF0d0pqd3lYTXJveWlncWZuSEt5VFE?oc=5",
+   "importance": 9,
+   "time": "18:30",
+   "ts": "2027-01-01T18:30:18.023349+07:00",
+   "images": [
+    "Канье Уэст | Американский рэпер",
+    "Москва | Россия"
+   ],
+   "image_query": "Почти 190 исков подали в суды Москвы из-за сорванного концерта Канье Уэста",
+   "full": 0,
+   "source_ts": "2027-01-01T09:31:00+00:00",
+   "site_ts": "2027-01-01T18:30:18.023349+07:00",
+   "day": "2027-01-01"
+  },
+  "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027": {
+   "category": "Искусственный интеллект",
+   "source": "The Verge",
+   "title": "В США вступили в силу новые законы об ИИ и соцсетях",
+   "summary": [
+    "В ряде штатов США с 2027 года действуют новые правила для пользователей ИИ и соцсетей",
+    "Законы ограничивают алгоритмические ленты для детей и требуют прозрачности от разработчиков frontier-моделей",
+    "Цель — снизить риски для психического здоровья и скрытые дипфейки"
+   ],
+   "lead": "В нескольких американских штатах начали действовать новые правила для ИИ и соцсетей",
+   "slides": [
+    {
+     "h": "Новые технологии-законы 2027",
+     "t": "В ряде штатов США с начала 2027 года вступили в силу новые правила для пользователей ИИ и соцсетей, направленные на снижение цифровых рисков."
+    },
+    {
+     "h": "Защита детей",
+     "t": "Закон запрещает алгоритмические ленты в соцсетях для детей, чтобы защитить их психическое здоровье от алгоритмов рекомендаций."
+    },
+    {
+     "h": "Прозрачность ИИ",
+     "t": "Компании, создающие frontier-модели ИИ, должны обеспечивать прозрачность своих систем и раскрывать принципы их работы регуляторам."
+    },
+    {
+     "h": "Борьба с дипфейками",
+     "t": "Нормы требуют маркировки undisclosed AI deepfakes, чтобы пользователи могли отличить подлинный контент от подделок."
+    },
+    {
+     "h": "Энергетические издержки",
+     "t": "Законы также регулируют растущие энергетические издержки, связанные с работой цифровых платформ и нейросетей в нескольких штатах."
+    }
+   ],
+   "digest": "В ряде штатов США с начала 2027 года вступили в силу новые правила для пользователей ИИ и соцсетей, направленные на снижение цифровых рисков. Закон запрещает алгоритмические ленты в соцсетях для детей, чтобы защитить их психическое здоровье от алгоритмов рекомендаций. Компании, создающие frontier-модели ИИ, должны обеспечивать прозрачность своих систем и раскрывать принципы их работы регуляторам. Нормы требуют маркировки undisclosed AI deepfakes, чтобы пользователи могли отличить подлинный контент от подделок. Законы также регулируют растущие энергетические издержки, связанные с работой цифровых платформ и нейросетей в нескольких штатах.",
+   "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+   "importance": 8,
+   "time": "21:30",
+   "ts": "2027-01-01T21:30:25.671330+07:00",
+   "images": [
+    "США | Соединённые Штаты Америки",
+    "Искусственный интеллект | ИИ",
+    "Социальные сети | Интернет"
+   ],
+   "image_query": "В США вступили в силу новые законы об ИИ и соцсетях",
+   "full": 0,
+   "source_ts": "2027-01-01T13:00:00+00:00",
+   "site_ts": "2027-01-01T21:30:25.671330+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMifkFVX3lxTE1YVmViNGNPMllaa0J5cFpzRGkxcHUyMjFJZTRXbENGaXdwUDk5azJnMFQyNHRhOU00ejdwek91ZnR1T0FHUDhiNnNSUWlGNEJ4ZUNNOWdrQS1wTlU5aUV0VmpXeTBVcXlxVktUbG54OTl6MVJ3S3hfTXluQk9YUQ?oc=5": {
+   "category": "Apple",
+   "source": "Mashable",
+   "title": "Apple анонсировала iPhone 18 Pro и iPhone 18 Pro Max с новыми камерами",
+   "summary": [
+    "Apple анонсировала смартфоны iPhone 18 Pro и iPhone 18 Pro Max",
+    "Компания анонсировала крупное обновление камер в новых моделях",
+    "Новость относится к линейке флагманских устройств Apple"
+   ],
+   "lead": "Apple представила новые флагманские смартфоны с обновлёнными камерами",
+   "slides": [
+    {
+     "h": "Новые iPhone 18 Pro",
+     "t": "Apple анонсировала смартфоны iPhone 18 Pro и iPhone 18 Pro Max. Это новые модели линейки Pro с обновлённой камерной системой."
+    },
+    {
+     "h": "Камерное обновление",
+     "t": "Основное улучшение коснулось камер в обоих смартфонах. Компания акцентирует внимание на фотовозможностях новых флагманов."
+    },
+    {
+     "h": "Премиальный сегмент",
+     "t": "Новые смартфоны относятся к линейке Pro. Компания продолжает выпускать флагманские модели iPhone с улучшенными характеристиками."
+    }
+   ],
+   "digest": "Apple анонсировала смартфоны iPhone 18 Pro и iPhone 18 Pro Max. Это новые модели линейки Pro с обновлённой камерной системой. Основное улучшение коснулось камер в обоих смартфонах. Компания акцентирует внимание на фотовозможностях новых флагманов. Новые смартфоны относятся к линейке Pro. Компания продолжает выпускать флагманские модели iPhone с улучшенными характеристиками.",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1YVmViNGNPMllaa0J5cFpzRGkxcHUyMjFJZTRXbENGaXdwUDk5azJnMFQyNHRhOU00ejdwek91ZnR1T0FHUDhiNnNSUWlGNEJ4ZUNNOWdrQS1wTlU5aUV0VmpXeTBVcXlxVktUbG54OTl6MVJ3S3hfTXluQk9YUQ?oc=5",
+   "importance": 8,
+   "time": "21:30",
+   "ts": "2027-01-01T21:30:25.671330+07:00",
+   "images": [
+    "iPhone 18 Pro | iPhone",
+    "Apple | Технологическая компания",
+    "Камера смартфона | Фототехника"
+   ],
+   "image_query": "Apple анонсировала iPhone 18 Pro и iPhone 18 Pro Max с новыми камерами",
+   "full": 0,
+   "source_ts": "2027-01-01T10:00:00+00:00",
+   "site_ts": "2027-01-01T21:30:25.671330+07:00",
+   "day": "2027-01-01"
+  },
+  "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZ3FJVFVQWGhNQ01zOXNVNENLMEp0bF9FcDNlRW44clRNNkJ5Sncwdkd1bkRZTFJPQk1MM2ZaUWctZ3VHWW1NYU95T3lObHRqc3JKTEJHalRDMlRTdVY4TmZ4am55MUdKVjItWGVUNlFXRzMzbWNwNUdVdElMY05mbGJRSzJHcFRPZWp0YnF3RFNRcmtFUlgzS2ZXQzVZVl9x?oc=5": {
+   "category": "Бизнес в России",
+   "source": "Anadolu Ajansı",
+   "title": "Ростех ожидает рекордную выручку по итогам 2026 года на уровне свыше $60 млрд",
+   "summary": [
+    "Госкорпорация прогнозирует рекордные финансовые показатели",
+    "Ожидаемый объем выручки превысит 60 миллиардов долларов"
+   ],
+   "lead": "Ростех рассчитывает на исторический максимум выручки по итогам года, превысивший отметку в $60 млрд",
+   "slides": [
+    {
+     "h": "Рекордные показатели",
+     "t": "Государственная корпорация Ростех рассчитывает получить рекордную выручку по итогам 2026 года."
+    },
+    {
+     "h": "Масштаб цифр",
+     "t": "По предварительным данным агентства Anadolu Ajansı, финансовый показатель превысит отметку в 60 миллиардов долларов."
+    }
+   ],
+   "digest": "Государственная корпорация Ростех рассчитывает получить рекордную выручку по итогам 2026 года. По предварительным данным агентства Anadolu Ajansı, финансовый показатель превысит отметку в 60 миллиардов долларов.",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZ3FJVFVQWGhNQ01zOXNVNENLMEp0bF9FcDNlRW44clRNNkJ5Sncwdkd1bkRZTFJPQk1MM2ZaUWctZ3VHWW1NYU95T3lObHRqc3JKTEJHalRDMlRTdVY4TmZ4am55MUdKVjItWGVUNlFXRzMzbWNwNUdVdElMY05mbGJRSzJHcFRPZWp0YnF3RFNRcmtFUlgzS2ZXQzVZVl9x?oc=5",
+   "importance": 8,
+   "time": "21:30",
+   "ts": "2027-01-01T21:30:25.671330+07:00",
+   "images": [
+    "Ростех | Компания",
+    "Anadolu Ajansı | СМИ"
+   ],
+   "image_query": "Ростех ожидает рекордную выручку по итогам 2026 года на уровне свыше $60 млрд",
+   "full": 0,
+   "source_ts": "2026-12-31T10:33:10+00:00",
+   "site_ts": "2027-01-01T21:30:25.671330+07:00",
    "day": "2027-01-01"
   }
  }
