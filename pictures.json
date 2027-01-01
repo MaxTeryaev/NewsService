@@ -13604,5 +13604,41 @@
  "судебные документы": {
   "at": "2027-01-01",
   "pics": []
+ },
+ "сотрудники": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/%D0%9E%D1%82%D0%B4%D1%8B%D1%85%2C_%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8.jpg/960px-%D0%9E%D1%82%D0%B4%D1%8B%D1%85%2C_%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "Alexandr Gromov, CC BY-SA 4.0",
+    "n": "Сотрудники"
+   }
+  ]
+ },
+ "baywatch": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/1/17/Baywatch_Bondi_Beach_%2833900730803%29.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 2.0",
+    "n": "Baywatch"
+   }
+  ]
+ },
+ "муруроа": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Moruroa_atoll.JPG/960px-Moruroa_atoll.JPG",
+    "w": 960,
+    "h": 633,
+    "c": "NASA, Public domain",
+    "n": "Муруроа"
+   }
+  ]
  }
 }
