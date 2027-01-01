@@ -13152,5 +13152,421 @@
  "секунда координации": {
   "at": "2026-12-31",
   "pics": []
+ },
+ "гималаи": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Himalaya_composite.jpg/960px-Himalaya_composite.jpg",
+    "w": 960,
+    "h": 484,
+    "c": "NASA, Public domain",
+    "n": "Гималаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Himalayas_and_allied_ranges_NASA_Landsat_showing_the_eight_thousanders%2C_annotated_with_major_rivers.jpg/960px-Himalayas_and_allied_ranges_NASA_Landsat_showing_the_eight_thousanders%2C_annotated_with_major_rivers.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "NASA Landsat image, Public domain",
+    "n": "Гималаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Himalayas%2C_Pheriche%2C_Nepal.jpg/960px-Himalayas%2C_Pheriche%2C_Nepal.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Vyacheslav Argenberg, CC BY 4.0",
+    "n": "Гималаи"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Himalaya_annotated.jpg/960px-Himalaya_annotated.jpg",
+    "w": 960,
+    "h": 636,
+    "c": "NASA, Janderk Jan Derk, Public domain",
+    "n": "Гималаи"
+   }
+  ]
+ },
+ "кассовые сборы": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/IaoTheaterBoxOffice.JPG/960px-IaoTheaterBoxOffice.JPG",
+    "w": 960,
+    "h": 1244,
+    "c": "293.xx.xxx.xx, Public domain",
+    "n": "Кассовые сборы"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ohio_Theatre_booth.jpg/960px-Ohio_Theatre_booth.jpg",
+    "w": 960,
+    "h": 1138,
+    "c": "Ɱ, CC BY-SA 4.0",
+    "n": "Кассовые сборы"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Box-office-6692.JPG/960px-Box-office-6692.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Myke2020 (talk) (Uploads), Public domain",
+    "n": "Кассовые сборы"
+   }
+  ]
+ },
+ "чаэс": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "новый безопасный конфайнмент": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/New-safe-confinement-April-2015-IMG_8575.jpg/960px-New-safe-confinement-April-2015-IMG_8575.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "Tim Porter, CC BY-SA 4.0",
+    "n": "Новый безопасный конфайнмент"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/NSC-Oct-2017.jpg/960px-NSC-Oct-2017.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "Tim Porter, CC BY-SA 4.0",
+    "n": "Новый безопасный конфайнмент"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/New_Safe_Confinement_at_Chernobyl_Nuclear_Power_Plant_October_2016_1.jpg/960px-New_Safe_Confinement_at_Chernobyl_Nuclear_Power_Plant_October_2016_1.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Tim Porter, CC BY-SA 4.0",
+    "n": "Новый безопасный конфайнмент"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/New_Safe_Confinement.jpg/960px-New_Safe_Confinement.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Tim Porter, CC BY-SA 3.0",
+    "n": "Новый безопасный конфайнмент"
+   }
+  ]
+ },
+ "игры": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "killing floor 3": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Killing_Floor_Biohazard1.jpg/960px-Killing_Floor_Biohazard1.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "Tripwire Interactive, CC BY-SA 3.0",
+    "n": "Killing Floor"
+   }
+  ]
+ },
+ "tripwire interactive": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "силиконовая долина": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "калифорния": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ethnicity_in_California_%282020%29.jpg/960px-Ethnicity_in_California_%282020%29.jpg",
+    "w": 960,
+    "h": 1181,
+    "c": "NorthBCSingh, CC0",
+    "n": "Калифорния"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ethnic_origins_in_California_%282020_census%29.jpg/960px-Ethnic_origins_in_California_%282020_census%29.jpg",
+    "w": 960,
+    "h": 1365,
+    "c": "NorthBCSingh, CC0",
+    "n": "Калифорния"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/California_Congressional_Delegation_honoring_Pete_Stark.jpg/960px-California_Congressional_Delegation_honoring_Pete_Stark.jpg",
+    "w": 960,
+    "h": 601,
+    "c": "Eric Swalwell, Public domain",
+    "n": "Калифорния"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/California_Clipper_500.jpg/960px-California_Clipper_500.jpg",
+    "w": 960,
+    "h": 600,
+    "c": "- G.F. Nesbitt & Co., printer, Public domain",
+    "n": "Калифорния"
+   }
+  ]
+ },
+ "технологические компании": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "кремниевая долина": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Stanford_University_campus_in_2016.jpg/960px-Stanford_University_campus_in_2016.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Frank Schulenburg, CC BY-SA 4.0",
+    "n": "Кремниевая долина"
+   }
+  ]
+ },
+ "офис": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Deutsche-Bank-Frankfurt-am-Main.jpg/960px-Deutsche-Bank-Frankfurt-am-Main.jpg",
+    "w": 960,
+    "h": 1396,
+    "c": "Raimond Spekking, CC BY-SA 4.0",
+    "n": "Офис"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/West_side_of_Manhattan_from_Hudson_Commons_%2895103p%29.jpg/960px-West_side_of_Manhattan_from_Hudson_Commons_%2895103p%29.jpg",
+    "w": 960,
+    "h": 515,
+    "c": "Rhododendrites, CC BY-SA 4.0",
+    "n": "Офис"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/TradeMe_offices.jpg/960px-TradeMe_offices.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Benn, CC BY-SA 2.0",
+    "n": "Офис"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Salinas_Office.jpg/960px-Salinas_Office.jpg",
+    "w": 960,
+    "h": 546,
+    "c": "Brendel, CC BY-SA 2.5",
+    "n": "Офис"
+   }
+  ]
+ },
+ "фестиваль": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2010_06_13_arne_mueseler_0680.jpg/960px-2010_06_13_arne_mueseler_0680.jpg",
+    "w": 960,
+    "h": 1442,
+    "c": "Arne Müseler, CC BY-SA 3.0 de",
+    "n": "Фестиваль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Holi_Festival_of_Colors_Utah%2C_United_States_2013.jpg/960px-Holi_Festival_of_Colors_Utah%2C_United_States_2013.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "Steven Gerner, CC BY-SA 2.0",
+    "n": "Фестиваль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/RIAN_archive_100588_All-Union_Pushkin_Poetry_Festival.jpg/960px-RIAN_archive_100588_All-Union_Pushkin_Poetry_Festival.jpg",
+    "w": 960,
+    "h": 854,
+    "c": "CC BY-SA 3.0",
+    "n": "Фестиваль"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Eid_festival_26_at_Uttara_05.jpg/960px-Eid_festival_26_at_Uttara_05.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Wasiul Bahar, CC BY-SA 4.0",
+    "n": "Фестиваль"
+   }
+  ]
+ },
+ "джонни депп": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/7/77/JeffBeckTribute2RAH230523_%289_of_81%29_%2852922493928%29_%28cropped%29.jpg",
+    "w": 960,
+    "h": 1177,
+    "c": "Raph_PH, CC BY 2.0",
+    "n": "Джонни Депп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/President_Ronald_Reagan_Greets_Johnny_Depp_While_Nancy_Reagan_Looks_on_in_The_Blue_Room_During_The_Reception_After_Tennis_Tournament_Benefit_for_The_Nancy_Reagan_Drug_Abuse_Fund_Spo_-_DPLA_-_4377bec3bb07d0244007214d44b6f670.jpg/960px-thumbnail.jpg",
+    "w": 960,
+    "h": 634,
+    "c": "Public domain",
+    "n": "Джонни Депп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Johnny_Depp_by_Gage_Skidmore_2.jpg/960px-Johnny_Depp_by_Gage_Skidmore_2.jpg",
+    "w": 960,
+    "h": 1221,
+    "c": "Gage Skidmore, CC BY-SA 3.0",
+    "n": "Джонни Депп"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Johnny_Depp_as_Ebenezer_Scrooge_at_San_Diego_Comic_Con_2026-3_crop.jpg/960px-Johnny_Depp_as_Ebenezer_Scrooge_at_San_Diego_Comic_Con_2026-3_crop.jpg",
+    "w": 960,
+    "h": 1061,
+    "c": "Kevin Paul, CC BY 4.0",
+    "n": "Джонни Депп"
+   }
+  ]
+ },
+ "эбенезер (фильм)": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "фильм": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B0_%D1%82%D1%80%D1%91%D1%85_%28%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%29.jpg/960px-%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B0_%D1%82%D1%80%D1%91%D1%85_%28%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%29.jpg",
+    "w": 960,
+    "h": 1269,
+    "c": "Unknown authorUnknown author, CC BY-SA 2.5",
+    "n": "Фильм"
+   }
+  ]
+ },
+ "the rockford files": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/c3/James_Garner_Rockford_Files_1974.JPG",
+    "w": 960,
+    "h": 709,
+    "c": "NBC Television, Public domain",
+    "n": "Досье детектива Рокфорда"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/James_Garner_James_Whitmore_Jr._Rockford_Files_1977.JPG/960px-James_Garner_James_Whitmore_Jr._Rockford_Files_1977.JPG",
+    "w": 960,
+    "h": 740,
+    "c": "NBC Television, Public domain",
+    "n": "Досье детектива Рокфорда"
+   }
+  ]
+ },
+ "телесериал": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/MDR_Kripo_live.jpg/960px-MDR_Kripo_live.jpg",
+    "w": 960,
+    "h": 728,
+    "c": "CC BY-SA 3.0",
+    "n": "Телесериал"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Filming_a_television_program_at_Frenckell%E2%80%99s_studio_in_Tampere%2C_1.2.1965_%2819746637354%29.jpg/960px-Filming_a_television_program_at_Frenckell%E2%80%99s_studio_in_Tampere%2C_1.2.1965_%2819746637354%29.jpg",
+    "w": 960,
+    "h": 593,
+    "c": "Public domain",
+    "n": "Телесериал"
+   }
+  ]
+ },
+ "osiris-apex": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/NASA%E2%80%99s_OSIRIS-APEX_Mission_Will_Explore_Asteroid_Apophis_%28SVS15101_-_OSIRIS-APEX-Teaser-2026-Thumbnail-V3%29.jpg/960px-NASA%E2%80%99s_OSIRIS-APEX_Mission_Will_Explore_Asteroid_Apophis_%28SVS15101_-_OSIRIS-APEX-Teaser-2026-Thumbnail-V3%29.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Public domain",
+    "n": "Osiris-apex"
+   }
+  ]
+ },
+ "maggie": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Maggie_Roswell.jpg/960px-Maggie_Roswell.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "CC BY-SA 3.0",
+    "n": "Maggie"
+   }
+  ]
+ },
+ "сельское хозяйство": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%22Agriculture%22_by_George_Danhires_-_panoramio.jpg/960px-%22Agriculture%22_by_George_Danhires_-_panoramio.jpg",
+    "w": 960,
+    "h": 1289,
+    "c": "Art Anderson, CC BY-SA 3.0",
+    "n": "Сельское хозяйство"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/PivotWithDrops.JPG/960px-PivotWithDrops.JPG",
+    "w": 960,
+    "h": 686,
+    "c": "Public domain",
+    "n": "Сельское хозяйство"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/An_example_of_slash_and_burn_agriculture_practice_Thailand.jpg/960px-An_example_of_slash_and_burn_agriculture_practice_Thailand.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "mattmangum, CC BY 2.0",
+    "n": "Сельское хозяйство"
+   }
+  ]
+ },
+ "документы": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%D0%9C%D0%BE%D0%B8_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B.jpg/960px-%D0%9C%D0%BE%D0%B8_%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Stolbovsky, CC BY-SA 3.0",
+    "n": "Документы"
+   }
+  ]
+ },
+ "project tarantula 2": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "консоли": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%D0%94%D0%BE%D0%BC_%D0%93%D0%BE%D1%80%D1%8F%D1%87%D0%B5%D0%B2%D0%B0_%D0%BA%D0%BE%D0%BD%D1%81%D0%BE%D0%BB%D0%B8_%D1%83%D1%82%D1%80%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%B0.jpg/960px-%D0%94%D0%BE%D0%BC_%D0%93%D0%BE%D1%80%D1%8F%D1%87%D0%B5%D0%B2%D0%B0_%D0%BA%D0%BE%D0%BD%D1%81%D0%BE%D0%BB%D0%B8_%D1%83%D1%82%D1%80%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B1%D0%B0%D0%BB%D0%BA%D0%BE%D0%BD%D0%B0.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "Helena Lazareva, CC BY-SA 4.0",
+    "n": "Консоли"
+   }
+  ]
+ },
+ "озеро байкал": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%2C_%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg/960px-%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%2C_%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+    "w": 960,
+    "h": 539,
+    "c": "МариНовик, CC BY-SA 4.0",
+    "n": "Озеро байкал"
+   }
+  ]
+ },
+ "нейтринный телескоп baikal-gvd": {
+  "at": "2027-01-01",
+  "pics": []
  }
 }
