@@ -1,15 +1,8 @@
 {
- "https://rssexport.rbc.ru/rbcnews/news/30/full.rss": {
-  "at": "2026-12-31T14:28:18.881255+00:00",
-  "error": "ConnectionError",
-  "fails": 6,
-  "name": "РБК Новости",
-  "since": "2026-12-31T10:07:44.678631+00:00"
- },
  "https://www.sammobile.com/feed/": {
-  "at": "2027-01-01T11:16:02.400164+00:00",
+  "at": "2027-01-01T14:15:49.586623+00:00",
   "error": "403",
-  "fails": 3,
+  "fails": 4,
   "name": "SamMobile",
   "since": "2027-01-01T05:16:03.781906+00:00"
  }
