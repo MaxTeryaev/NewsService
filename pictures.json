@@ -14174,5 +14174,29 @@
  "выставка «парадокс города»": {
   "at": "2027-01-01",
   "pics": []
+ },
+ "мстители: судный день (фильм)": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "take-two interactive": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "выставка «экспо мечты»": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "dana film festival": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Sundance_Film_Festival_2024_-_Dana_Marisa_Schoenfeld-104A3225.jpg/960px-Sundance_Film_Festival_2024_-_Dana_Marisa_Schoenfeld-104A3225.jpg",
+    "w": 960,
+    "h": 1200,
+    "c": "Frank Schulenburg, CC BY-SA 4.0",
+    "n": "Dana film festival"
+   }
+  ]
  }
 }
