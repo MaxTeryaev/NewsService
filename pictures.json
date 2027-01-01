@@ -14779,5 +14779,17 @@
  "бурильный стартап": {
   "at": "2027-01-01",
   "pics": []
+ },
+ "игорь бабушкин": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Igor_Babushkin_%28skfo.gov.ru%29.jpg",
+    "w": 960,
+    "h": 1280,
+    "c": "skfo.gov.ru, CC BY 4.0",
+    "n": "Игорь бабушкин"
+   }
+  ]
  }
 }

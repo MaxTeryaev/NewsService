@@ -1,5 +1,5 @@
 {
- "last_id": 25,
+ "last_id": 26,
  "topics": [
   {
    "name": "Ядерные испытания",
@@ -301,9 +301,6 @@
    "name": "Как работает ВВЭР"
   },
   {
-   "name": "Совхоз Толмачёвский (Новосибирская обл.)"
-  },
-  {
    "name": "Одиссея (Гомера)"
   },
   {
@@ -335,7 +332,8 @@
   "myak3yy1le24a1": "limit",
   "f_mycr54i6kvkq37": "ready",
   "f_mycx92z7e0yv4r": "ready",
-  "f_mycx9dm6q3l37p": "limit"
+  "f_mycx9dm6q3l37p": "limit",
+  "f_mycxx9byxyr41t": "deleted"
  },
  "waiting": []
 }
