@@ -15265,5 +15265,389 @@
  "испания": {
   "at": "2027-01-01",
   "pics": []
+ },
+ "компьютер": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ENIAC-changing_a_tube_%28cropped%29.jpg/960px-ENIAC-changing_a_tube_%28cropped%29.jpg",
+    "w": 960,
+    "h": 748,
+    "c": "M. Weik, Public domain",
+    "n": "Компьютер"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/X-4_with_Female_Computer_-_GPN-2000-001932.jpg/960px-X-4_with_Female_Computer_-_GPN-2000-001932.jpg",
+    "w": 960,
+    "h": 768,
+    "c": "NASA, Public domain",
+    "n": "Компьютер"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/First_Computer_Bug%2C_1947.jpg/960px-First_Computer_Bug%2C_1947.jpg",
+    "w": 960,
+    "h": 759,
+    "c": "Public domain",
+    "n": "Компьютер"
+   }
+  ]
+ },
+ "табачные изделия": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/DunhillEarlyMorningPipeMurrays.jpg/960px-DunhillEarlyMorningPipeMurrays.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Sjschen (Sjschen), CC BY 2.5",
+    "n": "Табачные изделия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Various_heated_tobacco_products_%282019%29.jpg/960px-Various_heated_tobacco_products_%282019%29.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "FDA, Public domain",
+    "n": "Табачные изделия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Plug_Chewing_Tobaccos.JPG/960px-Plug_Chewing_Tobaccos.JPG",
+    "w": 960,
+    "h": 640,
+    "c": "GamblinMan22, CC BY-SA 4.0",
+    "n": "Табачные изделия"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Patch_of_Tobacco_%28Nicotiana_tabacum_%29_in_a_field_in_Intercourse%2C_Pennsylvania..jpg/960px-Patch_of_Tobacco_%28Nicotiana_tabacum_%29_in_a_field_in_Intercourse%2C_Pennsylvania..jpg",
+    "w": 960,
+    "h": 1541,
+    "c": "CC BY-SA 4.0",
+    "n": "Табачные изделия"
+   }
+  ]
+ },
+ "парламент великобритании": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Parliament_at_Sunset.JPG/960px-Parliament_at_Sunset.JPG",
+    "w": 960,
+    "h": 643,
+    "c": "Public domain",
+    "n": "Парламент Великобритании"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Print_of_Houses_of_Parliament_before_1834_Fire.jpg/960px-Print_of_Houses_of_Parliament_before_1834_Fire.jpg",
+    "w": 960,
+    "h": 658,
+    "c": "Public domain",
+    "n": "Парламент Великобритании"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Passing_of_the_Parliament_Bill%2C_1911_-_Project_Gutenberg_eText_19609.jpg/960px-Passing_of_the_Parliament_Bill%2C_1911_-_Project_Gutenberg_eText_19609.jpg",
+    "w": 960,
+    "h": 576,
+    "c": "Samuel Begg (1854–1936), Public domain",
+    "n": "Парламент Великобритании"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Houses_of_Parliament_in_2022.jpg/960px-Houses_of_Parliament_in_2022.jpg",
+    "w": 960,
+    "h": 489,
+    "c": "CC BY 2.0",
+    "n": "Парламент Великобритании"
+   }
+  ]
+ },
+ "головной мозг": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/33/Human_brain_midsagittal_cut_description.JPG",
+    "w": 960,
+    "h": 666,
+    "c": "CC BY 2.5",
+    "n": "Головной мозг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Chimp_Brain_in_a_jar.jpg/960px-Chimp_Brain_in_a_jar.jpg",
+    "w": 960,
+    "h": 1209,
+    "c": "CC BY 2.0",
+    "n": "Головной мозг"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Brain_model_-_Insula.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "GreenFlames09 from United States, CC BY 2.0",
+    "n": "Головной мозг"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/1543%2C_Andreas_Vesalius%27_Fabrica%2C_Base_Of_The_Brain.jpg/960px-1543%2C_Andreas_Vesalius%27_Fabrica%2C_Base_Of_The_Brain.jpg",
+    "w": 960,
+    "h": 1075,
+    "c": "User Ancheta Wis on en.wikipedia, Public domain",
+    "n": "Головной мозг"
+   }
+  ]
+ },
+ "депрессия": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/A_man_diagnosed_as_suffering_from_melancholia_with_strong_su_Wellcome_L0026693.jpg/960px-A_man_diagnosed_as_suffering_from_melancholia_with_strong_su_Wellcome_L0026693.jpg",
+    "w": 960,
+    "h": 1020,
+    "c": "CC BY 4.0",
+    "n": "Депрессия"
+   }
+  ]
+ },
+ "оксфордский университет": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Clarendon_Building%2C_Oxford%2C_England_-_May_2010.jpg/960px-Clarendon_Building%2C_Oxford%2C_England_-_May_2010.jpg",
+    "w": 960,
+    "h": 507,
+    "c": "Diliff, CC BY-SA 3.0",
+    "n": "Оксфордский университет"
+   }
+  ]
+ },
+ "hermès": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Herm%C3%A8s_Store%2C_Avenue_George_V%2C_Paris_8e_003.JPG/960px-Herm%C3%A8s_Store%2C_Avenue_George_V%2C_Paris_8e_003.JPG",
+    "w": 960,
+    "h": 660,
+    "c": "Moonik, CC BY-SA 3.0",
+    "n": "Hermès"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Hermes_ties.jpg/960px-Hermes_ties.jpg",
+    "w": 960,
+    "h": 804,
+    "c": "Kent Wang from Austin, TX, CC BY-SA 2.0",
+    "n": "Hermès"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hermes_Birkin.JPG/960px-Hermes_Birkin.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Theorb, Public domain",
+    "n": "Hermès"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/HK_Causeway_Bay_Lee_Garden_Hermes_Shop.JPG/960px-HK_Causeway_Bay_Lee_Garden_Hermes_Shop.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY-SA 3.0",
+    "n": "Hermès"
+   }
+  ]
+ },
+ "versace": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Berlin_-_Kurf%C3%BCrstendamm_193-194.jpg/960px-Berlin_-_Kurf%C3%BCrstendamm_193-194.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "Marek Śliwecki, CC BY-SA 4.0",
+    "n": "Versace"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Versace.jpg/960px-Versace.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Bahar, CC BY-SA 3.0",
+    "n": "Versace"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Gianni_Versace_evening_dress_vintage.jpg/960px-Gianni_Versace_evening_dress_vintage.jpg",
+    "w": 960,
+    "h": 1706,
+    "c": "ellenm1, CC BY 2.0",
+    "n": "Versace"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Donatella_Versace_David_Shankbone_2010_NYC.jpg/960px-Donatella_Versace_David_Shankbone_2010_NYC.jpg",
+    "w": 960,
+    "h": 1240,
+    "c": "David Shankbone, CC BY 3.0",
+    "n": "Versace"
+   }
+  ]
+ },
+ "balenciaga": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4_Times_Square_mall_shop_June_2020_SS2_36.jpg/960px-HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%99%82%E4%BB%A3%E5%BB%A3%E5%A0%B4_Times_Square_mall_shop_June_2020_SS2_36.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Gunguti Hanchtrag Lauim, CC BY-SA 4.0",
+    "n": "Balenciaga"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2023-07-15-Balenciaga-Triple-S-2.jpg/960px-2023-07-15-Balenciaga-Triple-S-2.jpg",
+    "w": 960,
+    "h": 774,
+    "c": "Mossmoon, CC BY-SA 4.0",
+    "n": "Balenciaga"
+   }
+  ]
+ },
+ "особняк": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Moscow_Vozdvizhenka_Morozov_House_08-2016.jpg/960px-Moscow_Vozdvizhenka_Morozov_House_08-2016.jpg",
+    "w": 960,
+    "h": 960,
+    "c": "A.Savin, FAL",
+    "n": "Особняк"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Palacio_de_Sobrellano%2C_Comillas.jpg/960px-Palacio_de_Sobrellano%2C_Comillas.jpg",
+    "w": 960,
+    "h": 539,
+    "c": "Rodelar, CC BY-SA 3.0",
+    "n": "Особняк"
+   }
+  ]
+ },
+ "реновация": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Shell_of_the_White_House_during_the_Renovation-05-17-1950_b.jpg/960px-The_Shell_of_the_White_House_during_the_Renovation-05-17-1950_b.jpg",
+    "w": 960,
+    "h": 1336,
+    "c": "Abbie Rowe, Public domain",
+    "n": "Реновация"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/3/31/Shop_renovation_in_Hong_Kong_03.jpg",
+    "w": 960,
+    "h": 1674,
+    "c": "Dustfreeworld, CC BY 4.0",
+    "n": "Реновация"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/A_shop_under_renovation%2C_with_debris_of_construction_materials_all_around%2C_Tai_Po%2C_Hong_Kong.jpg/960px-A_shop_under_renovation%2C_with_debris_of_construction_materials_all_around%2C_Tai_Po%2C_Hong_Kong.jpg",
+    "w": 960,
+    "h": 1628,
+    "c": "Dustfreeworld, CC BY-SA 4.0",
+    "n": "Реновация"
+   }
+  ]
+ },
+ "следственный изолятор": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Prison-korovniki-yar.jpg/960px-Prison-korovniki-yar.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "A.Savin, CC BY-SA 3.0",
+    "n": "Следственный изолятор"
+   }
+  ]
+ },
+ "каменное лезвие": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "нушрат бхаручча": {
+  "at": "2027-01-01",
+  "pics": []
+ },
+ "чёрная икра": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%87%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BA%D1%80%D0%B0.JPG/960px-%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%87%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BA%D1%80%D0%B0.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Andshel, CC BY-SA 4.0",
+    "n": "Чёрная икра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/%D0%91%D0%B0%D0%BD%D0%BE%D1%87%D0%BA%D0%B0_%D0%B8%D0%BA%D1%80%D0%B0_%D1%80%D1%8B%D0%B1%D1%8B_%D0%B1%D0%BE%D1%84%D0%B8%D0%BD.jpeg/960px-%D0%91%D0%B0%D0%BD%D0%BE%D1%87%D0%BA%D0%B0_%D0%B8%D0%BA%D1%80%D0%B0_%D1%80%D1%8B%D0%B1%D1%8B_%D0%B1%D0%BE%D1%84%D0%B8%D0%BD.jpeg",
+    "w": 960,
+    "h": 539,
+    "c": "Pumbarita, CC BY-SA 4.0",
+    "n": "Чёрная икра"
+   }
+  ]
+ },
+ "шампанское": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Champagne_flute_and_bottle.jpg",
+    "w": 960,
+    "h": 1357,
+    "c": "Taken on September 22, 2005, CC BY 2.0",
+    "n": "Шампанское"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Glass_of_champagne.jpg/960px-Glass_of_champagne.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "bgvjpe, CC BY 2.0",
+    "n": "Шампанское"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Champagne_dosager.jpg/960px-Champagne_dosager.jpg",
+    "w": 960,
+    "h": 1499,
+    "c": "Cullen328, CC BY-SA 3.0",
+    "n": "Шампанское"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Champagne_celebration_-_tour_of_gippsland.jpg/960px-Champagne_celebration_-_tour_of_gippsland.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "GFDL 1.2",
+    "n": "Шампанское"
+   }
+  ]
+ },
+ "игра": {
+  "at": "2027-01-01",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Boy_with_a_hoop._%2851915119994%29.jpg/960px-Boy_with_a_hoop._%2851915119994%29.jpg",
+    "w": 960,
+    "h": 671,
+    "c": "Public domain",
+    "n": "Игра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Gaming_Board_Inscribed_for_Amenhotep_III_with_Separate_Sliding_Drawer%2C_ca._1390-1353_B.C.E.%2C49.56a-b.jpg/960px-Gaming_Board_Inscribed_for_Amenhotep_III_with_Separate_Sliding_Drawer%2C_ca._1390-1353_B.C.E.%2C49.56a-b.jpg",
+    "w": 960,
+    "h": 738,
+    "c": "Charles Edwin Wilbour Fund, No restrictions",
+    "n": "Игра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Math_games_-_Big_Brother_Mouse_activity_day.jpg/960px-Math_games_-_Big_Brother_Mouse_activity_day.jpg",
+    "w": 960,
+    "h": 657,
+    "c": "Blue Plover, CC BY-SA 3.0",
+    "n": "Игра"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Game_pieces.jpg/960px-Game_pieces.jpg",
+    "w": 960,
+    "h": 1166,
+    "c": "Linda Bartlett (Photographer), Public domain",
+    "n": "Игра"
+   }
+  ]
  }
 }
