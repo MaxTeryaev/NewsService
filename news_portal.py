@@ -1002,6 +1002,11 @@ def fresh_candidates(raw, seen, published_urls, fun_quota):
         tab = CATEGORIES[cat].get("tab")
         if tab and fun_quota <= 0:
             continue
+        if CATEGORIES[cat].get("window") and CATEGORIES[cat].get("hours", 0) > 168:
+            # месяц — только для редких тем: если за неделю новостей хватает, старые не берём
+            week = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
+            fresh = [it for it in items if (parse_ts(it.get("ts")) or week) > week]
+            items = fresh if len(fresh) >= 5 else items
         items = [it for it in items if it["link"] not in published_urls and (tab or link_key(it["link"]) not in seen)
                  and is_fresh(it, cat)
                  and not is_announcement(cat, it["title"], it.get("desc", ""))
