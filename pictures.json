@@ -17000,5 +17000,21 @@
  "passive nuclear safety": {
   "at": "2027-01-02",
   "pics": []
+ },
+ "app store": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Jesse_Tayler_Demonstrates_the_Original_App_Store_on_NeXTStation.jpg/960px-Jesse_Tayler_Demonstrates_the_Original_App_Store_on_NeXTStation.jpg",
+    "w": 960,
+    "h": 559,
+    "c": "Justinbabel, CC0",
+    "n": "App store"
+   }
+  ]
+ },
+ "голосовой контроллер": {
+  "at": "2027-01-02",
+  "pics": []
  }
 }
