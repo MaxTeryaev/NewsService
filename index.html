@@ -786,7 +786,7 @@
   <div class="topbar">
     <div class="widgets">
       <button type="button" class="widget w-city" title="Уточнить город по геолокации">Новосибирск</button>
-      <div class="widget w-temp"><span class="w-icon"></span><span class="w-deg">—</span></div>
+      <div class="widget w-temp"><span class="w-icon"></span><span class="w-deg">−15°</span></div>
       <div class="widget w-air" title="Уровень: Вредно для чувствительных"><b class="dot" style="background:#FF7E00"></b><span class="w-aqi">149</span><small>AQI</small></div>
       <div class="widget w-usd"><b>USD</b><span>83,0</span></div>
     </div>
@@ -5915,7 +5915,10 @@ window.snTopicCheck = function (host, opts) {
     const name = add ? cleanName(nameInput.value) : asking.name;
     const code = localStorage.getItem('snTopicsCode') || codeInput.value.trim();
     if (name.length < 2) return problem('Напишите название темы.');
-    if (add && realChip(name, kind) && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть.');
+    const onSite = add && realChip(name, kind);
+    if (onSite && !onSite.classList.contains('off') && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть в ленте.');
+    // встроенная тема, снятая с ленты: её не создаём заново, а включаем на странице настроек
+    if (onSite) return problem('«' + name + '» уже есть на сайте, но не в вашей ленте. Включите её на странице «Настроить ленту»: «+ Добавить тему» и введите название.');
     if (!code) return problem('Введите код владельца.');
     okBtn.disabled = true;
     const token = localStorage.getItem('snSession');
