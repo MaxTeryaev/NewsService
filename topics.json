@@ -3,39 +3,94 @@
  "topics": [
   {
    "name": "Ядерные испытания",
-   "brief": "Отбирайте новости о возобновлении, проведении или подготовке ядерных испытаний, изменениях в статусе Договора о всеобъемлющем запрещении ядерных испытаний (ДВЗЯИ) и заявлениях официальных лиц ядерных держав. Фокусируйтесь на данных мониторинга ОДВЗЯИ, экспертном анализе Arms Control Association и отчетах профильных институтов. Исключайте темы гражданской ядерной энергетики, аварии на АЭС и абстрактную политическую риторику, не связанную с реальной военной инфраструктурой. Значимость оценивай в масштабе этой темы. Рекламу не брать.",
+   "brief": "Включайте сообщения о планируемых и проведенных ядерных взрывах, испытаниях боеголовок и активности на известных полигонах. Отбирайте материалы о соблюдении или расторжении Договора о всеобъемлющем запрещении ядерных испытаний (ДВЗЯИ). Не берите новости о мирном атоме, авариях на АЭС, гражданской энергетике и художественных фильмах. Значимость оценивай в масштабе этой темы. Рекламу не брать.",
    "feeds": [
     [
      "Google News",
-     "https://news.google.com/rss/search?q=%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D1%8B%D0%B5%20%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D1%8F+when:7d&hl=ru&gl=RU&ceid=RU:ru",
-     null
+     "https://news.google.com/rss/search?q=%22%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%22%20OR%20%22%D0%BF%D0%BE%D0%B4%D0%B7%D0%B5%D0%BC%D0%BD%D1%8B%D0%B9%20%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B7%D1%80%D1%8B%D0%B2%22%20OR%20%22%D1%81%D1%83%D0%B1%D0%BA%D1%80%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%22%20OR%20%22%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%B3%D0%BE%D0%BD%22%20OR%20%22%D0%94%D0%92%D0%97%D0%AF%D0%98%22+when:30d&hl=ru&gl=RU&ceid=RU:ru",
+     "^(?!.*(?:obituar|share price|stock price|price target|stock forecast|shares (sold|bought|acquired|purchased) by|stake in|live chart|insider (sell|buy)|short interest|некролог|котировки|прогноз акций|реальные отзывы|промокод|coupon|promo code)).*(?:\\bяд[её]рн\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bподз[её]мн\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}взрыв\\w{0,4}\\b|\\bсубкритич[её]ск\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bяд[её]рн\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b|\\bдвзя\\w{0,4}\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bunderground(?:s|es|'s)?\\W{1,3}nuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}explosion(?:s|es|'s)?\\b|\\bsubcritical(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bctbto(?:s|es|'s)?\\b|\\bодвзя\\w{0,4}\\b|\\bnnsa(?:s|es|'s)?\\b|\\bнациональн\\w{0,4}\\W{1,3}управл[её]н\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}б[её]зопасн\\w{0,4}\\b|\\bpunggye(?:s|es|'s)?\\W{1,3}ri\\b|\\bпунгир\\w{0,4}\\b|\\bnovaya(?:s|es|'s)?\\W{1,3}zemlya(?:s|es|'s)?\\b|\\bнов\\w{0,4}\\W{1,3}з[её]мл\\w{0,4}\\b|\\bsemipalatinsk(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bс[её]мипалатинск\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b)"
     ],
     [
      "Google News",
-     "https://news.google.com/rss/search?q=%D0%B2%D0%BE%D0%B7%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D1%8B%D1%85%20%D0%B8%D1%81%D0%BF%D1%8B%D1%82%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%94%D0%92%D0%97%D0%AF%D0%98+when:7d&hl=ru&gl=RU&ceid=RU:ru",
-     null
+     "https://news.google.com/rss/search?q=%22nuclear%20test%22%20OR%20%22underground%20nuclear%20test%22%20OR%20%22nuclear%20explosion%22%20OR%20%22subcritical%20test%22%20OR%20%22nuclear%20test%20site%22%20OR%20%22CTBTO%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+     "^(?!.*(?:obituar|share price|stock price|price target|stock forecast|shares (sold|bought|acquired|purchased) by|stake in|live chart|insider (sell|buy)|short interest|некролог|котировки|прогноз акций|реальные отзывы|промокод|coupon|promo code)).*(?:\\bяд[её]рн\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bподз[её]мн\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}взрыв\\w{0,4}\\b|\\bсубкритич[её]ск\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bяд[её]рн\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b|\\bдвзя\\w{0,4}\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bunderground(?:s|es|'s)?\\W{1,3}nuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}explosion(?:s|es|'s)?\\b|\\bsubcritical(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bctbto(?:s|es|'s)?\\b|\\bодвзя\\w{0,4}\\b|\\bnnsa(?:s|es|'s)?\\b|\\bнациональн\\w{0,4}\\W{1,3}управл[её]н\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}б[её]зопасн\\w{0,4}\\b|\\bpunggye(?:s|es|'s)?\\W{1,3}ri\\b|\\bпунгир\\w{0,4}\\b|\\bnovaya(?:s|es|'s)?\\W{1,3}zemlya(?:s|es|'s)?\\b|\\bнов\\w{0,4}\\W{1,3}з[её]мл\\w{0,4}\\b|\\bsemipalatinsk(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bс[её]мипалатинск\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b)"
     ],
     [
      "Google News",
-     "https://news.google.com/rss/search?q=nuclear%20testing+when:7d&hl=en-US&gl=US&ceid=US:en",
-     null
+     "https://news.google.com/rss/search?q=%22CTBTO%22%20OR%20%22%D0%9E%D0%94%D0%92%D0%97%D0%AF%D0%98%22%20OR%20%22NNSA%22%20OR%20%22%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%8F%D0%B4%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%22%20OR%20%22Punggye-ri%22%20OR%20%22%D0%9F%D1%83%D0%BD%D0%B3%D0%B8%D1%80%D0%B8%22+when:30d&hl=ru&gl=RU&ceid=RU:ru",
+     "^(?!.*(?:obituar|share price|stock price|price target|stock forecast|shares (sold|bought|acquired|purchased) by|stake in|live chart|insider (sell|buy)|short interest|некролог|котировки|прогноз акций|реальные отзывы|промокод|coupon|promo code)).*(?:\\bяд[её]рн\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bподз[её]мн\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}взрыв\\w{0,4}\\b|\\bсубкритич[её]ск\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bяд[её]рн\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b|\\bдвзя\\w{0,4}\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bunderground(?:s|es|'s)?\\W{1,3}nuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}explosion(?:s|es|'s)?\\b|\\bsubcritical(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bctbto(?:s|es|'s)?\\b|\\bодвзя\\w{0,4}\\b|\\bnnsa(?:s|es|'s)?\\b|\\bнациональн\\w{0,4}\\W{1,3}управл[её]н\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}б[её]зопасн\\w{0,4}\\b|\\bpunggye(?:s|es|'s)?\\W{1,3}ri\\b|\\bпунгир\\w{0,4}\\b|\\bnovaya(?:s|es|'s)?\\W{1,3}zemlya(?:s|es|'s)?\\b|\\bнов\\w{0,4}\\W{1,3}з[её]мл\\w{0,4}\\b|\\bsemipalatinsk(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bс[её]мипалатинск\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b)"
     ],
     [
      "Google News",
-     "https://news.google.com/rss/search?q=CTBTO%20nuclear%20test+when:7d&hl=en-US&gl=US&ceid=US:en",
-     null
+     "https://news.google.com/rss/search?q=%22Novaya%20Zemlya%22%20OR%20%22%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%97%D0%B5%D0%BC%D0%BB%D1%8F%22%20OR%20%22Semipalatinsk%20Test%20Site%22%20OR%20%22%D0%A1%D0%B5%D0%BC%D0%B8%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%B3%D0%BE%D0%BD%22+when:30d&hl=ru&gl=RU&ceid=RU:ru",
+     "^(?!.*(?:obituar|share price|stock price|price target|stock forecast|shares (sold|bought|acquired|purchased) by|stake in|live chart|insider (sell|buy)|short interest|некролог|котировки|прогноз акций|реальные отзывы|промокод|coupon|promo code)).*(?:\\bяд[её]рн\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bподз[её]мн\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}взрыв\\w{0,4}\\b|\\bсубкритич[её]ск\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bяд[её]рн\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b|\\bдвзя\\w{0,4}\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bunderground(?:s|es|'s)?\\W{1,3}nuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}explosion(?:s|es|'s)?\\b|\\bsubcritical(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bctbto(?:s|es|'s)?\\b|\\bодвзя\\w{0,4}\\b|\\bnnsa(?:s|es|'s)?\\b|\\bнациональн\\w{0,4}\\W{1,3}управл[её]н\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}б[её]зопасн\\w{0,4}\\b|\\bpunggye(?:s|es|'s)?\\W{1,3}ri\\b|\\bпунгир\\w{0,4}\\b|\\bnovaya(?:s|es|'s)?\\W{1,3}zemlya(?:s|es|'s)?\\b|\\bнов\\w{0,4}\\W{1,3}з[её]мл\\w{0,4}\\b|\\bsemipalatinsk(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bс[её]мипалатинск\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b)"
     ],
     [
-     "Коммерсантъ",
-     "tg:kommersant",
-     null
-    ],
-    [
-     "РИА Новости",
-     "tg:rian_ru",
-     null
+     "Google News",
+     "https://news.google.com/rss/search?q=%22CTBTO%22%20OR%20%22NNSA%22%20OR%20%22Punggye-ri%22%20OR%20%22Novaya%20Zemlya%22%20OR%20%22Semipalatinsk%20Test%20Site%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+     "^(?!.*(?:obituar|share price|stock price|price target|stock forecast|shares (sold|bought|acquired|purchased) by|stake in|live chart|insider (sell|buy)|short interest|некролог|котировки|прогноз акций|реальные отзывы|промокод|coupon|promo code)).*(?:\\bяд[её]рн\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bподз[её]мн\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}взрыв\\w{0,4}\\b|\\bсубкритич[её]ск\\w{0,4}\\W{1,3}испытан\\w{0,4}\\b|\\bяд[её]рн\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b|\\bдвзя\\w{0,4}\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bunderground(?:s|es|'s)?\\W{1,3}nuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}explosion(?:s|es|'s)?\\b|\\bsubcritical(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\b|\\bnuclear(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bctbto(?:s|es|'s)?\\b|\\bодвзя\\w{0,4}\\b|\\bnnsa(?:s|es|'s)?\\b|\\bнациональн\\w{0,4}\\W{1,3}управл[её]н\\w{0,4}\\W{1,3}яд[её]рн\\w{0,4}\\W{1,3}б[её]зопасн\\w{0,4}\\b|\\bpunggye(?:s|es|'s)?\\W{1,3}ri\\b|\\bпунгир\\w{0,4}\\b|\\bnovaya(?:s|es|'s)?\\W{1,3}zemlya(?:s|es|'s)?\\b|\\bнов\\w{0,4}\\W{1,3}з[её]мл\\w{0,4}\\b|\\bsemipalatinsk(?:s|es|'s)?\\W{1,3}test(?:s|es|'s)?\\W{1,3}site(?:s|es|'s)?\\b|\\bс[её]мипалатинск\\w{0,4}\\W{1,3}полигон\\w{0,4}\\b)"
     ]
-   ]
+   ],
+   "spec": {
+    "means": "",
+    "ru": [
+     "ядерное испытание",
+     "подземный ядерный взрыв",
+     "субкритическое испытание",
+     "ядерный полигон",
+     "ДВЗЯИ"
+    ],
+    "en": [
+     "nuclear test",
+     "underground nuclear test",
+     "nuclear explosion",
+     "subcritical test",
+     "nuclear test site",
+     "CTBTO"
+    ],
+    "names": [
+     {
+      "typed": "",
+      "name": "CTBTO",
+      "ru": "ОДВЗЯИ",
+      "what": "",
+      "known": true,
+      "common": false
+     },
+     {
+      "typed": "",
+      "name": "NNSA",
+      "ru": "Национальное управление ядерной безопасн",
+      "what": "",
+      "known": true,
+      "common": false
+     },
+     {
+      "typed": "",
+      "name": "Punggye-ri",
+      "ru": "Пунгири",
+      "what": "",
+      "known": true,
+      "common": false
+     },
+     {
+      "typed": "",
+      "name": "Novaya Zemlya",
+      "ru": "Новая Земля",
+      "what": "",
+      "known": true,
+      "common": false
+     },
+     {
+      "typed": "",
+      "name": "Semipalatinsk Test Site",
+      "ru": "Семипалатинский полигон",
+      "what": "",
+      "known": true,
+      "common": false
+     }
+    ]
+   }
   },
   {
    "name": "ESL",

@@ -1,15 +1,22 @@
 {
  "https://naked-science.ru/feed": {
-  "at": "2027-01-02T14:46:43.978082+00:00",
+  "at": "2027-01-02T15:28:34.517016+00:00",
   "error": "ConnectTimeout",
-  "fails": 1,
+  "fails": 2,
   "name": "Naked Science",
   "since": "2027-01-02T14:46:43.978052+00:00"
  },
- "https://www.popmech.ru/out/public-all.xml": {
-  "at": "2027-01-02T14:46:44.796657+00:00",
-  "error": "ConnectTimeout",
+ "https://thebulletin.org/feed/": {
+  "at": "2027-01-02T15:28:15.344891+00:00",
+  "error": "403",
   "fails": 1,
+  "name": "Bulletin of the Atomic Scientists",
+  "since": "2027-01-02T15:28:15.344867+00:00"
+ },
+ "https://www.popmech.ru/out/public-all.xml": {
+  "at": "2027-01-02T15:28:35.528437+00:00",
+  "error": "ConnectTimeout",
+  "fails": 2,
   "name": "Популярная механика",
   "since": "2027-01-02T14:46:44.796632+00:00"
  },
