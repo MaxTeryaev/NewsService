@@ -1,4 +1,18 @@
 {
+ "https://naked-science.ru/feed": {
+  "at": "2027-01-02T14:46:43.978082+00:00",
+  "error": "ConnectTimeout",
+  "fails": 1,
+  "name": "Naked Science",
+  "since": "2027-01-02T14:46:43.978052+00:00"
+ },
+ "https://www.popmech.ru/out/public-all.xml": {
+  "at": "2027-01-02T14:46:44.796657+00:00",
+  "error": "ConnectTimeout",
+  "fails": 1,
+  "name": "Популярная механика",
+  "since": "2027-01-02T14:46:44.796632+00:00"
+ },
  "https://www.sammobile.com/feed/": {
   "at": "2027-01-02T00:15:21.077194+00:00",
   "error": "403",
