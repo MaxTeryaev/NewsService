@@ -17207,5 +17207,21 @@
     "n": "Российское издание"
    }
   ]
+ },
+ "dabus": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Dabu_Museum_01.jpg/960px-Dabu_Museum_01.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "STW932, CC BY-SA 4.0",
+    "n": "Dabus"
+   }
+  ]
+ },
+ "амиран сардаров": {
+  "at": "2027-01-02",
+  "pics": []
  }
 }
