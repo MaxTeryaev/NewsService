@@ -706,6 +706,19 @@
   .chip.gold.active::before, .chip[data-cat="Хайп"].active::before { opacity: 1; }
   .chip.gold, .chip[data-cat="Хайп"] { transition: transform .4s ease, box-shadow .4s ease; }
   .chip .badge { text-shadow: none; }
+  /* всё прочитано, ждём следующий выпуск: кнопки по очереди качает ветер, слегка размывает и по ним идёт блик */
+  .chips.waiting .chip[data-cat] { animation: snWind 5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .3s); }
+  .chips.waiting .chip[data-cat]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgba(255,194,51,.38) 46%, rgba(242,155,227,.38) 54%, transparent 65%) no-repeat;
+    background-size: 300% 100%; animation: snGlint 5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .3s); }
+  @keyframes snWind { 0%, 24%, 100% { transform: none; filter: none; }
+    6% { transform: translate(3px, -2px) rotate(-1.6deg) skewX(-5deg); filter: blur(.7px); }
+    12% { transform: translate(-2px, 1px) rotate(1.1deg) skewX(3deg); filter: blur(.4px); }
+    18% { transform: translate(1px, 0) rotate(-.5deg) skewX(-1deg); filter: none; } }
+  @keyframes snGlint { 0% { background-position: 100% 0; } 22%, 100% { background-position: 0% 0; } }
+  .chips.waiting .chip[data-cat]:hover, .chips.waiting .chip[data-cat]:hover::after { animation: none; }
+  .chips.waiting .chip[data-cat]:hover::after { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .chips.waiting .chip[data-cat], .chips.waiting .chip[data-cat]::after { animation: none; } .chips.waiting .chip[data-cat]::after { display: none; } }
 
   /* всполохи и звёздочки на рамке выбранной темы */
   .fx { position: absolute; z-index: 1; pointer-events: none; transform: translate(-50%, -50%) scale(0); animation: fx var(--life) ease-in-out forwards; }
@@ -5491,6 +5504,20 @@
   // Счётчики показывают только сегодняшнее (по Новосибирску): после долгого перерыва сотни не копятся.
   const nskToday = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 
+  // Ожидание следующего выпуска: непрочитанного в ленте не осталось. Нажатие на кнопку темы гасит эффект.
+  let calmed = false;
+  document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('.chips .chip')) { calmed = true; waitForNext(); }
+  });
+  function waitForNext() {
+    const bar = document.querySelector('.chips');
+    const list = [...bar.querySelectorAll('.chip[data-cat]')].filter(c => c.offsetParent);
+    const unread = list.some(c => c.querySelector('.badge') && !c.querySelector('.badge').hidden);
+    if (unread) calmed = false;
+    list.forEach((c, i) => c.style.setProperty('--i', i));
+    bar.classList.toggle('waiting', !calmed && !unread && list.length > 0 && !!document.querySelector('section.day .card:not(.off)'));
+  }
+
   function updateBadges() {
     const unseen = {};
     const today = nskToday();
@@ -5516,6 +5543,7 @@
       badge.hidden = n === 0;
       badge.textContent = n;
     });
+    waitForNext();
     const funBadge = funBtn.querySelector('.badge');
     funBadge.hidden = funUnseen.size === 0;
     funBadge.textContent = funUnseen.size;
