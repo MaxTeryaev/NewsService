@@ -17028,5 +17028,61 @@
     "n": "Видео в соцсетях"
    }
   ]
+ },
+ "химический элемент": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gold_%28Element_-_79%29.jpg/960px-Gold_%28Element_-_79%29.jpg",
+    "w": 960,
+    "h": 853,
+    "c": "James St. John, CC BY 2.0",
+    "n": "Химический элемент"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Dalton%27s_Element_List.jpg",
+    "w": 960,
+    "h": 1316,
+    "c": "John Dalton, Public domain",
+    "n": "Химический элемент"
+   }
+  ]
+ },
+ "детектор тёмной материи": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "ксенон": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Xenon_discharge_tube.jpg/960px-Xenon_discharge_tube.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "FAL",
+    "n": "Ксенон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Xenon_short_arc_1.jpg/960px-Xenon_short_arc_1.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "CC BY 2.5",
+    "n": "Ксенон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Solid_and_liquid_xenon.jpg/960px-Solid_and_liquid_xenon.jpg",
+    "w": 960,
+    "h": 721,
+    "c": "Solypewo, CC BY-SA 4.0",
+    "n": "Ксенон"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/An_acrylic_cube_specially_prepared_for_element_collectors_containing_an_ampoule_filled_with_liquefied_xenon.JPG/960px-An_acrylic_cube_specially_prepared_for_element_collectors_containing_an_ampoule_filled_with_liquefied_xenon.JPG",
+    "w": 960,
+    "h": 930,
+    "c": "CC BY-SA 4.0",
+    "n": "Ксенон"
+   }
+  ]
  }
 }
