@@ -16377,5 +16377,44 @@
     "n": "Группа"
    }
   ]
+ },
+ "the elder scrolls v: skyrim": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "plaud": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Armel-Alexandre_Plaud.jpg/960px-Armel-Alexandre_Plaud.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Armel-Alexandre PLAUD, CC BY-SA 4.0",
+    "n": "Plaud"
+   }
+  ]
+ },
+ "центральный банк россии": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Moscow_RussiaCentralBank_M00.jpg/960px-Moscow_RussiaCentralBank_M00.jpg",
+    "w": 960,
+    "h": 1004,
+    "c": "Ludvig14, CC BY-SA 4.0",
+    "n": "Банк России"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Yakimanka_District%2C_Moscow%2C_Russia_-_panoramio_%28309%29.jpg/960px-Yakimanka_District%2C_Moscow%2C_Russia_-_panoramio_%28309%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "Максим Улитин, CC BY 3.0",
+    "n": "Банк России"
+   }
+  ]
+ },
+ "задача трёх тел (сериал)": {
+  "at": "2027-01-02",
+  "pics": []
  }
 }
