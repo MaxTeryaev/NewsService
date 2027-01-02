@@ -786,7 +786,7 @@
   <div class="topbar">
     <div class="widgets">
       <button type="button" class="widget w-city" title="Уточнить город по геолокации">Новосибирск</button>
-      <div class="widget w-temp"><span class="w-icon"></span><span class="w-deg">—</span></div>
+      <div class="widget w-temp"><span class="w-icon"></span><span class="w-deg">−14°</span></div>
       <div class="widget w-air" title="Уровень: Вредно для чувствительных"><b class="dot" style="background:#FF7E00"></b><span class="w-aqi">112</span><small>AQI</small></div>
       <div class="widget w-usd"><b>USD</b><span>83,0</span></div>
     </div>
@@ -5981,7 +5981,7 @@ window.snTopicCheck = function (host, opts) {
   let asking = null;
   const ERRORS = { bad_code: 'неверный код', failed: 'не получилось, попробуйте позже',
                    limit: 'достигнут лимит своих тем', exists: 'такая тема уже есть',
-                   forbidden: 'тема запрещена правилами', unavailable: 'проверка недоступна, попробуйте позже' };
+                   forbidden: 'тема не прошла проверку правил, уточните название', unavailable: 'проверка недоступна, попробуйте позже' };
   // kind: 'news' — категория новостей, 'fact' — тема фактов внутри Fun-facts
   const kindOf = item => item.kind || 'news';
   const navOf = kind => document.querySelector(kind === 'fact' ? '.fact-chips' : '.chips');
@@ -6335,7 +6335,7 @@ window.snTopicCheck = function (host, opts) {
     say('Заявка принята: страница обновится сама, когда новости появятся. Осталось сегодня: ' + res.left);
   });
   const builtinChips = chips.filter(c => !ownerChips.includes(c));
-  const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
+  const ERRORS = { forbidden: 'Тема не прошла проверку правил сайта. Уточните, о чём новости, или выберите другое название.', exists: 'Такая тема уже есть.', login: 'Войдите заново.',
     tries: 'На сегодня изменений достаточно: попробуйте завтра.', full: 'Сейчас новые темы не принимаются: все места на сайте заняты.' };
   const LOGIN_ERRORS = { bad_login: 'Логин: от 3 до 30 латинских букв, цифр и знаков . _ -', bad_pass: 'Пароль: не короче 8 символов.',
     busy: 'Такой логин уже занят.', wrong: 'Не подошло. Проверьте, что ввели.', closed: 'Регистрация сейчас закрыта.',
@@ -6467,7 +6467,7 @@ window.snTopicCheck = function (host, opts) {
         items.push(...(topic.items || []));
       } else {
         const bad = topic.status === 'forbidden' || topic.status === 'failed';
-        const note = topic.paused && !bad ? ' · на паузе' : topic.status === 'forbidden' ? ': запрещена правилами' : topic.status === 'failed' ? ': не получилось'
+        const note = topic.paused && !bad ? ' · на паузе' : topic.status === 'forbidden' ? : не прошла проверку правил' : topic.status === 'failed' ? ': не получилось'
           : topic.status === 'approved' ? ' · собираем' : ' · на проверке';
         el = make('div', { className: 'chip-pending chip-mine gold' + (bad ? ' error' : '') }, topicName(topic) + note);
         if (!bad && !topic.paused) el.append(make('span', { className: 'spinner' }));

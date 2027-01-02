@@ -956,7 +956,7 @@ window.snTopicCheck = function (host, opts) {
     $('#own-name').focus();
   }
   const tell = (text, bad) => { $('#own-note').textContent = text; $('#own-note').className = bad ? 'problem' : ''; };
-  const ERRORS = { forbidden: 'Такая тема запрещена правилами сайта.', exists: 'Такая тема уже есть.',
+  const ERRORS = { forbidden: 'Тема не прошла проверку правил сайта. Уточните, о чём новости, или выберите другое название.', exists: 'Такая тема уже есть.',
     login: 'Войдите заново.', tries: 'На сегодня изменений достаточно: попробуйте завтра.',
     full: 'Сейчас новые темы не принимаются: все места на сайте заняты.' };
 
