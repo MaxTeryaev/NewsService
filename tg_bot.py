@@ -7,8 +7,10 @@
 Нужны секреты TELEGRAM_BOT_TOKEN и SUPABASE_SERVICE_KEY, без них бот выключен.
 Токен стоит в адресе запросов, поэтому тексты сетевых ошибок в журнал не выводим: только их тип.
 """
+import copy
 import datetime
 import os
+import re
 import sys
 import time
 
@@ -54,6 +56,43 @@ def rpc(name, **args):
     resp = requests.post(f"{SUPABASE_URL}/rest/v1/rpc/{name}", json=args, headers=headers, timeout=20)
     resp.raise_for_status()
     return resp.json()
+
+
+# «подвели итоги года и назвали…» — оборот, а не событие
+COMMON_STEMS = {"подве", "итоги", "назва", "издан", "главн", "лучши"}
+
+
+def words_of(title):
+    from news_portal import title_key
+    return {w for w in title_key(str(title or "")) if w not in COMMON_STEMS and not re.fullmatch(r"20\d\d", w)}
+
+
+def told_before(a, sent):
+    """Эта ссылка уже уходила или то же событие под другим заголовком (другое издание, другая рубрика)."""
+    if a.get("url") in sent:
+        return True
+    key = words_of(a.get("title"))
+    for line in sent:
+        if not line.startswith("t:"):
+            continue
+        old = words_of(line[2:])
+        common = len(key & old)
+        # трёх общих слов мало: «выставка в Москве пройдёт» есть у любой московской выставки
+        if (common >= 4 and common / max(1, min(len(key), len(old))) >= 0.5) or (common >= 3 and common / len(key | old) >= 0.4):
+            return True
+    return False
+
+
+def pick(items, sent, limit):
+    """Первые limit новостей, о которых получатель ещё не знает. Отмечает их в sent: ссылку и заголовок."""
+    fresh = []
+    for a in items:
+        if len(fresh) >= limit:
+            break
+        if a.get("url") and not told_before(a, sent):
+            fresh.append(a)
+            sent += [a["url"], "t:" + str(a.get("title") or "")]
+    return fresh
 
 
 def important(today):
@@ -108,7 +147,7 @@ def answer(state, today):
             db("DELETE", "tg_subscribers", {"chat_id": f"eq.{chat}"})
             send(chat, "Вы отписаны от главных новостей. Вернуться: /start")
         elif command == "/latest":
-            found = important(today)[:5]
+            found = pick(important(today), [], 5)
             send(chat, "\n\n———\n\n".join(message(a) for a in found) if found
                  else "Сегодня самого важного пока не было. Всё остальное: https://vkurse.space/")
         elif command == "/link":
@@ -121,17 +160,16 @@ def answer(state, today):
 
 
 def broadcast(state, today):
-    sent = state.get("sent") or []
-    fresh = [a for a in important(today) if a["url"] not in sent][:PER_RUN]
+    sent = list(state.get("sent") or [])
+    fresh = pick(important(today), sent, PER_RUN)   # без подписчиков тоже отмечаем: новый не получит вчерашнее
     if not fresh:
         return
     chats = [r["chat_id"] for r in db("GET", "tg_subscribers", {"select": "chat_id", "limit": "1000"})]
     for a in fresh:
-        sent.append(a["url"])   # без подписчиков тоже отмечаем: новый подписчик не получит вчерашнее
         for chat in chats:
             if not send(chat, message(a)):
                 break
-    state["sent"] = sent[-200:]
+    state["sent"] = sent[-600:]
 
 
 def personal():
@@ -139,15 +177,14 @@ def personal():
     for link_row in db("GET", "tg_links", {"select": "user_id,chat_id,sent", "limit": "1000"}):
         items = rpc("tg_items", p_user=link_row["user_id"])
         sent = list(link_row.get("sent") or [])
-        fresh = [a for a in items if a.get("url") and a["url"] not in sent][:PERSONAL_PER_RUN]
+        fresh = pick(items, sent, PERSONAL_PER_RUN)
         if not fresh:
             continue
         for a in fresh:
             text = f"{a.get('topic', '')}\n\n" + "\n\n".join(x for x in (a.get("title"), a.get("lead"), a["url"].split('#')[0]) if x)
-            sent.append(a["url"])
             if not send(link_row["chat_id"], text.strip()):
                 break
-        db("PATCH", "tg_links", {"user_id": f"eq.{link_row['user_id']}"}, body={"sent": sent[-300:]})
+        db("PATCH", "tg_links", {"user_id": f"eq.{link_row['user_id']}"}, body={"sent": sent[-600:]})
 
 
 def main():
@@ -160,7 +197,7 @@ def main():
     try:
         rows = db("GET", "tg_state", {"select": "data", "id": "eq.1"})
         state = dict(rows[0]["data"]) if rows else {}
-        before = dict(state)
+        before = copy.deepcopy(state)
         try:
             answer(state, today)
             if "--poll" not in sys.argv:
