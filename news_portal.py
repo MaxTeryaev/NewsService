@@ -3811,7 +3811,10 @@ TOPICS_JS = """
     const name = add ? cleanName(nameInput.value) : asking.name;
     const code = localStorage.getItem('snTopicsCode') || codeInput.value.trim();
     if (name.length < 2) return problem('Напишите название темы.');
-    if (add && realChip(name, kind) && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть.');
+    const onSite = add && realChip(name, kind);
+    if (onSite && !onSite.classList.contains('off') && !removed.some(r => same(r, name, kind))) return problem('Такая тема уже есть в ленте.');
+    // встроенная тема, снятая с ленты: её не создаём заново, а включаем на странице настроек
+    if (onSite) return problem('«' + name + '» уже есть на сайте, но не в вашей ленте. Включите её на странице «Настроить ленту»: «+ Добавить тему» и введите название.');
     if (!code) return problem('Введите код владельца.');
     okBtn.disabled = true;
     const token = localStorage.getItem('snSession');
