@@ -17515,5 +17515,38 @@
  "климатология": {
   "at": "2027-01-02",
   "pics": []
+ },
+ "nvidia dlss": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/NVIDIA_Headquarters.jpg/960px-NVIDIA_Headquarters.jpg",
+    "w": 960,
+    "h": 587,
+    "c": "Coolcaesar, CC BY-SA 4.0",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Nvidia_campus_aerial.jpg",
+    "w": 960,
+    "h": 1193,
+    "c": "Dicklyon, CC BY-SA 4.0",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/NVidia_Riva_128.jpg/960px-NVidia_Riva_128.jpg",
+    "w": 960,
+    "h": 690,
+    "c": "André Karwath aka Aka, CC BY-SA 2.5",
+    "n": "Nvidia"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/NVIDIA_T20_and_T30_chips.jpg/960px-NVIDIA_T20_and_T30_chips.jpg",
+    "w": 960,
+    "h": 540,
+    "c": "Poeggi, CC BY-SA 3.0",
+    "n": "Nvidia"
+   }
+  ]
  }
 }
