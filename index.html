@@ -462,6 +462,12 @@
   .build-feed .refresh-wrap[hidden] { display: none; }
   .build-feed .refresh-now.shake { animation: snShake .45s ease; }
   @keyframes snShake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+  .updated .plus { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #000; font-weight: 700;
+    background: linear-gradient(110deg, #FFC233, #FFAE8C 30%, #FFD45C 55%, #F29BE3 80%, #FFC233); background-size: 300% 100%;
+    animation: snPlus 2.4s linear infinite, snPlusIn .7s cubic-bezier(.2, 1.5, .4, 1) both; }
+  @keyframes snPlus { to { background-position: -300% 0; } }
+  @keyframes snPlusIn { from { opacity: 0; transform: scale(.4); } }
+  @media (prefers-reduced-motion: reduce) { .updated .plus { animation: none; } }
   .refresh-status { position: absolute; top: calc(100% + 10px); left: 50%; display: flex; gap: 4px; white-space: nowrap;
     opacity: 0; transform: translate(-50%, -4px); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
   .refresh-status.show { opacity: 1; transform: translate(-50%, 0); }
@@ -5526,6 +5532,15 @@
     visible.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
     return visible[0] || null;
   }
+  function markSeen(url) {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    saveSeen();
+    document.querySelectorAll('.card').forEach(c => {
+      if (c.dataset.url === url) c.classList.add('read');
+    });
+    updateBadges();
+  }
   function scanRead() {
     document.querySelectorAll('.row').forEach(row => {
       const target = readTarget(row);
@@ -5535,12 +5550,7 @@
           if (!dwell.has(url)) dwell.set(url, setTimeout(() => {
             dwell.delete(url);
             if (readTarget(row) !== card) return;
-            seen.add(url);
-            saveSeen();
-            document.querySelectorAll('.card').forEach(c => {
-              if (c.dataset.url === url) c.classList.add('read');
-            });
-            updateBadges();
+            markSeen(url);
           }, 3000));
         } else if (dwell.has(url)) {
           clearTimeout(dwell.get(url));
@@ -5641,6 +5651,7 @@
     const now = Number(card.dataset.pos || 0);
     const next = Math.min(slides.length - 1, Math.max(0, now + step));
     if (next === now) return;
+    markSeen(card.dataset.url);
     card.dataset.pos = next;
     card.style.setProperty('--in', (next > now ? 10 : -10) + 'px');
     slides.forEach((s, k) => { s.classList.toggle('on', k === next); if (!k) s.classList.toggle('gone', next !== 0); });
@@ -5656,6 +5667,7 @@
   }
   document.addEventListener('click', e => {
     const card = e.target.closest ? e.target.closest('.card[data-slides]') : null;
+    if (card && e.target.closest('a')) markSeen(card.dataset.url);
     if (!card || e.target.closest('a, .votes, .fav, .share')) return;
     const button = e.target.closest('.step');
     if (button) return turnSlide(card, button.classList.contains('home') ? -Number(card.dataset.pos || 0) : Number(button.dataset.step));
@@ -7542,16 +7554,45 @@
   const LATE = 300;          // через столько секунд после часа выпуск считается опаздывающим
   let waiting = false;       // на сайте уже есть выпуск новее открытой страницы
   const word = n => n % 10 === 1 && n % 100 !== 11 ? 'новая' : 'новых';
+  // Что читатель уже видел: base — граница прошлого визита, top — самая свежая новость прошлой загрузки.
+  // Загрузки в пределах получаса — один визит: граница не двигается, а прирост показываем отдельно («+6»).
+  const VISIT = 1800;
+  const cardsNow = () => [...document.querySelectorAll('section.day:not(.fun):not(.month) .card[data-at]')];
+  const top = Math.max(0, ...cardsNow().map(c => Number(c.dataset.at)));
+  let prev = null;
+  try { prev = JSON.parse(localStorage.getItem('snVisit')); } catch (e) { prev = null; }
+  const same = !!prev && opened / 1000 - prev.at < VISIT;
+  const base = !prev ? Number(line.dataset.since) - 1 : same ? prev.base : prev.top;
+  const from = !prev ? 0 : same ? prev.from : prev.at;       // когда был прошлый визит
+  const before = same ? prev.top : 0;
+  const remember = () => {
+    try { localStorage.setItem('snVisit', JSON.stringify({ base, from, top, at: Date.now() / 1000 })); } catch (e) {}
+  };
+  const stamp = sec => {
+    const d = new Date(sec * 1000);
+    return d.toDateString() === new Date().toDateString() ? clock(sec)
+      : d.toLocaleDateString('ru', { day: 'numeric', month: 'short' }).replace('.', '') + ', ' + clock(sec);
+  };
   // считаем только то, что читатель видит в своей ленте
-  const mineNew = () => new Set([...document.querySelectorAll('section.today:not(.fun) .card[data-at]:not(.off)')]
-    .filter(c => Number(c.dataset.at) >= Number(line.dataset.since)).map(c => c.dataset.url)).size;
+  const mineSince = edge => new Map(cardsNow().filter(c => !c.classList.contains('off') && Number(c.dataset.at) > edge)
+    .map(c => [c.dataset.url, Number(c.dataset.at)]));
   function paint() {
     if (waiting) return;
-    const now = Date.now() / 1000, n = mineNew();
+    const now = Date.now() / 1000, fresh = mineSince(base), n = fresh.size;
+    const plus = before ? mineSince(before).size : 0;
+    // накопилось больше одного выпуска — это уже не «выпуск 15:00»
+    const missed = from && [...fresh.values()].some(at => at < Number(line.dataset.since));
     const late = ahead.filter(t => t + LATE < now).pop();
     const next = ahead.find(t => t + LATE >= now);
-    line.textContent = 'Выпуск ' + clock(line.dataset.slot) + ' · ' + (n ? n + ' ' + word(n) : 'в ваших темах без новостей')
-      + (late ? ' · выпуск ' + clock(late) + ' задерживается' : next ? ' · следующий в ' + clock(next) : '');
+    const head = missed ? 'Накопилось с ' + stamp(from) : 'Выпуск ' + stamp(Number(line.dataset.slot));
+    const parts = [head + ' · ' + (n ? n + ' ' + word(n) : from ? 'новых с прошлого визита нет' : 'в ваших темах без новостей')];
+    if (plus) {
+      const mark = document.createElement('b');
+      mark.className = 'plus'; mark.textContent = '+' + plus;
+      parts.push(' ', mark);
+    }
+    parts.push(late ? ' · выпуск ' + clock(late) + ' задерживается' : next ? ' · следующий в ' + clock(next) : '');
+    line.replaceChildren(...parts);
   }
   const reload = () => { const u = new URL(location.href); u.searchParams.set('v', Date.now()); location.replace(u); };
   // браузер и сеть хранят страницу до 10 минут: сверяемся с release.json и показываем свежий выпуск сразу
@@ -7576,8 +7617,8 @@
     } catch (e) { /* нет связи: проверим через минуту */ }
   }
   window.snIssue = paint;
-  paint(); check();
-  setInterval(() => { paint(); check(); }, 60000);
+  paint(); check(); remember();
+  setInterval(() => { paint(); check(); if (!document.hidden) remember(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { paint(); check(); } });
 })();
 </script>
