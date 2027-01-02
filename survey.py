@@ -19,6 +19,36 @@ CATALOG = {
     "Мозг и биология": ("Открытия о мозге, генах и живой природе.", "учёные мозг гены открытие", "neuroscience genetics discovery"),
     "Археология и история": ("Находки археологов и новое о прошлом.", "археологи нашли", "archaeologists discover"),
     "Экология": ("Заметные новости о климате, природе и технологиях её сохранения.", "экология природа технология", "climate nature breakthrough"),
+    # большие темы: фразы точные, чтобы поиск находил именно их
+    "Бизнес": ("Крупные сделки, компании, запуски и решения, которые меняют рынки.",
+               '"крупная сделка" OR "купила компанию" OR "выручка компании" OR "российский бизнес"',
+               '"acquisition deal" OR "merger agreement" OR "record revenue" OR "raises funding"'),
+    "Экономика": ("Главные экономические показатели, решения и тенденции.",
+                  '"экономика России" OR "мировая экономика" OR "ВВП" OR "инфляция"', '"global economy" OR "GDP growth" OR "inflation data"'),
+    "Финансы": ("Крупные новости банков, рынков и денег. Без инвестиционных советов.",
+                '"банки" OR "фондовый рынок" OR "ключевая ставка" OR "курс рубля"', '"banking industry" OR "financial markets" OR "central bank rate"'),
+    "Наука": ("Крупные открытия и исследования во всех областях науки.",
+              '"учёные открыли" OR "учёные обнаружили" OR "новое исследование учёных"', '"scientists discover" OR "breakthrough study"'),
+    "Технологии": ("Заметные технологии и изобретения, меняющие повседневную жизнь.",
+                   '"новая технология" OR "разработали технологию" OR "технологический прорыв"', '"new technology" OR "tech breakthrough"'),
+    "Здоровье": ("Исследования о здоровье и долголетии. Без советов по лечению и рекламы.",
+                 '"учёные о здоровье" OR "исследование здоровья" OR "долголетие"', '"health study" OR "longevity research"'),
+    "Образование": ("Заметные изменения в школах, университетах и обучении.",
+                    '"университеты" OR "школьное образование" OR "образовательная программа"', '"universities" OR "education system"'),
+    "Спорт": ("Главные спортивные события, рекорды и победы.",
+              '"чемпионат мира" OR "мировой рекорд" OR "финал турнира" OR "олимпийский чемпион"', '"world record" OR "championship final" OR "Olympic champion"'),
+    "Культура": ("Крупные события культуры: выставки, премьеры, премии.",
+                 '"премия в области культуры" OR "открылась выставка" OR "театральная премьера"', '"art exhibition opens" OR "cultural award"'),
+    "Энергетика": ("Крупные проекты и технологии энергетики.",
+                   '"электростанция" OR "энергетический проект" OR "энергетика будущего"', '"renewable energy" OR "power station" OR "energy storage"'),
+    "Промышленность": ("Новые заводы, производства и крупные промышленные проекты.",
+                       '"открыли завод" OR "запустили производство" OR "новый завод"', '"new factory" OR "manufacturing plant opens"'),
+    "Строительство": ("Крупные стройки, знаковые здания и инфраструктура.",
+                      '"масштабная стройка" OR "небоскрёб" OR "инфраструктурный проект"', '"megaproject" OR "skyscraper construction" OR "infrastructure project"'),
+    "Транспорт": ("Новые маршруты, дороги, поезда и самолёты.",
+                  '"новый маршрут" OR "скоростная магистраль" OR "новый самолёт" OR "метро открыли"', '"high-speed rail" OR "new airline route" OR "metro line opens"'),
+    "Сельское хозяйство": ("Крупные проекты и технологии сельского хозяйства.",
+                           '"сельское хозяйство" OR "агротехнологии" OR "урожай зерна"', '"agriculture technology" OR "crop harvest"'),
     # работа и деньги
     "Инвестиции": ("Крупные движения рынков и компаний. Без инвестиционных советов.", "биржа инвестиции рынок акций", "stock market record"),
     "Криптовалюты": ("Значимые события крипторынка. Без рекламы и призывов покупать.", "биткоин криптовалюта рынок", "bitcoin crypto market"),
@@ -104,10 +134,18 @@ def _yes(add, also=()):
 QUESTIONS = [
     {"q": "Зачем вы открываете новости?", "hint": "Можно выбрать несколько", "many": True, "options": [
         _opt("Быть в курсе технологий", ["Искусственный интеллект", "Гаджеты"], ["Роботы", "Кремниевая долина"]),
-        _opt("Для работы и денег", ["Инвестиции", "Стартапы"], ["Маркетинг", "Карьера"]),
+        _opt("Для работы и денег", ["Бизнес", "Инвестиции"], ["Стартапы", "Экономика"]),
         _opt("Отдохнуть и отвлечься", ["Кино", "Хайп"], ["Ютуб", "Путешествия"]),
         _opt("Узнавать новое о мире", ["Планета", "Космос"], ["Археология и история", "Мозг и биология"]),
         _opt("Что происходит в городах", ["Афиша"], ["Недвижимость", "Москва"])]},
+    {"q": "Какие большие темы вам важны?", "hint": "Можно выбрать несколько", "many": True, "options": [
+        _opt("Бизнес", ["Бизнес"], ["Малый бизнес", "Стартапы"]), _opt("Экономика", ["Экономика"], ["Мировая экономика"]),
+        _opt("Финансы", ["Финансы"], ["Инвестиции", "Личные финансы"]), _opt("Наука", ["Наука"], ["Наука простым языком"]),
+        _opt("Технологии", ["Технологии"], ["Гаджеты"]), _opt("Здоровье", ["Здоровье"], ["Медицина"]),
+        _opt("Образование", ["Образование"]), _opt("Спорт", ["Спорт"]), _opt("Культура", ["Культура"], ["Искусство"]),
+        _opt("Энергетика", ["Энергетика"], ["Атомная энергетика"]), _opt("Промышленность", ["Промышленность"]),
+        _opt("Стройки и города", ["Строительство"], ["Архитектура"]), _opt("Транспорт", ["Транспорт"]),
+        _opt("Сельское хозяйство", ["Сельское хозяйство"])]},
     {"q": "Следите за искусственным интеллектом?", "options": _yes(["Искусственный интеллект"], ["AI модели", "Кремниевая долина", "Роботы"])},
     {"q": "Создаёте ли вы что-то сами: видео, дизайн, фото, музыку?", "options": _yes(["AI модели"], ["Дизайн", "Фотография"])},
     {"q": "Какая техника вам интересна?", "hint": "Можно выбрать несколько", "many": True, "options": [
@@ -135,7 +173,7 @@ QUESTIONS = [
         _opt("Горы и лыжи", ["Горы и лыжи"]), _opt("Серфинг и вода", ["Серфинг"], ["Яхты"])]},
     {"q": "Что вам важно в деньгах и работе?", "hint": "Можно выбрать несколько", "many": True, "options": [
         _opt("Инвестиции", ["Инвестиции"]), _opt("Криптовалюты", ["Криптовалюты"]), _opt("Стартапы", ["Стартапы"], ["Кремниевая долина"]),
-        _opt("Своё дело", ["Малый бизнес"], ["Маркетинг"]), _opt("Карьерный рост", ["Карьера"]),
+        _opt("Своё дело", ["Бизнес", "Малый бизнес"], ["Маркетинг"]), _opt("Карьерный рост", ["Карьера"]),
         _opt("Недвижимость", ["Недвижимость"])]},
     {"q": "Какая наука вас увлекает?", "hint": "Можно выбрать несколько", "many": True, "options": [
         _opt("Космос", ["Космос"]), _opt("Медицина", ["Медицина"]), _opt("Физика и энергия", ["Физика и кванты", "Атомная энергетика"]),
@@ -486,6 +524,15 @@ PAGE = """<!DOCTYPE html>
   .status:empty { display: none; }
   .means { font-size: 11.5px; line-height: 1.5; color: #555; margin-top: 8px; }
   #own-check { max-width: 440px; margin: 14px auto 0; }
+  .about { max-width: 520px; margin: 18px auto 14px; font-size: 16px; line-height: 1.55; }
+  .about p { margin: 0 0 12px; }
+  .about .about-head { font-size: 11.5px; color: #A8A8A8; margin-bottom: 6px; }
+  .about .about-top { font-weight: 700; }
+  .about-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+  .about-row button { border: 1px solid #000; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 12px; font-weight: 600; padding: 7px 15px; cursor: pointer; }
+  .about-row button.on { background: #000; color: #fff; }
+  .about-row button.quiet { border: 0; color: #8A8A8A; padding: 7px 4px; }
+  .about textarea { box-sizing: border-box; width: 100%; margin: 0 0 10px; padding: 12px 16px; border: 1px solid #D7D7D7; border-radius: 18px; font: inherit; font-size: 13px; resize: vertical; }
   .check-row { grid-column: 1 / -1; width: 100%; max-width: 520px; margin: 0 auto; }
   .check-row:not(:empty) { padding-top: 22px; }
   .ask { margin-top: 14px; font-size: 12px; line-height: 1.4; font-weight: 700; }
@@ -628,7 +675,7 @@ PAGE = """<!DOCTYPE html>
     <h1>Соберём вашу ленту</h1>
     <p class="lead">Ответьте на __COUNT__ коротких вопросов, и мы предложим темы, которые стоит читать именно вам.</p>
     <button type="button" class="black" id="begin">Начать</button>
-    <p class="small">Опрос займёт 3–5 минут. Ответы не сохраняются: в вашем профиле останутся только выбранные темы, а список предложенных — в вашем браузере.</p>
+    <p class="small">Опрос займёт 3–5 минут. После опроса появится описание ваших интересов. Оно и темы по вашим ответам сохраняются в аккаунте, видны только вам и удаляются одной кнопкой. Для текста описания названия тем без сведений о вас передаются ИИ-сервису.</p>
     <p class="small">Подбор выполняют <a href="rules.html#reco" style="color:inherit">рекомендательные технологии</a>.</p>
   </section>
   <section id="quiz" hidden>
@@ -648,6 +695,7 @@ PAGE = """<!DOCTYPE html>
     <div class="step">
       <h1 id="title">Ваша повестка</h1>
       <p class="lead" id="sub"></p>
+      <div class="about" id="about" hidden></div>
       <button type="button" class="redo" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3.5v4.8h-4.8"/></svg><span>Пройти опрос заново</span></button>
     </div>
     <section class="block" id="block-mine">
@@ -1355,12 +1403,57 @@ PAGE = """<!DOCTYPE html>
     update();
   }
 
+  // «что мы о вас поняли»: появляется после опроса и остаётся на странице
+  let mine = null;   // темы по ответам последнего опроса
+  function paintAbout(data) {
+    const box = $('#about');
+    box.hidden = !data;
+    if (!data) return box.replaceChildren();
+    const btn = (text, cls, click) => { const b = make('button', { type: 'button', className: cls, textContent: text }); b.addEventListener('click', click); return b; };
+    const yes = btn('Да, похоже', data.agree === true ? 'on' : '', () => {
+      data.agree = true; rpc('profile_rate', { p_token: token, p_ok: true }).catch(() => {}); paintAbout(data);
+    });
+    const no = btn('Не про меня', data.agree === false ? 'on' : '', () => {
+      rpc('profile_rate', { p_token: token, p_ok: false }).catch(() => {});
+      const say2 = make('textarea', { rows: 2, maxLength: 300, placeholder: 'Что не так или чего не хватает?' });
+      box.replaceChildren(say2, make('div', { className: 'about-row' }));
+      box.lastChild.append(btn('Переписать', 'on', () => { const v = say2.value.trim(); if (!v) return say2.focus(); describe(v, data); }),
+        btn('Отмена', 'quiet', () => paintAbout(data)));
+      say2.focus();
+    });
+    const drop2 = btn('Удалить', 'quiet', async () => {
+      try { await rpc('profile_delete', { p_token: token }); } catch (e) { return say('Не удалилось: проверьте связь.'); }
+      paintAbout(null);
+    });
+    const row = make('div', { className: 'about-row' });
+    row.append(yes, no, drop2);
+    const parts = [make('p', { className: 'about-head', textContent: 'Что мы о вас поняли' }), make('p', { textContent: data.about })];
+    if (data.top) parts.push(make('p', { className: 'about-top', textContent: 'Такой широкий и редкий круг интересов — у ' + data.top + '% прошедших опрос.' }));
+    box.replaceChildren(...parts, row);
+  }
+  async function describe(wrong, back) {
+    const box = $('#about');
+    box.hidden = false;
+    box.replaceChildren(make('p', { className: 'about-head', textContent: 'Разбираемся в ваших ответах…' }));
+    try {
+      const r = await rpc('profile_save', { p_token: token, p_picks: mine || [], p_wrong: wrong });
+      if (r.status === 'ok') return paintAbout(r);
+      paintAbout(back || null);
+      if (r.status === 'limit') say('Сегодня описание уже переписывали несколько раз: попробуйте завтра.');
+    } catch (e) { paintAbout(back || null); }   // сервер без новой функции: страница работает по-прежнему
+  }
+  rpc('my_profile', { p_token: token }).then(d => { if (d && !mine) paintAbout(d); }).catch(() => {});
+
   function results() {
     pool = rank();
     // «предложенные опросом» — только то, что следует из ответов, без добавленных для полноты популярных
     try { localStorage.setItem('snPool', JSON.stringify(pool.filter(n => fromAnswers.has(n)))); } catch (e) {}
     picked = new Set();
     board();
+    mine = pool.filter(n => fromAnswers.has(n));
+    const chosen = have.filter(n => fromAnswers.has(n));   // уже добавленные в ленту тоже часть интересов
+    mine = chosen.concat(mine).slice(0, 60);
+    if (mine.length) describe('');
   }
 
   // лента уже собрана: показываем её темы и то, что предлагалось в прошлый раз
