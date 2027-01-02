@@ -3048,7 +3048,11 @@ CARDS_CSS = """
   .card.liked .wash.w-like, .card.faved:not([data-hot]) .wash.w-fav, .card.down:not(.faved) .wash.w-dis { --r: 1200px; }
   .card.liked .wash.w-like::before, .card.faved .wash.w-fav::before, .card.anim .wash.w-like::before, .card.anim .wash.w-fav::before { animation: mesh var(--dur, 14s) ease-in-out infinite alternate; animation-delay: calc(var(--delay, 0s) * -1); }
   .card.anim .wash { transition: --r 2.6s cubic-bezier(.25, .7, .3, 1); }
-  .wash.w-like::before { -webkit-mask-image: linear-gradient(transparent 38%, #000 68%); mask-image: linear-gradient(transparent 38%, #000 68%); }
+  /* у лайка верхний край заливки волной: волна шириной 600px медленно плывёт вбок */
+  .wash.w-like::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 1000' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='440' x2='0' y2='660'%3E%3Cstop stop-opacity='.45'/%3E%3Cstop offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 500Q75 425 150 500T300 500T450 500T600 500V1000H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 600px 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 1000' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='440' x2='0' y2='660'%3E%3Cstop stop-opacity='.45'/%3E%3Cstop offset='1'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 500Q75 425 150 500T300 500T450 500T600 500V1000H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 600px 100%; }
+  @keyframes snWave { to { -webkit-mask-position: 600px 0; mask-position: 600px 0; } }
+  .card.liked .wash.w-like::before, .card.anim .wash.w-like::before { animation: mesh var(--dur, 14s) ease-in-out infinite alternate, snWave 11s linear infinite;
+    animation-delay: calc(var(--delay, 0s) * -1); }
   .wash.w-dis::before { background: linear-gradient(140deg, #E6E6E8, #BFC0C6 38%, #DEDEE0 66%, #C9C6CE); }
   .card.faved:not([data-hot]) .cover .lead, .card.liked .cover .lead { color: rgba(0, 0, 0, .68); }
 
