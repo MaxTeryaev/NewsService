@@ -5,6 +5,8 @@
 """
 import json
 
+import topic_check
+
 # название: (правило отбора, запрос на русском, запрос на английском)
 CATALOG = {
     # наука и технологии
@@ -400,14 +402,14 @@ def category(name, news_query):
             "hours": 96, "window": True, "per_feed": 12, "catalog": True}
 
 
-def render(font_src, logo_src, supabase_url, supabase_key, site=(), own=()):
+def render(font_src, logo_src, supabase_url, supabase_key, site=(), own=(), means=None):
     config = json.dumps({"url": supabase_url, "key": supabase_key, "questions": QUESTIONS, "popular": POPULAR,
                          "max": MAX_PICK,
-                         "site": list(site), "own": list(own), "catalog": list(CATALOG)}, ensure_ascii=False).replace("</", "<\\/")
+                         "site": list(site), "own": list(own), "catalog": list(CATALOG), "means": means or {}}, ensure_ascii=False).replace("</", "<\\/")
     font = (f'@font-face {{ font-family: "Coolvetica"; src: url({font_src}) format("truetype"); font-weight: 100 900; '
             f'font-display: block; }}') if font_src else ""
     logo = f'<img src="{logo_src}" alt="вкурсе.">' if logo_src else "вкурсе."
-    return (PAGE.replace("__FONT__", font).replace("__LOGO__", logo)
+    return (PAGE.replace("__CHECK_CSS__", topic_check.CSS).replace("__CHECK_JS__", topic_check.JS).replace("__FONT__", font).replace("__LOGO__", logo)
             .replace("__COUNT__", str(len(QUESTIONS))).replace("__CONFIG__", config))
 
 
@@ -433,6 +435,7 @@ PAGE = """<!DOCTYPE html>
   header img { display: block; height: 46px; }
   main { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: 56px 20px 180px; text-align: center; }
   [hidden] { display: none !important; }
+  __CHECK_CSS__
   .step { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
   h1 { font-size: 44px; line-height: 1.08; font-weight: 800; margin: 0 auto 18px; max-width: 760px; }
@@ -481,6 +484,10 @@ PAGE = """<!DOCTYPE html>
   .x.sure { background: #000; color: #fff; font-size: 12px; font-weight: 600; padding: 0 11px; }
   .status { font-size: 11.5px; line-height: 1.5; color: rgba(0,0,0,.4); margin-top: 6px; }
   .status:empty { display: none; }
+  .means { font-size: 11.5px; line-height: 1.5; color: #555; margin-top: 8px; }
+  #own-check { max-width: 440px; margin: 14px auto 0; }
+  .check-row { grid-column: 1 / -1; width: 100%; max-width: 520px; margin: 0 auto; }
+  .check-row:not(:empty) { padding-top: 22px; }
   .ask { margin-top: 14px; font-size: 12px; line-height: 1.4; font-weight: 700; }
   .ask b { display: block; font-weight: 700; color: transparent; -webkit-background-clip: text; background-clip: text;
     background-image: linear-gradient(90deg, #E69A00, #F2704A 50%, #D958B8); }
@@ -654,6 +661,7 @@ PAGE = """<!DOCTYPE html>
         <button type="submit">Добавить</button>
         <p id="own-note"></p>
       </form>
+      <div id="own-check"></div>
     </section>
     <section class="block" id="block-feed" hidden>
       <h2 class="group">В ленте</h2>
@@ -671,6 +679,7 @@ PAGE = """<!DOCTYPE html>
   <div class="small" id="note"></div>
 </div>
 <script>window.SURVEY = __CONFIG__;</script>
+<script>__CHECK_JS__</script>
 <script>
 (() => {
   const CFG = window.SURVEY;
@@ -1095,6 +1104,26 @@ PAGE = """<!DOCTYPE html>
     return item;
   }
 
+  const previewCall = name => (hints, wrong) => rpc('topic_preview', { p_token: token, p_name: name, p_hints: hints, p_wrong: wrong });
+  // «Поняли так: …» под названием своей темы; уточнение открывает ту же проверку, что и при создании
+  function refine(info, name, means, save) {
+    const line3 = make('div', { className: 'means' });
+    const host = make('div');
+    const b = make('button', { type: 'button', className: 'tc-other', textContent: means ? 'Уточнить' : 'Уточнить, о чём искать' });
+    if (means) line3.append('Поняли так: ' + means + ' ');
+    line3.append(b);
+    b.addEventListener('click', () => {
+      if (host.firstChild) return host.replaceChildren();
+      snTopicCheck(host, { refine: true, call: previewCall(name), done: async choice => {
+        try { await save(choice); host.replaceChildren(); }
+        catch (e) { host.replaceChildren(); say('Не сохранилось: проверьте связь.'); }
+      } });
+    });
+    info.append(line3);
+    host.className = 'check-row';   // сама проверка — во всю ширину строки темы, а не в узкой колонке названия
+    info.parentElement.append(host);
+  }
+
   // своя тема читателя
   function topicRow(t, i) {
     const id = String(t.id);
@@ -1135,6 +1164,14 @@ PAGE = """<!DOCTYPE html>
         }
       }), true)];
     gear(controls, 'topic' + id, () => details);
+    refine(info, t.name, t.means, async choice => {
+      const r = await rpc('topic_confirm', { p_token: token, p_id: Number(id), p_preview: choice.preview, p_keep: choice.keep });
+      if (r !== 'ok') throw new Error(r);
+      const me = await rpc('me', { p_token: token });
+      topics = me && me.topics || topics;
+      say('Сохранено. Тема пройдёт проверку и пересоберётся.');
+      board(true);
+    });
     // оценка работы и предложение в виде вопроса
     const strict = t.strict || 1;
     const quiet = 'snNoAdvice' + id;
@@ -1171,6 +1208,16 @@ PAGE = """<!DOCTYPE html>
     const { item, controls, x } = line(name, i, skipped(name));
     controls.append(strictSet(name));
     gear(controls, name, () => catSets(name));
+    refine(item.querySelector('.title').parentElement, name, (CFG.means || {})[name], async choice => {
+      const code = localStorage.getItem('snTopicsCode');
+      if (!code) { say('Сначала добавьте на главной любую тему с кодом владельца.'); throw new Error('code'); }
+      const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const r = await fetch(CFG.url + '/rest/v1/topic_requests', { method: 'POST',
+        headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ rid: rid, action: 'add', name: name, code: code, preview: choice.preview, keep: choice.keep }) });
+      if (!r.ok) throw new Error(r.status);
+      say('Сохранено. Тема «' + name + '» пересоберётся за несколько минут.');
+    });
     let timer = null;
     const calm = () => { x.textContent = '×'; x.classList.remove('sure'); };
     x.addEventListener('click', async () => {
@@ -1224,6 +1271,7 @@ PAGE = """<!DOCTYPE html>
 
   function openOwn() {
     $('#own').hidden = !$('#own').hidden;
+    $('#own-check').replaceChildren();
     if ($('#own').hidden) return;
     $('#own-code').hidden = !owner || !!localStorage.getItem('snTopicsCode');
     tell(owner ? 'ИИ составит правило отбора и подберёт источники.'
@@ -1251,16 +1299,21 @@ PAGE = """<!DOCTYPE html>
       $('#own').hidden = true;
       return board(true);
     }
+    if (owner && CFG.own.concat(pendingOwn().map(p => p.name)).some(n => same(n, name))) return tell(ERRORS.exists, true);
+    if (owner && !(localStorage.getItem('snTopicsCode') || $('#own-code').value.trim())) { $('#own-code').hidden = false; return tell('Введите код владельца.', true); }
+    snTopicCheck($('#own-check'), { call: previewCall(name), done: choice => sendOwn(name, choice) });
+  }
+
+  async function sendOwn(name, choice) {
+    if (adding) return;
     adding = true;
     try {
       if (owner) {
-        if (CFG.own.concat(pendingOwn().map(p => p.name)).some(n => same(n, name))) return tell(ERRORS.exists, true);
         const code = localStorage.getItem('snTopicsCode') || $('#own-code').value.trim();
-        if (!code) { $('#own-code').hidden = false; return tell('Введите код владельца.', true); }
         const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
         const r = await fetch(CFG.url + '/rest/v1/topic_requests', { method: 'POST',
           headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ rid: rid, action: 'add', name: name, code: code }) });
+          body: JSON.stringify({ rid: rid, action: 'add', name: name, code: code, ...choice }) });
         if (!r.ok) return tell('Не отправилось (' + r.status + ').', true);
         localStorage.setItem('snTopicsCode', code);
         let list = [];
@@ -1268,7 +1321,7 @@ PAGE = """<!DOCTYPE html>
         list.push({ rid: rid, name: name, kind: 'news', at: Date.now() });
         localStorage.setItem('snTopicsPending', JSON.stringify(list));
       } else {
-        const result = await rpc('add_topic', { p_token: token, p_name: name });
+        const result = await rpc('add_topic', { p_token: token, p_name: name, ...(choice.preview ? { p_preview: choice.preview, p_keep: choice.keep } : {}) });
         if (result === 'limit') return tell(plan ? 'На тарифе «' + plan.title + '» своих тем: ' + plan.own + '. Больше — на странице «Тариф» в меню аккаунта.'
           : 'Лимит: две свои темы и пять попыток в день.', true);
         if (result !== 'ok') return tell(ERRORS[result] || 'Не получилось.', true);
@@ -1278,6 +1331,7 @@ PAGE = """<!DOCTYPE html>
       }
       added = true;
       $('#own-name').value = '';
+      $('#own-check').replaceChildren();
       $('#own').hidden = true;
       paintMine();
       update();
@@ -1346,6 +1400,7 @@ PAGE = """<!DOCTYPE html>
   $('#begin').addEventListener('click', () => { show('quiz'); question(); });
   $('#next').addEventListener('click', forward);
   $('#back').addEventListener('click', () => { if (step === 0) return editing ? board() : show('start'); step -= 1; question(); });
+  $('#own-name').addEventListener('input', () => $('#own-check').replaceChildren());
   $('#own').addEventListener('submit', e => { e.preventDefault(); addOwn(); });
   $('#plus').addEventListener('click', openOwn);
   $('#again').addEventListener('click', () => { step = 0; answers = []; shown = []; show('quiz'); question(); });
