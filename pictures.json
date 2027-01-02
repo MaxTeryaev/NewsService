@@ -16701,5 +16701,29 @@
     "n": "Парк новосибирска"
    }
   ]
+ },
+ "max blade": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Isuzu_D-Max_Blade_%282014%29_%2852013943044%29.jpg/960px-Isuzu_D-Max_Blade_%282014%29_%2852013943044%29.jpg",
+    "w": 960,
+    "h": 698,
+    "c": "CC BY 2.0",
+    "n": "Max blade"
+   }
+  ]
+ },
+ "decay heat": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Radioisotope_thermoelectric_generator_plutonium_pellet.jpg",
+    "w": 960,
+    "h": 756,
+    "c": "Attribution",
+    "n": "Остаточное тепловыделение"
+   }
+  ]
  }
 }
