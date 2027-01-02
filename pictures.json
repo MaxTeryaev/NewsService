@@ -17179,5 +17179,33 @@
     "n": "Кай Сенат"
    }
   ]
+ },
+ "финансовое издание": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Assorted_United_States_coins.jpg/960px-Assorted_United_States_coins.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Elembis, Public domain",
+    "n": "Финансы"
+   }
+  ]
+ },
+ "intellinews": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "российское издание": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Maria_Lemesheva_1.jpg/960px-Maria_Lemesheva_1.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "Miftakhova, CC BY-SA 3.0",
+    "n": "Российское издание"
+   }
+  ]
  }
 }
