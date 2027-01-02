@@ -17084,5 +17084,100 @@
     "n": "Ксенон"
    }
   ]
+ },
+ "энергетическая компания": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "constellation energy": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mystic_Station_Power_Plant.jpg/960px-Mystic_Station_Power_Plant.jpg",
+    "w": 960,
+    "h": 638,
+    "c": "Fletcher6, CC BY-SA 3.0",
+    "n": "Constellation Energy"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Calvert_Cliffs_retouched_2.jpg/960px-Calvert_Cliffs_retouched_2.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY-SA 3.0",
+    "n": "Constellation Energy"
+   }
+  ]
+ },
+ "lebwa": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "изобретатель": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Science_and_Invention_Nov_1928_Cover_2.jpg",
+    "w": 960,
+    "h": 1314,
+    "c": "Experimenter Publishing, Public domain",
+    "n": "Изобретатель"
+   }
+  ]
+ },
+ "верховный народный суд китая": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "абу-даби": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/960px-Abu_dhabi_skylines_2014.jpg",
+    "w": 960,
+    "h": 527,
+    "c": "Wadiia, CC BY-SA 4.0",
+    "n": "Абу-Даби"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Shades_of_Abu_Dhabi_afternoon.jpg/960px-Shades_of_Abu_Dhabi_afternoon.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "Adilamin786, CC BY-SA 4.0",
+    "n": "Абу-Даби"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Evening_park%40_Abu_Dhabi_-_panoramio_%281%29.jpg/960px-Evening_park%40_Abu_Dhabi_-_panoramio_%281%29.jpg",
+    "w": 960,
+    "h": 639,
+    "c": "Валерий Дед, CC BY 3.0",
+    "n": "Абу-Даби"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Beach_Rotana_Abu_Dhabi_-_beach.JPG/960px-Beach_Rotana_Abu_Dhabi_-_beach.JPG",
+    "w": 960,
+    "h": 720,
+    "c": "Jpbowen, CC BY-SA 4.0",
+    "n": "Абу-Даби"
+   }
+  ]
+ },
+ "кай сената": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Kai_Cenat_in_2026.jpg/960px-Kai_Cenat_in_2026.jpg",
+    "w": 960,
+    "h": 1440,
+    "c": "FreeTrash, CC BY-SA 4.0",
+    "n": "Кай Сенат"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Kai_Cenat_2023.jpg/960px-Kai_Cenat_2023.jpg",
+    "w": 960,
+    "h": 1337,
+    "c": "MILLION DOLLAZ WORTH OF GAME, CC BY 3.0",
+    "n": "Кай Сенат"
+   }
+  ]
  }
 }
