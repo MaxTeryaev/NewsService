@@ -1,6 +1,6 @@
 {
  "month": "2027-01",
- "built": "2027-01-01T23:48:00.335133+07:00",
+ "built": "2027-01-02T20:18:12.363971+07:00",
  "items": {
   "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility/": {
    "category": "Искусственный интеллект",
@@ -1588,6 +1588,457 @@
    "source_ts": "2026-12-31T10:33:10+00:00",
    "site_ts": "2027-01-01T21:30:25.671330+07:00",
    "day": "2027-01-01"
+  },
+  "https://www.ixbt.com/news/2027/01/02/kitaiskii-verxovnyi-sud-postanovil-cto-iskusstvennyi-intellekt-ne-mozet-byt-izobretatelem-patenta.html": {
+   "category": "Искусственный интеллект",
+   "source": "iXBT ИИ",
+   "title": "Верховный суд Китая запретил признавать ИИ изобретателем патента",
+   "summary": [
+    "Верховный народный суд Китая отклонил апелляцию американского изобретателя Стивена Талера",
+    "Требование касалось признания системы искусственного интеллекта DABUS изобретателем в патентной заявке",
+    "Использование ИИ при создании изобретения само по себе не лишает его права на патентную защиту"
+   ],
+   "lead": "Китайский суд постановил, что искусственный интеллект не может быть официальным изобретателем по патенту",
+   "slides": [
+    {
+     "h": "Верховный суд Китая и дело DABUS",
+     "t": "Верховный народный суд Китая отклонил апелляцию американского изобретателя Стивена Талера о признании его системы искусственного интеллекта DABUS изобретателем в патентной заявке."
+    },
+    {
+     "h": "ИИ не может быть автором патента",
+     "t": "Суд постановил, что искусственный интеллект не может быть официальным изобретателем, хотя использование ИИ при создании изобретения не лишает его патентной защиты."
+    },
+    {
+     "h": "Участники спора",
+     "t": "В споре участвуют американский изобретатель Стивен Талер, его система DABUS и Верховный народный суд Китая."
+    }
+   ],
+   "digest": "Верховный народный суд Китая отклонил апелляцию американского изобретателя Стивена Талера о признании его системы искусственного интеллекта DABUS изобретателем в патентной заявке. Суд постановил, что искусственный интеллект не может быть официальным изобретателем, хотя использование ИИ при создании изобретения не лишает его патентной защиты. В споре участвуют американский изобретатель Стивен Талер, его система DABUS и Верховный народный суд Китая.",
+   "url": "https://www.ixbt.com/news/2027/01/02/kitaiskii-verxovnyi-sud-postanovil-cto-iskusstvennyi-intellekt-ne-mozet-byt-izobretatelem-patenta.html",
+   "importance": 7,
+   "time": "18:26",
+   "ts": "2027-01-02T18:26:11.582191+07:00",
+   "images": [
+    "Стивен Талер | Изобретатель",
+    "DABUS | Искусственный интеллект",
+    "Верховный народный суд Китая | Суд"
+   ],
+   "image_query": "Верховный суд Китая запретил признавать ИИ изобретателем патента",
+   "source_ts": "2027-01-02T11:04:00+00:00",
+   "site_ts": "2027-01-02T18:26:11.582191+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeXRoQ2ZLWk1oemNaN2ozYkdBdTAyV2VjbGNEOGZxMDEyVTBCQndvTmxWQU5ESkdKcVBGSTVmcHhBOWwxbzRGZFpmekF0YzVhNnVDcnhIcHFQUjNhcWVMZWlmNXQydUlsQU5kMnFjejVnODJnaHhBLU83MThTbzByTVFJdXFkR1dTTzdhcExFVURkUm5BYV84dWlFUWI?oc=5": {
+   "category": "Атомная энергетика",
+   "source": "EnergyNow.com",
+   "title": "Google подписала контракт на 3,6 ГВт ядерной энергии с Constellation Energy",
+   "summary": [
+    "Google заключила соглашение о закупке 3,6 гигаватт электроэнергии у Constellation Energy",
+    "Энергия пойдёт на питание центров обработки данных и инфраструктуры искусственного интеллекта",
+    "Constellation Energy — крупнейший оператор атомных электростанций в США"
+   ],
+   "lead": "Google заключила масштабное соглашение о закупке электроэнергии с крупнейшим ядерным оператором США",
+   "slides": [
+    {
+     "h": "Сделка Google",
+     "t": "Google заключила соглашение о закупке 3,6 гигаватт электроэнергии у Constellation Energy. Это один из крупнейших контрактов на ядерную энергию для технологической компании."
+    },
+    {
+     "h": "Для чего энергия",
+     "t": "Электроэнергия будет использоваться для питания центров обработки данных и инфраструктуры искусственного интеллекта. Растущий спрос ИИ стимулирует заключение таких соглашений."
+    },
+    {
+     "h": "Constellation Energy",
+     "t": "Constellation Energy является крупнейшим оператором атомных электростанций в США. Компания управляет множеством реакторов по всей стране."
+    },
+    {
+     "h": "Контекст рынка",
+     "t": "Сделка заключена на фоне бума ИИ и массового перезапуска атомных станций для обеспечения энергопотребления технологических гигантов."
+    }
+   ],
+   "digest": "Google заключила соглашение о закупке 3,6 гигаватт электроэнергии у Constellation Energy. Это один из крупнейших контрактов на ядерную энергию для технологической компании. Электроэнергия будет использоваться для питания центров обработки данных и инфраструктуры искусственного интеллекта. Растущий спрос ИИ стимулирует заключение таких соглашений. Constellation Energy является крупнейшим оператором атомных электростанций в США. Компания управляет множеством реакторов по всей стране. Сделка заключена на фоне бума ИИ и массового перезапуска атомных станций для обеспечения энергопотребления технологических гигантов.",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeXRoQ2ZLWk1oemNaN2ozYkdBdTAyV2VjbGNEOGZxMDEyVTBCQndvTmxWQU5ESkdKcVBGSTVmcHhBOWwxbzRGZFpmekF0YzVhNnVDcnhIcHFQUjNhcWVMZWlmNXQydUlsQU5kMnFjejVnODJnaHhBLU83MThTbzByTVFJdXFkR1dTTzdhcExFVURkUm5BYV84dWlFUWI?oc=5",
+   "importance": 9,
+   "time": "18:26",
+   "ts": "2027-01-02T18:26:11.582191+07:00",
+   "images": [
+    "Google | Alphabet",
+    "Constellation Energy | Энергетическая компания",
+    "Атомная электростанция | Атомная энергетика"
+   ],
+   "image_query": "Google подписала контракт на 3,6 ГВт ядерной энергии с Constellation Energy",
+   "full": 0,
+   "source_ts": "2027-01-01T13:48:40+00:00",
+   "site_ts": "2027-01-02T18:26:11.582191+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE13cWhLaFh4cmNsNVdsa21DWTdPRFJ1QXlkNmhJdzZFZTI0aW1vREhKUmJYVzlzS18xb3Q0WGtiT1h0LWo2Wkg1LUNoV2ZsUXRNbTM3MmRJZWNtaG80ZmFuREtvZmIwM2IxNTd3aEVDYkZpSnVLZDRF?oc=5": {
+   "category": "Apple",
+   "source": "airpress.kz",
+   "title": "Apple впервые с 2007 года не выпустила базовый iPhone",
+   "summary": [
+    "Apple впервые с 2007 года не выпустила новую модель базового iPhone в течение года",
+    "Это первый перерыв в ежегодном выпуске базового смартфона за 18 лет",
+    "Сообщение опубликовано источником airpress.kz"
+   ],
+   "lead": "Apple пропустила выпуск базового iPhone впервые за 18 лет",
+   "slides": [
+    {
+     "h": "Пропуск выпуска iPhone",
+     "t": "Apple впервые с 2007 года не выпустила новую модель базового iPhone в течение календарного года."
+    },
+    {
+     "h": "Исторический перерыв",
+     "t": "Это первый перерыв в ежегодном выпуске базового смартфона с момента запуска линейки iPhone."
+    },
+    {
+     "h": "Источник информации",
+     "t": "Информация о пропуске выпуска базового iPhone впервые с 2007 года предоставлена источником airpress.kz."
+    }
+   ],
+   "digest": "Apple впервые с 2007 года не выпустила новую модель базового iPhone в течение календарного года. Это первый перерыв в ежегодном выпуске базового смартфона с момента запуска линейки iPhone. Информация о пропуске выпуска базового iPhone впервые с 2007 года предоставлена источником airpress.kz.",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE13cWhLaFh4cmNsNVdsa21DWTdPRFJ1QXlkNmhJdzZFZTI0aW1vREhKUmJYVzlzS18xb3Q0WGtiT1h0LWo2Wkg1LUNoV2ZsUXRNbTM3MmRJZWNtaG80ZmFuREtvZmIwM2IxNTd3aEVDYkZpSnVLZDRF?oc=5",
+   "importance": 7,
+   "time": "12:26",
+   "ts": "2027-01-02T12:26:05.630712+07:00",
+   "images": [
+    "iPhone | Apple",
+    "Apple | Технологическая компания",
+    "Базовый iPhone | Смартфон"
+   ],
+   "image_query": "Apple впервые с 2007 года не выпустила базовый iPhone",
+   "source_ts": "2027-01-02T03:49:47+00:00",
+   "site_ts": "2027-01-02T12:26:05.630712+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTFByZmtHenFET29FcktCdnNGcmtacEQwbUpYbUNsM2QwUFhZZmNuUjFJNlhRSC1GaW8xbk9pNk1LZUtMUHlINWRrSk9BTHBOQTZYX3Jpd1VkOGk4Y3N1U3lhdVF6ZFhlZHUzNGVfekw3OFgwRV9rOEZr?oc=5": {
+   "category": "Apple",
+   "source": "Mashable",
+   "title": "Верховный суд разрешил потребителям судиться с Apple из-за правил App Store",
+   "summary": [
+    "Верховный суд постановил, что потребители имеют право подавать иски против Apple.",
+    "Предметом разбирательств являются практики работы магазина приложений App Store."
+   ],
+   "lead": "Высшая судебная инстанция открыла покупателям путь к искам против компании",
+   "slides": [
+    {
+     "h": "Судебный вердикт по App Store",
+     "t": "Верховный суд вынес решение, позволяющее потребителям обращаться с судебными исками непосредственно против компании Apple из-за правил и практик работы её магазина приложений."
+    },
+    {
+     "h": "Последствия для компании",
+     "t": "Решение высшей судебной инстанции снимает процессуальный барьер для покупателей и даёт им право оспаривать в суде действующие правила функционирования платформы App Store."
+    }
+   ],
+   "digest": "Верховный суд вынес решение, позволяющее потребителям обращаться с судебными исками непосредственно против компании Apple из-за правил и практик работы её магазина приложений. Решение высшей судебной инстанции снимает процессуальный барьер для покупателей и даёт им право оспаривать в суде действующие правила функционирования платформы App Store.",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFByZmtHenFET29FcktCdnNGcmtacEQwbUpYbUNsM2QwUFhZZmNuUjFJNlhRSC1GaW8xbk9pNk1LZUtMUHlINWRrSk9BTHBOQTZYX3Jpd1VkOGk4Y3N1U3lhdVF6ZFhlZHUzNGVfekw3OFgwRV9rOEZr?oc=5",
+   "importance": 8,
+   "time": "14:34",
+   "ts": "2027-01-02T14:34:42.353553+07:00",
+   "images": [
+    "Apple",
+    "App Store | Apple",
+    "Верховный суд США"
+   ],
+   "image_query": "Верховный суд разрешил потребителям судиться с Apple из-за правил App Store",
+   "full": 0,
+   "source_ts": "2027-01-01T10:00:00+00:00",
+   "site_ts": "2027-01-02T14:34:42.353553+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPT08tTlctbmlPSF9RZkhrNndhWXpQblNrUjA0RXljZ0VzMzBJWHZvNU5wS19TSmtzRUhBYVAtU1hkbW1iNnhmWlI2X0N0SnlaR0JFLWlGOGt6LUgtV0xOcXNkVW5GbXJaZkszTEdSaHl3OGlNU0N3d3FoSnE0Sk5UVzlRZC1udkZDWHoybDV0Qjh5em9sejZYemRDMzBlanM4Zk45ZERUWnhSQjE0MU44Y215R3c5OXNRSVRSVmtORWtTMHVrRHZrVFZlTkFZVUZaTE5HX2l6dlVKX1JlLTVXMDJjYWRrUy05aC1MYVBIdFpzZGZreUtYbGtRWDE?oc=5": {
+   "category": "Игры",
+   "source": "PlayGround.ru",
+   "title": "GTA 6 стала девятой самой продаваемой игрой в истории всего за полтора месяца",
+   "summary": [
+    "GTA 6 вышла полтора месяца назад и уже вошла в десятку самых продаваемых игр за всю историю.",
+    "Проект занял девятое место в историческом рейтинге продаж.",
+    "По этому показателю игра уже обошла Skyrim и The Witcher 3."
+   ],
+   "lead": "Блокбастер уже обошёл по общим продажам Skyrim и The Witcher 3",
+   "slides": [
+    {
+     "h": "Девятое место в истории",
+     "t": "Всего через полтора месяца после своего релиза GTA 6 поднялась на девятую строчку в списке самых продаваемых игр за всю историю, закрепившись в первой десятке."
+    },
+    {
+     "h": "Позади культовые хиты",
+     "t": "По объёму продаж GTA 6 уже опередила Skyrim и The Witcher 3, хотя с момента выхода самой игры прошло лишь полтора месяца."
+    }
+   ],
+   "digest": "Всего через полтора месяца после своего релиза GTA 6 поднялась на девятую строчку в списке самых продаваемых игр за всю историю, закрепившись в первой десятке. По объёму продаж GTA 6 уже опередила Skyrim и The Witcher 3, хотя с момента выхода самой игры прошло лишь полтора месяца.",
+   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPT08tTlctbmlPSF9RZkhrNndhWXpQblNrUjA0RXljZ0VzMzBJWHZvNU5wS19TSmtzRUhBYVAtU1hkbW1iNnhmWlI2X0N0SnlaR0JFLWlGOGt6LUgtV0xOcXNkVW5GbXJaZkszTEdSaHl3OGlNU0N3d3FoSnE0Sk5UVzlRZC1udkZDWHoybDV0Qjh5em9sejZYemRDMzBlanM4Zk45ZERUWnhSQjE0MU44Y215R3c5OXNRSVRSVmtORWtTMHVrRHZrVFZlTkFZVUZaTE5HX2l6dlVKX1JlLTVXMDJjYWRrUy05aC1MYVBIdFpzZGZreUtYbGtRWDE?oc=5",
+   "importance": 8,
+   "time": "07:24",
+   "ts": "2027-01-02T07:24:59.334381+07:00",
+   "images": [
+    "Grand Theft Auto VI | Grand Theft Auto",
+    "The Elder Scrolls V: Skyrim | The Elder Scrolls",
+    "The Witcher 3: Wild Hunt | The Witcher"
+   ],
+   "image_query": "GTA 6 стала девятой самой продаваемой игрой в истории всего за полтора месяца",
+   "full": 0,
+   "source_ts": "2027-01-01T13:56:54+00:00",
+   "site_ts": "2027-01-02T07:24:59.334381+07:00",
+   "day": "2027-01-02"
+  },
+  "https://ixbt.games/news/2027/01/02/playstation-posla-v-sud-protiv-administracii-trampa-sony-xocet-vernut-dengi-za-ps5.html": {
+   "category": "Игры",
+   "source": "iXBT.games",
+   "title": "PlayStation подала в суд на администрацию Трампа из-за тарифов на PS5",
+   "summary": [
+    "PlayStation обратилась в суд против администрации Трампа.",
+    "По данным источника, Sony требует от властей США возмещения тарифных сборов, названных незаконными, с процентами.",
+    "Речь идёт о возврате денег за PS5."
+   ],
+   "lead": "Sony добивается от властей США возврата тарифных сборов с процентами",
+   "slides": [
+    {
+     "h": "Иск к администрации Трампа",
+     "t": "Компания PlayStation подала в суд против администрации Трампа. По данным источника, Sony добивается возврата средств за PS5 через американский суд."
+    },
+    {
+     "h": "Требование о возврате сборов",
+     "t": "Речь идёт о возмещении тарифных сборов, которые источник характеризует как незаконные. Помимо основной суммы, PlayStation требует выплаты процентов."
+    }
+   ],
+   "digest": "Компания PlayStation подала в суд против администрации Трампа. По данным источника, Sony добивается возврата средств за PS5 через американский суд. Речь идёт о возмещении тарифных сборов, которые источник характеризует как незаконные. Помимо основной суммы, PlayStation требует выплаты процентов.",
+   "url": "https://ixbt.games/news/2027/01/02/playstation-posla-v-sud-protiv-administracii-trampa-sony-xocet-vernut-dengi-za-ps5.html",
+   "importance": 8,
+   "time": "14:34",
+   "ts": "2027-01-02T14:34:42.353553+07:00",
+   "images": [
+    "PlayStation | Sony",
+    "PlayStation 5 | PlayStation",
+    "Дональд Трамп | Президент США"
+   ],
+   "image_query": "PlayStation подала в суд на администрацию Трампа из-за тарифов на PS5",
+   "full": 0,
+   "source_ts": "2027-01-02T05:31:00+00:00",
+   "site_ts": "2027-01-02T14:34:42.353553+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QOHFtVEtmR0VtQ2FHcFYzSmlFU0QtX2tmUkxpbGc1Vm43d3kxbzhyUkFWMDMyNE9QejktZTlHQXJ1ZHV1OEdsUUkyYURCRXp4RHN3Z1lKNk5PbWlfUkhKbVZuMVpndWI0bU41c0Zn?oc=5": {
+   "category": "Кино",
+   "source": "FilmInk",
+   "title": "Фильм «Одиссея» стартовал на первом месте в кинопрокате",
+   "summary": [
+    "Фильм «Одиссея» («The Odyssey») вышел в прокат и занял первую строчку.",
+    "Картина стала лидером проката на самом старте показа."
+   ],
+   "lead": "Картина возглавила рейтинг с самого начала показа",
+   "slides": [
+    {
+     "h": "Лидер старта проката",
+     "t": "Фильм «Одиссея» («The Odyssey») вышел в кинопрокат и занял первое место, открывшись на верхней строчке рейтинга с самого старта."
+    }
+   ],
+   "digest": "Фильм «Одиссея» («The Odyssey») вышел в кинопрокат и занял первое место, открывшись на верхней строчке рейтинга с самого старта.",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QOHFtVEtmR0VtQ2FHcFYzSmlFU0QtX2tmUkxpbGc1Vm43d3kxbzhyUkFWMDMyNE9QejktZTlHQXJ1ZHV1OEdsUUkyYURCRXp4RHN3Z1lKNk5PbWlfUkhKbVZuMVpndWI0bU41c0Zn?oc=5",
+   "importance": 7,
+   "time": "07:24",
+   "ts": "2027-01-02T07:24:59.334381+07:00",
+   "images": [
+    "Одиссея | кинопрокат"
+   ],
+   "image_query": "Фильм «Одиссея» стартовал на первом месте в кинопрокате",
+   "source_ts": "2027-01-01T12:40:07+00:00",
+   "site_ts": "2027-01-02T07:24:59.334381+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5": {
+   "category": "Планета",
+   "source": "Reuters",
+   "title": "Великобритания ввела поколенческий запрет на продажу табака",
+   "summary": [
+    "Великобритания стала первой страной в Европе, которая ввела закон, запрещающий продажу табака лицам, родившимся после определённой даты",
+    "Закон направлен на создание поколения, свободного от курения, и может существенно снизить заболеваемость и смертность от болезней, связанных с табаком",
+    "Инициатива уже получила широкую поддержку и обсуждается в других странах как возможный пример для подражания"
+   ],
+   "lead": "Первый в Европе закон, запрещающий продажу сигарет новому поколению",
+   "slides": [
+    {
+     "h": "Суть закона",
+     "t": "С 1 января 2027 года в Великобритании вступил в силу закон, запрещающий продажу табачных изделий лицам, родившимся после 1 января 2009 года."
+    },
+    {
+     "h": "Цель",
+     "t": "Создать первое в истории поколение, свободное от курения, и снизить нагрузку на систему здравоохранения."
+    },
+    {
+     "h": "Реакция",
+     "t": "Закон поддержан медицинским сообществом, но критикуется некоторыми представителями табачной индустрии."
+    },
+    {
+     "h": "Перспективы",
+     "t": "Другие европейские страны рассматривают аналогичные меры, что может привести к глобальному тренду."
+    }
+   ],
+   "digest": "С 1 января 2027 года в Великобритании вступил в силу закон, запрещающий продажу табачных изделий лицам, родившимся после 1 января 2009 года. Создать первое в истории поколение, свободное от курения, и снизить нагрузку на систему здравоохранения. Закон поддержан медицинским сообществом, но критикуется некоторыми представителями табачной индустрии. Другие европейские страны рассматривают аналогичные меры, что может привести к глобальному тренду.",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5",
+   "importance": 8,
+   "time": "02:09",
+   "ts": "2027-01-02T02:09:25.662108+07:00",
+   "images": [
+    "Великобритания | Европа",
+    "табачные изделия | сигареты",
+    "Парламент Великобритании | Вестминстер"
+   ],
+   "image_query": "Великобритания ввела поколенческий запрет на продажу табака",
+   "full": 0,
+   "source_ts": "2027-01-01T15:05:15+00:00",
+   "site_ts": "2027-01-02T02:09:25.662108+07:00",
+   "day": "2027-01-02"
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261222040400.htm": {
+   "category": "Планета",
+   "source": "ScienceDaily",
+   "title": "Ученые впервые определили два типа клеток мозга, связанных с депрессией",
+   "summary": [
+    "Исследователи выявили два типа клеток мозга с измененной активностью генов у людей с депрессией",
+    "Открытие показывает нарушения в системах регуляции настроения, стресса и воспаления",
+    "Это может привести к принципиально новым методам лечения депрессии"
+   ],
+   "lead": "Прорыв в психиатрии: найдены клетки мозга, ответственные за депрессию",
+   "slides": [
+    {
+     "h": "Два типа клеток",
+     "t": "Ученые из Оксфордского университета идентифицировали два конкретных типа нейронов, активность генов в которых изменена при депрессии."
+    },
+    {
+     "h": "Системы организма",
+     "t": "Затронуты системы, регулирующие настроение, реакцию на стресс и воспалительные процессы."
+    },
+    {
+     "h": "Новый подход к лечению",
+     "t": "Открытие открывает возможность разработки препаратов, воздействующих именно на эти клетки, а не на весь мозг."
+    },
+    {
+     "h": "Статистика",
+     "t": "Депрессия затрагивает более 300 миллионов человек в мире, современные методы помогают не всем."
+    }
+   ],
+   "digest": "Ученые из Оксфордского университета идентифицировали два конкретных типа нейронов, активность генов в которых изменена при депрессии. Затронуты системы, регулирующие настроение, реакцию на стресс и воспалительные процессы. Открытие открывает возможность разработки препаратов, воздействующих именно на эти клетки, а не на весь мозг. Депрессия затрагивает более 300 миллионов человек в мире, современные методы помогают не всем.",
+   "url": "https://www.sciencedaily.com/releases/2026/12/261222040400.htm",
+   "importance": 8,
+   "time": "02:09",
+   "ts": "2027-01-02T02:09:25.662108+07:00",
+   "images": [
+    "головной мозг | нейрон",
+    "депрессия | психическое расстройство",
+    "Оксфордский университет | Великобритания"
+   ],
+   "image_query": "Ученые впервые определили два типа клеток мозга, связанных с депрессией",
+   "full": 0,
+   "source_ts": "2027-01-01T12:53:41+00:00",
+   "site_ts": "2027-01-02T02:09:25.662108+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZUc4MmJIbEJfYjJhUXU0eDJSYzQ2emtYdndvT2hxakNDcWJoR05iNlU3MVJ4SmhvX1N3ZTFDc1dKOHBQckFJOWZQVnVSSXd0YU5xS1BGbzM2M01WOXV4RTBUMjlBSWlNNGRPdnBLU2w3SE4tWXhFLXlFUWhnaDI1UkVSSjZRNnBqX2t6WjFiRG5mbTIwelFpbDAzdC1TZXg5?oc=5": {
+   "category": "Планета",
+   "source": "The Washington Post",
+   "title": "Марсоход Curiosity побил рекорд пребывания на Марсе, а Odyssey завершил миссию",
+   "summary": [
+    "Curiosity провёл на Красной планете 5112 сол (марсианских суток)",
+    "Это самый долгий срок работы среди всех марсоходов",
+    "Орбитальный аппарат Odyssey завершил свою миссию после многих лет работы"
+   ],
+   "lead": "Два легендарных аппарата NASA отметили важные вехи в исследовании Марса",
+   "slides": [
+    {
+     "h": "Рекорд Curiosity",
+     "t": "Марсоход Curiosity превысил 5112 марсианских дней на поверхности, установив абсолютный рекорд долгожительства среди марсоходов."
+    },
+    {
+     "h": "Завершение миссии Odyssey",
+     "t": "Орбитальный аппарат Mars Odyssey, проработавший более двух десятилетий, официально завершил свою научную миссию."
+    },
+    {
+     "h": "Наследие",
+     "t": "Оба аппарата внесли огромный вклад в изучение геологии и климата Марса, передав тысячи снимков и данных."
+    }
+   ],
+   "digest": "Марсоход Curiosity превысил 5112 марсианских дней на поверхности, установив абсолютный рекорд долгожительства среди марсоходов. Орбитальный аппарат Mars Odyssey, проработавший более двух десятилетий, официально завершил свою научную миссию. Оба аппарата внесли огромный вклад в изучение геологии и климата Марса, передав тысячи снимков и данных.",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZUc4MmJIbEJfYjJhUXU0eDJSYzQ2emtYdndvT2hxakNDcWJoR05iNlU3MVJ4SmhvX1N3ZTFDc1dKOHBQckFJOWZQVnVSSXd0YU5xS1BGbzM2M01WOXV4RTBUMjlBSWlNNGRPdnBLU2w3SE4tWXhFLXlFUWhnaDI1UkVSSjZRNnBqX2t6WjFiRG5mbTIwelFpbDAzdC1TZXg5?oc=5",
+   "importance": 8,
+   "time": "12:26",
+   "ts": "2027-01-02T12:26:05.630712+07:00",
+   "images": [
+    "Curiosity | марсоход",
+    "Mars Odyssey | орбитальный аппарат",
+    "Марс | планета"
+   ],
+   "image_query": "Марсоход Curiosity побил рекорд пребывания на Марсе, а Odyssey завершил миссию",
+   "full": 0,
+   "source_ts": "2027-01-01T18:00:00+00:00",
+   "site_ts": "2027-01-02T12:26:05.630712+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBBSjNwYWZSZVZZd09QUU5YWDZsb1ViRGRJZE00M3ZMQTdwQ1BwSWpFQnVrWENhU2JFOXdBdlp1M0NIbHRHdFZMV05PUnQyWXJxQ09CVk5LaDhsQQ?oc=5": {
+   "category": "Космос",
+   "source": "Хабр",
+   "title": "NASA включило основной инструмент телескопа «Роман» и проверило коронограф",
+   "summary": [
+    "NASA активировало главный научный прибор космического телескопа Nancy Grace Roman",
+    "Коронограф успешно прошел проверку, приближая запуск миссии по изучению темной энергии и экзопланет"
+   ],
+   "lead": "Ключевой этап подготовки нового космического телескопа Roman завершен",
+   "slides": [
+    {
+     "h": "Включение инструмента",
+     "t": "NASA включило основной инструмент телескопа «Роман» и проверило коронограф, необходимый для прямого наблюдения экзопланет."
+    },
+    {
+     "h": "Значение миссии",
+     "t": "Телескоп Roman будет изучать темную энергию и искать экзопланеты, а коронограф позволит получать их изображения."
+    }
+   ],
+   "digest": "NASA включило основной инструмент телескопа «Роман» и проверило коронограф, необходимый для прямого наблюдения экзопланет. Телескоп Roman будет изучать темную энергию и искать экзопланеты, а коронограф позволит получать их изображения.",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBBSjNwYWZSZVZZd09QUU5YWDZsb1ViRGRJZE00M3ZMQTdwQ1BwSWpFQnVrWENhU2JFOXdBdlp1M0NIbHRHdFZMV05PUnQyWXJxQ09CVk5LaDhsQQ?oc=5",
+   "importance": 7,
+   "time": "14:34",
+   "ts": "2027-01-02T14:34:42.353553+07:00",
+   "images": [
+    "телескоп Nancy Grace Roman | NASA",
+    "коронограф | телескоп"
+   ],
+   "image_query": "NASA включило основной инструмент телескопа «Роман» и проверило коронограф",
+   "source_ts": "2026-12-28T01:49:20+00:00",
+   "site_ts": "2027-01-02T14:34:42.353553+07:00",
+   "day": "2027-01-02"
+  },
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMEpjTVdKNjdZa2h0Qm5hb21OOThMQ0lYYm53ZUVLZnppWFhYcW9zREJjU0FUbWVkTDVnQ2FtZksydnJOczR0dXpHcDR1N0I4Skp5WHl5YldxMGIyZGkwU2tmbkxxMnZsVC14a0N0YTY3bDBiTEtkeTJtSlE4Q0lyRGt2S3VySjl5bmRGY3dNR2lFTFE4Q1VIcnNRaGNzMXlJZUZyajhtaTVLaDNIN0ZWQ1NUbUpRNDU0QjZwcFBObXg0a0HSAdABQVVfeXFMTzVJOThLT1Z6M3BqcjNDVXlsRjl1VTAwM1pJcTJfZWRjV3hLdzFyM05RZW9GMjVDM1lRUktLejh3bnZpNVV3cjBlaV9JUEhwbHBNTFVyLUpMYlJjYUVISlg1eTRHN3dDQXU1SU41b1lMZ01hMmtyM0dhS1ZKOE9acTJLaTdDR1JZc1QxajZQVUNpWTlteHJmZkZyMEhQMmE0eU1Pc1Y0M0dvbkE4VnBzSnJHcE1nSlhKUXc0eXRlbHI4R1RSd1VORlVhZVNmNDJrag?oc=5": {
+   "category": "Эль-Ниньо",
+   "source": "The New Indian Express",
+   "title": "Эль-Ниньо назван главной причиной климатических катастроф 2026 года на $136 млрд",
+   "summary": [
+    "По данным аналитиков, убытки от климатических катастроф 2026 года достигли $136 млрд, и Эль-Ниньо сыграл ключевую роль",
+    "Исследование показывает прямую связь между фазой Эль-Ниньо и ростом числа стихийных бедствий"
+   ],
+   "lead": "Эль-Ниньо признан одним из главных факторов рекордных убытков от катастроф",
+   "slides": [
+    {
+     "h": "Рекордные убытки",
+     "t": "В 2026 году климатические катастрофы нанесли ущерб в $136 млрд, что стало рекордом."
+    },
+    {
+     "h": "Роль Эль-Ниньо",
+     "t": "Аналитики связывают рост числа наводнений, ураганов и засух с активной фазой Эль-Ниньо."
+    }
+   ],
+   "digest": "В 2026 году климатические катастрофы нанесли ущерб в $136 млрд, что стало рекордом. Аналитики связывают рост числа наводнений, ураганов и засух с активной фазой Эль-Ниньо.",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMEpjTVdKNjdZa2h0Qm5hb21OOThMQ0lYYm53ZUVLZnppWFhYcW9zREJjU0FUbWVkTDVnQ2FtZksydnJOczR0dXpHcDR1N0I4Skp5WHl5YldxMGIyZGkwU2tmbkxxMnZsVC14a0N0YTY3bDBiTEtkeTJtSlE4Q0lyRGt2S3VySjl5bmRGY3dNR2lFTFE4Q1VIcnNRaGNzMXlJZUZyajhtaTVLaDNIN0ZWQ1NUbUpRNDU0QjZwcFBObXg0a0HSAdABQVVfeXFMTzVJOThLT1Z6M3BqcjNDVXlsRjl1VTAwM1pJcTJfZWRjV3hLdzFyM05RZW9GMjVDM1lRUktLejh3bnZpNVV3cjBlaV9JUEhwbHBNTFVyLUpMYlJjYUVISlg1eTRHN3dDQXU1SU41b1lMZ01hMmtyM0dhS1ZKOE9acTJLaTdDR1JZc1QxajZQVUNpWTlteHJmZkZyMEhQMmE0eU1Pc1Y0M0dvbkE4VnBzSnJHcE1nSlhKUXc0eXRlbHI4R1RSd1VORlVhZVNmNDJrag?oc=5",
+   "importance": 8,
+   "time": "07:24",
+   "ts": "2027-01-02T07:24:59.334381+07:00",
+   "images": [
+    "Эль-Ниньо | Тихий океан"
+   ],
+   "image_query": "Эль-Ниньо назван главной причиной климатических катастроф 2026 года на $136 млрд",
+   "full": 0,
+   "source_ts": "2027-01-01T19:09:07+00:00",
+   "site_ts": "2027-01-02T07:24:59.334381+07:00",
+   "day": "2027-01-02"
   }
  }
 }

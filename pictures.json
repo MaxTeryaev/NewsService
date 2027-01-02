@@ -17231,5 +17231,17 @@
  "финансы mail": {
   "at": "2027-01-02",
   "pics": []
+ },
+ "lux-zeplin": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Preparations_Underway_for_LSST_Camera_and_LZ_Dark_Matter_Experiment_%28slac-16217915507_14bce45094_o%29.jpg/960px-Preparations_Underway_for_LSST_Camera_and_LZ_Dark_Matter_Experiment_%28slac-16217915507_14bce45094_o%29.jpg",
+    "w": 960,
+    "h": 640,
+    "c": "CC BY 4.0",
+    "n": "Lux-zeplin"
+   }
+  ]
  }
 }
