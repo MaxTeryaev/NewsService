@@ -17548,5 +17548,70 @@
     "n": "Nvidia"
    }
   ]
+ },
+ "micron technology": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Micron_Fab_in_Taichung%2C_Taiwan.jpeg/960px-Micron_Fab_in_Taichung%2C_Taiwan.jpeg",
+    "w": 960,
+    "h": 720,
+    "c": "Thingreenline4546, CC BY-SA 4.0",
+    "n": "Micron Technology"
+   }
+  ]
+ },
+ "высокопропускная память": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg/960px-AMD_Fiji_GPU_package_with_GPU%2C_HBM_memory_and_interposer.jpg",
+    "w": 960,
+    "h": 643,
+    "c": "C. Spille/pcgameshardware.de, CC BY-SA 4.0",
+    "n": "Высокопропускная память"
+   }
+  ]
+ },
+ "ии-сервер": {
+  "at": "2027-01-02",
+  "pics": []
+ },
+ "huawei": {
+  "at": "2027-01-02",
+  "pics": [
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/HuaweiShenzhen.jpg/960px-HuaweiShenzhen.jpg",
+    "w": 960,
+    "h": 1449,
+    "c": "CC0",
+    "n": "Huawei"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Huawei_Voorburg.jpg/960px-Huawei_Voorburg.jpg",
+    "w": 960,
+    "h": 924,
+    "c": "1Veertje, CC BY-SA 3.0",
+    "n": "Huawei"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Huawei_P9_main_camera.jpg/960px-Huawei_P9_main_camera.jpg",
+    "w": 960,
+    "h": 641,
+    "c": "Kārlis Dambrāns, CC BY 2.0",
+    "n": "Huawei"
+   },
+   {
+    "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Huawei_P30.jpg/960px-Huawei_P30.jpg",
+    "w": 960,
+    "h": 720,
+    "c": "TGspot - (Huawei S10), CC BY-SA 4.0",
+    "n": "Huawei"
+   }
+  ]
+ },
+ "процессор": {
+  "at": "2027-01-02",
+  "pics": []
  }
 }
